@@ -164,6 +164,7 @@ public struct Game: Sendable {
         shop.simulate(&w)
         state = w.s
         state.post("cash/bank", -shop.instalment, Phrase("line.instalment"))
+        if state.week <= Shop.tailWeeks { state.post("cash/bank", -shop.tail, Phrase("shop.\(shop.id).tail")) }
     }
 
     private mutating func closeWeek() {
@@ -244,6 +245,12 @@ extension Game {
             default: break
             }
         }
+        // One line per duration: +$300 and +$40 a week is +$340 a week.
+        var merged: [PriceTag.Weekly] = []
+        for w in t.weekly {
+            if let i = merged.firstIndex(where: { $0.weeks == w.weeks }) { merged[i] = .init(amount: merged[i].amount + w.amount, weeks: w.weeks) } else { merged.append(w) }
+        }
+        t.weekly = merged.filter { $0.amount != 0 }
         return t
     }
 }

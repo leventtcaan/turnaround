@@ -51,7 +51,7 @@ public struct Phrasebook: Sendable {
         return language == "tr" ? "\(sign)\(body) $" : "\(sign)$\(body)"
     }
 
-    public func format(_ v: Int, _ u: Unit) -> String {
+    public func format(_ v: Int, _ u: Measure) -> String {
         switch u {
         case .money: return money(v)
         case .count: return number(v)

@@ -24,14 +24,14 @@ let file = a[0]
 guard let raw = FileManager.default.contents(atPath: file), var save = try? JSONDecoder().decode(Save.self, from: scramble(raw)) else { fail("no such game") }
 var g = Game(state: save.state)
 let b = Phrasebook(language: save.lang), shop = g.shop.id
-func name(_ p: String) -> String { p == "bank" ? b.say("person.bank") : b.say("person.\(shop).\(p)") }
-func sum(_ e: Entry, _ u: Unit) -> String {
+@MainActor func name(_ p: String) -> String { p == "bank" ? b.say("person.bank") : b.say("person.\(shop).\(p)") }
+@MainActor func sum(_ e: Entry, _ u: Measure) -> String {
     let x = e.qty != nil && e.each != nil ? "   (\(b.number(e.qty!)) × \(b.money(e.each!)))" : ""
     return (u == .money ? b.money(e.amount, signed: true) : b.format(e.amount, u)) + "  " + b.say(e.why) + x
 }
 
 /// The price tag on a button: what is certain and visible, nothing else.
-func tag(_ e: [Effect]) -> String {
+@MainActor func tag(_ e: [Effect]) -> String {
     let t = g.priceTag(e)
     var p: [String] = []
     if t.now != 0 { p.append(b.money(t.now, signed: true) + " now") }
@@ -41,7 +41,7 @@ func tag(_ e: [Effect]) -> String {
     return p.isEmpty ? "" : "  [" + p.joined(separator: ", ") + "]"
 }
 
-func table() {
+@MainActor func table() {
     let w = g.state.lastClosedWeek
     if g.isOver { return ending() }
     print("=== \(b.say("shop.\(shop).name")) · week \(g.state.week) of 12 · cash \(b.money(g.cash)) · the bank wants \(b.money(g.bankDemand)) at the end of week 12 ===")
@@ -70,11 +70,11 @@ func table() {
     if !due.isEmpty { print("\nYOU PROMISED: " + due.map { "\(name($0.person)), week \($0.due)" }.joined(separator: "; ")) }
     print("\nThen: play FILE end")
 }
-func found(_ l: LookResult) {
+@MainActor func found(_ l: LookResult) {
     for r in l.finding.rows { print("   \(b.say(r.label)): \(b.format(r.value, r.unit))") }
     print("   " + b.say(l.finding.remark))
 }
-func ending() {
+@MainActor func ending() {
     let r = g.report()
     let key = r.ending == .saved && r.foundWeek == nil ? "savedblind" : r.ending.rawValue
     print("=== THE END: \(r.ending.rawValue) · cash \(b.money(g.cash)) of \(b.money(g.bankDemand)) ===\n\(b.say("end.\(shop).\(key)"))")
@@ -84,7 +84,7 @@ func ending() {
     for f in r.fates { print("  \(b.say("fate.\(shop).\(f.person).\(f.good ? "good" : "bad")"))") }
 }
 
-func act(_ c: Choice) { guard g.apply(c) else { fail("not allowed now") }; save.state = g.state; store(save, file) }
+@MainActor func act(_ c: Choice) { guard g.apply(c) else { fail("not allowed now") }; save.state = g.state; store(save, file) }
 
 switch a.count > 1 ? a[1] : "" {
 case "": table()
@@ -93,7 +93,7 @@ case "why":
     let w = a.count > 3 ? Int(a[3])! : g.state.lastClosedWeek
     guard a.count > 2, let f = g.figure(a[2], week: w) else { fail("no such number") }
     print("\(b.say("figure.\(f.id)")), week \(w): \(b.format(f.value, f.unit))\n\(b.say("figure.\(f.id).about"))")
-    let top: Unit = f.kind == .ratio ? (f.lines.first?.book.hasPrefix("cash/") == true ? .money : .count) : f.unit
+    let top: Measure = f.kind == .ratio ? (f.lines.first?.book.hasPrefix("cash/") == true ? .money : .count) : f.unit
     for e in f.lines { print("  " + sum(e, top)) }
     if f.kind == .ratio { print("  divided by"); for e in f.over { print("  " + sum(e, e.book.hasPrefix("cash/") ? .money : .count)) } }
 case "history":

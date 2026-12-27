@@ -9,7 +9,7 @@ public enum Arg: Codable, Hashable, Sendable {
     case n(Int), money(Cents), percent(Int), word(String)
 }
 
-public enum Unit: String, Codable, Sendable { case money, count, kg, grams, litres, percent, points, minutes, hours, tenths, kwh }
+public enum Measure: String, Codable, Sendable { case money, count, kg, grams, litres, percent, points, minutes, hours, tenths, kwh }
 
 /// One line in the books. Everything shown on screen is a sum of these.
 public struct Entry: Codable, Hashable, Sendable {

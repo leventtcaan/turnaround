@@ -10,9 +10,9 @@ extension Catalog {
         people: ["rosa", "danny", "vic", "ines", "walt"],
         staff: ["rosa", "danny"],
         causes: ["deal", "cheese", "voids"],
-        demand: [.normal: usd(8_500), .expert: usd(7_300)],
-        opening: [.normal: usd(10_000), .expert: usd(9_600)],
-        instalment: usd(350),
+        demand: [.normal: usd(11_000), .expert: usd(10_000)],
+        opening: [.normal: usd(9_800), .expert: usd(9_600)],
+        instalment: usd(350), tail: usd(300),
         setUp: { s, d in
             let hard = s.difficulty == .expert
             func leak(_ c: String) -> Bool { s.cause == c }
@@ -22,8 +22,8 @@ extension Catalog {
                 "room": 672,
                 "boxshare": leak("deal") ? 160 : 125, "appshare": 215,
                 "price.menu": usd(16), "price.app": usd(17), "commission": 30,
-                "wage.rosa": usd(980), "wage.danny": usd(920), "wage.helpers": usd(2150),
-                "rent": usd(1450), "energy": usd(520), "bits": usd(330),
+                "wage.rosa": usd(980), "wage.danny": usd(920), "wage.helpers": usd(1950),
+                "rent": usd(1450), "energy": usd(520), "bits": usd(230),
                 "grams": odd("cheese") ? (hard ? 226 : 214) : 200,
                 "cheese.price": usd(leak("cheese") ? 11 : 9),
                 "short": leak("cheese") ? d.int(210...250) : 0,

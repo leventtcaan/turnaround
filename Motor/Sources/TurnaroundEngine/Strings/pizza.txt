@@ -1,3 +1,6 @@
+# shop.pizza.tail
+en: Old owner's van lease, ends after week 3
+tr: Eski sahibin kamyonet kirası, 3. haftadan sonra bitiyor
 # shop.pizza.name
 en: Lucky's Pizza
 tr: Lucky's Pizza

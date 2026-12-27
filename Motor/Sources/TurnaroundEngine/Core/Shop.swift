@@ -73,8 +73,8 @@ public struct LookResult: Codable, Equatable, Sendable {
         public init(_ rows: [Row], remark: String, proof: Bool) { self.rows = rows; self.remark = remark; self.proof = proof }
     }
     public struct Row: Codable, Equatable, Sendable {
-        public var label: Phrase; public var value: Int; public var unit: Unit
-        public init(_ label: String, _ value: Int, _ unit: Unit, _ args: [String: Arg] = [:]) { self.label = Phrase(label, args); self.value = value; self.unit = unit }
+        public var label: Phrase; public var value: Int; public var unit: Measure
+        public init(_ label: String, _ value: Int, _ unit: Measure, _ args: [String: Arg] = [:]) { self.label = Phrase(label, args); self.value = value; self.unit = unit }
     }
     public var id: String
     public var week: Int
@@ -95,16 +95,16 @@ public struct Note: Sendable {
 public struct FigureDef: Sendable {
     public enum Period: Sendable { case week, allTime, carried }
     public enum Kind: Sendable { case sum, ratio }
-    public let id: String, unit: Unit, books: [String], except: [String], over: [String], scale: Int, period: Period
+    public let id: String, unit: Measure, books: [String], except: [String], over: [String], scale: Int, period: Period
     /// Is a bigger number good (+1), bad (-1), or neither (0)?
     public let good: Int
-    public init(_ id: String, _ unit: Unit, _ books: [String], except: [String] = [], over: [String] = [], scale: Int = 1, period: Period = .week, good: Int = 0) {
+    public init(_ id: String, _ unit: Measure, _ books: [String], except: [String] = [], over: [String] = [], scale: Int = 1, period: Period = .week, good: Int = 0) {
         self.id = id; self.unit = unit; self.books = books; self.except = except; self.over = over; self.scale = scale; self.period = period; self.good = good
     }
 }
 
 public struct Figure: Sendable, Identifiable {
-    public let id: String, kind: FigureDef.Kind, unit: Unit, value: Int, lines: [Entry], over: [Entry], scale: Int, good: Int
+    public let id: String, kind: FigureDef.Kind, unit: Measure, value: Int, lines: [Entry], over: [Entry], scale: Int, good: Int
     /// The same figure one week earlier.
     public let before: Int?
 }
@@ -117,6 +117,9 @@ public struct Shop: Sendable {
     public let demand: [Difficulty: Cents]
     public let opening: [Difficulty: Cents]
     public let instalment: Cents
+    /// Something the last owner signed for. It runs out after week `tailWeeks`.
+    public let tail: Cents
+    public static let tailWeeks = 3
     public let setUp: @Sendable (inout GameState, inout Dice) -> Void
     public let simulate: @Sendable (inout Week) -> Void
     public let cards: [Scene]
@@ -139,7 +142,7 @@ public struct Shop: Sendable {
 
     /// Every text key this shop needs; a test checks that all of them have words.
     public var requiredKeys: [String] {
-        var k = ["name", "sign", "problem", "intro", "ask"].map { "shop.\(id).\($0)" }
+        var k = ["name", "sign", "problem", "intro", "ask", "tail"].map { "shop.\(id).\($0)" }
         for e in ["saved", "savedblind", "handedOver", "sold", "bust"] { k.append("end.\(id).\(e)") }
         for c in causes { k += ["cause.\(id).\(c)", "cause.\(id).\(c).how", "truth.\(id).\(c)"] }
         for p in people { k += ["person.\(id).\(p)", "person.\(id).\(p).role", "fate.\(id).\(p).good", "fate.\(id).\(p).bad"] }
