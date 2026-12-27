@@ -1,0 +1,249 @@
+public struct Game: Sendable {
+    public private(set) var state: GameState
+    public let shop: Shop
+
+    public static let weeks = 12
+
+    public init(state: GameState) { self.state = state; shop = Catalog.shop(state.shop) }
+
+    public init(shop id: String, seed: UInt64, difficulty: Difficulty, cause: String? = nil) {
+        let shop = Catalog.shop(id)
+        var d = Dice(seed: seed, week: 0, stream: "deal/" + id)
+        let dealt = d.pick(shop.causes)
+        let real = cause ?? dealt
+        let decoy = d.pick(shop.causes.filter { $0 != real })
+        self.shop = shop
+        state = GameState(shop: id, seed: seed, difficulty: difficulty, cause: real, decoy: decoy)
+        state.week = -1
+        state.post("cash/opening", shop.opening[difficulty]!, Phrase("line.opening"))
+        state.week = 0
+        state.postClamped("reputation", 60, Phrase("line.opening.reputation"))
+        for p in shop.people { state.postClamped("trust/\(p)", 50, Phrase("line.opening.trust")) }
+        shop.setUp(&state, &d)
+        // The last week before you got the keys. It is yours to read, not to change; the opening cash is what was left after it.
+        trade()
+        let spent = state.ledger.sum(["cash/"], week: 0)
+        state.week = -1
+        state.post("cash/opening", -spent, Phrase("line.opening.lastweek"))
+        state.lastClosedWeek = 0
+        state.week = 1
+        openWeek()
+    }
+
+    // MARK: what the player can see
+
+    public var isOver: Bool { state.ending != nil }
+    public var cash: Cents { state.cash }
+    public var reputation: Int { state.reputation }
+    public var bankDemand: Cents { shop.demand[state.difficulty]! }
+    public func trust(_ p: String) -> Int { state.trust(p) }
+    public var weeksLeft: Int { max(0, Game.weeks - state.lastClosedWeek) }
+
+    public var openCards: [Scene] { isOver ? [] : state.table.filter { !state.answered.contains($0) }.compactMap(shop.scene) }
+    public func legalOptions(card id: String) -> [Option] { options(id) }
+    public func legalOptions(move id: String) -> [Option] { options(id) }
+    private func options(_ id: String) -> [Option] { 
+        guard let s = shop.scene(id) else { return [] }
+        return s.options.filter { ($0.when?(state) ?? true) && !(s.kind == .move && state.did(id, $0.id)) }
+    }
+
+    public var canLook: Bool { !isOver && !state.lookedThisWeek }
+    public var canMove: Bool { !isOver && !state.movedThisWeek }
+    public var legalLooks: [String] { canLook ? shop.looks.filter { $0.when(state) }.map(\.id) : [] }
+    public var legalMoves: [Scene] {
+        canMove ? shop.moves.filter { m in m.weeks.contains(state.week) && m.when(state) && !options(m.id).isEmpty } : []
+    }
+
+    public func figures(week: Int) -> [Figure] { (Shop.common + shop.figures).map { figure($0, week: week) } }
+    public func figure(_ id: String, week: Int) -> Figure? { (Shop.common + shop.figures).first { $0.id == id }.map { figure($0, week: week) } }
+
+    private func figure(_ f: FigureDef, week: Int) -> Figure {
+        func read(_ w: Int) -> (Int, [Entry], [Entry]) {
+            let l = state.ledger
+            var lines: [Entry]
+            switch f.period {
+            case .week: lines = l.lines(f.books, except: f.except, weeks: w...w)
+            case .allTime: lines = l.lines(f.books, except: f.except, weeks: -1...max(-1, w))
+            case .carried:
+                let old = w > -1 ? l.lines(f.books, except: f.except, weeks: -1...(w - 1)).reduce(0) { $0 + $1.amount } : 0
+                lines = [Entry(week: w, book: f.books[0], amount: old, why: Phrase("line.carried"), qty: nil, each: nil, shown: true)]
+                    + l.lines(f.books, except: f.except, weeks: w...w)
+            }
+            lines = lines.filter(\.shown)
+            let top = lines.reduce(0) { $0 + $1.amount }
+            guard !f.over.isEmpty else { return (top, lines, []) }
+            let over = l.lines(f.over, weeks: w...w).filter(\.shown), bottom = over.reduce(0) { $0 + $1.amount }
+            return (bottom == 0 ? 0 : abs(top) * f.scale / abs(bottom), lines, over)
+        }
+        let now = read(week)
+        return Figure(id: f.id, kind: f.over.isEmpty ? .sum : .ratio, unit: f.unit, value: now.0, lines: now.1, over: now.2, scale: f.scale, good: f.good,
+                      before: week > 0 ? read(week - 1).0 : nil)
+    }
+
+    /// Money lines that moved most since the week before, biggest first.
+    public func biggestChanges(week: Int, limit: Int = 3) -> [(book: String, change: Cents)] {
+        guard week > 0 else { return [] }
+        var d: [String: Int] = [:]
+        for e in state.ledger.entries where e.book.hasPrefix("cash/") && e.book != "cash/opening" {
+            if e.week == week { d[e.book, default: 0] += e.amount } else if e.week == week - 1 { d[e.book, default: 0] -= e.amount }
+        }
+        return d.filter { $0.value != 0 }.sorted { (abs($0.value), $1.key) > (abs($1.value), $0.key) }.prefix(limit).map { ($0.key, $0.value) }
+    }
+
+    // MARK: playing
+
+    /// Applies a choice. Returns false, and changes nothing, if the rules do not allow it.
+    @discardableResult
+    public mutating func apply(_ c: Choice) -> Bool {
+        guard !isOver else { return false }
+        switch c {
+        case let .card(id, o):
+            guard openCards.contains(where: { $0.id == id }), let opt = legalOptions(card: id).first(where: { $0.id == o }) else { return false }
+            state.answered.append(id)
+            decide(shop.scene(id)!, opt)
+        case let .move(id, o):
+            guard legalMoves.contains(where: { $0.id == id }), let opt = legalOptions(move: id).first(where: { $0.id == o }) else { return false }
+            state.movedThisWeek = true
+            decide(shop.scene(id)!, opt)
+        case let .look(id):
+            guard legalLooks.contains(id) else { return false }
+            state.lookedThisWeek = true
+            state.checking = id
+        case .endWeek:
+            guard openCards.isEmpty else { return false }
+            closeWeek()
+        }
+        return true
+    }
+
+    private mutating func decide(_ scene: Scene, _ o: Option) {
+        let label = Phrase("ledger.choice", ["what": .word("\(shop.id).\(scene.id)"), "how": .word("\(shop.id).\(scene.id).\(o.id)")])
+        let suffix = perform(o.effects, scene: scene, option: o.id, label: label)
+        state.history.append(Decision(week: state.week, scene: scene.id, option: o.id, isMove: scene.kind == .move,
+                                      outcome: Phrase("\(shop.id).\(scene.id).\(o.id).after\(suffix)", scene.args(state))))
+    }
+
+    private mutating func perform(_ effects: [Effect], scene: Scene, option: String, label: Phrase) -> String {
+        var suffix = ""
+        for e in effects {
+            switch e {
+            case let .cash(a, book): state.post(book, a, label)
+            case let .mod(t, d, weeks): state.mods.append(Mod(target: t, delta: d, from: state.week, until: weeks.map { state.week + $0 - 1 }, why: label))
+            case let .set(n, v): state.vars[n] = v
+            case let .rep(a): state.postClamped("reputation", a, label)
+            case let .trust(p, a): state.postClamped("trust/\(p)", a, label)
+            case let .flag(f): state.flags.insert(f)
+            case let .clear(f): state.flags.remove(f)
+            case let .later(n, card): state.agenda.append(.init(week: state.week + n, card: card))
+            case let .promise(p, n, card):
+                state.agenda.append(.init(week: state.week + n, card: card))
+                state.promises.append(Promise(person: p, card: card, due: state.week + n, kept: nil))
+            case let .kept(card), let .broke(card):
+                var ok = false
+                if case .kept = e { ok = true }
+                if let i = state.promises.firstIndex(where: { $0.card == card }) { state.promises[i].kept = ok }
+            case let .chance(p, a, b):
+                var d = Dice(seed: state.seed, week: 0, stream: "luck/\(scene.id)/\(option)")
+                let good = d.chance(p)
+                suffix = (good ? ".good" : ".bad") + perform(good ? a : b, scene: scene, option: option, label: label)
+            case let .when(t, a, b):
+                let yes = t(state)
+                suffix = (yes ? ".yes" : ".no") + perform(yes ? a : b, scene: scene, option: option, label: label)
+            case .fixed: if state.fixedWeek == nil { state.fixedWeek = state.week }
+            case let .fixes(c): if state.cause == c, state.fixedWeek == nil { state.fixedWeek = state.week }
+            case let .sell(price): state.soldFor = price; state.ending = .sold
+            }
+        }
+        return suffix
+    }
+
+    // MARK: the week turns
+
+    private mutating func trade() {
+        var w = Week(s: state, shop: shop)
+        shop.simulate(&w)
+        state = w.s
+        state.post("cash/bank", -shop.instalment, Phrase("line.instalment"))
+    }
+
+    private mutating func closeWeek() {
+        trade()
+        if state.bounced { state.post("cash/bank", -usd(60), Phrase("line.overdraft")) }
+        state.lastClosedWeek = state.week
+        if let id = state.checking, let l = shop.looks.first(where: { $0.id == id }) {
+            state.looks.append(LookResult(id: id, week: state.week, finding: l.run(state)))
+            state.checking = nil
+        }
+        if state.cash < 0 {
+            if state.bounced || state.week == Game.weeks { state.ending = .bust; return }
+            state.bounced = true
+        } else { state.bounced = false }
+        if state.week == Game.weeks { state.ending = state.cash >= bankDemand ? .saved : .handedOver; return }
+        state.week += 1
+        openWeek()
+    }
+
+    private mutating func openWeek() {
+        state.lookedThisWeek = false; state.movedThisWeek = false; state.answered = []
+        dealCards(); sendMessages()
+    }
+
+    /// The order of the deck is fixed by the seed; what happened in the shop only decides which cards qualify.
+    private func order(_ id: String, _ stream: String) -> UInt64 { var d = Dice(seed: state.seed, week: 0, stream: stream + id); return d.next() }
+
+    private mutating func dealCards() {
+        let w = state.week
+        var table = state.agenda.filter { $0.week <= w }.sorted { ($0.week, $0.card) < ($1.week, $1.card) }.map(\.card)
+        table = table.filter { shop.scene($0)!.when(state) }
+        let fresh = shop.cards.filter { $0.kind != .agenda && !state.seen.contains($0.id) && $0.weeks.contains(w) && $0.when(state) }
+        table += fresh.filter { $0.kind == .forced }.map(\.id).filter { !table.contains($0) }
+        var d = Dice(seed: state.seed, week: w, stream: "deck")
+        let want = w == 1 ? 1 : d.chance(600) ? 2 : 1
+        if table.count < want {
+            table += fresh.filter { $0.kind == .drawn }.map { ($0.id, order($0.id, "card/")) }.sorted { $0.1 < $1.1 }.map(\.0).prefix(want - table.count)
+        }
+        state.table = Array(table.prefix(2))
+        state.agenda.removeAll { $0.week <= w && (state.table.contains($0.card) || !table.contains($0.card)) }
+        state.seen.formUnion(state.table)
+        state.cardsPerWeek[w] = state.table.count
+    }
+
+    private mutating func sendMessages() {
+        let ready = shop.notes.filter { !state.seen.contains($0.id) && $0.weeks.contains(state.week) && $0.when(state) }
+            .map { ($0, order($0.id, "note/")) }.sorted { ($0.0.urgent ? 0 : 1, $0.1) < ($1.0.urgent ? 0 : 1, $1.1) }.map(\.0)
+        var from: Set<String> = []
+        for n in ready where from.count < 2 && !from.contains(n.person) {
+            from.insert(n.person); state.seen.insert(n.id)
+            state.messages.append(Message(week: state.week, person: n.person, text: Phrase("\(shop.id).\(n.id)")))
+        }
+        if state.bounced { state.messages.append(Message(week: state.week, person: "bank", text: Phrase("note.bounced"))) }
+    }
+}
+
+/// What a button may honestly promise before you press it.
+public struct PriceTag: Sendable, Equatable {
+    public struct Weekly: Sendable, Equatable { public let amount: Cents, weeks: Int? }
+    public var now: Cents = 0
+    public var weekly: [Weekly] = []
+    public var uncertain = false
+    public var sells = false
+}
+
+extension Game {
+    /// Bills whose size is part of the deal. Everything else (customers, prices, moods) is for the player to judge.
+    private static let bills: Set<String> = ["rent", "energy", "bits", "flour", "packing"]
+
+    public func priceTag(_ effects: [Effect]) -> PriceTag {
+        var t = PriceTag()
+        for e in effects {
+            switch e {
+            case let .cash(a, _): t.now += a
+            case let .mod(n, d, weeks) where n.hasPrefix("wage.") || Game.bills.contains(n): t.weekly.append(.init(amount: -d, weeks: weeks))
+            case .chance, .when: t.uncertain = true
+            case .sell(let p): t.now += p; t.sells = true
+            default: break
+            }
+        }
+        return t
+    }
+}

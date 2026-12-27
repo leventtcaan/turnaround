@@ -1,0 +1,225 @@
+import XCTest
+import Players
+@testable import TurnaroundEngine
+
+/// Plays a whole game with seeded, uniformly random legal choices.
+func randomGame(_ shop: String, seed: UInt64, difficulty: Difficulty, eachWeek: (Game) -> Void = { _ in }) -> (Game, [Choice]) {
+    var g = Game(shop: shop, seed: seed, difficulty: difficulty)
+    var dice = Dice(seed: seed, week: 0, stream: "test")
+    var log: [Choice] = []
+    while !g.isOver {
+        for c in g.legalLooks where dice.chance(200) && g.canLook { play(.look(c)) }
+        for c in g.openCards { play(.card(c.id, dice.pick(g.legalOptions(card: c.id)).id)) ; if g.isOver { break } }
+        if g.isOver { break }
+        if g.canMove, dice.chance(800), let m = g.legalMoves.isEmpty ? nil : dice.pick(g.legalMoves) {
+            play(.move(m.id, dice.pick(g.legalOptions(move: m.id)).id))
+        }
+        play(.endWeek)
+        eachWeek(g)
+    }
+    func play(_ c: Choice) { XCTAssertTrue(g.apply(c), "\(c) refused"); log.append(c) }
+    return (g, log)
+}
+
+final class EngineTests: XCTestCase {
+    let seeds: [UInt64] = Array(1...60)
+
+    func everyGame(_ body: (Game, [Choice]) -> Void) {
+        for shop in Catalog.shops { for d in Difficulty.allCases { for s in seeds {
+            let (g, log) = randomGame(shop.id, seed: s, difficulty: d); body(g, log)
+        } } }
+    }
+
+    // MARK: determinism
+
+    func testSameSeedAndChoicesGiveTheSameGame() {
+        everyGame { g, log in
+            var again = Game(shop: g.state.shop, seed: g.state.seed, difficulty: g.state.difficulty)
+            for c in log { XCTAssertTrue(again.apply(c)) }
+            XCTAssertEqual(again.state, g.state)
+        }
+    }
+
+    func testSavingAndLoadingMidGameChangesNothing() throws {
+        for shop in Catalog.shops {
+            let (g, log) = randomGame(shop.id, seed: 5, difficulty: .normal)
+            var again = Game(shop: shop.id, seed: 5, difficulty: .normal)
+            for c in log {
+                XCTAssertTrue(again.apply(c))
+                again = Game(state: try JSONDecoder().decode(GameState.self, from: JSONEncoder().encode(again.state)))
+            }
+            XCTAssertEqual(again.state, g.state)
+        }
+    }
+
+    // MARK: the ledger
+
+    func testCashIsExactlyInMinusOutEveryWeek() {
+        for shop in Catalog.shops { for d in Difficulty.allCases { for s in seeds {
+            var before = Game(shop: shop.id, seed: s, difficulty: d).cash
+            _ = randomGame(shop.id, seed: s, difficulty: d) { g in
+                let w = g.state.lastClosedWeek
+                let lines = g.state.ledger.entries.filter { $0.week == w && $0.book.hasPrefix("cash/") }
+                let income = lines.filter { $0.amount > 0 }.reduce(0) { $0 + $1.amount }
+                let spending = lines.filter { $0.amount < 0 }.reduce(0) { $0 - $1.amount }
+                XCTAssertEqual(g.cash - before, income - spending)
+                XCTAssertEqual(g.figure("profit", week: w)?.value, income - spending)
+                before = g.cash
+            }
+        } } }
+    }
+
+    func testEveryMoneyEntryIsWholeDollarsAndExplained() {
+        for shop in Catalog.shops { XCTAssertNotNil(Phrasebook(language: "en").text("shop.\(shop.id).name")) }
+        let book = Phrasebook(language: "en")
+        everyGame { g, _ in
+            for e in g.state.ledger.entries {
+                XCTAssertNotNil(book.text(e.why.key), "no words for \(e.why.key)")
+                if e.book.hasPrefix("cash/") { XCTAssertEqual(e.amount % 100, 0, "\(e)") }
+                if let q = e.qty, let each = e.each { XCTAssertEqual(abs(q * each), abs(e.amount), "\(e)") }
+            }
+        }
+    }
+
+    func testEveryLookAndOutcomeHasWords() {
+        let book = Phrasebook(language: "en")
+        everyGame { g, _ in
+            for l in g.state.looks {
+                XCTAssertNotNil(book.text(l.finding.remark), l.finding.remark)
+                for r in l.finding.rows { XCTAssertNotNil(book.text(r.label.key), r.label.key) }
+            }
+            for d in g.state.history { XCTAssertNotNil(book.text(d.outcome.key), d.outcome.key) }
+            for m in g.state.messages {
+                XCTAssertNotNil(book.text(m.text.key), m.text.key)
+                XCTAssertNotNil(book.text(m.person == "bank" ? "person.bank" : "person.\(g.state.shop).\(m.person)"))
+            }
+        }
+    }
+
+    func testStockNeverGoesNegative() {
+        everyGame { g, _ in
+            var running: [String: Int] = [:]
+            for e in g.state.ledger.entries where e.book.hasPrefix("stock/") {
+                running[e.book, default: 0] += e.amount
+                XCTAssertGreaterThanOrEqual(running[e.book]!, 0, "\(g.state.shop) \(g.state.seed) \(e)")
+            }
+        }
+    }
+
+    func testEveryFigureEqualsItsVisibleLines() {
+        everyGame { g, _ in
+            for w in 0...max(0, g.state.lastClosedWeek) { for f in g.figures(week: w) {
+                XCTAssertTrue(f.lines.allSatisfy { $0.shown }, "hidden line in \(f.id)")
+                switch f.kind {
+                case .sum: XCTAssertEqual(f.value, f.lines.reduce(0) { $0 + $1.amount }, f.id)
+                case .ratio:
+                    let top = f.lines.reduce(0) { $0 + $1.amount }, bottom = f.over.reduce(0) { $0 + $1.amount }
+                    XCTAssertEqual(f.value, bottom == 0 ? 0 : abs(top) * f.scale / abs(bottom), f.id)
+                }
+            } }
+        }
+    }
+
+    func testHiddenEntriesNeverTouchCashOrStock() {
+        everyGame { g, _ in
+            for e in g.state.ledger.entries where !e.shown { XCTAssertTrue(e.book.hasPrefix("truth/"), "\(e)") }
+        }
+    }
+
+    func testTrustAndReputationStayInRange() {
+        everyGame { g, _ in
+            XCTAssertTrue((0...100).contains(g.reputation))
+            for p in g.shop.people { XCTAssertTrue((0...100).contains(g.trust(p))) }
+        }
+    }
+
+    // MARK: rules
+
+    func testAWeekCannotEndWithAnUnansweredCard() {
+        for shop in Catalog.shops {
+            var g = Game(shop: shop.id, seed: 3, difficulty: .normal)
+            if !g.openCards.isEmpty { XCTAssertFalse(g.apply(.endWeek)) }
+        }
+    }
+
+    func testOneLookAndOneMoveAWeek() {
+        for shop in Catalog.shops {
+            var g = Game(shop: shop.id, seed: 3, difficulty: .normal)
+            XCTAssertTrue(g.apply(.look(g.legalLooks[0])))
+            XCTAssertTrue(g.legalLooks.isEmpty)
+            let m = g.legalMoves[0]
+            XCTAssertTrue(g.apply(.move(m.id, g.legalOptions(move: m.id)[0].id)))
+            XCTAssertTrue(g.legalMoves.isEmpty)
+        }
+    }
+
+    func testEveryGameEndsWithinTwelveWeeksInOneOfThreeWays() {
+        everyGame { g, _ in
+            XCTAssertNotNil(g.state.ending)
+            XCTAssertLessThanOrEqual(g.state.lastClosedWeek, 12)
+            if g.state.ending == .saved { XCTAssertGreaterThanOrEqual(g.cash, g.bankDemand) }
+            if g.state.ending == .bust { XCTAssertLessThan(g.cash, 0) }
+        }
+    }
+
+    func testAWeekHoldsTwoToFourDecisions() {
+        everyGame { g, _ in
+            for (w, n) in g.state.cardsPerWeek where w > 0 { XCTAssertTrue((0...2).contains(n), "week \(w): \(n) cards") }
+        }
+    }
+
+    func testScoreIsTheSumOfItsLines() {
+        everyGame { g, _ in
+            let r = g.report()
+            XCTAssertEqual(r.score, max(0, r.lines.reduce(0) { $0 + $1.points }))
+        }
+    }
+
+    func testEveryCauseIsDealtAndLosesMoneyAtTheStart() {
+        for shop in Catalog.shops {
+            XCTAssertGreaterThanOrEqual(shop.causes.count, 3)
+            for d in Difficulty.allCases { for c in shop.causes { for s in seeds {
+                let g = Game(shop: shop.id, seed: s, difficulty: d, cause: c)
+                XCTAssertLessThan(g.figure("profit", week: 0)!.value, -40_000, "\(shop.id) \(c) \(s)")
+            } } }
+            XCTAssertEqual(Set((1...200).map { Game(shop: shop.id, seed: UInt64($0), difficulty: .normal).state.cause }), Set(shop.causes))
+        }
+    }
+
+    /// A look proves a leak exactly when that leak is there: no false alarms, no misses.
+    func testLooksProveTheRealCauseAndNothingElse() {
+        for shop in Catalog.shops { for d in Difficulty.allCases { for c in shop.causes { for s in seeds {
+            for (cause, look) in guides[shop.id]!.proof {
+                var g = Game(shop: shop.id, seed: s, difficulty: d, cause: c)
+                XCTAssertTrue(g.apply(.look(look)))
+                XCTAssertTrue(g.state.looks.isEmpty, "the answer comes next week")
+                for card in g.openCards { g.apply(.card(card.id, g.legalOptions(card: card.id).last!.id)) }
+                XCTAssertTrue(g.apply(.endWeek))
+                XCTAssertEqual(g.state.proven(look), cause == c, "\(shop.id) \(c) \(look) \(s)")
+            }
+        } } } }
+    }
+
+    // MARK: words
+
+    func testEveryLanguageHasEveryKeyWithTheSameBlanks() {
+        let en = Phrasebook(language: "en"), blanks = try! NSRegularExpression(pattern: "\\{[a-z]+\\}")
+        func holes(_ s: String) -> Set<String> {
+            Set(blanks.matches(in: s, range: NSRange(s.startIndex..., in: s)).map { String(s[Range($0.range, in: s)!]) })
+        }
+        for lang in Phrasebook.languages {
+            let other = Phrasebook(language: lang)
+            XCTAssertEqual(Set(en.keys), Set(other.keys))
+            for k in en.keys { XCTAssertEqual(holes(en.text(k)!), holes(other.text(k) ?? ""), "\(lang) \(k)") }
+        }
+    }
+
+    func testEveryCardLookMoveAndMessageHasWords() {
+        let en = Phrasebook(language: "en")
+        for shop in Catalog.shops {
+            for k in shop.requiredKeys { XCTAssertNotNil(en.text(k), k) }
+            let ids = shop.cards.map(\.id) + shop.moves.map(\.id) + shop.looks.map(\.id)
+            XCTAssertEqual(ids.count, Set(ids).count, "duplicate id in \(shop.id)")
+        }
+    }
+}

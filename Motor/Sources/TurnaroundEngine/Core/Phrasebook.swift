@@ -1,0 +1,82 @@
+import Foundation
+
+/// Words, one block per key with every language side by side:
+///
+///     # key
+///     en: ...
+///     tr: ...
+///
+/// A new language is a new line in each block.
+public struct Phrasebook: Sendable {
+    public static let languages = ["en", "tr"]
+    public let language: String
+    private let words: [String: String]
+    private static let all: [String: [String: String]] = load()
+
+    public init(language: String) {
+        self.language = Phrasebook.languages.contains(language) ? language : "en"
+        words = Phrasebook.all[self.language]!
+    }
+
+    public var keys: [String] { Array(words.keys) }
+    public func text(_ key: String) -> String? { words[key] }
+
+    public func say(_ p: Phrase) -> String {
+        guard var t = words[p.key] else { return p.key }
+        for (k, v) in p.args { t = t.replacingOccurrences(of: "{\(k)}", with: say(v)) }
+        return t
+    }
+    public func say(_ key: String, _ args: [String: Arg] = [:]) -> String { say(Phrase(key, args)) }
+
+    private func say(_ a: Arg) -> String {
+        switch a {
+        case let .n(n): return number(n)
+        case let .money(c): return money(c)
+        case let .percent(p): return format(p, .percent)
+        case let .word(k): return words[k] ?? k
+        }
+    }
+
+    public func number(_ n: Int) -> String {
+        let sep: Character = language == "tr" ? "." : ","
+        var out: [Character] = []
+        for (i, c) in String(abs(n)).reversed().enumerated() { if i > 0, i % 3 == 0 { out.append(sep) }; out.append(c) }
+        return (n < 0 ? "−" : "") + String(out.reversed())
+    }
+
+    public func money(_ c: Cents, signed: Bool = false) -> String {
+        let sign = c < 0 ? "−" : signed && c > 0 ? "+" : ""
+        var body = number(abs(c) / 100)
+        if abs(c) % 100 != 0 { body += (language == "tr" ? "," : ".") + String(format: "%02d", abs(c) % 100) }
+        return language == "tr" ? "\(sign)\(body) $" : "\(sign)$\(body)"
+    }
+
+    public func format(_ v: Int, _ u: Unit) -> String {
+        switch u {
+        case .money: return money(v)
+        case .count: return number(v)
+        case .points: return number(v)
+        case .percent: return language == "tr" ? "%\(number(v))" : "\(number(v))%"
+        case .tenths: return number(v / 10) + (language == "tr" ? "," : ".") + String(abs(v) % 10)
+        default: return say("unit.\(u.rawValue)", ["n": .n(v)])
+        }
+    }
+
+    private static func load() -> [String: [String: String]] {
+        var out = Dictionary(uniqueKeysWithValues: languages.map { ($0, [String: String]()) })
+        guard let dir = Bundle.module.url(forResource: "Strings", withExtension: nil),
+              let files = try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) else { return out }
+        for f in files where f.pathExtension == "txt" {
+            guard let s = try? String(contentsOf: f, encoding: .utf8) else { continue }
+            var key = ""
+            for line in s.split(separator: "\n") {
+                if line.hasPrefix("# ") { key = String(line.dropFirst(2)).trimmingCharacters(in: .whitespaces); continue }
+                for l in languages where line.hasPrefix(l + ": ") {
+                    precondition(out[l]![key] == nil, "duplicate text key \(key) (\(l))")
+                    out[l]![key] = String(line.dropFirst(l.count + 2)).replacingOccurrences(of: "\\n", with: "\n")
+                }
+            }
+        }
+        return out
+    }
+}

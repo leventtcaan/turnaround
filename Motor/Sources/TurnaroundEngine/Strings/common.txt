@@ -1,0 +1,213 @@
+# line.opening
+en: Cash in the drawer when you got the keys
+tr: Anahtarı aldığında kasadaki para
+# line.opening.lastweek
+en: Set aside for last week's bills
+tr: Geçen haftanın faturaları için ayrılan
+# line.opening.reputation
+en: What people already thought of the place
+tr: Dükkânın eskiden kalan adı
+# line.opening.trust
+en: You are the new owner. Benefit of the doubt.
+tr: Yeni patronsun. Şimdilik kredin var.
+# line.carried
+en: Carried over from last week
+tr: Geçen haftadan devir
+# line.regulars
+en: The usual crowd
+tr: Her zamanki müşteri
+# line.weather.flat
+en: Ordinary week
+tr: Sıradan bir hafta
+# line.weather.up1
+en: Dry evenings, people out late
+tr: Yağmursuz akşamlar, herkes dışarıda
+# line.weather.up2
+en: Payday week
+tr: Maaş haftası
+# line.weather.down1
+en: Three days of rain
+tr: Üç gün yağmur
+# line.weather.down2
+en: Roadworks on the corner
+tr: Köşede yol çalışması
+# line.word
+en: Word around the neighbourhood
+tr: Mahallede konuşulanlar
+# line.turnedaway
+en: Gave up and left: no room
+tr: Yer yok diye dönenler
+# line.turnedaway.count
+en: People who left without buying
+tr: Bir şey almadan dönenler
+# line.queue
+en: People tired of waiting
+tr: Beklemekten bıkanlar
+# line.instalment
+en: Bank loan, weekly instalment
+tr: Banka kredisi, haftalık taksit
+# line.overdraft
+en: Overdraft fee
+tr: Eksi bakiye ücreti
+# line.stock.opening
+en: On the shelf at the start
+tr: Başta raftaki
+# line.stock.in
+en: Delivered
+tr: Gelen
+# line.stock.used
+en: Used
+tr: Kullanılan
+# line.rent
+en: Rent
+tr: Kira
+# line.energy
+en: Gas and electricity
+tr: Gaz ve elektrik
+# line.bits
+en: Insurance, cleaning, packaging
+tr: Sigorta, temizlik, ambalaj
+# ledger.choice
+en: {what}: {how}
+tr: {what}: {how}
+# unit.kg
+en: {n} kg
+tr: {n} kg
+# unit.grams
+en: {n} g
+tr: {n} g
+# unit.litres
+en: {n} l
+tr: {n} l
+# unit.minutes
+en: {n} min
+tr: {n} dk
+# unit.hours
+en: {n} h
+tr: {n} sa
+# unit.kwh
+en: {n} kWh
+tr: {n} kWh
+# look.noremark
+en: You write the numbers down and say nothing.
+tr: Sayıları yazıyorsun, yorum yok.
+# note.bounced
+en: Your account closed the week below zero. We covered it once. A second week in a row and the shutters come down.
+tr: Hesabın haftayı eksi kapattı. Bir kez idare ettik. Üst üste ikinci hafta olursa kepenk iner.
+# person.bank
+en: Claire Lindqvist
+tr: Claire Lindqvist
+# person.bank.role
+en: Harbor Savings Bank
+tr: Harbor Savings Bankası
+# figure.cash
+en: Cash
+tr: Kasa
+# figure.cash.about
+en: Everything you have. The bank looks at this one number at the end of week 12.
+tr: Elindeki bütün para. Banka 12. haftanın sonunda yalnız buna bakacak.
+# figure.profit
+en: This week
+tr: Bu hafta
+# figure.profit.about
+en: Everything that came in minus everything that went out.
+tr: Giren her şey eksi çıkan her şey.
+# figure.usual
+en: Without the one-offs
+tr: Tek seferlikler hariç
+# figure.usual.about
+en: What a normal week earns or loses once surprises and one-time bills are left out.
+tr: Sürprizler ve bir kerelik faturalar çıkınca normal bir haftanın kazandırdığı ya da kaybettirdiği.
+# figure.sales
+en: Sales
+tr: Satış
+# figure.sales.about
+en: What the till says you sold.
+tr: Kasanın sattığını söylediği tutar.
+# figure.reputation
+en: Reputation
+tr: Dükkânın adı
+# figure.reputation.about
+en: Out of 100. Above 50 it brings extra people every week, below 50 it keeps them away.
+tr: 100 üzerinden. 50'nin üstü her hafta fazladan insan getirir, altı insan kaçırır.
+# figure.customers
+en: Customers
+tr: Müşteri
+# figure.customers.about
+en: People served this week, and why there were that many.
+tr: Bu hafta gelen kişi sayısı ve nedeni.
+# figure.food
+en: Ingredients
+tr: Malzeme
+# figure.food.about
+en: What the suppliers billed this week.
+tr: Bu hafta tedarikçilerin kestiği faturalar.
+# figure.wages
+en: Wages
+tr: Maaşlar
+# figure.wages.about
+en: Everyone who works here, by name.
+tr: Burada çalışan herkes, adıyla.
+# figure.fixed
+en: Rent, power, loan
+tr: Kira, enerji, kredi
+# figure.fixed.about
+en: Bills that come whether or not anyone walks in.
+tr: Kapıdan kimse girmese de gelen faturalar.
+# figure.fees
+en: Fees
+tr: Komisyon
+# figure.fees.about
+en: What others keep before the money reaches you.
+tr: Para sana gelmeden başkalarının kestiği.
+# score.saved
+en: Paid the bank
+tr: Bankayı ödedin
+# score.sold
+en: Sold while it was still worth something
+tr: Hâlâ bir değeri varken sattın
+# score.handed
+en: Handed over, doors still open
+tr: Devredildi, kapısı açık kaldı
+# score.bust
+en: Closed for good
+tr: Tamamen kapandı
+# score.cash
+en: {a} in the till against {b} owed
+tr: {b} borca karşı kasada {a}
+# score.found
+en: Closed the leak in week {n}
+tr: Kaçağı {n}. haftada kapattın
+# score.notfound
+en: Never closed the leak
+tr: Kaçağı hiç kapatmadın
+# score.people
+en: People trust you: {n} out of 100
+tr: İnsanların güveni: 100 üzerinden {n}
+# score.reputation
+en: Reputation: {n} out of 100
+tr: Dükkânın adı: 100 üzerinden {n}
+# score.kept
+en: Promises kept: {n}
+tr: Tutulan söz: {n}
+# score.broken
+en: Promises broken: {n}
+tr: Tutulmayan söz: {n}
+# line.street.up1
+en: New tenants in the office block
+tr: İş hanına yeni kiracılar geldi
+# line.street.up2
+en: The bus stops here again
+tr: Otobüs yine buradan geçiyor
+# line.street.up3
+en: The cinema reopened
+tr: Sinema yeniden açıldı
+# line.street.down1
+en: Half the office block works from home
+tr: İş hanının yarısı evden çalışıyor
+# line.street.down2
+en: The bus was rerouted
+tr: Otobüsün güzergâhı değişti
+# line.street.down3
+en: The cinema is closed for repairs
+tr: Sinema tadilatta

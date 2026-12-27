@@ -1,0 +1,49 @@
+public struct Report: Sendable {
+    public struct Line: Sendable { public let what: Phrase; public let points: Int }
+    public let ending: Ending
+    public let lines: [Line]
+    public let score: Int
+    public let grade: String
+    public let cause: String
+    public let foundWeek: Int?
+    /// What the leak cost, from your first week to the last.
+    public let leaked: Cents
+    public let fates: [(person: String, good: Bool)]
+    public let kept: Int, broken: Int
+}
+
+extension Game {
+    public func report() -> Report {
+        let s = state
+        var l: [Report.Line] = []
+        let ending = s.ending ?? .handedOver
+        switch ending {
+        case .saved: l.append(.init(what: Phrase("score.saved"), points: 400))
+        case .sold: l.append(.init(what: Phrase("score.sold"), points: 150))
+        case .handedOver: l.append(.init(what: Phrase("score.handed"), points: 100))
+        case .bust: l.append(.init(what: Phrase("score.bust"), points: 0))
+        }
+        let share = max(0, min(1500, s.cash * 1000 / bankDemand))
+        l.append(.init(what: Phrase("score.cash", ["a": .money(s.cash), "b": .money(bankDemand)]), points: share / 5))
+        if let f = s.fixedWeek { l.append(.init(what: Phrase("score.found", ["n": .n(f)]), points: (13 - f) * 15)) }
+        else { l.append(.init(what: Phrase("score.notfound"), points: 0)) }
+        let t = shop.people.map(trust).reduce(0, +) / shop.people.count
+        l.append(.init(what: Phrase("score.people", ["n": .n(t)]), points: t * 2))
+        l.append(.init(what: Phrase("score.reputation", ["n": .n(reputation)]), points: reputation))
+        let kept = s.promises.filter { $0.kept == true }.count, broken = s.promises.filter { $0.kept == false }.count
+        if kept > 0 { l.append(.init(what: Phrase("score.kept", ["n": .n(kept)]), points: kept * 25)) }
+        if broken > 0 { l.append(.init(what: Phrase("score.broken", ["n": .n(broken)]), points: broken * -40)) }
+        let score = max(0, l.reduce(0) { $0 + $1.points })
+        let grade = score >= 1000 ? "A+" : score >= 900 ? "A" : score >= 780 ? "B" : score >= 600 ? "C" : score >= 350 ? "D" : "F"
+        return Report(ending: ending, lines: l, score: score, grade: grade, cause: s.cause, foundWeek: s.fixedWeek,
+                      leaked: -s.ledger.entries.filter { $0.book == "truth/leak" && $0.week > 0 }.reduce(0) { $0 + $1.amount },
+                      fates: shop.people.map { ($0, trust($0) >= 50) }, kept: kept, broken: broken)
+    }
+
+    /// Same shop and same seed for everyone in a week. `days` counts whole days since 1 January 1970, UTC; weeks start on Monday.
+    public static func challenge(days: Int) -> (number: Int, shop: String, seed: UInt64) {
+        let week = (days + 3) / 7
+        var d = Dice(seed: UInt64(week), week: 0, stream: "challenge")
+        return (week - 2972, Catalog.shops[week % Catalog.shops.count].id, d.next() >> 16)
+    }
+}
