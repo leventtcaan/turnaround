@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+.derleme/
+xcuserdata/
+*.xcresult
+.env
+*.p8
+*.p12
+*.mobileprovision
