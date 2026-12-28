@@ -6,6 +6,7 @@ import TurnaroundEngine
 //   play FILE                      show the table
 //   play FILE why FIGURE [WEEK]    where a number comes from
 //   play FILE history FIGURE       the same number, week by week
+//   play FILE redo                 after the end: the decisions you can change; redo NUMBER OPTION shows what would have happened
 //   play FILE card ID OPTION | look ID | move ID OPTION | end | person NAME
 struct Save: Codable { var state: GameState; var lang: String }
 
@@ -42,6 +43,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
     }
     for l in g.state.looks where l.week == w { print("\nYOU CHECKED: \(b.say("\(shop).\(l.id)"))"); found(l) }
     let m = g.state.messages.filter { $0.week == g.state.week }
+    for c in g.state.calm where c == w { print("\n" + b.say("ui.calm", ["n": .n(c)])) }
     if !m.isEmpty { print("\nMESSAGES"); for x in m { print("  \(name(x.person)): \(b.say(x.text))") } }
     for c in g.openCards {
         print("\nCARD \(c.id): \(b.say("\(shop).\(c.id)"))" + (c.person.map { "  (\(name($0)))" } ?? ""))
@@ -78,13 +80,42 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
     if let o = r.odd { print("NOT A LEAK: \(b.say("odd.\(shop).\(o)"))") }
     print("BEFORE AND AFTER (a normal week)"); for x in g.beforeAndAfter() { print("  \(b.say("group.\(x.book)")): \(b.money(x.before)) -> \(b.money(x.after))") }
     for f in r.fates { print("  \(b.say(f))") }
+    print("\nWHAT NOW (all optional)")
+    print("  play FILE redo   \(b.say("ui.redo")). \(b.say("ui.redo.about"))")
+    print("  \(b.say("ui.again")). \(b.say("ui.again.about"))")
+    print("  Other shops: " + Catalog.shops.filter { $0.id != shop }.map { "\(b.say("shop.\($0.id).name")) (\(b.say("shop.\($0.id).problem")))" }.joined(separator: " · "))
 }
 
 @MainActor func act(_ c: Choice) { guard g.apply(c) else { fail("not allowed now") }; save.state = g.state; store(save, file) }
 
 switch a.count > 1 ? a[1] : "" {
 case "": table()
-case "intro": print(b.say("shop.\(shop).problem") + "\n" + b.say("shop.\(shop).intro") + "\n" + b.say("shop.\(shop).ask") + "\n"); table()
+case "intro":
+    let old = g.figure("profit", week: 0)!.value
+    print("\(b.say("ui.open.sales")) ↑ \(b.money(g.figure("sales", week: 0)!.value))   \(b.say("ui.open.cash")) ↓ \(b.money(old, signed: true))\n\(b.say("ui.open.why"))\n")
+    let n = g.shop.slips
+    print(b.say("ui.open.slips"))
+    for x in n { print("  receipt \(x.id): \(b.say("slip.\(shop).\(x.id)")). \(b.say("ui.open.each", ["n": .n(x.quantity), "a": .money(x.price)]))") }
+    for (i, x) in [n[1], n[2], n[0]].enumerated() { print("  bill \(i + 1): \(b.say("slip.\(shop).\(x.id).bill")). \(b.say("ui.open.costs", ["n": .n(x.quantity), "a": .money(x.cost)]))") }
+    print("  (play FILE match RECEIPT BILL, or go straight on)\n")
+    print(b.say("shop.\(shop).problem") + "\n" + b.say("shop.\(shop).intro") + "\n" + b.say("shop.\(shop).ask") + "\n"); table()
+case "match":
+    let n = g.shop.slips, order = [n[1], n[2], n[0]]
+    guard a.count > 3, let x = n.first(where: { $0.id == a[2] }), let i = Int(a[3]), (1...3).contains(i) else { fail("play FILE match a 1") }
+    if order[i - 1] != x { print(b.say("ui.open.wrong")) }
+    else { print(b.say("ui.open.left", ["a": .money(x.left)])); if x.left < 0 { print(b.say("ui.open.loser")) } }
+case "redo":
+    guard g.isOver else { fail("only after the end") }
+    let turns = g.turns
+    func title(_ t: Turn, _ o: String) -> String { o.isEmpty ? b.say("ui.redo.nothing") : b.say("\(shop).\(t.scene).\(o)") }
+    if a.count > 3, let t = turns.first(where: { String($0.id) == a[2] }), let x = g.rerun(t, to: a[3] == "nothing" ? "" : a[3]) {
+        let r = x.game.report()
+        print("\(b.say("ui.redo.was", ["what": .word(title(t, t.option))]))\n\(b.say("ui.redo.instead", ["what": .word(title(t, a[3] == "nothing" ? "" : a[3]))]))")
+        print("  \(b.say("ui.redo.week", ["n": .n(x.week)])): \(b.money(x.before)) -> \(b.money(x.after))")
+        print("  \(b.say("ui.redo.end")): \(b.money(g.cash)) -> \(b.money(x.game.cash))   \(b.say("stamp.\(g.state.ending!.rawValue)")) -> \(b.say("stamp.\(r.ending.rawValue)"))")
+    } else {
+        for t in turns { print("  \(t.id). week \(t.week), \(b.say("\(shop).\(t.scene)")): \(title(t, t.option))   [instead: \(t.others.map { $0.isEmpty ? "nothing" : $0 }.joined(separator: ", "))]") }
+    }
 case "why":
     let w = a.count > 3 ? Int(a[3])! : g.state.lastClosedWeek
     guard a.count > 2, let f = g.figure(a[2], week: w) else { fail("no such number") }

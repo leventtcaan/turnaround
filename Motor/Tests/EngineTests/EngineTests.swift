@@ -283,6 +283,11 @@ final class EngineTests: XCTestCase {
                     let last = g.state.lastClosedWeek, next = g.nextPayment.week
                     let usual = g.figure("usual", week: last)!.value - g.state.ledger.sum(["cash/loan"], week: last) + (last <= Shop.tailWeeks ? shop.tail : 0)
                     var cash = g.cash, debts = g.state.debts
+                    // Wages and bills whose change has a date: counted week by week, against what last week already held.
+                    let bills = g.state.mods.filter { $0.target.hasPrefix("wage.") || Game.bills.contains($0.target) }
+                    func extra(_ w: Int) -> Int { bills.filter { $0.from <= w && w <= ($0.until ?? 99) }.reduce(0) { $0 + $1.delta } }
+                    let held = bills.filter { $0.until != $0.from && $0.from <= last && last <= ($0.until ?? 99) }.reduce(0) { $0 + $1.delta }
+                    for w in (last + 1)...next { cash -= extra(w) - held }
                     for w in (last + 1)...next {
                         cash += usual - (w <= Shop.tailWeeks ? shop.tail : 0)
                         for i in debts.indices where debts[i].left > 0 && debts[i].from <= w { cash -= debts[i].amount; debts[i].left -= 1 }
@@ -505,5 +510,72 @@ final class EngineTests: XCTestCase {
             let ids = shop.cards.map(\.id) + shop.moves.map(\.id) + shop.looks.map(\.id)
             XCTAssertEqual(ids.count, Set(ids).count, "duplicate id in \(shop.id)")
         }
+    }
+
+    // MARK: numbers, calm weeks, slips and the changed decision
+
+    /// Every number the code asks for is in the file, every number in the file is asked for, and each is of a sane size.
+    func testNumbersMatchTheCode() throws {
+        let src = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../Sources/TurnaroundEngine")
+        func used(_ files: [String], _ call: String) throws -> Set<String> {
+            let r = try NSRegularExpression(pattern: call + #"\("([^"\\]+)"\)"#); var out: Set<String> = []
+            for f in files {
+                let s = try String(contentsOf: src.appendingPathComponent(f), encoding: .utf8)
+                for m in r.matches(in: s, range: NSRange(s.startIndex..., in: s)) { out.insert(String(s[Range(m.range(at: 1), in: s)!])) }
+            }
+            return out
+        }
+        for shop in Catalog.shops {
+            let n = Numbers(shop.id), mine = Set(n.all.keys.filter { !$0.hasPrefix("slips/") })
+            XCTAssertEqual(mine, try used(["Shops/\(shop.id.capitalized).swift"], "num"), shop.id)
+            for (k, v) in n.all {
+                if k.hasSuffix("odds") { XCTAssertTrue((1...999).contains(v), "\(shop.id) \(k) \(v)") }
+                if k.hasSuffix(".weeks") || k.hasSuffix("/from") || k.hasSuffix("/to") { XCTAssertTrue((1...12).contains(v), "\(shop.id) \(k) \(v)") }
+                if k.hasSuffix("from") { XCTAssertLessThanOrEqual(v, n(String(k.dropLast(4)) + "to"), "\(shop.id) \(k)") }
+                if k.hasSuffix(".min") { XCTAssertLessThanOrEqual(v, n(String(k.dropLast(4)) + ".max"), "\(shop.id) \(k)") }
+            }
+        }
+        let core = try FileManager.default.contentsOfDirectory(atPath: src.appendingPathComponent("Core").path).map { "Core/" + $0 }
+        XCTAssertEqual(Set(rules.all.keys.filter { !$0.hasPrefix("grade/") }), try used(core, "rules"))
+    }
+
+    func testOneSpecialOfferInThreeLosesMoney() {
+        for shop in Catalog.shops {
+            XCTAssertEqual(shop.slips.filter { $0.left < 0 }.count, 1, shop.id)
+            XCTAssertEqual(Set(shop.slips.map(\.quantity)).count, 3, "\(shop.id): the count is what tells them apart")
+        }
+    }
+
+    /// A week only passes on its own when nothing was open and nobody was waiting.
+    func testCalmWeeksNeedNoDecision() {
+        var seen = 0
+        for shop in Catalog.shops { for s in 1...60 as ClosedRange<UInt64> {
+            let g = play(.knower(), shop: shop.id, cause: shop.causes[Int(s) % shop.causes.count], seed: s, difficulty: .normal).game
+            for w in g.state.calm {
+                seen += 1
+                XCTAssertTrue(g.state.history.allSatisfy { $0.week != w } && g.state.messages.allSatisfy { $0.week != w })
+                XCTAssertTrue(g.state.closed[g.state.cause].map { $0 < w } ?? false); XCTAssertNotNil(g.state.ledger.entries.first { $0.week == w })
+            }
+        } }
+        XCTAssertGreaterThan(seen, 10)
+    }
+
+    /// The log rebuilds the game, and one changed decision changes nothing that came before it.
+    func testOneDecisionCanBeChanged() {
+        for shop in Catalog.shops { for s in seeds.prefix(6) {
+            let g = randomGame(shop.id, seed: s, difficulty: .expert).0
+            var again = Game(shop: shop.id, seed: s, difficulty: .expert, cause: g.state.cause); for c in g.state.log { XCTAssertTrue(again.apply(c)) }
+            XCTAssertEqual(again.state, g.state)
+            for t in g.turns {
+                XCTAssertFalse(t.others.contains(t.option))
+                for o in t.others {
+                    let r = g.rerun(t, to: o); XCTAssertNotNil(r, "\(shop.id) \(s) \(t.scene) \(o)")
+                    guard let r else { continue }
+                    XCTAssertTrue(r.game.isOver && r.game.state.rewritten)
+                    XCTAssertEqual(r.game.state.ledger.entries.filter { $0.week < t.week }, g.state.ledger.entries.filter { $0.week < t.week })
+                }
+                XCTAssertNil(g.changed(t, to: t.option))
+            }
+        } }
     }
 }

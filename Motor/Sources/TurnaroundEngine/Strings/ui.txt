@@ -335,8 +335,8 @@ tr: Özel siparişler
 en: One-off bills and income
 tr: Tek seferlik gelir gider
 # ui.outlook
-en: If the coming weeks go like this one, you will have {a} when the bank calls in week {n}, before you pay it.
-tr: Önündeki haftalar da böyle geçerse, banka {n}. haftada geldiğinde, ödemeden önce kasada {a} olacak.
+en: If sales stay like last week, and wages and bills go as agreed, you will have {a} when the bank calls in week {n}, before you pay it.
+tr: Satış geçen haftaki gibi kalırsa, maaş ve faturalar da konuşulduğu gibi giderse, banka {n}. haftada geldiğinde, ödemeden önce kasada {a} olacak.
 # ui.end.odd
 en: What only looked like a leak
 tr: Kaçak sanılan ama olmayan
@@ -361,3 +361,78 @@ tr: Bankaya giden {a} bunun içinde.
 # ui.waitcheck
 en: One more thing can be done here once this week's check has an answer.
 tr: Bu haftaki kontrolün cevabı gelince burada bir şey daha yapabilirsin.
+# ui.open.sales
+en: Sales
+tr: Satış
+# ui.open.cash
+en: Cash
+tr: Kasa
+# ui.open.why
+en: More people every week. Less money every week.
+tr: Her hafta daha çok müşteri. Her hafta daha az para.
+# ui.open.slips
+en: The last owner's special offers. Tap a receipt, then the bill that belongs to it.
+tr: Eski sahibin kampanyaları. Bir fişe dokun, sonra ona ait faturaya.
+# ui.open.each
+en: {n} sold, {a} each
+tr: {n} adet, tanesi {a}
+# ui.open.costs
+en: {n} times, {a} each
+tr: {n} kere, tanesi {a}
+# ui.open.left
+en: {a} left on each
+tr: tanesinden {a} kalıyor
+# ui.open.wrong
+en: Not that one. Look at how many there are.
+tr: O değil. Adetlere bak.
+# ui.open.loser
+en: The more it sold, the poorer the shop got. That offer ended with the last owner. Something bigger did not.
+tr: Ne kadar çok sattıysa dükkân o kadar fakirleşmiş. Bu kampanya eski sahiple birlikte bitti. Daha büyük bir şey bitmedi.
+# ui.open.look
+en: Look at his receipts
+tr: Fişlerine bak
+# ui.open.skip
+en: Skip
+tr: Geç
+# ui.calm
+en: Week {n} passed on its own. Nobody needed you.
+tr: {n}. hafta kendi kendine geçti. Kimsenin sana ihtiyacı olmadı.
+# ui.weeks
+en: Weeks {n} to {m}
+tr: {n}-{m}. haftalar
+# ui.redo
+en: Change one decision
+tr: Tek bir kararını değiştir
+# ui.redo.about
+en: Same shop, same luck, everything else as you did it.
+tr: Aynı dükkân, aynı şans, gerisi senin yaptığın gibi.
+# ui.redo.nothing
+en: Leave it as it was
+tr: Olduğu gibi bırak
+# ui.redo.was
+en: You: {what}
+tr: Senin kararın: {what}
+# ui.redo.instead
+en: Instead: {what}
+tr: Yerine: {what}
+# ui.redo.week
+en: Cash, end of week {n}
+tr: {n}. haftanın sonunda kasa
+# ui.redo.end
+en: Cash at the end
+tr: En sonda kasa
+# ui.redo.then
+en: You
+tr: Sen
+# ui.redo.now
+en: Instead
+tr: Yerine
+# ui.redo.how
+en: How it ends
+tr: Nasıl biterdi
+# ui.redo.go
+en: Play on from here
+tr: Buradan devam et
+# ui.redo.go.about
+en: This does not change your result.
+tr: Sonucunu değiştirmez.

@@ -63,17 +63,34 @@ public struct GameState: Codable, Equatable, Sendable {
     public internal(set) var owned = false
     /// The price the bank named. It stays what it was, whatever you spend before you answer.
     public internal(set) var offer: Cents?
+    /// What running changes to wages and bills will add or take until the end of week `to`, against weeks like the last one.
+    /// Their dates are known, so a forecast has to count them: a new man starts, a favour runs out.
+    func agreed(through to: Int) -> Cents {
+        let last = lastClosedWeek
+        guard to > last else { return 0 }
+        return mods.filter { $0.target.hasPrefix("wage.") || Game.bills.contains($0.target) }.reduce(0) { sum, m in
+            func on(_ w: Int) -> Bool { m.from <= w && (m.until == nil || w <= m.until!) }
+            let inLast = on(last) && m.until != m.from
+            return sum + ((last + 1)...to).reduce(0) { $0 + (inLast ? m.delta : 0) - (on($1) ? m.delta : 0) }
+        }
+    }
     /// What the bank asks for the whole loan: a tenth more than a week like the last one would leave. Nil while the shop is not safe.
     var deedPrice: Cents? {
         guard lastClosedWeek > 0 else { return nil }
         let plain = ledger.sum(["cash/"], except: Shop.notUsual, week: lastClosedWeek) - ledger.sum(["cash/loan"], week: lastClosedWeek)
-        let spare = cash + plain * (Game.weeks - lastClosedWeek) - debts.reduce(0) { $0 + $1.amount * $1.left } - Catalog.shop(shop).demand[difficulty]!
-        return spare < usd(1_200) ? nil : max(usd(2_000), (spare * 11 / 10 + usd(99)) / usd(100) * usd(100))
+        let spare = cash + plain * (Game.weeks - lastClosedWeek) + agreed(through: Game.weeks) - debts.reduce(0) { $0 + $1.amount * $1.left } - Catalog.shop(shop).demand[difficulty]!
+        return spare < usd(rules("bank/deed.spare")) ? nil : max(usd(rules("bank/deed.least")), (spare * rules("bank/deed.percent") / 100 + usd(99)) / usd(100) * usd(100))
     }
     public internal(set) var bounced = false
     public internal(set) var ending: Ending?
     public internal(set) var soldFor: Cents?
     public internal(set) var cardsPerWeek: [Int: Int] = [:]
+    /// Everything you did, in order. The seed and this list rebuild the game exactly.
+    public internal(set) var log: [Choice] = []
+    /// Weeks in which nobody wanted anything and nothing was wrong; they passed on their own.
+    public internal(set) var calm: [Int] = []
+    /// Carried on from a changed decision, so it does not count as a result.
+    public internal(set) var rewritten = false
 
     public struct Debt: Codable, Equatable, Sendable {
         public var amount: Cents, left: Int, why: Phrase, from: Int

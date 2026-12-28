@@ -1380,3 +1380,21 @@ tr: Eski kutular hâlâ burada, üstlerinde Theo'nun notu: "Beslemeyiniz." Yanla
 # books.papers.below
 en: Your rent is already below the street. This is not a thing to publish.
 tr: Kiran zaten sokaktan ucuz. Bu, yayımlanacak bir bilgi değil.
+# slip.books.a
+en: Signed first editions
+tr: İmzalı ilk baskılar
+# slip.books.a.bill
+en: Bought from an estate, one box
+tr: Bir terekeden, tek kutu
+# slip.books.b
+en: School atlases
+tr: Okul atlasları
+# slip.books.b.bill
+en: From the publisher, maps up to date
+tr: Yayınevinden, haritaları güncel
+# slip.books.c
+en: Mystery parcel
+tr: Sürpriz paket
+# slip.books.c.bill
+en: Three books, ribbon, brown paper
+tr: Üç kitap, kurdele, kese kâğıdı

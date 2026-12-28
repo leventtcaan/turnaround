@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "TurnaroundUI", targets: ["TurnaroundUI"]),
     ],
     targets: [
-        .target(name: "TurnaroundEngine", resources: [.copy("Strings")]),
+        .target(name: "TurnaroundEngine", resources: [.copy("Strings"), .copy("Numbers")]),
         .target(name: "TurnaroundUI", dependencies: ["TurnaroundEngine"]),
         .executableTarget(name: "shots", dependencies: ["TurnaroundEngine", "TurnaroundUI"]),
         .executableTarget(name: "play", dependencies: ["TurnaroundEngine"]),

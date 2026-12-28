@@ -5,33 +5,34 @@
 /// - `postage`: every parcel goes by next-day courier, because the last owner once promised it, and the customer pays for a stamp.
 /// - `card`:    the tenth book is free, and somebody is selling ready-stamped cards.
 extension Catalog {
+    private static let num = Numbers("books")
     static let books = Shop(
         id: "books",
         people: ["harriet", "theo", "janet", "adeyemi", "lund"],
         staff: ["harriet", "theo"],
         causes: ["order", "postage", "card"],
-        demand: [.normal: usd(3_500), .expert: usd(3_000)],
-        opening: [.normal: usd(10_150), .expert: usd(10_200)],
-        instalment: usd(350), tail: usd(300),
-        payments: [4: usd(2_500), 8: usd(3_000)],
+        demand: [.normal: usd(num("shop/demand.normal")), .expert: usd(num("shop/demand.expert"))],
+        opening: [.normal: usd(num("shop/opening.normal")), .expert: usd(num("shop/opening.expert"))],
+        instalment: usd(num("shop/instalment")), tail: usd(num("shop/tail")),
+        payments: [4: usd(num("shop/payment.week4")), 8: usd(num("shop/payment.week8"))],
         setUp: { s, d in
             let hard = s.difficulty == .expert
             func odd(_ c: String) -> Bool { s.decoy == c }
             s.vars = [
-                "customers": s.cause == "postage" ? d.int(461...472) : d.int(456...468), "drift": 125, "wordpower": 20,
-                "price.new": usd(18), "price.used": usd(7), "used": 300, "price.online": usd(19), "postcharge": usd(4),
-                "parcels": 95, "courier": odd("postage") ? (hard ? 690 : 640) : 560,
-                "extra": odd("order") ? (hard ? 12 : 8) : 0, "free": odd("card") ? (hard ? 85 : 78) : 60,
-                "wage.harriet": usd(1040), "wage.theo": usd(860), "wage.weekend": usd(560),
-                "rent": usd(2060), "energy": usd(260), "bits": usd(320),
-                "noise": hard ? 45 : 30,
+                "customers": s.cause == "postage" ? d.int(num("start/customers.min")...num("start/customers.max")) : d.int(num("start/customers.min.2")...num("start/customers.max.2")), "drift": num("start/drift"), "wordpower": num("start/wordpower"),
+                "price.new": usd(num("start/price.new")), "price.used": usd(num("start/price.used")), "used": num("start/used"), "price.online": usd(num("start/price.online")), "postcharge": usd(num("start/postcharge")),
+                "parcels": num("start/parcels"), "courier": odd("postage") ? (hard ? num("start/courier.odd.hard") : num("start/courier.odd.normal")) : num("start/courier"),
+                "extra": odd("order") ? (hard ? num("start/extra.odd.hard") : num("start/extra.odd.normal")) : num("start/extra"), "free": odd("card") ? (hard ? num("start/free.odd.hard") : num("start/free.odd.normal")) : num("start/free"),
+                "wage.harriet": usd(num("start/wage.harriet")), "wage.theo": usd(num("start/wage.theo")), "wage.weekend": usd(num("start/wage.weekend")),
+                "rent": usd(num("start/rent")), "energy": usd(num("start/energy")), "bits": usd(num("start/bits")),
+                "noise": hard ? num("start/noise.hard") : num("start/noise.normal"),
             ]
         },
         spring: { s, cause, full, d in
             switch cause {
-            case "order": s.vars["extra"] = full ? d.int(78...86) : d.int(68...76)
-            case "postage": s.vars["courier"] = full ? d.int(126...133) * 10 : d.int(118...125) * 10
-            default: s.vars["free"] = full ? d.int(138...148) : d.int(128...138)
+            case "order": s.vars["extra"] = full ? d.int(num("leak/extra.full.min")...num("leak/extra.full.max")) : d.int(num("leak/extra.late.min")...num("leak/extra.late.max"))
+            case "postage": s.vars["courier"] = full ? d.int(num("leak/courier.full.min")...num("leak/courier.full.max")) * 10 : d.int(num("leak/courier.late.min")...num("leak/courier.late.max")) * 10
+            default: s.vars["free"] = full ? d.int(num("leak/free.full.min")...num("leak/free.full.max")) : d.int(num("leak/free.late.min")...num("leak/free.late.max"))
             }
         },
         blocked: { s, c in
@@ -45,21 +46,21 @@ extension Catalog {
         withoutThem: ["handedOver"],
         simulate: { w in
             let served = w.crowd(room: nil, noise: w.value("noise"))
-            let parcels = w.s.did("post", "collect") ? 0 : w.crowd("parcels", base: "parcels", room: nil, noise: 60, word: 3)
-            let books = served * 11 / 10, free = books * max(0, w.value("free")) / 1000, used = served * max(0, w.value("used")) / 1000
+            let parcels = w.s.did("post", "collect") ? 0 : w.crowd("parcels", base: "parcels", room: nil, noise: num("week/parcels.noise"), word: num("week/parcels.word"))
+            let books = served * num("week/books") / 10, free = books * max(0, w.value("free")) / 1000, used = served * max(0, w.value("used")) / 1000
             let extra = max(0, w.value("extra")), bought = books + parcels
             w.count("books/out", books - free, "books.line.out.shop"); w.count("books/out", free, "books.line.out.free"); w.count("books/out", parcels, "books.line.out.parcels")
             w.count("books/in", bought + extra, "books.line.in")
             w.count("freebooks", free, "books.line.out.free")
             w.count("counter", books - free, "books.line.out.shop"); w.count("counter", free, "books.line.out.free")
-            w.count("forged", books * max(0, w.value("free") - 60) / 1000, "books.line.out.free")
+            w.count("forged", books * max(0, w.value("free") - num("week/free")) / 1000, "books.line.out.free")
 
             w.money("sales/shop", books - free, x: w.value("price.new"), "books.line.sales.shop")
             w.money("sales/used", used, x: w.value("price.used"), "books.line.sales.used")
             w.money("sales/online", parcels, x: w.value("price.online"), "books.line.sales.online")
             w.money("sales/online", parcels, x: w.value("postcharge"), "books.line.sales.postage")
-            w.money("stock", -(bought + extra), x: usd(9), "books.line.stock")
-            w.money("stock", -used, x: usd(2), "books.line.stock.used")
+            w.money("stock", -(bought + extra), x: usd(num("week/stock")), "books.line.stock")
+            w.money("stock", -used, x: usd(num("week/stock.2")), "books.line.stock.used")
             w.money("post", -parcels * w.value("courier"), "books.line.post")
 
             w.bill("wages/harriet", "wage.harriet", "books.line.wage.harriet")
@@ -69,191 +70,191 @@ extension Catalog {
             w.bill("energy", "energy", "books.line.energy")
             w.bill("bits", "bits", "books.line.bits")
 
-            w.truth("order", extra * usd(9))
-            w.truth("postage", parcels * max(0, w.value("courier") - 560) / 100 * 100)
-            w.truth("card", books * max(0, w.value("free") - 60) / 1000 * w.value("price.new"))
+            w.truth("order", extra * usd(num("week/order")))
+            w.truth("postage", parcels * max(0, w.value("courier") - num("week/courier")) / 100 * 100)
+            w.truth("card", books * max(0, w.value("free") - num("week/free.2")) / 1000 * w.value("price.new"))
         },
         cards: [
-            Scene("drip", needs: ["harriet"], weeks: 2...8, [
-                Option("roofer", [.cash(-usd(360))]),
-                Option("bucket", [.cash(-usd(60)), .mod("customers", -13, weeks: 3)]),
-                Option("move", [.trust("harriet", -4), .chance(600, [.rep(1)], [.cash(-usd(340)), .rep(-1)])]),
+            Scene("drip", needs: ["harriet"], weeks: num("drip/from")...num("drip/to"), [
+                Option("roofer", [.cash(usd(num("drip/roofer.cash")))]),
+                Option("bucket", [.cash(usd(num("drip/bucket.cash"))), .mod("customers", num("drip/bucket.customers"), weeks: num("drip/bucket.customers.weeks"))]),
+                Option("move", [.trust("harriet", num("drip/move.trust.harriet")), .chance(num("drip/move.odds"), [.rep(num("drip/move.good.rep"))], [.cash(usd(num("drip/move.bad.cash"))), .rep(num("drip/move.bad.rep"))])]),
             ]),
-            Scene("glasses", "harriet", weeks: 2...6, [
-                Option("yes", [.mod("wage.harriet", usd(85)), .trust("harriet", 15)]),
-                Option("later", [.trust("harriet", 4), .promise("harriet", weeks: 4, card: "glasses_due")]),
-                Option("no", [.trust("harriet", -18)]),
+            Scene("glasses", "harriet", weeks: num("glasses/from")...num("glasses/to"), [
+                Option("yes", [.mod("wage.harriet", usd(num("glasses/yes.wage.harriet"))), .trust("harriet", num("glasses/yes.trust.harriet"))]),
+                Option("later", [.trust("harriet", num("glasses/later.trust.harriet")), .promise("harriet", weeks: num("glasses/later.promise.weeks"), card: "glasses_due")]),
+                Option("no", [.trust("harriet", num("glasses/no.trust.harriet"))]),
             ]),
             Scene("glasses_due", "harriet", kind: .agenda, when: { !$0.did("harriet_leaves", "go") }, [
-                Option("pay", [.mod("wage.harriet", usd(85)), .trust("harriet", 14), .kept("glasses_due")]),
-                Option("once", [.cash(-usd(260)), .trust("harriet", 2), .kept("glasses_due")]),
-                Option("break", [.trust("harriet", -30), .broke("glasses_due")]),
+                Option("pay", [.mod("wage.harriet", usd(num("glasses_due/pay.wage.harriet"))), .trust("harriet", num("glasses_due/pay.trust.harriet")), .kept("glasses_due")]),
+                Option("once", [.cash(usd(num("glasses_due/once.cash"))), .trust("harriet", num("glasses_due/once.trust.harriet")), .kept("glasses_due")]),
+                Option("break", [.trust("harriet", num("glasses_due/break.trust.harriet")), .broke("glasses_due")]),
             ]),
-            Scene("harriet_leaves", "harriet", weeks: 2...11, kind: .forced, when: { $0.trust("harriet") < 28 }, [
-                Option("stay", [.cash(-usd(480)), .mod("wage.harriet", usd(85)), .trust("harriet", 25)]),
-                Option("go", [.end("wage.harriet"), .mod("wage.harriet", -usd(1040), weeks: 2), .mod("customers", -88, weeks: 4), .mod("customers", -14), .rep(-5), .trust("harriet", -10)]),
+            Scene("harriet_leaves", "harriet", weeks: num("harriet_leaves/from")...num("harriet_leaves/to"), kind: .forced, when: { $0.trust("harriet") < num("harriet_leaves/when.harriet") }, [
+                Option("stay", [.cash(usd(num("harriet_leaves/stay.cash"))), .mod("wage.harriet", usd(num("harriet_leaves/stay.wage.harriet"))), .trust("harriet", num("harriet_leaves/stay.trust.harriet"))]),
+                Option("go", [.end("wage.harriet"), .mod("wage.harriet", usd(num("harriet_leaves/go.wage.harriet")), weeks: num("harriet_leaves/go.wage.harriet.weeks")), .mod("customers", num("harriet_leaves/go.customers"), weeks: num("harriet_leaves/go.customers.weeks")), .mod("customers", num("harriet_leaves/go.customers.2")), .rep(num("harriet_leaves/go.rep")), .trust("harriet", num("harriet_leaves/go.trust.harriet"))]),
             ]),
-            Scene("novel", "theo", weeks: 2...7, [
-                Option("week", [.mod("wage.weekend", usd(210), weeks: 1), .trust("theo", 14)]),
-                Option("evenings", [.trust("theo", 5), .mod("energy", usd(20), weeks: 4)]),
-                Option("no", [.trust("theo", -12)]),
+            Scene("novel", "theo", weeks: num("novel/from")...num("novel/to"), [
+                Option("week", [.mod("wage.weekend", usd(num("novel/week.wage.weekend")), weeks: num("novel/week.wage.weekend.weeks")), .trust("theo", num("novel/week.trust.theo"))]),
+                Option("evenings", [.trust("theo", num("novel/evenings.trust.theo")), .mod("energy", usd(num("novel/evenings.energy")), weeks: num("novel/evenings.energy.weeks"))]),
+                Option("no", [.trust("theo", num("novel/no.trust.theo"))]),
             ]),
-            Scene("author", weeks: 2...11, [
-                Option("big", [.cash(-usd(260)), .chance(550, [.mod("customers", 46, weeks: 2), .rep(3)], [.mod("customers", 6, weeks: 1)])]),
-                Option("small", [.cash(-usd(60)), .mod("customers", 13, weeks: 1), .rep(1)]),
+            Scene("author", weeks: num("author/from")...num("author/to"), [
+                Option("big", [.cash(usd(num("author/big.cash"))), .chance(num("author/big.odds"), [.mod("customers", num("author/big.good.customers"), weeks: num("author/big.good.customers.weeks")), .rep(num("author/big.good.rep"))], [.mod("customers", num("author/big.bad.customers"), weeks: num("author/big.bad.customers.weeks"))])]),
+                Option("small", [.cash(usd(num("author/small.cash"))), .mod("customers", num("author/small.customers"), weeks: num("author/small.customers.weeks")), .rep(num("author/small.rep"))]),
                 Option("no", []),
             ]),
-            Scene("schoolorder", weeks: 2...11, [
-                Option("take", [.cash(usd(720), "cash/catering"), .cash(-usd(480), "cash/catering"), .trust("theo", -4), .rep(1)]),
-                Option("price", [.chance(450, [.cash(usd(1_080), "cash/catering"), .cash(-usd(480), "cash/catering"), .trust("theo", -4)], [])]),
+            Scene("schoolorder", weeks: num("schoolorder/from")...num("schoolorder/to"), [
+                Option("take", [.cash(usd(num("schoolorder/take.cash")), "cash/catering"), .cash(usd(num("schoolorder/take.cost")), "cash/catering"), .trust("theo", num("schoolorder/take.trust.theo")), .rep(num("schoolorder/take.rep"))]),
+                Option("price", [.chance(num("schoolorder/price.odds"), [.cash(usd(num("schoolorder/price.good.cash")), "cash/catering"), .cash(usd(num("schoolorder/price.good.cost")), "cash/catering"), .trust("theo", num("schoolorder/price.good.trust.theo"))], [])]),
                 Option("no", []),
             ]),
-            Scene("thief", "harriet", weeks: 2...11, [
-                Option("let", [.trust("harriet", -4), .chance(600, [.rep(2), .cash(usd(24))], [.cash(-usd(70))])]),
-                Option("job", [.mod("wage.weekend", usd(45), weeks: 6), .trust("harriet", 8), .rep(1)]),
-                Option("parents", [.rep(-1), .trust("harriet", -2), .cash(usd(24))]),
+            Scene("thief", "harriet", weeks: num("thief/from")...num("thief/to"), [
+                Option("let", [.trust("harriet", num("thief/let.trust.harriet")), .chance(num("thief/let.odds"), [.rep(num("thief/let.good.rep")), .cash(usd(num("thief/let.good.cash")))], [.cash(usd(num("thief/let.bad.cash")))])]),
+                Option("job", [.mod("wage.weekend", usd(num("thief/job.wage.weekend")), weeks: num("thief/job.wage.weekend.weeks")), .trust("harriet", num("thief/job.trust.harriet")), .rep(num("thief/job.rep"))]),
+                Option("parents", [.rep(num("thief/parents.rep")), .trust("harriet", num("thief/parents.trust.harriet")), .cash(usd(num("thief/parents.cash")))]),
             ]),
-            Scene("cat", weeks: 1...6, [
-                Option("keep", [.mod("bits", usd(18)), .rep(2), .trust("harriet", 5), .trust("theo", 5)]),
-                Option("home", [.trust("lund", 7), .trust("theo", -4)]),
-                Option("out", [.trust("harriet", -8), .trust("theo", -8), .rep(-1)]),
+            Scene("cat", weeks: num("cat/from")...num("cat/to"), [
+                Option("keep", [.mod("bits", usd(num("cat/keep.bits"))), .rep(num("cat/keep.rep")), .trust("harriet", num("cat/keep.trust.harriet")), .trust("theo", num("cat/keep.trust.theo"))]),
+                Option("home", [.trust("lund", num("cat/home.trust.lund")), .trust("theo", num("cat/home.trust.theo"))]),
+                Option("out", [.trust("harriet", num("cat/out.trust.harriet")), .trust("theo", num("cat/out.trust.theo")), .rep(num("cat/out.rep"))]),
             ]),
-            Scene("boiler", needs: ["harriet"], weeks: 3...11, [
-                Option("fix", [.cash(-usd(330))]),
-                Option("heaters", [.cash(-usd(90)), .mod("energy", usd(55), weeks: 5), .trust("harriet", -4)]),
-                Option("kick", [.chance(500, [.trust("theo", 3)], [.later(3, "boiler_dies")])]),
+            Scene("boiler", needs: ["harriet"], weeks: num("boiler/from")...num("boiler/to"), [
+                Option("fix", [.cash(usd(num("boiler/fix.cash")))]),
+                Option("heaters", [.cash(usd(num("boiler/heaters.cash"))), .mod("energy", usd(num("boiler/heaters.energy")), weeks: num("boiler/heaters.energy.weeks")), .trust("harriet", num("boiler/heaters.trust.harriet"))]),
+                Option("kick", [.chance(num("boiler/kick.odds"), [.trust("theo", num("boiler/kick.good.trust.theo"))], [.later(num("boiler/kick.bad.later"), "boiler_dies")])]),
             ]),
             Scene("boiler_dies", kind: .agenda, [
-                Option("new", [.cash(-usd(860)), .mod("energy", -usd(25))]),
-                Option("close", [.cash(-usd(430)), .mod("customers", -95, weeks: 1)]),
+                Option("new", [.cash(usd(num("boiler_dies/new.cash"))), .mod("energy", usd(num("boiler_dies/new.energy")))]),
+                Option("close", [.cash(usd(num("boiler_dies/close.cash"))), .mod("customers", num("boiler_dies/close.customers"), weeks: num("boiler_dies/close.customers.weeks"))]),
             ]),
-            Scene("chain", weeks: 3...11, [
-                Option("match", [.mod("customers", -8, weeks: 5), .mod("bits", usd(215), weeks: 5)]),
-                Option("hold", [.mod("customers", -34, weeks: 5)]),
-                Option("notes", [.cash(-usd(110)), .mod("customers", -19, weeks: 5), .trust("harriet", 5), .rep(1)]),
+            Scene("chain", weeks: num("chain/from")...num("chain/to"), [
+                Option("match", [.mod("customers", num("chain/match.customers"), weeks: num("chain/match.customers.weeks")), .mod("bits", usd(num("chain/match.bits")), weeks: num("chain/match.bits.weeks"))]),
+                Option("hold", [.mod("customers", num("chain/hold.customers"), weeks: num("chain/hold.customers.weeks"))]),
+                Option("notes", [.cash(usd(num("chain/notes.cash"))), .mod("customers", num("chain/notes.customers"), weeks: num("chain/notes.customers.weeks")), .trust("harriet", num("chain/notes.trust.harriet")), .rep(num("chain/notes.rep"))]),
             ]),
-            Scene("window", "janet", weeks: 3...8, when: { $0.cash < usd(7_500) && !$0.did("janet") }, [
-                Option("take", [.cash(usd(1_800)), .loan(usd(290), weeks: 9, clear: usd(2_150), card: "window_bill")]),
+            Scene("window", "janet", weeks: num("window/from")...num("window/to"), when: { $0.cash < usd(num("window/when.cash")) && !$0.did("janet") }, [
+                Option("take", [.cash(usd(num("window/take.cash"))), .loan(usd(num("window/take.loan")), weeks: num("window/take.loan.weeks"), clear: usd(num("window/take.loan.clear")), card: "window_bill")]),
                 Option("no", []),
             ]),
             Scene("window_bill", kind: .agenda, [
                 Option("weekly", [.loanWeekly("window_bill")]),
                 Option("clear", [.loanClear("window_bill")]),
             ]),
-            Scene("tab", "lund", weeks: 2...11, [
-                Option("forget", [.trust("lund", 12)]),
-                Option("ask", [.cash(usd(130)), .trust("lund", -12)]),
-                Option("talk", [.trust("lund", 6), .mod("customers", 9, weeks: 3)]),
+            Scene("tab", "lund", weeks: num("tab/from")...num("tab/to"), [
+                Option("forget", [.trust("lund", num("tab/forget.trust.lund"))]),
+                Option("ask", [.cash(usd(num("tab/ask.cash"))), .trust("lund", num("tab/ask.trust.lund"))]),
+                Option("talk", [.trust("lund", num("tab/talk.trust.lund")), .mod("customers", num("tab/talk.customers"), weeks: num("tab/talk.customers.weeks"))]),
             ]),
-            Scene("lease", "adeyemi", weeks: 2...7, when: { $0.trust("adeyemi") >= 45 }, [
-                Option("sign", [.cash(-usd(900)), .mod("rent", -usd(150)), .trust("adeyemi", 12)]),
-                Option("no", [.trust("adeyemi", -3)]),
+            Scene("lease", "adeyemi", weeks: num("lease/from")...num("lease/to"), when: { $0.trust("adeyemi") >= num("lease/when.adeyemi") }, [
+                Option("sign", [.cash(usd(num("lease/sign.cash"))), .mod("rent", usd(num("lease/sign.rent"))), .trust("adeyemi", num("lease/sign.trust.adeyemi"))]),
+                Option("no", [.trust("adeyemi", num("lease/no.trust.adeyemi"))]),
             ]),
-            Scene("stairs", "adeyemi", weeks: 2...11, [
-                Option("fix", [.cash(-usd(390)), .chance(650, [.mod("rent", -usd(195), weeks: 1), .trust("adeyemi", 6)], [.trust("adeyemi", -3)])]),
-                Option("rope", [.cash(-usd(30)), .mod("customers", -10, weeks: 4), .trust("adeyemi", 3)]),
-                Option("withhold", [.mod("rent", -usd(480), weeks: 1), .trust("adeyemi", -28)]),
+            Scene("stairs", "adeyemi", weeks: num("stairs/from")...num("stairs/to"), [
+                Option("fix", [.cash(usd(num("stairs/fix.cash"))), .chance(num("stairs/fix.odds"), [.mod("rent", usd(num("stairs/fix.good.rent")), weeks: num("stairs/fix.good.rent.weeks")), .trust("adeyemi", num("stairs/fix.good.trust.adeyemi"))], [.trust("adeyemi", num("stairs/fix.bad.trust.adeyemi"))])]),
+                Option("rope", [.cash(usd(num("stairs/rope.cash"))), .mod("customers", num("stairs/rope.customers"), weeks: num("stairs/rope.customers.weeks")), .trust("adeyemi", num("stairs/rope.trust.adeyemi"))]),
+                Option("withhold", [.mod("rent", usd(num("stairs/withhold.rent")), weeks: num("stairs/withhold.rent.weeks")), .trust("adeyemi", num("stairs/withhold.trust.adeyemi"))]),
             ]),
-            Scene("evict", "adeyemi", weeks: 3...12, kind: .forced, when: { $0.trust("adeyemi") < 26 }, [
-                Option("pay", [.cash(-usd(640)), .trust("adeyemi", 22)]),
-                Option("raise", [.mod("rent", usd(130)), .trust("adeyemi", 8)]),
+            Scene("evict", "adeyemi", weeks: num("evict/from")...num("evict/to"), kind: .forced, when: { $0.trust("adeyemi") < num("evict/when.adeyemi") }, [
+                Option("pay", [.cash(usd(num("evict/pay.cash"))), .trust("adeyemi", num("evict/pay.trust.adeyemi"))]),
+                Option("raise", [.mod("rent", usd(num("evict/raise.rent"))), .trust("adeyemi", num("evict/raise.trust.adeyemi"))]),
             ]),
-            Scene("levy", "bank", weeks: 3...8, [
-                Option("pay", [.cash(-usd(620))]),
-                Option("split", [.owe(usd(92), weeks: 8)]),
-                Option("ignore", [.chance(350, [], [.later(4, "levy_back")])]),
+            Scene("levy", "bank", weeks: num("levy/from")...num("levy/to"), [
+                Option("pay", [.cash(usd(num("levy/pay.cash")))]),
+                Option("split", [.owe(usd(num("levy/split.owe")), weeks: num("levy/split.owe.weeks"))]),
+                Option("ignore", [.chance(num("levy/ignore.odds"), [], [.later(num("levy/ignore.bad.later"), "levy_back")])]),
             ]),
             Scene("levy_back", "bank", kind: .agenda, owed: true, [
-                Option("pay", [.cash(-usd(880))]),
-                Option("fight", [.chance(250, [.cash(-usd(540))], [.cash(-usd(1_120))])]),
+                Option("pay", [.cash(usd(num("levy_back/pay.cash")))]),
+                Option("fight", [.chance(num("levy_back/fight.odds"), [.cash(usd(num("levy_back/fight.good.cash")))], [.cash(usd(num("levy_back/fight.bad.cash")))])]),
             ]),
-            Scene("firstedition", weeks: 2...11, [
-                Option("tell", [.rep(2), .chance(500, [.cash(usd(180)), .rep(1)], [])]),
-                Option("sell", [.cash(usd(420)), .chance(600, [], [.rep(-7)])]),
+            Scene("firstedition", weeks: num("firstedition/from")...num("firstedition/to"), [
+                Option("tell", [.rep(num("firstedition/tell.rep")), .chance(num("firstedition/tell.odds"), [.cash(usd(num("firstedition/tell.good.cash"))), .rep(num("firstedition/tell.good.rep"))], [])]),
+                Option("sell", [.cash(usd(num("firstedition/sell.cash"))), .chance(num("firstedition/sell.odds"), [], [.rep(num("firstedition/sell.bad.rep"))])]),
             ]),
-            Scene("bookclub", "harriet", weeks: 1...7, when: { $0.trust("harriet") >= 35 }, [
-                Option("wine", [.mod("bits", usd(60), weeks: 6), .mod("customers", 16, weeks: 6), .trust("harriet", 7)]),
-                Option("tea", [.trust("harriet", 2), .chance(550, [.mod("customers", 14, weeks: 6)], [])]),
-                Option("no", [.trust("harriet", -9)]),
+            Scene("bookclub", "harriet", weeks: num("bookclub/from")...num("bookclub/to"), when: { $0.trust("harriet") >= num("bookclub/when.harriet") }, [
+                Option("wine", [.mod("bits", usd(num("bookclub/wine.bits")), weeks: num("bookclub/wine.bits.weeks")), .mod("customers", num("bookclub/wine.customers"), weeks: num("bookclub/wine.customers.weeks")), .trust("harriet", num("bookclub/wine.trust.harriet"))]),
+                Option("tea", [.trust("harriet", num("bookclub/tea.trust.harriet")), .chance(num("bookclub/tea.odds"), [.mod("customers", num("bookclub/tea.good.customers"), weeks: num("bookclub/tea.good.customers.weeks"))], [])]),
+                Option("no", [.trust("harriet", num("bookclub/no.trust.harriet"))]),
             ]),
-            Scene("review", "theo", weeks: 2...11, when: { !$0.did("post", "collect") }, [
-                Option("refund", [.cash(-usd(85)), .rep(1), .mod("parcels", 4, weeks: 4)]),
-                Option("argue", [.trust("theo", 5), .rep(-2), .mod("parcels", -8, weeks: 4)]),
-                Option("funny", [.chance(500, [.rep(2), .mod("parcels", 12, weeks: 3)], [.rep(-2), .mod("parcels", -9, weeks: 3)])]),
+            Scene("review", "theo", weeks: num("review/from")...num("review/to"), when: { !$0.did("post", "collect") }, [
+                Option("refund", [.cash(usd(num("review/refund.cash"))), .rep(num("review/refund.rep")), .mod("parcels", num("review/refund.parcels"), weeks: num("review/refund.parcels.weeks"))]),
+                Option("argue", [.trust("theo", num("review/argue.trust.theo")), .rep(num("review/argue.rep")), .mod("parcels", num("review/argue.parcels"), weeks: num("review/argue.parcels.weeks"))]),
+                Option("funny", [.chance(num("review/funny.odds"), [.rep(num("review/funny.good.rep")), .mod("parcels", num("review/funny.good.parcels"), weeks: num("review/funny.good.parcels.weeks"))], [.rep(num("review/funny.bad.rep")), .mod("parcels", num("review/funny.bad.parcels"), weeks: num("review/funny.bad.parcels.weeks"))])]),
             ]),
-            Scene("bride", weeks: 2...11, [
-                Option("rent", [.cash(usd(260)), .mod("customers", -9, weeks: 1), .trust("harriet", -3)]),
-                Option("free", [.rep(2), .mod("customers", 8, weeks: 2)]),
+            Scene("bride", weeks: num("bride/from")...num("bride/to"), [
+                Option("rent", [.cash(usd(num("bride/rent.cash"))), .mod("customers", num("bride/rent.customers"), weeks: num("bride/rent.customers.weeks")), .trust("harriet", num("bride/rent.trust.harriet"))]),
+                Option("free", [.rep(num("bride/free.rep")), .mod("customers", num("bride/free.customers"), weeks: num("bride/free.customers.weeks"))]),
                 Option("no", []),
             ]),
             Scene("claim", "janet", kind: .agenda, owed: true, [
-                Option("pay", [.cash(-usd(850))]),
-                Option("refuse", [.trust("theo", -3), .chance(350, [.cash(-usd(260))], [.cash(-usd(1_300))])]),
+                Option("pay", [.cash(usd(num("claim/pay.cash")))]),
+                Option("refuse", [.trust("theo", num("claim/refuse.trust.theo")), .chance(num("claim/refuse.odds"), [.cash(usd(num("claim/refuse.good.cash")))], [.cash(usd(num("claim/refuse.bad.cash")))])]),
             ]),
-            Scene("lastweek", weeks: 12...12, kind: .forced, [
-                Option("adeyemi", [.known({ $0.trust("adeyemi") >= 56 }, [.mod("rent", -usd(1_200), weeks: 1), .trust("adeyemi", -2)], [.trust("adeyemi", -6)])]),
-                Option("lund", [.cash(-usd(220)), .known({ $0.trust("lund") >= 60 }, [.mod("customers", 112, weeks: 1), .trust("lund", 3)], [.mod("customers", 24, weeks: 1)])]),
-                Option("harriet", [.known({ $0.trust("harriet") >= 68 }, [.mod("wage.harriet", -usd(950), weeks: 1), .trust("harriet", -4)], [.trust("harriet", -6)])], when: { !$0.did("harriet_leaves", "go") }),
-                Option("plain", [.rep(1)]),
+            Scene("lastweek", weeks: num("lastweek/from")...num("lastweek/to"), kind: .forced, [
+                Option("adeyemi", [.known({ $0.trust("adeyemi") >= num("lastweek/adeyemi.when.adeyemi") }, [.mod("rent", usd(num("lastweek/adeyemi.yes.rent")), weeks: num("lastweek/adeyemi.yes.rent.weeks")), .trust("adeyemi", num("lastweek/adeyemi.yes.trust.adeyemi"))], [.trust("adeyemi", num("lastweek/adeyemi.no.trust.adeyemi"))])]),
+                Option("lund", [.cash(usd(num("lastweek/lund.cash"))), .known({ $0.trust("lund") >= num("lastweek/lund.when.lund") }, [.mod("customers", num("lastweek/lund.yes.customers"), weeks: num("lastweek/lund.yes.customers.weeks")), .trust("lund", num("lastweek/lund.yes.trust.lund"))], [.mod("customers", num("lastweek/lund.no.customers"), weeks: num("lastweek/lund.no.customers.weeks"))])]),
+                Option("harriet", [.known({ $0.trust("harriet") >= num("lastweek/harriet.when.harriet") }, [.mod("wage.harriet", usd(num("lastweek/harriet.yes.wage.harriet")), weeks: num("lastweek/harriet.yes.wage.harriet.weeks")), .trust("harriet", num("lastweek/harriet.yes.trust.harriet"))], [.trust("harriet", num("lastweek/harriet.no.trust.harriet"))])], when: { !$0.did("harriet_leaves", "go") }),
+                Option("plain", [.rep(num("lastweek/plain.rep"))]),
             ]),
-            Scene("buyer", weeks: 8...11, kind: .forced, [
-                Option("no", [.rep(1)]),
-                Option("sell", [.sell(usd(8_800))]),
+            Scene("buyer", weeks: num("buyer/from")...num("buyer/to"), kind: .forced, [
+                Option("no", [.rep(num("buyer/no.rep"))]),
+                Option("sell", [.sell(usd(num("buyer/sell.sell")))]),
             ]),
         ],
         moves: [
             Scene("janet", "janet", kind: .move, when: { !$0.did("janet", "switch") && !$0.has("ordersettled") }, [
                 Option("returns", [.known({ $0.proven("backroom") },
-                                          [.cash(usd(420)), .set("extra", 0), .trust("janet", -10), .flag("ordersettled"), .fixes("order")],
-                                          [.trust("janet", -20), .mod("customers", -7, weeks: 4)])], when: { $0.checking != "backroom" }, again: { $0.proven("backroom") }),
-                Option("cancel", [.when({ $0.value("extra") > 40 }, [.set("extra", 0), .mod("customers", -9, weeks: 4), .trust("janet", -18), .flag("ordersettled"), .fixes("order")],
-                                                                    [.set("extra", 0), .mod("customers", -40), .trust("janet", -18), .flag("ordersettled")])]),
-                Option("switch", [.cash(-usd(480)), .set("extra", 0), .mod("customers", -30, weeks: 2), .mod("customers", -12), .trust("janet", -40), .fixes("order"),
-                                  .unless({ $0.everProven("backroom") }, [.later(1, "claim")])]),
+                                          [.cash(usd(num("janet/returns.yes.cash"))), .set("extra", num("janet/returns.yes.extra")), .trust("janet", num("janet/returns.yes.trust.janet")), .flag("ordersettled"), .fixes("order")],
+                                          [.trust("janet", num("janet/returns.no.trust.janet")), .mod("customers", num("janet/returns.no.customers"), weeks: num("janet/returns.no.customers.weeks"))])], when: { $0.checking != "backroom" }, again: { $0.proven("backroom") }),
+                Option("cancel", [.when({ $0.value("extra") > num("janet/cancel.when.extra") }, [.set("extra", num("janet/cancel.yes.extra")), .mod("customers", num("janet/cancel.yes.customers"), weeks: num("janet/cancel.yes.customers.weeks")), .trust("janet", num("janet/cancel.yes.trust.janet")), .flag("ordersettled"), .fixes("order")],
+                                                                    [.set("extra", num("janet/cancel.no.extra")), .mod("customers", num("janet/cancel.no.customers")), .trust("janet", num("janet/cancel.no.trust.janet")), .flag("ordersettled")])]),
+                Option("switch", [.cash(usd(num("janet/switch.cash"))), .set("extra", num("janet/switch.extra")), .mod("customers", num("janet/switch.customers"), weeks: num("janet/switch.customers.weeks")), .mod("customers", num("janet/switch.customers.2")), .trust("janet", num("janet/switch.trust.janet")), .fixes("order"),
+                                  .unless({ $0.everProven("backroom") }, [.later(num("janet/switch.else.later"), "claim")])]),
             ]),
             Scene("post", "theo", kind: .move, when: { !$0.did("post") }, [
-                Option("slow", [.when({ $0.value("courier") > 900 }, [.set("courier", 540), .mod("parcels", -14), .fixes("postage")], [.set("courier", 520), .mod("parcels", -26), .rep(-2)])]),
-                Option("charge", [.when({ $0.value("courier") > 900 }, [.set("courier", 700), .mod("postcharge", usd(2)), .mod("parcels", -14), .trust("theo", -4), .fixes("postage")],
-                                                                       [.mod("postcharge", usd(2)), .mod("parcels", -30), .trust("theo", -4), .rep(-2)])]),
-                Option("collect", [.set("courier", 560), .set("parcels", 0), .mod("customers", 55), .trust("theo", -16), .rep(-1), .fixes("postage")]),
+                Option("slow", [.when({ $0.value("courier") > num("post/slow.when.courier") }, [.set("courier", num("post/slow.yes.courier")), .mod("parcels", num("post/slow.yes.parcels")), .fixes("postage")], [.set("courier", num("post/slow.no.courier")), .mod("parcels", num("post/slow.no.parcels")), .rep(num("post/slow.no.rep"))])]),
+                Option("charge", [.when({ $0.value("courier") > num("post/charge.when.courier") }, [.set("courier", num("post/charge.yes.courier")), .mod("postcharge", usd(num("post/charge.yes.postcharge"))), .mod("parcels", num("post/charge.yes.parcels")), .trust("theo", num("post/charge.yes.trust.theo")), .fixes("postage")],
+                                                                       [.mod("postcharge", usd(num("post/charge.no.postcharge"))), .mod("parcels", num("post/charge.no.parcels")), .trust("theo", num("post/charge.no.trust.theo")), .rep(num("post/charge.no.rep"))])]),
+                Option("collect", [.set("courier", num("post/collect.courier")), .set("parcels", num("post/collect.parcels")), .mod("customers", num("post/collect.customers")), .trust("theo", num("post/collect.trust.theo")), .rep(num("post/collect.rep")), .fixes("postage")]),
             ]),
             Scene("card", "harriet", kind: .move, when: { !$0.did("card") }, [
-                Option("new", [.cash(-usd(430)), .when({ $0.value("free") > 110 }, [.set("free", 62), .mod("customers", -12), .fixes("card")], [.mod("customers", -24), .rep(-2)])]),
-                Option("stop", [.when({ $0.value("free") > 110 }, [.set("free", 0), .mod("customers", -48), .rep(-4), .trust("lund", -10), .fixes("card")], [.set("free", 0), .mod("customers", -66), .rep(-6), .trust("lund", -16)])]),
+                Option("new", [.cash(usd(num("card/new.cash"))), .when({ $0.value("free") > num("card/new.when.free") }, [.set("free", num("card/new.yes.free")), .mod("customers", num("card/new.yes.customers")), .fixes("card")], [.mod("customers", num("card/new.no.customers")), .rep(num("card/new.no.rep"))])]),
+                Option("stop", [.when({ $0.value("free") > num("card/stop.when.free") }, [.set("free", num("card/stop.yes.free")), .mod("customers", num("card/stop.yes.customers")), .rep(num("card/stop.yes.rep")), .trust("lund", num("card/stop.yes.trust.lund")), .fixes("card")], [.set("free", num("card/stop.no.free")), .mod("customers", num("card/stop.no.customers")), .rep(num("card/stop.no.rep")), .trust("lund", num("card/stop.no.trust.lund"))])]),
             ]),
             Scene("prices", kind: .move, args: { ["p": .money($0.value("price.used"))] }, [
-                Option("used", [.mod("price.used", usd(1)), .mod("used", -30), .rep(-1)]),
-                Option("new", [.mod("price.new", usd(1)), .mod("customers", -40), .rep(-2), .trust("lund", -5)]),
+                Option("used", [.mod("price.used", usd(num("prices/used.price.used"))), .mod("used", num("prices/used.used")), .rep(num("prices/used.rep"))]),
+                Option("new", [.mod("price.new", usd(num("prices/new.price.new"))), .mod("customers", num("prices/new.customers")), .rep(num("prices/new.rep")), .trust("lund", num("prices/new.trust.lund"))]),
             ]),
             Scene("corner", "harriet", kind: .move, [
-                Option("chairs", [.cash(-usd(280)), .mod("customers", 7), .rep(2), .trust("lund", 6)]),
-                Option("cards", [.cash(-usd(230)), .mod("bits", -usd(32))]),
+                Option("chairs", [.cash(usd(num("corner/chairs.cash"))), .mod("customers", num("corner/chairs.customers")), .rep(num("corner/chairs.rep")), .trust("lund", num("corner/chairs.trust.lund"))]),
+                Option("cards", [.cash(usd(num("corner/cards.cash"))), .mod("bits", usd(num("corner/cards.bits")))]),
             ]),
             Scene("hours", kind: .move, [
-                Option("late", [.mod("wage.weekend", usd(170)), .mod("customers", 21), .trust("theo", -4)], when: { !$0.did("hours") }),
-                Option("early", [.mod("wage.weekend", -usd(240)), .mod("customers", -19), .trust("lund", -4)], when: { !$0.did("hours") }),
+                Option("late", [.mod("wage.weekend", usd(num("hours/late.wage.weekend"))), .mod("customers", num("hours/late.customers")), .trust("theo", num("hours/late.trust.theo"))], when: { !$0.did("hours") }),
+                Option("early", [.mod("wage.weekend", usd(num("hours/early.wage.weekend"))), .mod("customers", num("hours/early.customers")), .trust("lund", num("hours/early.trust.lund"))], when: { !$0.did("hours") }),
             ]),
             Scene("usedtable", kind: .move, [
-                Option("buy", [.cash(-usd(240)), .mod("used", 30)]),
-                Option("street", [.mod("used", 24), .mod("customers", 3), .trust("harriet", -3), .mod("bits", usd(40))]),
+                Option("buy", [.cash(usd(num("usedtable/buy.cash"))), .mod("used", num("usedtable/buy.used"))]),
+                Option("street", [.mod("used", num("usedtable/street.used")), .mod("customers", num("usedtable/street.customers")), .trust("harriet", num("usedtable/street.trust.harriet")), .mod("bits", usd(num("usedtable/street.bits")))]),
             ]),
             Scene("online", "theo", kind: .move, [
-                Option("list", [.cash(-usd(130)), .mod("parcels", 6), .trust("theo", 5)], when: { !$0.did("post", "collect") }),
-                Option("photos", [.mod("parcels", 7), .mod("bits", usd(30)), .trust("theo", 3)], when: { !$0.did("post", "collect") }),
+                Option("list", [.cash(usd(num("online/list.cash"))), .mod("parcels", num("online/list.parcels")), .trust("theo", num("online/list.trust.theo"))], when: { !$0.did("post", "collect") }),
+                Option("photos", [.mod("parcels", num("online/photos.parcels")), .mod("bits", usd(num("online/photos.bits"))), .trust("theo", num("online/photos.trust.theo"))], when: { !$0.did("post", "collect") }),
             ]),
             Scene("lamps", kind: .move, [
-                Option("led", [.cash(-usd(410)), .mod("energy", -usd(50))], when: { $0.looked("meter") }),
-                Option("half", [.mod("energy", -usd(40)), .rep(-1), .trust("harriet", -5)]),
+                Option("led", [.cash(usd(num("lamps/led.cash"))), .mod("energy", usd(num("lamps/led.energy")))], when: { $0.looked("meter") }),
+                Option("half", [.mod("energy", usd(num("lamps/half.energy"))), .rep(num("lamps/half.rep")), .trust("harriet", num("lamps/half.trust.harriet"))]),
             ]),
             Scene("rentask", "adeyemi", kind: .move, [
-                Option("ask", [.mod("rent", -usd(80)), .trust("adeyemi", -4)], when: { $0.looked("papers") && !$0.did("lease", "sign") && $0.trust("adeyemi") >= 35 }),
+                Option("ask", [.mod("rent", usd(num("rentask/ask.rent"))), .trust("adeyemi", num("rentask/ask.trust.adeyemi"))], when: { $0.looked("papers") && !$0.did("lease", "sign") && $0.trust("adeyemi") >= num("rentask/ask.when.adeyemi") }),
             ]),
             Scene("flyers", kind: .move, [
-                Option("campus", [.cash(-usd(180)), .mod("customers", 16, weeks: 4), .trust("lund", 3)]),
-                Option("stations", [.cash(-usd(90)), .mod("customers", 11, weeks: 3)]),
+                Option("campus", [.cash(usd(num("flyers/campus.cash"))), .mod("customers", num("flyers/campus.customers"), weeks: num("flyers/campus.customers.weeks")), .trust("lund", num("flyers/campus.trust.lund"))]),
+                Option("stations", [.cash(usd(num("flyers/stations.cash"))), .mod("customers", num("flyers/stations.customers"), weeks: num("flyers/stations.customers.weeks"))]),
             ]),
-            Scene("glasscase", "lund", weeks: 3...12, kind: .move, [
-                Option("sell", [.cash(usd(700)), .mod("customers", -11), .trust("lund", -12), .rep(-2)]),
+            Scene("glasscase", "lund", weeks: num("glasscase/from")...num("glasscase/to"), kind: .move, [
+                Option("sell", [.cash(usd(num("glasscase/sell.cash"))), .mod("customers", num("glasscase/sell.customers")), .trust("lund", num("glasscase/sell.trust.lund")), .rep(num("glasscase/sell.rep"))]),
             ]),
         ],
         looks: [
@@ -265,67 +266,67 @@ extension Catalog {
                              remark: s.remark("books.inventory", "any"), proof: false)
             },
             Look("backroom", proves: "order", when: { $0.stale("backroom") }) { s in
-                let e = s.value("extra"), bad = e > 40
-                return .init([.init("books.backroom.boxes", e / 6, .count), .init("books.backroom.books", e, .count), .init("books.backroom.asked", 0, .count)],
+                let e = s.value("extra"), bad = e > num("look/bad")
+                return .init([.init("books.backroom.boxes", e / num("look/backroom.boxes.over"), .count), .init("books.backroom.books", e, .count), .init("books.backroom.asked", 0, .count)],
                              remark: s.remark("books.backroom", bad ? "bad" : e > 0 ? "odd" : s.has("ordersettled") ? "closed" : "fine"), proof: bad)
             },
             Look("parcel", proves: "postage", when: { $0.stale("parcel") && $0.value("parcels") > 0 }) { s in
-                let c = s.value("courier"), bad = c > 900
+                let c = s.value("courier"), bad = c > num("look/bad.2")
                 return .init([.init("books.parcel.charge", s.value("postcharge"), .money), .init("books.parcel.cost", c, .money),
-                              .init("books.parcel.stamp", 540, .money)],
-                             remark: s.remark("books.parcel", bad ? "bad" : c > 600 ? "odd" : "fine"), proof: bad)
+                              .init("books.parcel.stamp", num("look/parcel.stamp"), .money)],
+                             remark: s.remark("books.parcel", bad ? "bad" : c > num("look/parcel.stamp.2") ? "odd" : "fine"), proof: bad)
             },
             Look("stamps", proves: "card", when: { $0.stale("stamps") && !$0.did("card", "stop") }) { s in
-                let w = s.lastClosedWeek, free = s.ledger.sum(["freebooks"], week: w), bad = s.value("free") > 110
+                let w = s.lastClosedWeek, free = s.ledger.sum(["freebooks"], week: w), bad = s.value("free") > num("look/free")
                 // Cards are filled over the counter only; six books in a hundred are honestly free.
-                let counter = s.ledger.sum(["books/out"], week: w) - s.ledger.sum(["parcels"], week: w), honest = counter * 6 / 100
+                let counter = s.ledger.sum(["books/out"], week: w) - s.ledger.sum(["parcels"], week: w), honest = counter * num("look/honest") / 100
                 return .init([.init("books.stamps.full", free, .count), .init("books.stamps.possible", honest, .count), .init("books.stamps.same", bad ? s.ledger.sum(["forged"], week: w) : 0, .count)],
                              remark: s.remark("books.stamps", bad ? "bad" : s.decoy == "card" ? "odd" : "fine"), proof: bad)
             },
             Look("afternoon", when: { !$0.looked("afternoon") }) { s in
                 let w = s.lastClosedWeek, n = s.ledger.sum(["customers"], week: w)
-                return .init([.init("books.afternoon.in", n * 5 / 2, .count), .init("books.afternoon.buy", n, .count), .init("books.afternoon.sit", n / 9, .count)],
+                return .init([.init("books.afternoon.in", n * num("look/afternoon.in") / num("look/afternoon.in.over"), .count), .init("books.afternoon.buy", n, .count), .init("books.afternoon.sit", n / num("look/afternoon.sit.over"), .count)],
                              remark: s.remark("books.afternoon", "any"), proof: false)
             },
             Look("papers", when: { !$0.looked("papers") && !$0.did("lease", "sign") }) { s in
-                .init([.init("books.papers.rent", s.lasting("rent"), .money), .init("books.papers.street", usd(1_960), .money)], remark: s.remark("books.papers", s.lasting("rent") > usd(1_960) ? "any" : "below"), proof: false)
+                .init([.init("books.papers.rent", s.lasting("rent"), .money), .init("books.papers.street", usd(num("look/papers.street")), .money)], remark: s.remark("books.papers", s.lasting("rent") > usd(num("look/rent")) ? "any" : "below"), proof: false)
             },
             Look("meter", when: { !$0.looked("meter") && !$0.did("lamps") }) { s in
-                .init([.init("books.meter.bill", -s.ledger.sum(["cash/energy"], week: s.lastClosedWeek), .money), .init("books.meter.lamps", 41, .count), .init("books.meter.new", usd(50), .money)], remark: s.remark("books.meter", "any"), proof: false)
+                .init([.init("books.meter.bill", -s.ledger.sum(["cash/energy"], week: s.lastClosedWeek), .money), .init("books.meter.lamps", num("look/meter.lamps"), .count), .init("books.meter.new", usd(num("look/meter.new")), .money)], remark: s.remark("books.meter", "any"), proof: false)
             },
         ],
         notes: [
-            Note("n.harriet.hello", "harriet", weeks: 1...1, urgent: true),
-            Note("n.theo.hello", "theo", weeks: 1...2),
-            Note("n.tail", "bank", weeks: 4...4, urgent: true),
-            Note("n.bank.three", "bank", weeks: 3...3, urgent: true),
-            Note("n.bank.nine", "bank", weeks: 9...9, urgent: true),
-            Note("n.bank.last", "bank", weeks: 12...12, urgent: true),
-            Note("n.second", "harriet", weeks: 7...9, urgent: true) { s in s.leaks.values.contains { $0 > 0 && $0 < s.week } && s.trust("harriet") >= 35 },
-            Note("n.order.boxes", "theo", weeks: 2...11, urgent: true) { $0.value("extra") > 40 },
-            Note("n.order.janet", "janet", weeks: 2...11, urgent: true) { $0.value("extra") > 40 },
-            Note("n.postage.driver", "harriet", weeks: 2...11, urgent: true) { $0.value("courier") > 900 },
-            Note("n.postage.fast", "theo", weeks: 2...11, urgent: true) { $0.value("courier") > 900 },
-            Note("n.card.campus", "lund", weeks: 2...11, urgent: true) { $0.value("free") > 110 },
-            Note("n.card.ink", "harriet", weeks: 2...11, urgent: true) { $0.value("free") > 110 },
-            Note("n.odd.order", "theo", weeks: 1...5, urgent: true) { $0.decoy == "order" },
-            Note("n.odd.postage", "theo", weeks: 1...5, urgent: true) { $0.decoy == "postage" },
-            Note("n.odd.card", "harriet", weeks: 2...5, urgent: true) { $0.decoy == "card" },
+            Note("n.harriet.hello", "harriet", weeks: num("note/harriet.hello.from")...num("note/harriet.hello.to"), urgent: true),
+            Note("n.theo.hello", "theo", weeks: num("note/theo.hello.from")...num("note/theo.hello.to")),
+            Note("n.tail", "bank", weeks: num("note/tail.from")...num("note/tail.to"), urgent: true),
+            Note("n.bank.three", "bank", weeks: num("note/bank.three.from")...num("note/bank.three.to"), urgent: true),
+            Note("n.bank.nine", "bank", weeks: num("note/bank.nine.from")...num("note/bank.nine.to"), urgent: true),
+            Note("n.bank.last", "bank", weeks: num("note/bank.last.from")...num("note/bank.last.to"), urgent: true),
+            Note("n.second", "harriet", weeks: num("note/second.from")...num("note/second.to"), urgent: true) { s in s.leaks.values.contains { $0 > 0 && $0 < s.week } && s.trust("harriet") >= num("note/second.when") },
+            Note("n.order.boxes", "theo", weeks: num("note/order.boxes.from")...num("note/order.boxes.to"), urgent: true) { $0.value("extra") > num("note/order.boxes.when") },
+            Note("n.order.janet", "janet", weeks: num("note/order.janet.from")...num("note/order.janet.to"), urgent: true) { $0.value("extra") > num("note/order.janet.when") },
+            Note("n.postage.driver", "harriet", weeks: num("note/postage.driver.from")...num("note/postage.driver.to"), urgent: true) { $0.value("courier") > num("note/postage.driver.when") },
+            Note("n.postage.fast", "theo", weeks: num("note/postage.fast.from")...num("note/postage.fast.to"), urgent: true) { $0.value("courier") > num("note/postage.fast.when") },
+            Note("n.card.campus", "lund", weeks: num("note/card.campus.from")...num("note/card.campus.to"), urgent: true) { $0.value("free") > num("note/card.campus.when") },
+            Note("n.card.ink", "harriet", weeks: num("note/card.ink.from")...num("note/card.ink.to"), urgent: true) { $0.value("free") > num("note/card.ink.when") },
+            Note("n.odd.order", "theo", weeks: num("note/odd.order.from")...num("note/odd.order.to"), urgent: true) { $0.decoy == "order" },
+            Note("n.odd.postage", "theo", weeks: num("note/odd.postage.from")...num("note/odd.postage.to"), urgent: true) { $0.decoy == "postage" },
+            Note("n.odd.card", "harriet", weeks: num("note/odd.card.from")...num("note/odd.card.to"), urgent: true) { $0.decoy == "card" },
             Note("n.after.janet", "janet", urgent: true) { $0.has("ordersettled") },
             Note("n.after.janetgone", "janet", urgent: true) { $0.did("janet", "switch") },
             Note("n.after.post", "theo", urgent: true) { $0.closed["postage"] != nil && $0.did("post") },
             Note("n.after.card", "lund", urgent: true) { $0.did("card") },
             Note("n.after.case", "lund", urgent: true) { $0.did("glasscase") },
             Note("n.after.prices", "lund") { $0.did("prices") },
-            Note("n.harriet.low", "harriet") { $0.trust("harriet") < 42 },
-            Note("n.harriet.high", "harriet") { $0.trust("harriet") > 72 },
-            Note("n.harriet.crime", "harriet", weeks: 3...11),
-            Note("n.theo.chapter", "theo", weeks: 3...10),
-            Note("n.theo.cat", "theo", weeks: 3...11) { $0.did("cat", "keep") },
-            Note("n.lund.margins", "lund", weeks: 2...10),
-            Note("n.lund.chair", "lund", weeks: 4...11),
-            Note("n.adeyemi.rent", "adeyemi", weeks: 2...9),
-            Note("n.janet.lunch", "janet", weeks: 3...10) { $0.trust("janet") > 40 && !$0.did("janet") },
+            Note("n.harriet.low", "harriet") { $0.trust("harriet") < num("note/harriet.low.when") },
+            Note("n.harriet.high", "harriet") { $0.trust("harriet") > num("note/harriet.high.when") },
+            Note("n.harriet.crime", "harriet", weeks: num("note/harriet.crime.from")...num("note/harriet.crime.to")),
+            Note("n.theo.chapter", "theo", weeks: num("note/theo.chapter.from")...num("note/theo.chapter.to")),
+            Note("n.theo.cat", "theo", weeks: num("note/theo.cat.from")...num("note/theo.cat.to")) { $0.did("cat", "keep") },
+            Note("n.lund.margins", "lund", weeks: num("note/lund.margins.from")...num("note/lund.margins.to")),
+            Note("n.lund.chair", "lund", weeks: num("note/lund.chair.from")...num("note/lund.chair.to")),
+            Note("n.adeyemi.rent", "adeyemi", weeks: num("note/adeyemi.rent.from")...num("note/adeyemi.rent.to")),
+            Note("n.janet.lunch", "janet", weeks: num("note/janet.lunch.from")...num("note/janet.lunch.to")) { $0.trust("janet") > num("note/janet.lunch.when") && !$0.did("janet") },
         ],
         figures: [
             FigureDef("customers", .count, ["customers"], good: 1),
@@ -339,7 +340,7 @@ extension Catalog {
             FigureDef("books.perparcel", .money, ["cash/post"], over: ["parcels"], good: -1, needs: "inventory"),
             FigureDef("books.free", .count, ["freebooks"], over: ["counter"], scale: 100, good: -1, needs: "inventory"),
         ],
-        worth: ["customers": 1_060, "parcels": 850, "price.new": 480, "price.used": 145, "used": 235, "postcharge": 90, "wage.harriet": -1, "wage.theo": -1, "wage.weekend": -1,
-                "rent": -1, "energy": -1, "bits": -1]
+        worth: ["customers": num("worth/customers"), "parcels": num("worth/parcels"), "price.new": num("worth/price.new"), "price.used": num("worth/price.used"), "used": num("worth/used"), "postcharge": num("worth/postcharge"), "wage.harriet": num("worth/wage.harriet"), "wage.theo": num("worth/wage.theo"), "wage.weekend": num("worth/wage.weekend"),
+                "rent": num("worth/rent"), "energy": num("worth/energy"), "bits": num("worth/bits")]
     )
 }

@@ -1294,3 +1294,21 @@ tr: Kiran zaten sokaktan ucuz. Teresa'nın bilmesi gerekmez.
 # laundry.vents.clean
 en: Bare metal, for the first time in years. Only the machines themselves are old now.
 tr: Yıllar sonra ilk kez çıplak metal görünüyor. Artık eski olan yalnız makineler.
+# slip.laundry.a
+en: Wedding tablecloths
+tr: Düğün masa örtüleri
+# slip.laundry.a.bill
+en: Starch, ironing, red wine remover
+tr: Kola, ütü, şarap lekesi ilacı
+# slip.laundry.b
+en: Football shirts
+tr: Takım formaları
+# slip.laundry.b.bill
+en: Soap, and something for the grass
+tr: Deterjan, bir de çimen lekesine bir şey
+# slip.laundry.c
+en: Duvets, any size
+tr: Yorgan, boyu fark etmez
+# slip.laundry.c.bill
+en: Two hours in the big dryer, each
+tr: Tanesi büyük kurutucuda iki saat

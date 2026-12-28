@@ -1474,3 +1474,21 @@ tr: Peynirin kilosu
 # pizza.papers.below
 en: Your rent is already below the street. Leave these where Ines cannot see them.
 tr: Kiran zaten sokaktan ucuz. Bunları Ines'in görmeyeceği bir yere koy.
+# slip.pizza.a
+en: Birthday party
+tr: Doğum günü
+# slip.pizza.a.bill
+en: Dough, cheese, twenty candles
+tr: Hamur, peynir, yirmi mum
+# slip.pizza.b
+en: Office lunch
+tr: Ofis öğle yemeği
+# slip.pizza.b.bill
+en: Dough, cheese, napkins with a logo
+tr: Hamur, peynir, logolu peçete
+# slip.pizza.c
+en: Football night, two for one
+tr: Maç gecesi, bir alana bir bedava
+# slip.pizza.c.bill
+en: Dough, cheese, and a driver who hates football
+tr: Hamur, peynir, bir de futboldan nefret eden bir kurye

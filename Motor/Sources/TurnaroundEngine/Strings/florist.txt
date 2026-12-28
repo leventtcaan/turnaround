@@ -1380,3 +1380,21 @@ tr: Kiran zaten sokaktan ucuz. Kâğıdı katla, bir şey söyleme.
 # florist.thermometer.seal
 en: The door holds now, but the motor still gives up before morning. Some of the roses do too.
 tr: Kapı artık tutuyor ama motor yine sabaha varmadan pes ediyor. Güllerin bir kısmı da.
+# slip.florist.a
+en: Buttonholes
+tr: Yaka çiçekleri
+# slip.florist.a.bill
+en: One rose, one pin
+tr: Bir gül, bir iğne
+# slip.florist.b
+en: Funeral wreaths
+tr: Cenaze çelenkleri
+# slip.florist.b.bill
+en: Moss, wire, sixty lilies
+tr: Yosun, tel, altmış zambak
+# slip.florist.c
+en: A dozen roses, last year's price
+tr: On iki gül, geçen yılın fiyatına
+# slip.florist.c.bill
+en: Twelve roses, bought in February
+tr: On iki gül, şubatta alınmış

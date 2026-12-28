@@ -1350,3 +1350,21 @@ tr: Salondaki son numara
 # gym.papers.below
 en: Your rent is already below the street. Carl would like to hear that less than you did.
 tr: Kiran zaten sokaktan ucuz. Carl bunu duyunca senin kadar sevinmez.
+# slip.gym.a
+en: Boxing class
+tr: Boks dersi
+# slip.gym.a.bill
+en: The coach, and tape for the hands
+tr: Hoca, bir de el bandajı
+# slip.gym.b
+en: Towel and shower
+tr: Havlu ve duş
+# slip.gym.b.bill
+en: Hot water and soap
+tr: Sıcak su ve sabun
+# slip.gym.c
+en: Bring a friend, free smoothie
+tr: Arkadaşını getir, içecek bizden
+# slip.gym.c.bill
+en: Bananas, protein, a second pair of legs on the machines
+tr: Muz, protein tozu, makinelerde fazladan bir çift bacak

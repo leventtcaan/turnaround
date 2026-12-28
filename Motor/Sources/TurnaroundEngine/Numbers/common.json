@@ -1,0 +1,51 @@
+{
+  "start": {
+    "reputation": 60,
+    "trust": 50,
+    "second.min": 6,
+    "second.max": 7,
+    "second.earliest": 5,
+    "second.after": 2
+  },
+  "deck": {
+    "two.odds": 600,
+    "calm.odds": 600,
+    "calm.from": 8
+  },
+  "bank": {
+    "tail.weeks": 3,
+    "overdraft": 60,
+    "deed.from": 9,
+    "deed.to": 10,
+    "deed.fee": 400,
+    "deed.spare": 1200,
+    "deed.least": 2000,
+    "deed.percent": 110
+  },
+  "score": {
+    "saved": 400,
+    "handedOver": 100,
+    "sold": 50,
+    "deed": 150,
+    "found.week": 12,
+    "second.week": 15,
+    "nosecond": 90,
+    "person": 2,
+    "kept": 25,
+    "broken": -40
+  },
+  "grade": {
+    "A+": 1050,
+    "A": 940,
+    "B": 800,
+    "C": 600,
+    "D": 350
+  },
+  "fate": {
+    "good": 58,
+    "same": 40
+  },
+  "print": {
+    "customers.least": 5
+  }
+}

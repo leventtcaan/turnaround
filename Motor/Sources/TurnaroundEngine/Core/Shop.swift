@@ -144,7 +144,7 @@ public struct Shop: Sendable {
     public let instalment: Cents
     /// Something the last owner signed for. It runs out after week `tailWeeks`.
     public let tail: Cents
-    public static let tailWeeks = 3
+    public static let tailWeeks = rules("bank/tail.weeks")
     /// Lump sums the bank expects on the way; the last one is `demand`.
     public let payments: [Int: Cents]
     public let setUp: @Sendable (inout GameState, inout Dice) -> Void
@@ -196,6 +196,7 @@ public struct Shop: Sendable {
                 k += Shop.outcomes(o.effects).map { "\(id).\(s.id).\(o.id).after\($0)" }
             }
         }
+        for x in Shop.slipIDs { k += ["slip.\(id).\(x)", "slip.\(id).\(x).bill"] }
         for l in looks { k += ["\(id).\(l.id)", "\(id).\(l.id).body"] }
         for n in notes { k.append("\(id).\(n.id)") }
         return k
@@ -218,8 +219,8 @@ public enum Catalog {
     /// For a shop that is safe with weeks to spare: something to play the last month for. Turning it down costs nothing,
     /// and falling short of it only loses the fee; the bank's own demand stays what it was.
     /// Its words start with "any." because they are the same in every shop.
-    private static let deed = Scene("deed", "bank", weeks: 9...10, kind: .forced, when: { $0.leaks.isEmpty && ($0.offer ?? $0.deedPrice) != nil }, args: { ["a": .money($0.pledge ?? $0.offer ?? $0.deedPrice ?? 0)] }, [
-        Option("take", [.pledge, .cash(-usd(400))]),
+    private static let deed = Scene("deed", "bank", weeks: rules("bank/deed.from")...rules("bank/deed.to"), kind: .forced, when: { $0.leaks.isEmpty && ($0.offer ?? $0.deedPrice) != nil }, args: { ["a": .money($0.pledge ?? $0.offer ?? $0.deedPrice ?? 0)] }, [
+        Option("take", [.pledge, .cash(-usd(rules("bank/deed.fee")))]),
         Option("no", []),
     ])
     public static func shop(_ id: String) -> Shop { shops.first { $0.id == id }! }

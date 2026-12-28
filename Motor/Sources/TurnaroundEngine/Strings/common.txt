@@ -397,3 +397,9 @@ tr: İkinci kaçağın çoğunu {n}. haftada kapattın
 # work.weddings
 en: weddings
 tr: düğün
+# tag.away
+en: about {n} fewer customers for {w} weeks
+tr: {w} hafta boyunca yaklaşık {n} müşteri eksilir
+# tag.away.once
+en: about {n} fewer customers this week
+tr: bu hafta yaklaşık {n} müşteri eksilir

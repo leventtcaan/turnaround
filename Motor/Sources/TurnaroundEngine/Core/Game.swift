@@ -1,5 +1,5 @@
 public struct Game: Sendable {
-    public private(set) var state: GameState
+    public internal(set) var state: GameState
     public let shop: Shop
 
     public static let weeks = 12
@@ -13,12 +13,12 @@ public struct Game: Sendable {
         let real = cause ?? dealt
         let decoy = d.pick(shop.causes.filter { $0 != real })
         self.shop = shop
-        state = GameState(shop: id, seed: seed, difficulty: difficulty, cause: real, decoy: decoy, secondWeek: d.int(6...7))
+        state = GameState(shop: id, seed: seed, difficulty: difficulty, cause: real, decoy: decoy, secondWeek: d.int(rules("start/second.min")...rules("start/second.max")))
         state.week = -1
         state.post("cash/opening", shop.opening[difficulty]!, Phrase("line.opening"))
         state.week = 0
-        state.postClamped("reputation", 60, Phrase("line.opening.reputation"))
-        for p in shop.people { state.postClamped("trust/\(p)", 50, Phrase("line.opening.trust")) }
+        state.postClamped("reputation", rules("start/reputation"), Phrase("line.opening.reputation"))
+        for p in shop.people { state.postClamped("trust/\(p)", rules("start/trust"), Phrase("line.opening.trust")) }
         shop.setUp(&state, &d)
         shop.spring(&state, real, true, &d)
         state.leaks[real] = 0
@@ -54,7 +54,7 @@ public struct Game: Sendable {
         let last = state.lastClosedWeek, n = nextPayment.week - last
         let plain = (figure("usual", week: last)?.value ?? 0) - state.ledger.sum(["cash/loan"], week: last) + (last <= Shop.tailWeeks ? shop.tail : 0)
         let tail = shop.tail * max(0, min(nextPayment.week, Shop.tailWeeks) - last)
-        return cash + plain * n - tail - state.debts.reduce(0) { $0 + $1.amount * min($1.left, max(0, nextPayment.week - max($1.from, last + 1) + 1)) } - (nextPayment.week == Game.weeks ? dueAtTheEnd : 0)
+        return cash + plain * n + state.agreed(through: nextPayment.week) - tail - state.debts.reduce(0) { $0 + $1.amount * min($1.left, max(0, nextPayment.week - max($1.from, last + 1) + 1)) } - (nextPayment.week == Game.weeks ? dueAtTheEnd : 0)
     }
     /// Instalments that would still be open when the bank counts. They are due that day.
     public var dueAtTheEnd: Cents { state.debts.reduce(0) { $0 + $1.amount * max(0, $1.left - max(0, Game.weeks - max($1.from, state.lastClosedWeek + 1) + 1)) } }
@@ -171,6 +171,7 @@ public struct Game: Sendable {
             guard openCards.isEmpty else { return false }
             closeWeek()
         }
+        state.log.append(c)
         return true
     }
 
@@ -219,7 +220,7 @@ public struct Game: Sendable {
                 if state.leaks.removeValue(forKey: c) != nil {
                     state.closed[c] = state.week
                     // Whoever is quick gets the second one sooner, so that the middle weeks are not empty.
-                    if c == state.cause, state.week < state.secondWeek { state.secondWeek = min(state.secondWeek, max(5, state.week + 2)) }
+                    if c == state.cause, state.week < state.secondWeek { state.secondWeek = min(state.secondWeek, max(rules("start/second.earliest"), state.week + rules("start/second.after"))) }
                 }
             case let .owe(a, weeks): state.debts.append(.init(amount: a, left: weeks, why: label, from: state.week))
             case let .loan(a, weeks, clear, card):
@@ -260,7 +261,7 @@ public struct Game: Sendable {
 
     private mutating func closeWeek() {
         trade()
-        if state.bounced { state.post("cash/oneoff", -usd(60), Phrase("line.overdraft")) }
+        if state.bounced { state.post("cash/oneoff", -usd(rules("bank/overdraft")), Phrase("line.overdraft")) }
         state.lastClosedWeek = state.week
         if let id = state.checking, let l = shop.looks.first(where: { $0.id == id }) {
             let f = l.run(state)
@@ -288,7 +289,18 @@ public struct Game: Sendable {
     private mutating func openWeek() {
         state.lookedThisWeek = false; state.movedThisWeek = false; state.answered = []
         if state.week == state.secondWeek { springSecond() }
+        if isCalm { state.calm.append(state.week); state.table = []; state.cardsPerWeek[state.week] = 0; closeWeek(); return }
         dealCards(); sendMessages()
+    }
+
+    /// No leak, nothing due, nothing to read, and money to spare at the end: such a week needs no decision.
+    private var isCalm: Bool {
+        let s = state, w = s.week
+        guard w >= rules("deck/calm.from"), w > s.secondWeek, w < Game.weeks, s.leaks.isEmpty, s.pledge == nil, !s.bounced, s.deedPrice != nil,
+              s.looks.last?.week != s.lastClosedWeek, !s.agenda.contains(where: { $0.week <= w }), outlook >= nextPayment.amount,
+              !shop.cards.contains(where: { ($0.kind == .forced) && !s.seen.contains($0.id) && $0.weeks.contains(w) && stillStands($0) }) else { return false }
+        var d = Dice(seed: s.seed, week: w, stream: "calm")
+        return d.chance(rules("deck/calm.odds"))
     }
 
     /// Halfway through, something else gives way. Closing a door for good early on can keep this from happening.
@@ -313,7 +325,7 @@ public struct Game: Sendable {
         let fresh = shop.cards.filter { $0.id != "deed" && $0.kind != .agenda && !state.seen.contains($0.id) && $0.weeks.contains(w) && stillStands($0) }
         table += fresh.filter { $0.kind == .forced }.map(\.id).filter { !table.contains($0) }
         var d = Dice(seed: state.seed, week: w, stream: "deck")
-        let want = w == 1 ? 1 : d.chance(600) ? 2 : 1
+        let want = w == 1 ? 1 : d.chance(rules("deck/two.odds")) ? 2 : 1
         if table.count < want {
             table += fresh.filter { $0.kind == .drawn }.map { ($0.id, order($0.id, "card/")) }.sorted { $0.1 < $1.1 }.map(\.0).prefix(want - table.count)
         }
@@ -359,6 +371,9 @@ public struct PriceTag: Sendable, Equatable {
     /// The same for other kinds of work: deliveries, sessions, parcels and so on.
     public struct Fewer: Sendable, Equatable { public let what: String, least: Int, most: Int }
     public var fewer: [Fewer] = []
+    /// Fewer customers for some weeks only, when that is certain.
+    public struct Away: Sendable, Equatable { public let n: Int, weeks: Int }
+    public var away: [Away] = []
     static let work = ["deliveries", "sessions", "passes", "parcels", "service", "hotelbags", "weddings"]
     /// What it can cost on top of `now`, depending on something the player cannot see from here.
     public var perhaps: Cents = 0
@@ -366,7 +381,7 @@ public struct PriceTag: Sendable, Equatable {
 
 extension Game {
     /// Bills whose size is part of the deal. Everything else (customers, prices, moods) is for the player to judge.
-    private static let bills: Set<String> = ["rent", "energy", "bits", "flour", "packing", "gus", "gasfix", "overtime"]
+    static let bills: Set<String> = ["rent", "energy", "bits", "flour", "packing", "gus", "gasfix", "overtime"]
 
     private static func favour(_ e: [Effect]) -> Cents {
         e.reduce(0) { s, x in if case let .mod(n, d, 1) = x, d < 0, n.hasPrefix("wage.") || bills.contains(n) { return s - d }; return s }
@@ -387,7 +402,7 @@ extension Game {
 
     public func priceTag(_ effects: [Effect]) -> PriceTag {
         var t = PriceTag()
-        let lost = Game.lost(effects); if lost.upperBound >= 5 { t.leaving = max(0, lost.lowerBound); t.leavingMost = lost.upperBound }
+        let lost = Game.lost(effects); if lost.upperBound >= rules("print/customers.least") { t.leaving = max(0, lost.lowerBound); t.leavingMost = lost.upperBound }
         for w in PriceTag.work {
             var l = Game.lost(effects, w)
             if w == "passes" { let n = state.vars["customers"] ?? 0; l = l.lowerBound * n / 1000...l.upperBound * n / 1000 } // kept per thousand members
@@ -400,6 +415,7 @@ extension Game {
             // A running saving or extra cost that this puts an end to.
             case let .end(n) where n.hasPrefix("wage.") || Game.bills.contains(n):
                 for m in state.activeMods(n) { t.weekly.append(.init(amount: m.delta, weeks: m.until.map { min($0, Game.weeks) - state.week + 1 })) }
+            case let .mod("customers", d, weeks?) where -d >= rules("print/customers.least"): t.away.append(.init(n: -d, weeks: min(weeks, Game.weeks - state.week + 1)))
             case let .owe(a, weeks):
                 let left = Game.weeks - state.week + 1
                 t.weekly.append(.init(amount: -a, weeks: min(weeks, left))); t.rest += a * max(0, weeks - left)
