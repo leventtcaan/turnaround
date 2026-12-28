@@ -91,6 +91,7 @@ extension Phrasebook {
             let how = w.amount < 0 ? "tag.costs" : "tag.saves"
             p.append(w.weeks.map { say($0 == 1 ? how + ".once" : how + ".for", ["a": .money(abs(w.amount)), "n": .n($0)]) } ?? say(how, ["a": .money(abs(w.amount))]))
         }
+        if t.rest != 0 { p.append(say("tag.rest", ["a": .money(t.rest)])) }
         if t.uncertain { p.append(say("tag.uncertain")) }
         return p.joined(separator: " · ")
     }

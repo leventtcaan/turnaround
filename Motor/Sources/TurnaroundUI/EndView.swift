@@ -64,6 +64,7 @@ struct EndView: View {
             Text(words.say(first ? "ui.end.first" : "ui.end.second", ["what": .word("cause.\(shop).\(c)")])).font(.system(.body, design: .serif).weight(.bold))
             Text(words.say("cause.\(shop).\(c).how")).font(.prose)
             if let a = r.leaks[c], a > 0 { Text(words.say("ui.end.cost", ["a": .money(a)])).font(.typed(14, .footnote)) }
+            if let m = r.missed[c], m > 0 { Text(words.say("missed.\(shop).\(c)", ["a": .money(m)])).font(.small) }
             Text(found.map { words.say("ui.end.closed", ["n": .n($0)]) } ?? words.say("ui.end.neverclosed")).font(.small).foregroundStyle(found == nil ? Ink.red : Ink.green)
         }
         .padding(.bottom, 6)

@@ -253,3 +253,24 @@ tr: sonucu belli değil
 # tag.sells
 en: you get {a}, the game ends
 tr: {a} alırsın, oyun biter
+# line.payoff
+en: Bank, everything still owed
+tr: Banka, kalan borcun tamamı
+# line.lastpayment
+en: Bank, last payment
+tr: Banka, son ödeme
+# line.rest
+en: {what}: the instalments still open
+tr: {what}: kalan taksitler
+# tag.rest
+en: the other {a} is due when the bank counts
+tr: kalan {a} banka sayarken ödenir
+# group.loan
+en: Instalments you agreed to
+tr: Kabul ettiğin taksitler
+# group.sold
+en: Sale of the shop
+tr: Dükkânın satışı
+# mood.gone
+en: no longer here
+tr: artık burada değil

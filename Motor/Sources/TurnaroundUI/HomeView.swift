@@ -52,7 +52,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(Catalog.shops.enumerated()), id: \.element.id) { i, s in door(s, i) }
                 }
-                if !store.till.full { offer }
+                if !store.till.full, Catalog.shops.count > 1 { offer }
             }
             .padding(.horizontal, 22).padding(.vertical, 18)
         }

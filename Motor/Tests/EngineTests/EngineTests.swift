@@ -120,9 +120,20 @@ final class EngineTests: XCTestCase {
         }
     }
 
+    /// In the week you inherit nothing unusual happened, so the ordinary week and the real one are the same number.
+    func testTheOrdinaryWeekLeavesOutOnlyTheOneOffs() {
+        everyGame { g, _ in
+            XCTAssertEqual(g.figure("usual", week: 0)!.value, g.figure("profit", week: 0)!.value)
+            for w in 1...max(1, g.state.lastClosedWeek) where w <= g.state.lastClosedWeek {
+                let odd = g.state.ledger.entries.filter { $0.week == w && ["cash/oneoff", "cash/debt", "cash/catering", "cash/sold"].contains($0.book) }.reduce(0) { $0 + $1.amount }
+                XCTAssertEqual(g.figure("usual", week: w)!.value + odd, g.figure("profit", week: w)!.value)
+            }
+        }
+    }
+
     func testHiddenEntriesNeverTouchCashOrStock() {
         everyGame { g, _ in
-            for e in g.state.ledger.entries where !e.shown { XCTAssertTrue(e.book.hasPrefix("truth/"), "\(e)") }
+            for e in g.state.ledger.entries where !e.shown { XCTAssertTrue(e.book.hasPrefix("truth/") || e.book.hasPrefix("missed/"), "\(e)") }
         }
     }
 
@@ -157,7 +168,10 @@ final class EngineTests: XCTestCase {
         everyGame { g, _ in
             XCTAssertNotNil(g.state.ending)
             XCTAssertLessThanOrEqual(g.state.lastClosedWeek, 12)
-            if g.state.ending == .saved { XCTAssertGreaterThanOrEqual(g.cash, g.bankDemand) }
+            if g.state.ending == .saved {
+                XCTAssertGreaterThanOrEqual(g.cash, 0)
+                XCTAssertEqual(g.state.ledger.entries.last { $0.book == "cash/debt" }?.amount, -g.bankDemand, "the last payment is on the last receipt")
+            }
             if g.state.ending == .bust { XCTAssertLessThan(g.cash, 0) }
         }
     }
@@ -198,6 +212,47 @@ final class EngineTests: XCTestCase {
                 XCTAssertEqual(g.state.proven(look), cause == c, "\(shop.id) \(c) \(look) \(s)")
             }
         } } } }
+    }
+
+    /// A loan taken late is still a loan: what is open in week 12 is paid before the bank counts.
+    func testInstalmentsAreAlwaysPaidInFull() {
+        var seen = 0
+        for s in UInt64(1)...400 {
+            let (g, _) = randomGame("pizza", seed: s, difficulty: .normal)
+            guard g.state.did("quickbill", "weekly"), g.state.ending != .bust else { continue }
+            seen += 1
+            let paid = g.state.ledger.entries.filter { ["cash/loan", "cash/debt"].contains($0.book) && ($0.why.args["what"] == .word("pizza.quickbill")) }.reduce(0) { $0 - $1.amount }
+            XCTAssertEqual(paid, usd(430) * 8, "seed \(s)")
+        }
+        XCTAssertGreaterThan(seen, 5)
+    }
+
+    func testSellingPutsThePriceInTheBooksAndPaysTheBank() {
+        for shop in Catalog.shops {
+            var sold = 0
+            for s in seeds {
+                let (g, _) = randomGame(shop.id, seed: s, difficulty: .normal)
+                guard g.state.ending == .sold else { continue }
+                sold += 1
+                XCTAssertEqual(g.state.ledger.total("cash/sold"), g.state.soldFor)
+                XCTAssertTrue(g.state.debts.allSatisfy { $0.left == 0 })
+            }
+            XCTAssertGreaterThan(sold, 0, shop.id)
+        }
+    }
+
+    /// Nobody who has left knocks on the door again, except about how they left.
+    func testPeopleWhoLeftDoNotComeBack() {
+        everyGame { g, _ in
+            for (p, gone) in g.shop.gone where gone(g.state) {
+                let left = g.state.history.first { d in g.shop.scene(d.scene)?.person == p && ["go", "fire", "switch", "locks", "end"].contains(d.option) }
+                guard let left else { continue }
+                for d in g.state.history where !d.isMove && d.week > left.week {
+                    let s = g.shop.scene(d.scene)!
+                    XCTAssertFalse(s.person == p && s.kind != .agenda, "\(p) is gone but brought \(d.scene)")
+                }
+            }
+        }
     }
 
     // MARK: words

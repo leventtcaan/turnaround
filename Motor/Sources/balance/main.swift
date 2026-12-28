@@ -11,7 +11,7 @@ let spread = args.contains("--cash"); args.removeAll { $0 == "--cash" }
 let shops = args.isEmpty ? Catalog.shops.map(\.id) : args
 let began = Date()
 
-struct Tally: Sendable { var saved = 0, handed = 0, sold = 0, bust = 0, cash = 0, fixed = 0, fixWeek = 0, knew = 0, knewWeek = 0, start = 0, n = 0, sq = 0 }
+struct Tally: Sendable { var saved = 0, handed = 0, sold = 0, bust = 0, cash = 0, fixed = 0, fixWeek = 0, knew = 0, knewWeek = 0, second = 0, knew2 = 0, fixed2 = 0, start = 0, n = 0, sq = 0 }
 
 func run(_ p: Player, _ shop: String, _ cause: String, _ d: Difficulty, _ n: Int) -> Tally {
     let chunks = 32
@@ -27,13 +27,14 @@ func run(_ p: Player, _ shop: String, _ cause: String, _ d: Difficulty, _ n: Int
             t.cash += g.cash / 100; t.sq += (g.cash / 100) * (g.cash / 100); t.start += g.state.ledger.sum(["cash/"], except: ["cash/opening"], week: 0) / 100
             if let f = g.state.fixedWeek { t.fixed += 1; t.fixWeek += f }
             if let k = r.knewWeek { t.knew += 1; t.knewWeek += k }
+            if let c = g.state.second { t.second += 1; if r.knew[c] != nil { t.knew2 += 1 }; if g.state.closed[c] != nil { t.fixed2 += 1 } }
         }
         o[c] = t
     }
     return (0..<chunks).reduce(into: Tally()) { a, i in
         let b = out[i]
         a.saved += b.saved; a.handed += b.handed; a.sold += b.sold; a.bust += b.bust; a.cash += b.cash; a.fixed += b.fixed
-        a.fixWeek += b.fixWeek; a.knew += b.knew; a.knewWeek += b.knewWeek; a.start += b.start; a.sq += b.sq; a.n += b.n
+        a.fixWeek += b.fixWeek; a.knew += b.knew; a.knewWeek += b.knewWeek; a.start += b.start; a.sq += b.sq; a.n += b.n; a.second += b.second; a.knew2 += b.knew2; a.fixed2 += b.fixed2
     }
 }
 func pct(_ a: Int, _ b: Int) -> String { b == 0 ? "-" : String(format: "%.1f", Double(a) * 100 / Double(b)) }
@@ -60,8 +61,8 @@ var misses = 0
 for shop in shops {
     let def = Catalog.shop(shop), guide = guides[shop]!
     print("\n## \(shop)")
-    print("| difficulty | cause | first week $ | " + targets.map(\.0).joined(separator: " | ") + " | detective knows / fixes (week) |")
-    print("|---|---|---|" + String(repeating: "---|", count: targets.count + 1))
+    print("| difficulty | cause | first week $ | " + targets.map(\.0).joined(separator: " | ") + " | detective, first leak: measured · closed (mean week) | second leak: measured / closed |")
+    print("|---|---|---|" + String(repeating: "---|", count: targets.count + 2))
     for d in Difficulty.allCases { for c in def.causes {
         var row: [String] = [], start = 0, found = ""
         for (name, p, range) in targets {
@@ -69,7 +70,7 @@ for shop in shops {
             let ok = range.contains(v); if !ok { misses += 1 }
             let mean = t.cash / t.n, sd = Int(Double(t.sq / t.n - mean * mean).squareRoot())
             row.append(pct(t.saved, t.n) + (ok ? "" : " ✗") + (spread ? " (\(mean)±\(sd), fix \(pct(t.fixed, t.n))% w\(t.fixWeek / max(1, t.fixed)))" : "")); start = t.start / t.n
-            if name == "detective" { found = "\(pct(t.knew, t.n))% · " + String(format: "%.1f / %.1f", Double(t.knewWeek) / Double(max(1, t.knew)), Double(t.fixWeek) / Double(max(1, t.fixed))) }
+            if name == "detective" { found = "\(pct(t.knew, t.n))% · " + String(format: "%.1f / %.1f", Double(t.knewWeek) / Double(max(1, t.knew)), Double(t.fixWeek) / Double(max(1, t.fixed))) + " | \(pct(t.knew2, t.second))% / \(pct(t.fixed2, t.second))%" }
         }
         print("| \(d.rawValue) | \(c) | \(start) | " + row.joined(separator: " | ") + " | \(found) |")
     } }

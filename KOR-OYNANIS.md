@@ -1,0 +1,41 @@
+# Kör oynanış turları
+
+Oyuncular nedeni bilmeyen Sonnet alt ajanlarıydı. Oyunu yalnız metin arayüzüyle (`play`) oynadılar, kaynak ve kayıt dosyalarına bakmadılar. İnsan oyuncu değiller: hesabı hızlı yapıyorlar, sıkılmayı da kendi beyanlarıyla bildiriyorlar. Gerçek oyuncu denemesinin yerine geçmez.
+
+## 1. tur: pizzacı, altı oyun (28 Aralık 2026)
+| Oyuncu | Neden, zorluk | Sonuç | Emin olduğu hafta | Sıkıldığı yer |
+|---|---|---|---|---|
+| A, otobüste oynayan | peynir, normal | kurtardı, 20.003 $ | 2 | 4. haftadan sonra |
+| B, sayılardan çekinen (tr) | kasa, normal | kurtardı, 12.994 $ | 2 | 10-12 |
+| C, muhasebeci | kutu, normal | kurtardı, 12.567 $ | 1, hiç bakmadan | 10-12 |
+| D, içgüdüyle oynayan | kasa, uzman | kurtardı, 16.773 $ | 2 | 7-12 |
+| E, kafe sahibi (tr) | peynir, uzman | kurtardı, 11.170 $ | 2 | 10-12 |
+| F, iyi kalpli patron | kutu, uzman | kurtardı, 12.895 $ | 10 (kutuyu 2'de düzeltmiş) | 10-12 |
+
+Ortak sonuç: ilk iki hafta çok seviliyor, neden fazla kolay bulunuyor, sonrasında gerilim kalmıyor.
+
+**Değişenler**
+- 6. ya da 7. haftada ikinci bir kaçak başlıyor. Bir kapıyı erkenden tamamen kapatan oyuncuda başlamayabiliyor.
+- Banka borcu 4, 8 ve 12. haftalara bölündü.
+- Hamur sayısı ve pizza başına peynir baştan görünmüyor; önce "Mutfağı say" gerekiyor. Yan ürünün kutu başına maliyeti ve hamur adedi fatura satırından çıkarıldı.
+- Kasa rulosu artık isim söylemiyor; geç saat ve nakit bilgisini veriyor.
+- Son sözler güven puanına değil yaşanana bakıyor (kovulmayan Danny "benzincide" değil).
+- Kanıtsız işten çıkarma ve sözleşme bozma avukat ve ihbar süresi getiriyor.
+- Son haftada insanlardan yardım istenebiliyor; cevap onlara nasıl davrandığına bağlı.
+- Karnede kaçakların haftalık bedeli ve "o gün / bugün" karşılaştırması var.
+- 20'den fazla Türkçe cümle düzeltildi.
+
+## 2. tur: pizzacı, üç oyun
+| Oyuncu | Neden, zorluk | Sonuç | Emin olduğu haftalar | Sıkıldığı yer |
+|---|---|---|---|---|
+| G, otobüste oynayan | kasa, normal | devretti, 3.104 / 3.700 $ | 2 ve 7 | 9-10 |
+| H, bakkal (tr) | peynir, normal | kurtardı, 4.410 $ | 3 ve 7 | 11-12 |
+| I, muhasebeci | kutu, uzman | 8. haftada sattı | 3 ve 6-7 | yalnız 6 |
+
+**Değişenler**
+- Bankanın bütün ödemeleri ilk haftadan görünüyor; "böyle giderse kasada şu kadar olacak" satırı eklendi.
+- Hata: tartıp kanıt bulan oyuncu sonradan yeniden tartınca oyun "hiç tartmadın" diyordu. Kanıt artık unutulmuyor.
+- Aynı hafta hem tartmaya gidip hem hesap sorma tuzağı kapatıldı.
+- Karttan sonra gerçekten çıkan para yazılıyor.
+- Karnede kaçak sanılan zararsız tuhaflık da açıklanıyor, her kaçağın bedeli ayrı yazılıyor.
+- İşten çıkarılan kişinin satırı defterde iki kez görünmüyor.

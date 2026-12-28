@@ -35,8 +35,11 @@ tr: Akşam kasası
 en: After nine, cash orders were rung up, paid for, and then cancelled. The pizzas left the shop; the money left with Danny. The clue was the dough: far more was baked than the till ever saw.
 tr: Dokuzdan sonra nakit siparişler kasaya giriliyor, parası alınıyor, sonra iptal ediliyordu. Pizza dükkândan çıkıyordu, para Danny'yle. İpucu hamurdu: kasanın gördüğünden çok daha fazlası pişiyordu.
 # truth.pizza.deal
-en: What the Feast Box should have left you
-tr: Ziyafet Kutusu'nun sana bırakması gereken
+en: Lost on every Feast Box, and the packing help
+tr: Her Ziyafet Kutusu'nda verilen zarar ve paketleme yardımı
+# missed.pizza.deal
+en: And {a} the boxes would have earned at the eight dollars they used to leave.
+tr: Ayrıca kutular eskisi gibi sekiz dolar bıraksaydı {a} daha kazanırdın.
 # truth.pizza.cheese
 en: Cheese that never arrived, and the padded price
 tr: Hiç gelmeyen peynir ve şişmiş fiyat
@@ -247,15 +250,15 @@ tr: Geçen haftanın rulosu, on bir metre. Neyin, ne zaman, kim tarafından ipta
 # pizza.tillroll.all
 en: Orders cancelled last week
 tr: Geçen hafta iptal edilen sipariş
-# pizza.tillroll.late
-en: Of those, after nine at night
-tr: Bunların akşam dokuzdan sonrakileri
+# pizza.tillroll.paid
+en: Of those, cancelled after the customer had paid
+tr: Bunlardan müşteri ödedikten sonra iptal edilen
 # pizza.tillroll.spring
 en: A normal week last spring
 tr: Geçen bahar normal bir hafta
 # pizza.tillroll.bad
-en: Almost all of them were cash, late, and cancelled a minute or two after the customer had paid.
-tr: Neredeyse hepsi nakit, geç saatte ve müşteri ödedikten bir iki dakika sonra iptal edilmiş.
+en: The paid ones were all cash, all after nine, and cancelled within a minute or two.
+tr: Ödenmiş olanların hepsi nakit, hepsi akşam dokuzdan sonra, bir iki dakika içinde iptal edilmiş.
 # pizza.tillroll.odd
 en: A bit more than usual. Most are app orders that printed twice, spread over the whole day.
 tr: Her zamankinden biraz fazla. Çoğu iki kez basılan uygulama siparişi, bütün güne yayılmış.
@@ -1213,8 +1216,8 @@ tr: Adın on bir küçük formada. Dokuza bir yenilip kutlamaya geliyorlar.
 en: The neon sign
 tr: Neon tabela
 # pizza.sign.body
-en: LUCKY'S, 1987, still buzzing. A collector left his card and a number: eleven hundred.
-tr: LUCKY'S, 1987, hâlâ cızırdıyor. Bir koleksiyoncu kartını ve bir rakam bırakmış: bin yüz.
+en: LUCKY'S, 1987, still buzzing. A collector left his card and a number: thirteen hundred.
+tr: LUCKY'S, 1987, hâlâ cızırdıyor. Bir koleksiyoncu kartını ve bir rakam bırakmış: bin üç yüz.
 # pizza.sign.sell
 en: Sell it
 tr: Sat
@@ -1315,9 +1318,9 @@ tr: İkisi gitti, biri kaldı. Sonra kalanı sayacağım.
 # pizza.n.bank.last
 en: I'll be at my desk on Monday from nine.
 tr: Pazartesi dokuzdan itibaren masamdayım.
-# pizza.tillroll.cash
-en: Of those, paid in cash
-tr: Bunların nakit ödenenleri
+# pizza.tillroll.danny
+en: Paid, then cancelled under Danny's code
+tr: Ödenmiş, sonra Danny'nin koduyla iptal edilmiş
 # pizza.count
 en: Count the kitchen
 tr: Mutfağı say
@@ -1376,8 +1379,8 @@ tr: Kuzulu pizzanın menüye girmesi
 en: You read them the clause over the phone. There is typing. "That's been applied, thank you for your patience." 24% from now on.
 tr: Maddeyi telefonda okuyorsun. Klavye sesi geliyor. "Tanımlandı, sabrınız için teşekkür ederiz." Bundan sonra %24.
 # pizza.rentask.ask.after
-en: She puts on her glasses, checks your numbers and takes a hundred and ten a week off. "Bring Rosa's lamb next time."
-tr: Gözlüğünü takıyor, sayılarına bakıyor, kirayı haftada yüz on dolar indiriyor. "Bir dahakine Rosa'nın kuzusundan getir."
+en: She puts on her glasses, checks your numbers and takes a hundred and forty a week off. "Bring Rosa's lamb next time."
+tr: Gözlüğünü takıyor, sayılarına bakıyor, kirayı haftada yüz kırk dolar indiriyor. "Bir dahakine Rosa'nın kuzusundan getir."
 # pizza.tax.ignore.after.good
 en: Nothing happens. Weeks later you still listen for the letterbox.
 tr: Hiçbir şey olmuyor. Haftalar sonra bile posta kutusunun sesine kulak kesiliyorsun.

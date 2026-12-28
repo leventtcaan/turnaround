@@ -48,7 +48,7 @@ struct WeekView: View {
                 Color.clear.frame(width: 44, height: 44)
             }
             Calendar12(week: game.state.week, due: Set(game.shop.payments.keys).union([Game.weeks]))
-            Button { why = Asked(id: "cash", week: game.state.lastClosedWeek) } label: {
+            Button { why = Asked(id: "cash", week: game.state.week) } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(words.money(game.cash)).font(.typed(26, bold: true, .title)).foregroundStyle(game.cash < 0 ? Ink.red : Ink.ink)
                     Spacer(minLength: 6)
@@ -341,6 +341,7 @@ struct BooksPage: View {
             page(words.say("ui.books.money"), f.filter { $0.unit == .money && $0.kind == .sum })
             page(words.say("ui.books.counted"), f.filter { !($0.unit == .money && $0.kind == .sum) })
             Text(words.say("ui.tapwhy")).font(.small).foregroundStyle(Ink.faint)
+            ForEach(game.state.looks.filter { $0.week == week }, id: \.id) { FindingNote(shop: game.shop.id, result: $0) }
         }
         .foregroundStyle(Ink.ink)
     }
@@ -397,7 +398,7 @@ struct PeoplePage: View {
                             HStack(alignment: .firstTextBaseline) {
                                 Handwritten(text: words.person(p, in: s.shop), size: 22, color: Ink.ink)
                                 Spacer()
-                                Text(words.say(mood(game.trust(p)))).font(.small).foregroundStyle(game.trust(p) < 40 ? Ink.red : Ink.faint)
+                                Text(words.say(game.isGone(p) ? "mood.gone" : mood(game.trust(p)))).font(.small).foregroundStyle(game.trust(p) < 40 ? Ink.red : Ink.faint)
                             }
                             Text(words.say("person.\(s.shop).\(p).role")).font(.small).foregroundStyle(Ink.faint)
                         }

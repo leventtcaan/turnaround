@@ -1,0 +1,1277 @@
+# shop.laundry.name
+en: Mill Street Laundry
+tr: Mill Street Çamaşırhanesi
+# shop.laundry.sign
+en: Wash. Dry. Think.
+tr: Yıka. Kurut. Düşün.
+# shop.laundry.problem
+en: The machines never stop. Neither do the losses.
+tr: Makineler hiç durmuyor. Zarar da durmuyor.
+# shop.laundry.intro
+en: Twelve washers, ten dryers, open from seven to eleven. You can hear it from across the road. The last owner ran it for nine years and left owing money to everyone he spoke to.
+tr: On iki çamaşır makinesi, on kurutucu, sabah yediden gece on bire kadar açık. Sesi karşı kaldırımdan duyuluyor. Eski sahibi dokuz yıl işletmiş, giderken konuştuğu herkese borç bırakmış.
+# shop.laundry.ask
+en: A full shop that loses money. What is it washing away?
+tr: Dolu ama zarar eden bir dükkân. Suyla birlikte ne akıp gidiyor?
+# shop.laundry.tail
+en: Old owner's dryer lease, ends after week 3
+tr: Eski sahibin kurutucu kirası, 3. haftadan sonra bitiyor
+# cause.laundry.pipe
+en: The pipe under the floor
+tr: Zeminin altındaki boru
+# cause.laundry.pipe.how
+en: A cracked pipe ran day and night, and you paid for every litre of it. The clue was the water per load: far more than the plate on the machine says.
+tr: Çatlak bir boru gece gündüz akıyordu ve her litresini sen ödüyordun. İpucu yıkama başına suydu: makinenin etiketinde yazandan çok fazlaydı.
+# cause.laundry.coins
+en: The coin boxes
+tr: Bozuk para kutuları
+# cause.laundry.coins.how
+en: Gus empties the boxes on Sundays. The old owner owed him three thousand dollars, so he had been collecting it himself, a fistful at a time. The clue was the counters: more washes than coins.
+tr: Kutuları pazar günleri Gus boşaltıyor. Eski sahibin ona üç bin dolar borcu varmış, o da avuç avuç kendi tahsil ediyormuş. İpucu sayaçlardı: yıkama sayısı bozuk paradan fazlaydı.
+# cause.laundry.hotel
+en: The Hotel Corso bags
+tr: Hotel Corso'nun torbaları
+# cause.laundry.hotel.how
+en: The hotel paid by the bag, so somebody there bought bigger bags. Each one took two and a half machines and most of Nadia's evening. The clue was the overtime, and the loads per bag.
+tr: Otel torba başına ödüyordu, biri de daha büyük torba almış. Her torba iki buçuk makineyi ve Nadia'nın akşamını yiyordu. İpucu fazla mesai ve torba başına yıkamaydı.
+# truth.laundry.pipe
+en: Water nobody washed anything in
+tr: İçinde hiçbir şey yıkanmayan su
+# truth.laundry.coins
+en: Coins that never reached the till
+tr: Kasaya hiç ulaşmayan bozuk para
+# truth.laundry.hotel
+en: Hotel washing nobody paid for
+tr: Parası ödenmeyen otel çamaşırı
+# odd.laundry.pipe
+en: The old washers use more water than the new ones. It is on their plate, and it is not worth digging for.
+tr: Eski makineler yenilerden çok su harcıyor. Etiketlerinde yazıyor, yeri kazmaya değmez.
+# odd.laundry.coins
+en: Machine four sometimes eats a coin and runs for free. Omar had told you.
+tr: Dört numara bazen parayı yutup bedava çalışıyor. Omar söylemişti.
+# odd.laundry.hotel
+en: The hotel had started sending bathrobes. A little heavier, still worth it.
+tr: Otel bornoz da yollamaya başlamıştı. Biraz daha ağır ama yine de kârlı.
+# end.laundry.saved
+en: Claire counts the money. Some of it is in coins, in paper rolls, because you wanted her to see it. "You could have changed this," she says. You could have.
+tr: Claire parayı sayıyor. Bir kısmı bozuk, kâğıt rulolarda, çünkü görmesini istedin. "Bunu bütünletebilirdiniz," diyor. Bütünletebilirdin.
+# end.laundry.savedblind
+en: You paid. Something in that building is still costing you money every night, and you still do not know what. The machines cover the sound of it.
+tr: Ödedin. O binada bir şey her gece hâlâ para götürüyor, hâlâ ne olduğunu bilmiyorsun. Makineler sesini bastırıyor.
+# end.laundry.handedOver
+en: It is short by not very much. The bank hands the keys to two sisters who already own a laundry across the river. They keep Nadia. They ask you what the switch by the back door does, and you tell them you never found out.
+tr: Az bir şey eksik kaldı. Banka anahtarları nehrin karşısında çamaşırhanesi olan iki kız kardeşe veriyor. Nadia'yı tutuyorlar. Arka kapının yanındaki düğmenin ne işe yaradığını soruyorlar, sen de hiç öğrenemediğini söylüyorsun.
+# end.laundry.sold
+en: They will put a gym-wear shop there. For a week you wash your clothes at home and listen to how quiet it is.
+tr: Yerine spor giyim dükkânı açacaklar. Bir hafta boyunca çamaşırını evde yıkayıp sessizliği dinliyorsun.
+# end.laundry.bust
+en: The water company closes the valve at nine in the morning. One machine is still full. Its owner comes in, wrings out a shirt and says it was a good laundry.
+tr: Su idaresi vanayı sabah dokuzda kapatıyor. Makinelerden biri hâlâ dolu. Sahibi gelip gömleğini sıkıyor, iyi çamaşırhaneydi diyor.
+# person.laundry.nadia
+en: Nadia Petrov
+tr: Nadia Petrov
+# person.laundry.nadia.role
+en: Runs the counter, folds everything
+tr: Tezgâhta duruyor, her şeyi katlıyor
+# person.laundry.gus
+en: Gus Lindgren
+tr: Gus Lindgren
+# person.laundry.gus.role
+en: Fixes the machines, empties the coin boxes
+tr: Makineleri onarıyor, para kutularını boşaltıyor
+# person.laundry.priya
+en: Priya Raman
+tr: Priya Raman
+# person.laundry.priya.role
+en: Housekeeping manager, Hotel Corso
+tr: Hotel Corso'nun kat hizmetleri müdürü
+# person.laundry.teresa
+en: Teresa Blum
+tr: Teresa Blum
+# person.laundry.teresa.role
+en: Landlady, lives behind the back wall
+tr: Mülk sahibi, arka duvarın ardında oturuyor
+# person.laundry.omar
+en: Omar Said
+tr: Omar Said
+# person.laundry.omar.role
+en: Student, does his reading on dryer nine
+tr: Öğrenci, derslerini dokuz numaralı kurutucunun üstünde çalışıyor
+# fate.laundry.nadia.good
+en: Nadia has put a chair behind the counter. It is the first one in nine years, and it is hers.
+tr: Nadia tezgâhın arkasına bir sandalye koymuş. Dokuz yıldır ilk sandalye, o da onun.
+# fate.laundry.nadia.same
+en: Nadia folds a fitted sheet in eleven seconds. She has not told you how.
+tr: Nadia lastikli çarşafı on bir saniyede katlıyor. Nasıl yaptığını sana söylemedi.
+# fate.laundry.nadia.bad
+en: Nadia answers questions with one word now, and it is usually "machine".
+tr: Nadia artık tek kelimeyle cevap veriyor, o kelime de çoğu zaman "makine".
+# fate.laundry.nadia.gone
+en: Nadia works at the hospital laundry. They have a machine that folds. She does not trust it.
+tr: Nadia hastanenin çamaşırhanesinde çalışıyor. Orada katlama makinesi var. Ona güvenmiyor.
+# fate.laundry.gus.good
+en: Gus empties the boxes on Sundays with the back door open and the radio on, so that anyone can look in.
+tr: Gus kutuları pazar günleri arka kapı açık, radyo açıkken boşaltıyor; isteyen bakabilsin diye.
+# fate.laundry.gus.same
+en: Gus still says machine four "has a personality". You still pay him to argue with it.
+tr: Gus dört numaranın "kişiliği var" demeye devam ediyor. Sen de onunla tartışsın diye para veriyorsun.
+# fate.laundry.gus.bad
+en: Gus sends his invoice before he opens his toolbox.
+tr: Gus alet çantasını açmadan faturayı yolluyor.
+# fate.laundry.gus.gone
+en: The new repairman is young and exact. Machine four has stopped working altogether.
+tr: Yeni tamirci genç ve titiz. Dört numara tamamen durdu.
+# fate.laundry.priya.good
+en: Priya sends the hotel's washing with a note on the first bag. The note says the weight.
+tr: Priya otelin çamaşırını ilk torbaya bir not iliştirip yolluyor. Notta ağırlığı yazıyor.
+# fate.laundry.priya.same
+en: The hotel van comes at six. The driver has started bringing coffee.
+tr: Otelin aracı altıda geliyor. Şoför kahve de getirmeye başladı.
+# fate.laundry.priya.bad
+en: Priya is asking for prices from two other laundries, and has let you know that she is.
+tr: Priya iki çamaşırhaneden daha fiyat istiyor, istediğini sana da duyuruyor.
+# fate.laundry.priya.gone
+en: The Hotel Corso washes in-house now. You see their sheets on the roof when it is windy.
+tr: Hotel Corso artık kendi yıkıyor. Rüzgârlı günlerde çatıda çarşaflarını görüyorsun.
+# fate.laundry.teresa.good
+en: Teresa knocks on the wall when she is cooking too much. You knock back and go round.
+tr: Teresa fazla yemek yaptığında duvara vuruyor. Sen de vurup arka tarafa geçiyorsun.
+# fate.laundry.teresa.same
+en: Teresa says she can sleep through the spin cycle now. It took her nine years.
+tr: Teresa artık sıkma programında uyuyabildiğini söylüyor. Dokuz yılını almış.
+# fate.laundry.teresa.bad
+en: Teresa has bought a device that measures noise.
+tr: Teresa gürültü ölçen bir alet almış.
+# fate.laundry.omar.good
+en: Omar passes. His thesis thanks his mother, his supervisor and dryer nine.
+tr: Omar mezun oluyor. Tezinde annesine, danışmanına ve dokuz numaralı kurutucuya teşekkür ediyor.
+# fate.laundry.omar.same
+en: Omar still pays with the exact coins and still leaves one sock.
+tr: Omar hâlâ tam para atıyor, hâlâ bir çorabını unutuyor.
+# fate.laundry.omar.bad
+en: Dryer nine is free most evenings.
+tr: Dokuz numaralı kurutucu akşamları çoğunlukla boş.
+
+# laundry.line.loads.own
+en: Loads washed by customers
+tr: Müşterilerin yıkadığı makine
+# laundry.line.loads.service
+en: Loads Nadia washed for people
+tr: Nadia'nın müşteri için yıkadığı makine
+# laundry.line.loads.hotel
+en: Loads from the hotel
+tr: Otelden gelen makine
+# laundry.line.bags
+en: Hotel bags
+tr: Otel torbası
+# laundry.line.coins.due
+en: What the counters say should be in the boxes
+tr: Sayaçlara göre kutularda olması gereken
+# laundry.line.coins.found
+en: What was in the boxes
+tr: Kutulardan çıkan
+# laundry.line.sales.coins
+en: Coins, as brought in by Gus
+tr: Gus'ın getirdiği bozuk para
+# laundry.line.sales.service
+en: Wash and fold, per bag
+tr: Yıka, kurut, katla, torba başına
+# laundry.line.sales.hotel
+en: Hotel Corso, per bag
+tr: Hotel Corso, torba başına
+# laundry.line.litres
+en: Water through the meter
+tr: Sayaçtan geçen su
+# laundry.line.water
+en: Water and sewage
+tr: Su ve atık su
+# laundry.line.gas
+en: Gas for the dryers
+tr: Kurutucuların gazı
+# laundry.line.soap
+en: Soap for the bags you wash
+tr: Senin yıkadıkların için deterjan
+# laundry.line.wage.nadia
+en: Nadia
+tr: Nadia
+# laundry.line.wage.saturday
+en: Saturday and Sunday help
+tr: Hafta sonu yardımcısı
+# laundry.line.wage.evening
+en: Evening attendant
+tr: Akşam görevlisi
+# laundry.line.wage.overtime
+en: Overtime on the hotel bags
+tr: Otel torbaları için fazla mesai
+# laundry.line.gus
+en: Repairs, weekly rate
+tr: Tamir, haftalık ücret
+# laundry.line.bits
+en: Insurance, bags, light
+tr: Sigorta, torba, ışık
+# figure.laundry.coins
+en: Coins from the machines
+tr: Makinelerden çıkan para
+# figure.laundry.coins.about
+en: What Gus brings in from the boxes every Sunday.
+tr: Gus'ın her pazar kutulardan getirdiği.
+# figure.laundry.service
+en: Wash-and-fold bags
+tr: Yıka-katla torbası
+# figure.laundry.service.about
+en: Bags people leave with Nadia, and why there were that many.
+tr: Nadia'ya bırakılan torbalar ve nedeni.
+# figure.laundry.hotel
+en: Hotel Corso
+tr: Hotel Corso
+# figure.laundry.hotel.about
+en: Sixty bags a week, one price per bag. Agreed three years ago.
+tr: Haftada altmış torba, torba başına tek fiyat. Üç yıl önce anlaşılmış.
+# figure.laundry.water
+en: Water bill
+tr: Su faturası
+# figure.laundry.water.about
+en: Water in, sewage out, at $12 a cubic metre.
+tr: Giren su, çıkan atık su; metreküpü 12 $.
+# figure.laundry.gas
+en: Gas bill
+tr: Gaz faturası
+# figure.laundry.gas.about
+en: Mostly the dryers.
+tr: Çoğu kurutuculardan.
+# figure.laundry.loads
+en: Loads washed
+tr: Yıkanan makine
+# figure.laundry.loads.about
+en: From the counters inside the machines.
+tr: Makinelerin içindeki sayaçlardan.
+# figure.laundry.litres
+en: Water per load
+tr: Makine başına su
+# figure.laundry.litres.about
+en: Everything through the meter, divided by the loads. The plate on the machines says 60 litres.
+tr: Sayaçtan geçen bütün su bölü yıkanan makine. Makinelerin etiketinde 60 litre yazıyor.
+# figure.laundry.found
+en: Coins found, of coins due
+tr: Çıkan paranın olması gerekene oranı
+# figure.laundry.found.about
+en: Boxes against counters. A coin or two always gets stuck, so 98 or 99 is normal.
+tr: Kutularla sayaçların karşılaştırması. Bir iki para hep sıkışır; 98-99 normaldir.
+# figure.laundry.perbag
+en: Loads per hotel bag
+tr: Otel torbası başına makine
+# figure.laundry.perbag.about
+en: How many machines one hotel bag fills. The price was agreed for one.
+tr: Bir otel torbasının doldurduğu makine sayısı. Fiyat bir makineye göre konuşulmuştu.
+# group.water
+en: Water
+tr: Su
+# group.gas
+en: Gas
+tr: Gaz
+# group.soap
+en: Soap
+tr: Deterjan
+# group.repairs
+en: Repairs
+tr: Tamir
+
+# laundry.counters
+en: Read the counters
+tr: Sayaçları oku
+# laundry.counters.body
+en: Every machine counts its own loads, and there is a water meter in the cupboard. From now on Nadia writes them down.
+tr: Her makine kendi yıkamasını sayıyor, dolapta da bir su sayacı var. Bundan sonra Nadia not alacak.
+# laundry.counters.loads
+en: Loads last week
+tr: Geçen haftaki yıkama
+# laundry.counters.litres
+en: Water per load
+tr: Makine başına su
+# laundry.counters.plate
+en: On the plate of the machines
+tr: Makinelerin etiketinde yazan
+# laundry.counters.due
+en: Coins there should have been
+tr: Olması gereken bozuk para
+# laundry.counters.found
+en: Coins there were
+tr: Çıkan bozuk para
+# laundry.counters.any
+en: The counters have not been read since the machines were installed. The dust on them is very even.
+tr: Makineler takıldığından beri sayaçlara bakan olmamış. Üstlerindeki toz dümdüz.
+# laundry.night
+en: Read the water meter at night
+tr: Su sayacını gece oku
+# laundry.night.body
+en: Once when you close, once before you open. Nobody washes anything in between.
+tr: Bir kapatırken, bir açmadan önce. Arada kimse bir şey yıkamıyor.
+# laundry.night.close
+en: Used at closing time, from zero
+tr: Kapanışta, sıfırdan
+# laundry.night.open
+en: Used by opening time
+tr: Açılışa kadar akan
+# laundry.night.bad
+en: The little red wheel never stopped. You put your ear to the floor and can hear it.
+tr: Küçük kırmızı çark hiç durmamış. Kulağını yere dayayınca sesi duyuluyor.
+# laundry.night.odd
+en: Two valves on the old washers drip. A bucket's worth.
+tr: Eski makinelerin iki vanası damlatıyor. Bir kova kadar.
+# laundry.night.fine
+en: Somebody flushed. That is all.
+tr: Biri sifonu çekmiş, o kadar.
+# laundry.boxes
+en: Empty one coin box yourself
+tr: Bir para kutusunu kendin boşalt
+# laundry.boxes.body
+en: Two washers, same number of loads. Yours on Saturday night, Gus's on Sunday morning.
+tr: Yıkama sayısı aynı iki makine. Birini cumartesi gecesi sen, öbürünü pazar sabahı Gus boşaltsın.
+# laundry.boxes.yours
+en: The one you emptied
+tr: Senin boşalttığın
+# laundry.boxes.gus
+en: The one Gus emptied
+tr: Gus'ın boşalttığı
+# laundry.boxes.bad
+en: Same machines, same counters. His jacket is heavy on one side.
+tr: Makineler aynı, sayaçlar aynı. Ceketinin bir yanı ağır duruyor.
+# laundry.boxes.odd
+en: Close enough. Machine four took a coin and gave a free wash, twice.
+tr: Hemen hemen aynı. Dört numara iki kez parayı yutup bedava yıkamış.
+# laundry.boxes.fine
+en: A match, down to a button that somebody used as a coin.
+tr: Aynı; biri para yerine düğme atmış, o bile tutuyor.
+# laundry.bags
+en: Weigh the hotel bags
+tr: Otel torbalarını tart
+# laundry.bags.body
+en: The contract says "a bag". It was signed with a certain bag in mind.
+tr: Sözleşmede "torba" yazıyor. İmzalanırken akılda belli bir torba varmış.
+# laundry.bags.agreed
+en: A bag when the price was agreed
+tr: Fiyat konuşulurken bir torba
+# laundry.bags.today
+en: A bag today
+tr: Bugün bir torba
+# laundry.bags.paid
+en: What the hotel pays for it
+tr: Otelin ödediği
+# laundry.bags.cost
+en: Water, gas, soap and overtime
+tr: Su, gaz, deterjan ve mesai
+# laundry.bags.bad
+en: You cannot lift it with one hand. Nadia can, and tells you not to make a face.
+tr: Tek elle kaldıramıyorsun. Nadia kaldırıyor, yüzünü buruşturma diyor.
+# laundry.bags.odd
+en: Bathrobes. A bit more than agreed, still worth doing.
+tr: Bornoz. Anlaşılandan biraz fazla, yine de yapmaya değer.
+# laundry.bags.fine
+en: Sheets, pillowcases, one lost pyjama leg. As agreed.
+tr: Çarşaf, yastık kılıfı, sahipsiz bir pijama altı. Anlaşıldığı gibi.
+# laundry.saturday
+en: Spend Saturday on the bench
+tr: Cumartesiyi bankta geçir
+# laundry.saturday.body
+en: Bring a book and count who comes in, and who looks at the machines and leaves.
+tr: Bir kitap al; kim giriyor, kim makinelere bakıp çıkıyor, say.
+# laundry.saturday.served
+en: People who washed last week
+tr: Geçen hafta yıkayanlar
+# laundry.saturday.away
+en: People who found no free machine
+tr: Boş makine bulamayanlar
+# laundry.saturday.room
+en: The most the machines can take in a week
+tr: Makinelerin bir haftada kaldırabileceği
+# laundry.saturday.full
+en: No free machine from ten to four. More customers will not help until there are more machines.
+tr: Ondan dörde kadar boş makine yok. Makine artmadan daha çok müşteri işe yaramaz.
+# laundry.saturday.slack
+en: Busy, but there is always one door open somewhere.
+tr: Kalabalık ama hep bir yerde kapağı açık bir makine var.
+# laundry.vents
+en: Look behind the dryers
+tr: Kurutucuların arkasına bak
+# laundry.vents.body
+en: Take a torch. Take a mask.
+tr: Fener al. Maske al.
+# laundry.vents.bill
+en: Weekly gas bill
+tr: Haftalık gaz faturası
+# laundry.vents.lint
+en: Saved each week with clean ducts
+tr: Borular temizlenirse haftada kazanılan
+# laundry.vents.new
+en: Saved each week with two newer dryers
+tr: İki yeni kurutucuyla haftada kazanılan
+# laundry.vents.any
+en: There is enough lint back there to knit a second laundry.
+tr: Arkada ikinci bir çamaşırhane örecek kadar tüy birikmiş.
+# laundry.papers
+en: Find the lease
+tr: Kira sözleşmesini bul
+# laundry.papers.body
+en: It is in the biscuit tin, with nine years of single socks.
+tr: Bisküvi kutusunda, dokuz yılın tek çoraplarıyla birlikte.
+# laundry.papers.rent
+en: Your rent
+tr: Senin kiran
+# laundry.papers.street
+en: What the empty shop next door is asking
+tr: Yandaki boş dükkân için istenen
+# laundry.papers.any
+en: Teresa owns the empty one too. She knows the number.
+tr: Boş olan da Teresa'nın. Rakamı o da biliyor.
+
+# laundry.flood
+en: Machine seven
+tr: Yedi numara
+# laundry.flood.body
+en: It opened its door in the middle of the cycle. There is a duvet on the floor and the water has reached the street.
+tr: Programın ortasında kapağını açtı. Yerde bir yorgan var, su sokağa kadar gitti.
+# laundry.flood.plumber
+en: Call the emergency number
+tr: Acil servisi ara
+# laundry.flood.plumber.after
+en: Fixed by four. The man wears white shoes and leaves with white shoes.
+tr: Dörtte tamir olmuş. Adam beyaz ayakkabıyla geliyor, beyaz ayakkabıyla çıkıyor.
+# laundry.flood.sign
+en: Mop up and hang an "out of order" sign
+tr: Paspas at, "bozuk" yazısı as
+# laundry.flood.sign.after
+en: By Thursday somebody has drawn a sad face on the sign.
+tr: Perşembeye biri yazının yanına üzgün surat çizmiş.
+# laundry.flood.gus
+en: Ask Gus to come after his other job
+tr: Gus'tan öbür işinden sonra gelmesini iste
+# laundry.flood.gus.after.good
+en: He comes at nine with a torch in his mouth and has it running by ten.
+tr: Dokuzda ağzında fenerle geliyor, onda makine çalışıyor.
+# laundry.flood.gus.after.bad
+en: He gets it running. On Friday it opens again, more politely.
+tr: Çalıştırıyor. Cuma günü yine açılıyor, bu sefer daha kibarca.
+# laundry.sundays
+en: Nadia wants her Sundays
+tr: Nadia pazarlarını istiyor
+# laundry.sundays.body
+en: "Nine years I am here every Sunday. My daughter plays football. I have seen it in photographs."
+tr: "Dokuz yıldır her pazar buradayım. Kızım futbol oynuyor. Fotoğraflarda gördüm."
+# laundry.sundays.yes
+en: Give her Sundays, pay for cover
+tr: Pazarları ver, yerine birini bul
+# laundry.sundays.yes.after
+en: On Monday she tells you the score before she says good morning.
+tr: Pazartesi günaydın demeden önce maçın skorunu söylüyor.
+# laundry.sundays.later
+en: Promise it from next month
+tr: Gelecek ay için söz ver
+# laundry.sundays.later.after
+en: "Next month," she repeats, and folds a towel into a very small square.
+tr: "Gelecek ay," diye tekrarlıyor, bir havluyu küçücük bir kare olana kadar katlıyor.
+# laundry.sundays.no
+en: Sundays are the busiest day
+tr: Pazar en yoğun gün
+# laundry.sundays.no.after
+en: "Yes," says Nadia. "I know. I am there."
+tr: "Evet," diyor Nadia. "Biliyorum. Oradayım."
+# laundry.sundays_due
+en: Next month
+tr: Gelecek ay
+# laundry.sundays_due.body
+en: It is next month. Nadia has put a football scarf on the counter and has not said anything about it.
+tr: Gelecek ay geldi. Nadia tezgâha bir futbol atkısı koymuş, tek kelime etmiyor.
+# laundry.sundays_due.promise
+en: Sundays off
+tr: Pazar izni
+# laundry.sundays_due.keep
+en: Hand her the scarf
+tr: Atkıyı eline ver
+# laundry.sundays_due.keep.after
+en: Three to one. Her daughter did not score, and was magnificent.
+tr: Üç bir. Kızı gol atmamış ama muhteşemmiş.
+# laundry.sundays_due.onlyone
+en: One Sunday, then we will see
+tr: Bir pazar, sonrasına bakarız
+# laundry.sundays_due.onlyone.after
+en: She takes the one Sunday. She does not say "we will see" back.
+tr: O bir pazarı alıyor. "Bakarız" lafını tekrarlamıyor.
+# laundry.sundays_due.break
+en: Not now, not with the bank waiting
+tr: Şimdi olmaz, banka beklerken hiç olmaz
+# laundry.sundays_due.break.after
+en: The scarf goes back in her bag. She folds it first.
+tr: Atkı çantasına giriyor. Önce katlıyor.
+# laundry.nadia_leaves
+en: Nadia's keys
+tr: Nadia'nın anahtarları
+# laundry.nadia_leaves.body
+en: "The hospital has a laundry. They have Sundays there," she says. The keys are on the counter, on top of a perfect pile of somebody's shirts.
+tr: "Hastanenin çamaşırhanesi var. Orada pazar tatil," diyor. Anahtarlar tezgâhta, birinin kusursuz katlanmış gömleklerinin üstünde.
+# laundry.nadia_leaves.stay
+en: Ask her what it would take
+tr: Kalması için ne gerektiğini sor
+# laundry.nadia_leaves.stay.after
+en: She writes a number on a laundry ticket. It is a fair number. It was fair a month ago too.
+tr: Çamaşır fişine bir rakam yazıyor. Makul bir rakam. Bir ay önce de makuldü.
+# laundry.nadia_leaves.go
+en: Let her go to the hospital
+tr: Hastaneye gitsin
+# laundry.nadia_leaves.go.after
+en: The new girl folds shirts like letters. People stop bringing shirts.
+tr: Yeni gelen kız gömlekleri mektup gibi katlıyor. İnsanlar gömlek getirmeyi bırakıyor.
+# laundry.pink
+en: Six white shirts, now pink
+tr: Altı beyaz gömlek, artık pembe
+# laundry.pink.body
+en: One red sock. The man is wearing the seventh shirt and is very calm. "Forty dollars each," he says.
+tr: Bir kırmızı çorap. Adam yedinci gömleği giymiş, gayet sakin. "Tanesi kırk dolar," diyor.
+# laundry.pink.pay
+en: Pay for the shirts
+tr: Gömleklerin parasını öde
+# laundry.pink.pay.after
+en: He comes back on Tuesday with more shirts. That is how you know it was right.
+tr: Salı günü başka gömleklerle geliyor. Doğru yaptığını böyle anlıyorsun.
+# laundry.pink.rules
+en: Point at the sign: "at your own risk"
+tr: "Sorumluluk müşteriye aittir" yazısını göster
+# laundry.pink.rules.after
+en: He photographs the sign. He seems to know a lot of people.
+tr: Yazının fotoğrafını çekiyor. Tanıdığı çok gibi.
+# laundry.pink.salts
+en: Let Nadia try something
+tr: Nadia'nın bir şey denemesine izin ver
+# laundry.pink.salts.after.good
+en: Two hours, hot water, something from an unlabelled jar. White. "My grandmother," she says.
+tr: İki saat, sıcak su, etiketsiz bir kavanozdan bir şey. Bembeyaz. "Büyükannem," diyor.
+# laundry.pink.salts.after.bad
+en: They are no longer pink. They are also no longer shirts. You pay him.
+tr: Artık pembe değiller. Artık gömlek de değiller. Parasını ödüyorsun.
+# laundry.exams
+en: Exam week
+tr: Sınav haftası
+# laundry.exams.body
+en: "It's the only warm place that's open," says Omar. "If you stayed open all night this week, I know about fifty people."
+tr: "Açık olan tek sıcak yer burası," diyor Omar. "Bu hafta bütün gece açık kalsan, elli kişi tanıyorum."
+# laundry.exams.allnight
+en: Stay open all night
+tr: Bütün gece açık kal
+# laundry.exams.allnight.after
+en: They wash things that were already clean, to be polite.
+tr: Ayıp olmasın diye temiz şeyleri yıkıyorlar.
+# laundry.exams.one
+en: Until one o'clock
+tr: Saat bire kadar
+# laundry.exams.one.after
+en: At one, eleven people pack up without being asked. Somebody has mopped.
+tr: Birde on bir kişi söylenmeden toplanıyor. Biri yerleri de silmiş.
+# laundry.exams.no
+en: It is a laundry, not a library
+tr: Burası çamaşırhane, kütüphane değil
+# laundry.exams.no.after
+en: "Sure," says Omar. He takes his books off the dryer one by one.
+tr: "Tabii," diyor Omar. Kitaplarını kurutucunun üstünden tek tek alıyor.
+# laundry.conference
+en: Two hundred dentists
+tr: İki yüz diş hekimi
+# laundry.conference.body
+en: The hotel has a conference. Priya needs thirty extra bags by Friday at the usual price. "I know it's short notice. I'm asking nicely because I'm desperate."
+tr: Otelde kongre var. Priya'nın cumaya kadar her zamanki fiyattan otuz torba daha yıkatması gerekiyor. "Geç haber verdiğimi biliyorum. Çaresiz olduğum için kibar soruyorum."
+# laundry.conference.take
+en: Take them at the usual price
+tr: Her zamanki fiyattan al
+# laundry.conference.take.after
+en: Thirty bags in two nights. Nadia now has an opinion about dentists.
+tr: İki gecede otuz torba. Nadia'nın artık diş hekimleri hakkında bir fikri var.
+# laundry.conference.double
+en: Double, for the hurry
+tr: Acele işi iki katı
+# laundry.conference.double.after.good
+en: Silence on the line, then "fine". You can hear her writing it down.
+tr: Hatta sessizlik, sonra "peki". Not aldığını duyuyorsun.
+# laundry.conference.double.after.bad
+en: She finds someone else in an hour. She tells you so.
+tr: Bir saatte başkasını buluyor. Bulduğunu da söylüyor.
+# laundry.conference.no
+en: The machines are full
+tr: Makineler dolu
+# laundry.conference.no.after
+en: "I'll remember you said that," says Priya, not unkindly.
+tr: "Bunu dediğini unutmam," diyor Priya, kırıcı olmadan.
+# laundry.lint
+en: The fire marshal is coming
+tr: İtfaiye denetime geliyor
+# laundry.lint.body
+en: Lint burns like paper, says the letter, and there is a drawing in case you do not believe it.
+tr: Mektupta tüyün kâğıt gibi yandığı yazıyor, inanmazsan diye çizimi de var.
+# laundry.lint.crew
+en: Have the ducts cleaned
+tr: Boruları temizlet
+# laundry.lint.crew.after
+en: They take away four bags. The dryers sound relieved.
+tr: Dört torba tüy götürüyorlar. Kurutucuların sesi rahatlamış gibi.
+# laundry.lint.selves
+en: Do it tonight with Nadia
+tr: Bu gece Nadia'yla yap
+# laundry.lint.selves.after.good
+en: You pass. You both look like sheep.
+tr: Denetimden geçiyorsunuz. İkiniz de koyuna benziyorsunuz.
+# laundry.lint.selves.after.bad
+en: The marshal puts his arm in up to the shoulder and brings out a glove of grey wool. There is a fine.
+tr: Denetçi kolunu omzuna kadar sokup bir avuç gri yün çıkarıyor. Ceza yazıyor.
+# laundry.lint.ignore
+en: Hope he is in a hurry
+tr: Acelesi vardır diye um
+# laundry.lint.ignore.after.good
+en: He is in a hurry.
+tr: Acelesi varmış.
+# laundry.lint.ignore.after.bad
+en: He was in a hurry. The lint is not.
+tr: Acelesi varmış. Tüyün acelesi yok.
+# laundry.smoke
+en: Smoke from dryer two
+tr: İki numaradan duman
+# laundry.smoke.body
+en: Not much. Enough for the fire brigade, two engines and most of the street.
+tr: Çok değil. İtfaiyeye, iki araca ve sokağın yarısına yetecek kadar.
+# laundry.smoke.dryer
+en: Replace the dryer, stay open
+tr: Kurutucuyu değiştir, açık kal
+# laundry.smoke.dryer.after
+en: The new one is so quiet that people check whether it is on.
+tr: Yenisi o kadar sessiz ki insanlar çalışıyor mu diye bakıyor.
+# laundry.smoke.close
+en: Close for two days and repair it
+tr: İki gün kapat, tamir et
+# laundry.smoke.close.after
+en: The sign says "back on Thursday". The smell says something else.
+tr: Kapıda "perşembe açığız" yazıyor. Koku başka şey söylüyor.
+# laundry.washo
+en: Washo picks up at your door
+tr: Washo kapından alıyor
+# laundry.washo.body
+en: An app with a smiling bubble. First three washes free. The vans are parked across the road.
+tr: Gülümseyen bir baloncuk, bir uygulama. İlk üç yıkama bedava. Araçları tam karşına park etmişler.
+# laundry.washo.match
+en: Every third wash free here too
+tr: Burada da üçüncü yıkama bedava
+# laundry.washo.match.after
+en: People come. They bring everything they own on the third wash.
+tr: İnsanlar geliyor. Üçüncü yıkamaya evdeki her şeyi getiriyorlar.
+# laundry.washo.hold
+en: Wait until the free washes run out
+tr: Bedava yıkamalar bitene kadar bekle
+# laundry.washo.hold.after
+en: It is quieter for a while. You read the whole notice board.
+tr: Bir süre ortalık sakin. İlan panosunun hepsini okuyorsun.
+# laundry.washo.fold
+en: Same-day folding, in the window
+tr: Aynı gün katlama, vitrinde yaz
+# laundry.washo.fold.after
+en: Nadia folds in the window. People stop to watch the fitted sheets.
+tr: Nadia vitrinde katlıyor. İnsanlar lastikli çarşafı izlemek için duruyor.
+# laundry.ring
+en: A ring in the filter
+tr: Filtrede bir yüzük
+# laundry.ring.body
+en: Gold, thin, two sets of initials. It has been through a boil wash and still looks better than you do.
+tr: Altın, ince, içinde iki kişinin baş harfleri. Kaynar programdan geçmiş, yine de senden iyi görünüyor.
+# laundry.ring.note
+en: Put a note on the door
+tr: Kapıya not as
+# laundry.ring.note.after.good
+en: A woman reads the note twice and sits down on the bench. She will not leave without paying you something.
+tr: Bir kadın notu iki kez okuyup banka oturuyor. Sana bir şey vermeden gitmiyor.
+# laundry.ring.note.after.bad
+en: Nobody comes for it. People read the note, though, and think well of you.
+tr: Gelen olmuyor. Ama notu okuyanlar senin için iyi düşünüyor.
+# laundry.ring.sell
+en: The jeweller on the corner buys gold
+tr: Köşedeki kuyumcu altın alıyor
+# laundry.ring.sell.after.good
+en: Three hundred and forty dollars. You look at the filter differently now.
+tr: Üç yüz kırk dolar. Filtreye artık başka gözle bakıyorsun.
+# laundry.ring.sell.after.bad
+en: The jeweller's wife knows the initials. By evening so does everyone.
+tr: Kuyumcunun karısı baş harfleri tanıyor. Akşama herkes öğrenmiş.
+# laundry.arcade
+en: A man with a claw machine
+tr: Oyuncak makinesi satan adam
+# laundry.arcade.body
+en: "Seventeen hundred dollars today, just for letting it stand here. There's a weekly thing as well, it's nothing, it's on page two."
+tr: "Yalnız burada dursun diye bugün bin yedi yüz dolar. Bir de haftalık bir şey var, önemsiz, ikinci sayfada."
+# laundry.arcade.take
+en: Sign page one
+tr: Birinci sayfayı imzala
+# laundry.arcade.take.after
+en: It lights up when anyone walks past. It plays a song. It is one song.
+tr: Önünden geçince ışıkları yanıyor. Şarkı çalıyor. Tek şarkısı var.
+# laundry.arcade.no
+en: Read page two and say no
+tr: İkinci sayfayı oku, hayır de
+# laundry.arcade.no.after
+en: He leaves a plush octopus on the counter, "for thinking about it".
+tr: Tezgâha peluş bir ahtapot bırakıyor, "düşündüğün için".
+# laundry.arcade_bill
+en: Page two
+tr: İkinci sayfa
+# laundry.arcade_bill.body
+en: "Minimum weekly share: two hundred and seventy, nine weeks." So far the machine has made eleven dollars.
+tr: "En az haftalık pay: iki yüz yetmiş, dokuz hafta." Makine şimdiye kadar on bir dolar kazandı.
+# laundry.arcade_bill.weekly
+en: Pay the weekly share
+tr: Haftalık payı öde
+# laundry.arcade_bill.weekly.after
+en: The song has a second verse. You had not noticed.
+tr: Şarkının ikinci kıtası varmış. Fark etmemiştin.
+# laundry.arcade_bill.return
+en: Give it back and pay to be rid of it
+tr: Geri ver, kurtulmak için öde
+# laundry.arcade_bill.return.after
+en: Two men carry it out. It plays the song all the way to the van.
+tr: İki adam taşıyor. Araca kadar şarkıyı çalıyor.
+# laundry.warm
+en: The man by the dryers
+tr: Kurutucuların yanındaki adam
+# laundry.warm.body
+en: He comes at nine, sits in the warm corner and leaves when you close. He has no washing. Nadia is waiting to see what you do.
+tr: Dokuzda geliyor, sıcak köşede oturuyor, kapanışta gidiyor. Çamaşırı yok. Nadia ne yapacağını görmeyi bekliyor.
+# laundry.warm.stay
+en: Let him sit
+tr: Otursun
+# laundry.warm.stay.after.good
+en: He starts matching the lost socks. He is good at it.
+tr: Kayıp çorapları eşleştirmeye başlıyor. Bu işte iyi.
+# laundry.warm.stay.after.bad
+en: Two customers complain. A third one brings him a sandwich.
+tr: İki müşteri şikâyet ediyor. Üçüncüsü ona sandviç getiriyor.
+# laundry.warm.bench
+en: A coffee, and his coat in dryer nine
+tr: Bir kahve, paltosu da dokuz numaraya
+# laundry.warm.bench.after
+en: The coat was blue, it turns out.
+tr: Palto maviymiş meğer.
+# laundry.warm.out
+en: Ask him to leave
+tr: Gitmesini iste
+# laundry.warm.out.after
+en: He says "of course", which is worse than if he had not.
+tr: "Tabii," diyor. Demese daha iyiydi.
+# laundry.paint
+en: Teresa wants the front painted
+tr: Teresa cepheyi boyatmak istiyor
+# laundry.paint.body
+en: "It says LAUN RY. It has said LAUN RY since the storm. I pay half, you pay half, and we both stop being ashamed."
+tr: "ÇAMAŞ RHANE yazıyor. Fırtınadan beri öyle yazıyor. Yarısını ben, yarısını sen; ikimiz de utanmaktan kurtulalım."
+# laundry.paint.half
+en: Pay half
+tr: Yarısını öde
+# laundry.paint.half.after
+en: The missing letter is back. Teresa crosses the road three times to look at it.
+tr: Eksik harf yerinde. Teresa bakmak için üç kez karşıya geçiyor.
+# laundry.paint.self
+en: Buy paint and do it yourself
+tr: Boya al, kendin yap
+# laundry.paint.self.after
+en: The letter is there. It leans a little, as if tired.
+tr: Harf yerinde. Biraz yana yatık, yorulmuş gibi.
+# laundry.paint.no
+en: People know what it is
+tr: Herkes ne olduğunu biliyor
+# laundry.paint.no.after
+en: "They know what it was," says Teresa.
+tr: "Ne olduğunu değil, neydi onu biliyorlar," diyor Teresa.
+# laundry.arrears
+en: Two winters of water
+tr: İki kışın suyu
+# laundry.arrears.body
+en: The last owner told the water company the meter was broken. It was not. Claire from the bank has forwarded their letter and underlined "successor".
+tr: Eski sahibi su idaresine sayaç bozuk demiş. Bozuk değilmiş. Bankadan Claire mektubu yollamış, "devralan" kelimesinin altını çizmiş.
+# laundry.arrears.pay
+en: Pay it today
+tr: Bugün öde
+# laundry.arrears.pay.after
+en: They send a thank-you card with a drop on it.
+tr: Üstünde damla resmi olan bir teşekkür kartı yolluyorlar.
+# laundry.arrears.split
+en: Eight weekly payments
+tr: Sekiz haftalık taksit
+# laundry.arrears.split.after
+en: A little more in all, a little less at once.
+tr: Toplamda biraz fazla, her seferinde biraz az.
+# laundry.arrears.dispute
+en: Say it was before your time
+tr: Senden önceki dönemin borcu olduğunu söyle
+# laundry.arrears.dispute.after.good
+en: A woman named Ruth reads the file and lets you off with the fees.
+tr: Ruth adında bir kadın dosyayı okuyor, yalnız masrafları alıp seni bırakıyor.
+# laundry.arrears.dispute.after.bad
+en: "We are looking into it," they say. They are good at looking.
+tr: "İnceliyoruz," diyorlar. İncelemekte iyiler.
+# laundry.arrears_back
+en: They looked into it
+tr: İncelemişler
+# laundry.arrears_back.body
+en: The answer is no, and it comes with interest. A man with a long spanner is waiting outside for your decision.
+tr: Cevap hayır, bir de faizi var. Elinde uzun bir anahtar olan bir adam dışarıda kararını bekliyor.
+# laundry.arrears_back.pay
+en: Pay it all
+tr: Hepsini öde
+# laundry.arrears_back.pay.after
+en: He puts the spanner back in the van and buys a wash.
+tr: Anahtarı arabaya koyup bir makine çamaşır atıyor.
+# laundry.arrears_back.cutoff
+en: Pay part, lose the water for two days
+tr: Bir kısmını öde, iki gün susuz kal
+# laundry.arrears_back.cutoff.after
+en: A laundry without water is a warm room with doors.
+tr: Susuz çamaşırhane, kapıları olan sıcak bir odadır.
+# laundry.kits
+en: Under-elevens
+tr: On bir yaş altı
+# laundry.kits.body
+en: The football club needs thirteen bags of kit washed every week for six weeks. They can pay about twelve dollars a bag. The coach shows you a sock. It stands up by itself.
+tr: Futbol kulübünün altı hafta boyunca haftada on üç torba forması yıkanacak. Torbaya on iki dolar kadar verebiliyorlar. Antrenör bir çorap gösteriyor. Çorap kendi başına ayakta duruyor.
+# laundry.kits.yes
+en: Take it for twelve
+tr: On ikiye al
+# laundry.kits.yes.after
+en: Your name goes on their fence. It is spelled right.
+tr: Adın sahanın çitine yazılıyor. Doğru yazılmış.
+# laundry.kits.full
+en: Full price, like everyone
+tr: Herkes gibi tam fiyat
+# laundry.kits.full.after.good
+en: The parents put in a dollar each. The coach is relieved to stop pretending.
+tr: Veliler birer dolar ekliyor. Antrenör rol yapmaktan kurtulduğuna seviniyor.
+# laundry.kits.full.after.bad
+en: They will wash them at home, in thirteen different whites.
+tr: Evde yıkayacaklar, on üç ayrı beyazda.
+# laundry.kits.no
+en: Not that sock
+tr: O çorap olmaz
+# laundry.kits.no.after
+en: The coach takes the sock back. It takes both of them a moment to leave.
+tr: Antrenör çorabı geri alıyor. İkisinin çıkması biraz sürüyor.
+# laundry.change
+en: The change machine is stuck
+tr: Para bozma makinesi takıldı
+# laundry.change.body
+en: Without coins nobody can wash. The newsagent next door has put up a sign: "No change. Really."
+tr: Bozuk para olmadan kimse yıkayamıyor. Yandaki gazeteci bir yazı asmış: "Bozuk yok. Gerçekten."
+# laundry.change.fix
+en: Have it repaired
+tr: Tamir ettir
+# laundry.change.fix.after
+en: There was a Canadian coin in it. There is always a Canadian coin.
+tr: İçinden Kanada parası çıkıyor. Hep Kanada parası çıkar.
+# laundry.change.clip
+en: Omar thinks he can do it with a paperclip
+tr: Omar ataçla halledebileceğini düşünüyor
+# laundry.change.clip.after.good
+en: He can. He is studying law, but still.
+tr: Hallediyor. Hukuk okuyor ama olsun.
+# laundry.change.clip.after.bad
+en: Now there is a paperclip in it too. The repair costs more.
+tr: Artık içinde bir de ataç var. Tamiri daha pahalıya geliyor.
+# laundry.change.leave
+en: Give change from the drawer for now
+tr: Şimdilik çekmeceden bozuk ver
+# laundry.change.leave.after
+en: You become a man who counts coins with a queue behind them.
+tr: Arkasında kuyrukla bozuk para sayan biri oluyorsun.
+# laundry.gus_invoice
+en: Nine pages from Gus
+tr: Gus'tan dokuz sayfa
+# laundry.gus_invoice.body
+en: Every repair the old owner never paid for, with dates. You changed the locks on him without saying why, so now he is asking on paper.
+tr: Eski sahibin hiç ödemediği bütün tamirler, tarihleriyle. Nedenini söylemeden kilitleri değiştirdin, o da artık kâğıt üstünde istiyor.
+# laundry.gus_invoice.pay
+en: Pay what the shop owes
+tr: Dükkânın borcunu öde
+# laundry.gus_invoice.pay.after
+en: He signs the receipt and says machine four needs a gentle hand.
+tr: Makbuzu imzalıyor, dört numaraya nazik davranmak lazım diyor.
+# laundry.gus_invoice.refuse
+en: It was not your debt
+tr: Senin borcun değildi
+# laundry.gus_invoice.refuse.after.good
+en: He settles for part of it. He was tired of carrying the folder.
+tr: Bir kısmına razı oluyor. Dosyayı taşımaktan yorulmuş.
+# laundry.gus_invoice.refuse.after.bad
+en: The small claims court likes dates. You pay all of it, and the costs.
+tr: Mahkeme tarihleri seviyor. Hepsini masraflarıyla ödüyorsun.
+# laundry.hotel_notice
+en: The hotel's lawyer
+tr: Otelin avukatı
+# laundry.hotel_notice.body
+en: You ended the contract without a reason they can file. The letter asks for a month's difference in price.
+tr: Sözleşmeyi dosyaya konacak bir neden göstermeden bitirdin. Mektup bir aylık fiyat farkını istiyor.
+# laundry.hotel_notice.pay
+en: Pay the difference
+tr: Farkı öde
+# laundry.hotel_notice.pay.after
+en: The receipt comes in a hotel envelope. It smells of lobby.
+tr: Makbuz otel zarfında geliyor. Lobi kokuyor.
+# laundry.hotel_notice.refuse
+en: Write back that the bags were too heavy
+tr: Torbalar ağırdı diye cevap yaz
+# laundry.hotel_notice.refuse.after.good
+en: "How heavy?" they ask, and then settle quickly, as if they knew.
+tr: "Ne kadar ağır?" diye soruyorlar, sonra biliyorlarmış gibi hemen anlaşıyorlar.
+# laundry.hotel_notice.refuse.after.bad
+en: "How heavy?" they ask. You never weighed one. You pay, with costs.
+tr: "Ne kadar ağır?" diye soruyorlar. Gösterecek bir ölçümün yok. Masraflarıyla ödüyorsun.
+# laundry.lastweek
+en: The last week
+tr: Son hafta
+# laundry.lastweek.body
+en: On Monday the bank counts. You have one evening and one favour to ask. Whoever you ask will remember how the last three months went.
+tr: Pazartesi banka sayacak. Bir akşamın ve isteyeceğin tek bir iyilik var. Kimden istersen son üç ayı hatırlayacak.
+# laundry.lastweek.teresa
+en: Knock on Teresa's wall about the rent
+tr: Kira için Teresa'nın duvarına vur
+# laundry.lastweek.teresa.after.yes
+en: Two knocks back. Most of this week's rent can wait until spring.
+tr: Karşılığında iki tık. Bu haftanın kirasının çoğu bahara kalabilir.
+# laundry.lastweek.teresa.after.no
+en: No knock back.
+tr: Karşılık gelmiyor.
+# laundry.lastweek.omar
+en: One big wash night, if Omar brings people
+tr: Omar insan getirirse büyük bir yıkama gecesi
+# laundry.lastweek.omar.after.yes
+en: The whole faculty comes. Somebody brings a guitar and, thankfully, somebody else takes it away.
+tr: Bütün fakülte geliyor. Biri gitar getiriyor, neyse ki bir başkası elinden alıyor.
+# laundry.lastweek.omar.after.no
+en: Omar comes. He brings two bags and an excuse.
+tr: Omar geliyor. Yanında iki torba ve bir bahane var.
+# laundry.lastweek.nadia
+en: Ask Nadia to take her pay next month
+tr: Nadia'dan maaşını gelecek ay almasını iste
+# laundry.lastweek.nadia.after.yes
+en: "You gave me Sundays," she says, or something like it, and goes back to folding.
+tr: "Sen de bana iyi davrandın," gibi bir şey deyip katlamaya dönüyor.
+# laundry.lastweek.nadia.after.no
+en: "My daughter needs boots," says Nadia. It is not an argument. It is just true.
+tr: "Kızıma krampon lazım," diyor Nadia. İtiraz değil, sadece doğru.
+# laundry.lastweek.plain
+en: Ask for nothing. Wash.
+tr: Bir şey isteme. Yıka.
+# laundry.lastweek.plain.after
+en: The machines go round. You find that you know each of them by its sound.
+tr: Makineler dönüyor. Her birini sesinden tanıdığını fark ediyorsun.
+# laundry.buyer
+en: A woman measuring your window
+tr: Vitrinini ölçen bir kadın
+# laundry.buyer.body
+en: She sells leggings and wants the corner. Eighty-five hundred dollars and the bank goes away. She has already chosen the colour of the walls.
+tr: Tayt satıyor, köşeyi istiyor. Sekiz bin beş yüz dolar, banka da gider. Duvarların rengini çoktan seçmiş.
+# laundry.buyer.no
+en: It is not for sale
+tr: Satılık değil
+# laundry.buyer.no.after
+en: She leaves her card in dryer three. You find it warm.
+tr: Kartını üç numaralı kurutucuda bırakıyor. Bulduğunda sıcak.
+# laundry.buyer.sell
+en: Sell it
+tr: Sat
+# laundry.buyer.sell.after
+en: You sign on top of a washer in the middle of its spin. The signature looks frightened.
+tr: Sıkma yapan bir makinenin üstünde imzalıyorsun. İmzan korkmuş gibi görünüyor.
+
+# laundry.hotel
+en: The hotel contract
+tr: Otel sözleşmesi
+# laundry.hotel.body
+en: Hotel Corso, sixty bags a week at {p} a bag. Ending it is easy if you can show a reason and expensive if you cannot.
+tr: Hotel Corso, haftada altmış torba, torbası {p}. Neden gösterebilirsen bitirmesi kolay, gösteremezsen pahalı.
+# laundry.hotel.weight
+en: Ask Priya to pay by weight
+tr: Priya'dan kiloya göre ödemesini iste
+# laundry.hotel.weight.after.yes
+en: You put one bag on the scale between you. She looks at the number, then at the ceiling. "Purchasing changed the bags," she says. From Monday it is twenty-seven dollars a bag.
+tr: Aranızdaki tartıya bir torba koyuyorsun. Rakama bakıyor, sonra tavana. "Torbaları satın alma değiştirdi," diyor. Pazartesiden itibaren torbası yirmi yedi dolar.
+# laundry.hotel.weight.after.no
+en: "Heavier than what?" asks Priya. You do not have a number. She does: the one in the contract.
+tr: "Neye göre ağır?" diyor Priya. Sende bir rakam yok. Onda var: sözleşmedeki.
+# laundry.hotel.cap
+en: Send your own bags, one size
+tr: Kendi torbalarını yolla, tek boy
+# laundry.hotel.cap.after.no
+en: Priya sends the blue bags back, folded. "Ours were fine," she says. From now on part of the washing stays at the hotel.
+tr: Priya mavi torbaları katlayıp geri yolluyor. "Bizimkiler iyiydi," diyor. Bundan sonra çamaşırın bir kısmı otelde kalıyor.
+# laundry.hotel.cap.after.yes
+en: Sixty blue bags, eight kilos each, and a drawstring that will not close on more.
+tr: Altmış mavi torba, sekizer kiloluk; ipi fazlasına kapanmıyor.
+# laundry.hotel.end
+en: End the contract
+tr: Sözleşmeyi bitir
+# laundry.hotel.end.after
+en: At six o'clock no van comes. Nadia sits down for the first time this year.
+tr: Altıda araç gelmiyor. Nadia bu yıl ilk kez oturuyor.
+# laundry.floor
+en: The floor
+tr: Zemin
+# laundry.floor.body
+en: Old tiles, a drain in the middle, and pipes nobody has a drawing of.
+tr: Eski karolar, ortada bir gider, bir de çizimi kimsede olmayan borular.
+# laundry.floor.dig
+en: Dig it up and replace the main pipe
+tr: Kır, ana boruyu değiştir
+# laundry.floor.dig.after
+en: Three days of dust. Under the tiles are older tiles, and they are nicer.
+tr: Üç gün toz. Karoların altından daha eski karolar çıkıyor, daha da güzeller.
+# laundry.floor.liner
+en: Push a plastic liner through
+tr: İçinden plastik kılıf geçir
+# laundry.floor.liner.after.yes
+en: The man listens to the floor with a stick. "Nearly," he says. The meter almost stops at night.
+tr: Usta bir çubukla zemini dinliyor. "Neredeyse," diyor. Sayaç gece neredeyse duruyor.
+# laundry.floor.liner.after.no
+en: The man listens to the floor with a stick. "Nothing wrong with this one," he says, and hands you the bill.
+tr: Usta bir çubukla zemini dinliyor. "Bunun bir şeyi yok," diyor ve faturayı uzatıyor.
+# laundry.gus
+en: Gus and the coin boxes
+tr: Gus ve para kutuları
+# laundry.gus.body
+en: He has the only key and does the only repairs. The old owner left owing him money, and he says so to everyone but you.
+tr: Tek anahtar onda, tamirleri de bir tek o yapıyor. Eski sahip ona borçlu gitmiş; bunu senden başka herkese söylüyor.
+# laundry.gus.settle
+en: Sit down with him and the counters
+tr: Sayaçlarla birlikte karşısına otur
+# laundry.gus.settle.after.yes
+en: He looks at the two piles of coins. "Three thousand," he says. "He owed me three thousand." You agree on sixty-five a week, and he gives you the second key.
+tr: İki bozuk para yığınına bakıyor. "Üç bin," diyor. "Bana üç bin borcu vardı." Haftada altmış beşe anlaşıyorsunuz, ikinci anahtarı sana veriyor.
+# laundry.gus.settle.after.no
+en: "You think I'm counting your quarters?" You have nothing to put on the table. He packs his tools slowly.
+tr: "Bozuk paranı mı sayıyorum sence?" Masaya koyacak bir şeyin yok. Aletlerini ağır ağır topluyor.
+# laundry.gus.locks
+en: New locks, new repairman
+tr: Yeni kilitler, yeni tamirci
+# laundry.gus.locks.after
+en: The locks are shiny. The new man costs a little more and has to learn twenty-two machines.
+tr: Kilitler parlıyor. Yeni usta biraz daha pahalı ve yirmi iki makineyi öğrenmesi gerekiyor.
+# laundry.prices
+en: Prices
+tr: Fiyatlar
+# laundry.prices.body
+en: A wash is {p}. The machines take whole dollars, so it is a dollar more or nothing.
+tr: Bir yıkama {p}. Makineler yalnız tam dolar alıyor; ya bir dolar artar ya hiç.
+# laundry.prices.wash
+en: A dollar more per wash
+tr: Yıkama bir dolar artsın
+# laundry.prices.wash.after
+en: Gus changes the coin slots. People start filling the machines to the top.
+tr: Para yuvaları değişiyor. İnsanlar makineleri ağzına kadar doldurmaya başlıyor.
+# laundry.prices.fold
+en: Two dollars more for wash and fold
+tr: Yıka-katla iki dolar artsın
+# laundry.prices.fold.after
+en: Some learn to fold. Most have tried before.
+tr: Bazıları katlamayı öğreniyor. Çoğu daha önce denemiş.
+# laundry.dryers
+en: The dryers
+tr: Kurutucular
+# laundry.dryers.body
+en: They eat gas and they are the reason people stay.
+tr: Gazı onlar yiyor, insanlar da onlar yüzünden kalıyor.
+# laundry.dryers.clean
+en: Clean the ducts
+tr: Boruları temizle
+# laundry.dryers.clean.after
+en: Shirts dry ten minutes sooner. Omar complains that he reads less.
+tr: Gömlekler on dakika önce kuruyor. Omar daha az okuyabildiğinden yakınıyor.
+# laundry.dryers.new
+en: Buy two newer dryers, second hand
+tr: İkinci el, daha yeni iki kurutucu al
+# laundry.dryers.new.after
+en: They have a glass door. A child watches one for forty minutes.
+tr: Kapakları cam. Bir çocuk kırk dakika boyunca birini izliyor.
+# laundry.hours
+en: Opening hours
+tr: Çalışma saatleri
+# laundry.hours.body
+en: Seven to eleven. The last hour is either the best or the emptiest, depending on who you ask.
+tr: Yediden on bire. Son saat, sorduğuna göre ya en iyi ya en boş saat.
+# laundry.hours.late
+en: Stay open until one
+tr: Bire kadar açık kal
+# laundry.hours.late.after
+en: The people who come at midnight do not talk. They nod.
+tr: Gece yarısı gelenler konuşmuyor. Baş selamı veriyorlar.
+# laundry.hours.early
+en: Close at eight
+tr: Sekizde kapat
+# laundry.hours.early.after
+en: At eight you turn the lights off, and somebody with a basket stops outside.
+tr: Sekizde ışıkları kapatıyorsun, elinde sepetle biri kapıda kalıyor.
+# laundry.round
+en: Wash and fold
+tr: Yıka-katla
+# laundry.round.body
+en: The best money in the shop, if there is more of it and somebody to fold it.
+tr: Dükkânın en iyi parası; yeter ki daha çok iş ve katlayacak biri olsun.
+# laundry.round.van
+en: Pick up and deliver by van
+tr: Arabayla al, arabayla götür
+# laundry.round.van.after
+en: Nadia drives. She knows everyone's floor and everyone's dog.
+tr: Nadia kullanıyor. Herkesin katını ve köpeğini biliyor.
+# laundry.round.shops
+en: Leave cards in the shops, a dollar off
+tr: Dükkânlara kart bırak, bir dolar indirimli
+# laundry.round.shops.after
+en: The butcher sends his aprons. Nobody asks.
+tr: Kasap önlüklerini yolluyor. Kimse soru sormuyor.
+# laundry.rentask
+en: The rent
+tr: Kira
+# laundry.rentask.body
+en: Teresa owns three shops on this street, and one of them has been empty since May.
+tr: Teresa'nın bu sokakta üç dükkânı var, biri mayıstan beri boş.
+# laundry.rentask.ask
+en: Show her what next door is asking
+tr: Yandaki dükkânın fiyatını göster
+# laundry.rentask.ask.after
+en: "I wrote that advert," she says. Then she takes sixty a week off.
+tr: "O ilanı ben yazdım," diyor. Sonra haftada altmış dolar düşüyor.
+# laundry.corner
+en: The empty corner
+tr: Boş köşe
+# laundry.corner.body
+en: There was a phone booth there. Now there is a mark on the floor.
+tr: Eskiden bir telefon kulübesi vardı. Şimdi yerde izi var.
+# laundry.corner.snacks
+en: A snack machine
+tr: Yiyecek otomatı
+# laundry.corner.snacks.after
+en: Peanuts sell. The dried apples have been there since the first day.
+tr: Fıstık gidiyor. Kuru elma ilk günden beri orada.
+# laundry.corner.sofa
+en: A sofa and a lamp
+tr: Bir koltuk ve bir lamba
+# laundry.corner.sofa.after
+en: People stay until the dryer is done, and then a little longer.
+tr: İnsanlar kurutma bitene kadar oturuyor, sonra biraz daha.
+# laundry.flyers
+en: Spread the word
+tr: Dükkânı duyur
+# laundry.flyers.body
+en: More washing, if there are free machines.
+tr: Daha çok çamaşır, boş makine varsa.
+# laundry.flyers.campus
+en: Posters on campus
+tr: Kampüse afiş
+# laundry.flyers.campus.after
+en: By Wednesday someone has corrected your grammar on every poster.
+tr: Çarşambaya biri bütün afişlerdeki yazım hatanı düzeltmiş.
+# laundry.flyers.doors
+en: Wash-and-fold cards through the doors
+tr: Kapılara yıka-katla kartı
+# laundry.flyers.doors.after
+en: The first caller asks if you also do curtains. You do now.
+tr: İlk arayan perde de yıkıyor musunuz diye soruyor. Artık yıkıyorsunuz.
+# laundry.oldest
+en: The two oldest washers
+tr: En eski iki makine
+# laundry.oldest.body
+en: A collector of old machines, which is apparently a thing, offers five hundred for the pair.
+tr: Eski makine koleksiyoncusu diye bir şey varmış; ikisine beş yüz veriyor.
+# laundry.oldest.sell
+en: Sell them
+tr: Sat
+# laundry.oldest.sell.after
+en: He strokes one of them before he loads it. You look away.
+tr: Yüklemeden önce birini okşuyor. Başka tarafa bakıyorsun.
+
+# laundry.n.nadia.hello
+en: Seven to eleven, every day. Folding table is mine. The rest you can have.
+tr: Yediden on bire, her gün. Katlama masası benim. Gerisi senin olsun.
+# laundry.n.gus.hello
+en: I do the machines and the boxes. Been doing it nine years. You won't notice me.
+tr: Makinelere ve kutulara ben bakarım. Dokuz yıldır. Beni fark etmezsin bile.
+# laundry.n.tail
+en: The old dryer lease has ended, so that is three hundred a week you keep. The first large payment leaves at the end of this week.
+tr: Eski kurutucu kirası bitti, haftada üç yüz dolar sende kalıyor. İlk büyük ödeme bu haftanın sonunda çıkıyor.
+# laundry.n.bank.three
+en: A reminder that we take the first large payment at the end of week 4. I send this to everyone. Almost everyone is surprised anyway.
+tr: İlk büyük ödemeyi 4. haftanın sonunda çekeceğimizi hatırlatırım. Bunu herkese yolluyorum. Yine de neredeyse herkes şaşırıyor.
+# laundry.n.bank.nine
+en: Two payments received. Between us, I had you down for one.
+tr: İki ödemeyi de aldık. Aramızda kalsın, ben bir tane bekliyordum.
+# laundry.n.bank.last
+en: Monday, nine o'clock. Coins are fine, but please roll them.
+tr: Pazartesi, saat dokuz. Bozuk para olur ama lütfen rulo yapın.
+# laundry.n.second
+en: We were doing better. Now the week feels right and the money is wrong again. It is something new.
+tr: Düzeliyorduk. Hafta iyi geçiyor ama para yine tutmuyor. Bu yeni bir şey.
+# laundry.n.pipe.floor
+en: The tiles by the drain are warm and wet in the morning. I mop before I open. Nobody spilled anything.
+tr: Giderin yanındaki karolar sabahları ıslak. Açmadan paspas atıyorum. Kimse bir şey dökmedi.
+# laundry.n.pipe.night
+en: I hear water in the wall at three in the morning. Do you wash at night? If yes, stop. If no, worry.
+tr: Gece üçte duvarda su sesi duyuyorum. Gece mi yıkıyorsun? Öyleyse yapma. Değilse endişelen.
+# laundry.n.coins.heavy
+en: Machines were packed on Saturday. Gus left on Sunday with one bag. There used to be two.
+tr: Cumartesi makineler tıklım tıklımdı. Gus pazar günü tek torbayla çıktı. Eskiden iki torba olurdu.
+# laundry.n.coins.owed
+en: The last guy never paid me a cent for the bearings, you know. Not your problem. Just saying it once.
+tr: Senden önceki, rulmanların parasını hiç vermedi, bilesin. Senin derdin değil. Bir kere söyleyeyim dedim.
+# laundry.n.hotel.back
+en: My back says the hotel bags are not the same bags. I finished at ten last night.
+tr: Belim, otel torbalarının aynı torba olmadığını söylüyor. Dün gece onda bitirdim.
+# laundry.n.hotel.happy
+en: Everyone here is very pleased with you. Purchasing says you are the best value in the building's history.
+tr: Burada herkes sizden çok memnun. Satın alma, binanın tarihindeki en hesaplı anlaşma olduğunuzu söylüyor.
+# laundry.n.odd.pipe
+en: Those old washers drink, by the way. Always have. Nothing you can do but love them.
+tr: O eski makineler su içer, bilesin. Hep içtiler. Yapacak bir şey yok, seveceksin.
+# laundry.n.odd.coins
+en: Machine four ate my dollar and then washed for free. I feel like I should tell you.
+tr: Dört numara dolarımı yuttu, sonra bedava yıkadı. Sana söylemem gerekir gibi geldi.
+# laundry.n.odd.hotel
+en: The hotel sends bathrobes now. They are heavy and they are very soft.
+tr: Otel artık bornoz da yolluyor. Ağırlar ama çok yumuşaklar.
+# laundry.n.after.gus
+en: Boxes are counted, both of us signed. Feels better, if I'm honest. I wasn't, before.
+tr: Kutular sayıldı, ikimiz de imzaladık. Dürüst olayım, böyle daha iyi. Önceden değildim.
+# laundry.n.after.gusgone
+en: Gus came by for his radio. He cleaned the filter on four before he left. I don't know what that means.
+tr: Gus radyosunu almaya uğradı. Gitmeden dört numaranın filtresini temizledi. Ne demek bilmiyorum.
+# laundry.n.after.hotel
+en: Purchasing is not pleased. I am, a little. It was getting embarrassing.
+tr: Satın alma memnun değil. Ben biraz memnunum. Ayıp olmaya başlamıştı.
+# laundry.n.after.floor
+en: Whatever you did to the floor, I slept until eight.
+tr: Zemine ne yaptıysan, sekize kadar uyudum.
+# laundry.n.after.prices
+en: A dollar more. I've started smelling my shirts before deciding.
+tr: Bir dolar zam. Artık karar vermeden önce gömleklerimi kokluyorum.
+# laundry.n.full
+en: Four people left with full baskets today. There was no machine. I counted.
+tr: Bugün dört kişi dolu sepetle geri döndü. Makine yoktu. Saydım.
+# laundry.n.nadia.low
+en: I will do my hours.
+tr: Saatimi doldururum.
+# laundry.n.nadia.high
+en: I folded your coat. You left it on the chair. It looked sad.
+tr: Paltonu katladım. Sandalyede bırakmışsın. Üzgün duruyordu.
+# laundry.n.nadia.socks
+en: Forty-one single socks this month. I keep them in order of colour. One day someone will come.
+tr: Bu ay kırk bir tek çorap. Renge göre diziyorum. Bir gün biri gelecek.
+# laundry.n.omar.thesis
+en: Chapter two is finished. It was finished yesterday too, but then I read it.
+tr: İkinci bölüm bitti. Dün de bitmişti ama sonra okudum.
+# laundry.n.omar.warm
+en: Heating's off in my building again. Consider dryer nine reserved.
+tr: Bizim binada kalorifer yine yok. Dokuz numarayı ayrılmış say.
+# laundry.n.teresa.sign
+en: From my window I read your sign backwards every morning. Even backwards there is a letter missing.
+tr: Her sabah penceremden tabelanı tersten okuyorum. Tersten bile bir harfi eksik.
+# laundry.n.gus.sound
+en: If four starts to hum, it's fine. If it stops humming, call me.
+tr: Dört numara mırıldanmaya başlarsa sorun yok. Mırıldanmayı keserse beni ara.
+# laundry.n.priya.towels
+en: Someone sent us one of your socks with the pillowcases. It has its own room now.
+tr: Biri yastık kılıflarının arasında bize bir çorabınızı yollamış. Artık kendi odası var.

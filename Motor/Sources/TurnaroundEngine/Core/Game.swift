@@ -50,8 +50,11 @@ public struct Game: Sendable {
     }
     /// Cash when the bank next calls, if every week until then goes like the last one.
     public var outlook: Cents {
-        cash + (figure("usual", week: state.lastClosedWeek)?.value ?? 0) * (nextPayment.week - state.lastClosedWeek)
+        cash + (figure("usual", week: state.lastClosedWeek)?.value ?? 0) * (nextPayment.week - state.lastClosedWeek) - (nextPayment.week == Game.weeks ? dueAtTheEnd : 0)
     }
+    /// Instalments that would still be open when the bank counts. They are due that day.
+    public var dueAtTheEnd: Cents { state.debts.reduce(0) { $0 + $1.amount * max(0, $1.left - weeksLeft) } }
+    public func isGone(_ person: String) -> Bool { shop.gone[person]?(state) ?? false }
     public var weeksLeft: Int { max(0, Game.weeks - state.lastClosedWeek) }
 
     public var openCards: [Scene] { isOver ? [] : state.table.filter { !state.answered.contains($0) }.compactMap(shop.scene) }
@@ -59,7 +62,7 @@ public struct Game: Sendable {
     public func legalOptions(move id: String) -> [Option] { options(id) }
     private func options(_ id: String) -> [Option] { 
         guard let s = shop.scene(id) else { return [] }
-        return s.options.filter { ($0.when?(state) ?? true) && !(s.kind == .move && state.did(id, $0.id)) }
+        return s.options.filter { ($0.when?(state) ?? true) && !(s.kind == .move && state.did(id, $0.id) && !($0.again?(state) ?? false)) }
     }
 
     public var canLook: Bool { !isOver && !state.lookedThisWeek }
@@ -170,10 +173,21 @@ public struct Game: Sendable {
                 suffix = (yes ? ".yes" : ".no") + perform(yes ? a : b, scene: scene, option: option, label: label)
             case let .unless(t, a): if !t(state) { _ = perform(a, scene: scene, option: option, label: label) }
             case let .fixes(c): if state.leaks.removeValue(forKey: c) != nil { state.closed[c] = state.week }
-            case let .sell(price): state.soldFor = price; state.ending = .sold
+            case let .owe(a, weeks): state.debts.append(.init(amount: a, left: weeks, why: label))
+            case let .end(t): for i in state.mods.indices where state.mods[i].target == t { state.mods[i].until = min(state.mods[i].until ?? .max, state.week - 1) }
+            case let .sell(price):
+                let owed = paymentsLeft.reduce(0) { $0 + $1.amount }
+                state.soldFor = price; state.post("cash/sold", price, label)
+                state.post("cash/debt", -owed, Phrase("line.payoff"))
+                settleDebts(); state.ending = .sold
             }
         }
         return suffix
+    }
+
+    private mutating func settleDebts() {
+        for d in state.debts where d.left > 0 { state.post("cash/debt", -d.amount * d.left, Phrase("line.rest", ["what": d.why.args["what"] ?? .word("group.loan")])) }
+        for i in state.debts.indices { state.debts[i].left = 0 }
     }
 
     // MARK: the week turns
@@ -183,6 +197,7 @@ public struct Game: Sendable {
         shop.simulate(&w)
         state = w.s
         state.post("cash/bank", -shop.instalment, Phrase("line.instalment"))
+        for i in state.debts.indices where state.debts[i].left > 0 { state.post("cash/loan", -state.debts[i].amount, state.debts[i].why); state.debts[i].left -= 1 }
         if let p = shop.payments[state.week] { state.post("cash/debt", -p, Phrase("line.payment")) }
         if state.week <= Shop.tailWeeks { state.post("cash/bank", -shop.tail, Phrase("shop.\(shop.id).tail")) }
     }
@@ -192,14 +207,21 @@ public struct Game: Sendable {
         if state.bounced { state.post("cash/bank", -usd(60), Phrase("line.overdraft")) }
         state.lastClosedWeek = state.week
         if let id = state.checking, let l = shop.looks.first(where: { $0.id == id }) {
-            state.looks.append(LookResult(id: id, week: state.week, finding: l.run(state)))
+            let f = l.run(state)
+            state.looks.append(LookResult(id: id, week: state.week, finding: f))
+            if f.proof, let c = l.proves, state.found[c] == nil { state.found[c] = state.week }
             state.checking = nil
         }
+        if state.week == Game.weeks { settleDebts() }
         if state.cash < 0 {
             if state.bounced || state.week == Game.weeks { state.ending = .bust; return }
             state.bounced = true
         } else { state.bounced = false }
-        if state.week == Game.weeks { state.ending = state.cash >= bankDemand ? .saved : .handedOver; return }
+        if state.week == Game.weeks {
+            state.ending = state.cash >= bankDemand ? .saved : .handedOver
+            if state.ending == .saved { state.post("cash/debt", -bankDemand, Phrase("line.lastpayment")) }
+            return
+        }
         state.week += 1
         openWeek()
     }
@@ -227,7 +249,7 @@ public struct Game: Sendable {
         let w = state.week
         var table = state.agenda.filter { $0.week <= w }.sorted { ($0.week, $0.card) < ($1.week, $1.card) }.map(\.card)
         table = table.filter { shop.scene($0)!.when(state) }
-        let fresh = shop.cards.filter { $0.kind != .agenda && !state.seen.contains($0.id) && $0.weeks.contains(w) && $0.when(state) }
+        let fresh = shop.cards.filter { $0.kind != .agenda && !state.seen.contains($0.id) && $0.weeks.contains(w) && $0.when(state) && !($0.person.map(isGone) ?? false) }
         table += fresh.filter { $0.kind == .forced }.map(\.id).filter { !table.contains($0) }
         var d = Dice(seed: state.seed, week: w, stream: "deck")
         let want = w == 1 ? 1 : d.chance(600) ? 2 : 1
@@ -241,7 +263,7 @@ public struct Game: Sendable {
     }
 
     private mutating func sendMessages() {
-        let ready = shop.notes.filter { !state.seen.contains($0.id) && $0.weeks.contains(state.week) && $0.when(state) }
+        let ready = shop.notes.filter { !state.seen.contains($0.id) && $0.weeks.contains(state.week) && $0.when(state) && (!isGone($0.person) || $0.id.hasPrefix("n.after")) }
             .map { ($0, order($0.id, "note/")) }.sorted { ($0.0.urgent ? 0 : 1, $0.1) < ($1.0.urgent ? 0 : 1, $1.1) }.map(\.0)
         var from: Set<String> = []
         for n in ready where from.count < 2 && !from.contains(n.person) {
@@ -257,13 +279,15 @@ public struct PriceTag: Sendable, Equatable {
     public struct Weekly: Sendable, Equatable { public let amount: Cents, weeks: Int? }
     public var now: Cents = 0
     public var weekly: [Weekly] = []
+    /// Part of the instalments that falls due when the bank counts.
+    public var rest: Cents = 0
     public var uncertain = false
     public var sells = false
 }
 
 extension Game {
     /// Bills whose size is part of the deal. Everything else (customers, prices, moods) is for the player to judge.
-    private static let bills: Set<String> = ["rent", "energy", "bits", "flour", "packing"]
+    private static let bills: Set<String> = ["rent", "energy", "bits", "flour", "packing", "gus", "gasfix", "overtime"]
 
     public func priceTag(_ effects: [Effect]) -> PriceTag {
         var t = PriceTag()
@@ -271,6 +295,9 @@ extension Game {
             switch e {
             case let .cash(a, _): t.now += a
             case let .mod(n, d, weeks) where n.hasPrefix("wage.") || Game.bills.contains(n): t.weekly.append(.init(amount: -d, weeks: weeks))
+            case let .owe(a, weeks):
+                let left = Game.weeks - state.week + 1
+                t.weekly.append(.init(amount: -a, weeks: min(weeks, left))); t.rest += a * max(0, weeks - left)
             case .chance, .when: t.uncertain = true
             case .known(let q, let a, let b): t.uncertain = t.uncertain || priceTag(q(state) ? a : b).uncertain
             case .sell(let p): t.now += p; t.sells = true

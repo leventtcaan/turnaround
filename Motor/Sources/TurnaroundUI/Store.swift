@@ -7,13 +7,15 @@ public struct Finished: Codable, Equatable, Sendable, Identifiable {
     public var id: String
     public var shop: String, difficulty: Difficulty, cause: String, ending: Ending, score: Int, grade: String
     public var challenge: Int?
+    /// Leaks this player measured and closed; saving the shop by luck does not count.
+    public var found: [String]?
 }
 
 /// Everything the app remembers. It lives on the phone and nowhere else.
 @Observable @MainActor
 public final class Store {
     /// Raised when a rule change would make an unfinished game play differently.
-    nonisolated static let rules = 1
+    nonisolated static let rules = 2
 
     struct File: Codable {
         var rules = Store.rules
@@ -69,16 +71,18 @@ public final class Store {
 
     func play(_ c: Choice) {
         guard var g = game, g.apply(c) else { return }
-        game = g
+        // The last move and its result go to disk in one write; a phone that dies in between loses neither.
+        if let open { file.games[open] = g.state }
         if g.isOver { record(g) }
+        save()
     }
 
     private func record(_ g: Game) {
         let r = g.report(), number = open == "challenge" ? challenge.number : nil
         file.finished.append(Finished(id: "\(g.state.shop)-\(g.state.seed)-\(file.finished.count)", shop: g.state.shop, difficulty: g.state.difficulty,
-                                      cause: g.state.cause, ending: r.ending, score: r.score, grade: r.grade, challenge: number))
+                                      cause: g.state.cause, ending: r.ending, score: r.score, grade: r.grade, challenge: number,
+                                      found: g.state.found.keys.filter { g.state.closed[$0] != nil }.sorted()))
         file.learned = true
-        save()
     }
     func leave() {
         if let o = open, file.games[o]?.ending != nil { file.games[o] = nil }
@@ -88,7 +92,7 @@ public final class Store {
 
     var learning: Bool { !file.learned && open != "challenge" }
     func best(_ shop: String) -> Finished? { file.finished.filter { $0.shop == shop && $0.challenge == nil }.max { $0.score < $1.score } }
-    func causesFound(_ shop: String) -> Set<String> { Set(file.finished.filter { $0.shop == shop && $0.ending == .saved }.map(\.cause)) }
+    func causesFound(_ shop: String) -> Set<String> { Set(file.finished.filter { $0.shop == shop }.flatMap { $0.found ?? [] }) }
 
     // MARK: the weekly challenge
 

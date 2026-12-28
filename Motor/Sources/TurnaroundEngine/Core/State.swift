@@ -54,12 +54,16 @@ public struct GameState: Codable, Equatable, Sendable {
     public internal(set) var second: String?
     public internal(set) var secondWeek: Int
     public internal(set) var closed: [String: Int] = [:]
+    /// Leaks you measured yourself, and the week you did.
+    public internal(set) var found: [String: Int] = [:]
+    public internal(set) var debts: [Debt] = []
     public var fixedWeek: Int? { closed[cause] }
     public internal(set) var bounced = false
     public internal(set) var ending: Ending?
     public internal(set) var soldFor: Cents?
     public internal(set) var cardsPerWeek: [Int: Int] = [:]
 
+    public struct Debt: Codable, Equatable, Sendable { public var amount: Cents, left: Int, why: Phrase }
     struct Appointment: Codable, Equatable, Sendable { var week: Int, card: String }
 
     public func has(_ flag: String) -> Bool { flags.contains(flag) }
@@ -133,7 +137,7 @@ public struct Week: Sendable {
 
     /// People through the door: the usual crowd, the weather, word around town, and every change you caused, a line each.
     /// Anyone over `room` is turned away. Returns how many were served.
-    public mutating func crowd(_ book: String = "customers", base: String = "customers", room: Int?, noise: Int, away: String = "line.turnedaway") -> Int {
+    public mutating func crowd(_ book: String = "customers", base: String = "customers", room: Int?, noise: Int, word: Int? = nil, away: String = "line.turnedaway") -> Int {
         var n = s.vars[base] ?? 0
         count(book, n, "line.regulars")
         var d = dice("weather/" + book)
@@ -143,11 +147,12 @@ public struct Week: Sendable {
         count(book, swing, mood); n += swing
         // The neighbourhood has its own luck, four weeks at a time.
         if w > 0 {
+            let reach = s.vars["drift"] ?? 85
             var t = Dice(seed: s.seed, week: (w - 1) / 4, stream: "street/" + book)
-            let drift = (s.vars[base] ?? 0) * t.int(-85...85) / 1000
+            let drift = (s.vars[base] ?? 0) * t.int(-reach...reach) / 1000
             count(book, drift, drift > 0 ? "line.street.up\(1 + (w - 1) / 4)" : "line.street.down\(1 + (w - 1) / 4)"); n += drift
         }
-        let word = (s.reputation - 50) * (s.vars["wordpower"] ?? 20) / 10
+        let word = (s.reputation - 50) * (word ?? s.vars["wordpower"] ?? 20) / 10
         count(book, word, "line.word"); n += word
         for m in s.activeMods(base) { s.post(book, max(-n, m.delta), m.why); n += max(-n, m.delta) }
         if let room, n > room {
@@ -163,5 +168,10 @@ public struct Week: Sendable {
     public mutating func truth(_ cause: String, _ amount: Cents) {
         guard s.leaks[cause] != nil else { return }
         s.post("truth/" + cause, -abs(amount), Phrase("truth.\(s.shop).\(cause)"), shown: false)
+    }
+    /// Money it should have earned and did not. Kept apart from money that really left.
+    public mutating func missed(_ cause: String, _ amount: Cents) {
+        guard s.leaks[cause] != nil else { return }
+        s.post("missed/" + cause, -abs(amount), Phrase("missed.\(s.shop).\(cause)"), shown: false)
     }
 }

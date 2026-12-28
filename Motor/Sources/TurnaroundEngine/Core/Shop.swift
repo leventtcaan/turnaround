@@ -31,13 +31,19 @@ public indirect enum Effect: Sendable {
     case fixes(String)
     /// Hands the shop over for this much and ends the game.
     case sell(Int)
+    /// So much a week for so many weeks. Whatever is still open when the bank counts is due that day.
+    case owe(Cents, weeks: Int)
+    /// Drops every running change to a number: a new contract starts clean.
+    case end(String)
 }
 
 public struct Option: Sendable {
     public let id: String
     public let effects: [Effect]
     public let when: Test?
-    public init(_ id: String, _ effects: [Effect], when: Test? = nil) { self.id = id; self.effects = effects; self.when = when }
+    /// A move can be made once. When this holds it can be made again, for example a talk that now has a measurement on the table.
+    public let again: Test?
+    public init(_ id: String, _ effects: [Effect], when: Test? = nil, again: Test? = nil) { self.id = id; self.effects = effects; self.when = when; self.again = again }
 }
 
 /// A card (someone walks in) or a move (you decide to change something): a question with options.
@@ -60,10 +66,12 @@ public struct Scene: Sendable {
 /// Going and checking something yourself. The answer is a measurement, never a verdict.
 public struct Look: Sendable {
     public let id: String
+    /// The leak this measurement can show.
+    public let proves: String?
     public let when: Test
     public let run: @Sendable (GameState) -> LookResult.Finding
-    public init(_ id: String, when: @escaping Test = { _ in true }, _ run: @escaping @Sendable (GameState) -> LookResult.Finding) {
-        self.id = id; self.when = when; self.run = run
+    public init(_ id: String, proves: String? = nil, when: @escaping Test = { _ in true }, _ run: @escaping @Sendable (GameState) -> LookResult.Finding) {
+        self.id = id; self.proves = proves; self.when = when; self.run = run
     }
 }
 
@@ -148,7 +156,7 @@ public struct Shop: Sendable {
     static let common: [FigureDef] = [
         FigureDef("cash", .money, ["cash/"], period: .carried, good: 1),
         FigureDef("profit", .money, ["cash/"], except: ["cash/opening"], good: 1),
-        FigureDef("usual", .money, ["cash/"], except: ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering"], good: 1),
+        FigureDef("usual", .money, ["cash/"], except: ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering", "cash/sold"], good: 1),
         FigureDef("sales", .money, ["cash/sales"], good: 1),
         FigureDef("reputation", .points, ["reputation"], period: .allTime, good: 1),
     ]
@@ -186,6 +194,6 @@ public struct Shop: Sendable {
 }
 
 public enum Catalog {
-    public static let shops: [Shop] = [pizza]
+    public static let shops: [Shop] = [pizza, laundry]
     public static func shop(_ id: String) -> Shop { shops.first { $0.id == id }! }
 }

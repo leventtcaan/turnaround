@@ -33,22 +33,22 @@ public struct Guide: Sendable {
 
 public struct Played: Sendable {
     public let game: Game
-    public let knewWeek: Int?
+    /// The first week each leak was measured, by leak.
+    public let knew: [String: Int]
+    public var knewWeek: Int? { knew[game.state.cause] }
 }
 
 public func play(_ player: Player, shop: String, cause: String, seed: UInt64, difficulty: Difficulty) -> Played {
     var g = Game(shop: shop, seed: seed, difficulty: difficulty, cause: cause)
     let guide = guides[shop]!
     var dice = Dice(seed: seed, week: 0, stream: "player")
-    var knew: Int?
+    var knew: [String: Int] = [:]
     var line: [String] = []
     if case let .script(l) = player { line = l }
     while !g.isOver {
-        let known = provenCause(g, guide)
-        if knew == nil, known != nil { knew = g.state.week }
         look(player, &g, guide, &dice)
         let proven = provenCause(g, guide)
-        if knew == nil, proven != nil { knew = g.state.week }
+        if let proven, knew[proven] == nil { knew[proven] = g.state.week }
         // The leak first, then the people at the door, then the shop.
         var moved = false
         if let m = fix(player, g, guide, proven, &dice) { moved = g.apply(m) }
@@ -57,11 +57,15 @@ public func play(_ player: Player, shop: String, cause: String, seed: UInt64, di
         if !moved, let m = move(player, g, guide, &line, &dice) { g.apply(m) }
         precondition(g.apply(.endWeek))
     }
-    return Played(game: g, knewWeek: knew)
+    return Played(game: g, knew: knew)
 }
 
+/// A leak the player has on paper and has not acted on since. Uses only the player's own notes.
 private func provenCause(_ g: Game, _ guide: Guide) -> String? {
-    guide.proof.keys.sorted().first { g.state.leaks[$0] != nil && g.state.proven(guide.proof[$0]!) }
+    guide.proof.keys.sorted().first { c in
+        guard let l = g.state.looks.last(where: { $0.id == guide.proof[c]! }), l.finding.proof else { return false }
+        return !g.state.history.contains { d in d.isMove && d.week > l.week && guide.fixes[c]!.contains("\(d.scene).\(d.option)") }
+    }
 }
 
 private func look(_ p: Player, _ g: inout Game, _ guide: Guide, _ d: inout Dice) {
@@ -159,8 +163,8 @@ private func cashNow(_ e: [Effect], _ s: GameState) -> Int {
     e.reduce(0) { t, x in
         switch x {
         case let .cash(a, _): return t + a
-        case let .chance(p, a, b): return t + (cashNow(a, s) * p + cashNow(b, s) * (1000 - p)) / 1000
-        case let .when(q, a, b), let .known(q, a, b): return t + cashNow(q(s) ? a : b, s)
+        case let .chance(_, a, b), let .when(_, a, b): return t + (cashNow(a, s) + cashNow(b, s)) / 2 // the button only says "could go either way"
+        case let .known(q, a, b): return t + cashNow(q(s) ? a : b, s)
         default: return t
         }
     }
@@ -177,7 +181,9 @@ private func caution(_ e: [Effect], _ s: GameState) -> Int {
         case let .trust(_, a): return t + a * 1_500
         case let .rep(a): return t + a * 5_000
         case let .chance(_, _, b): return t + caution(b, s) - 10_000
-        case let .when(q, a, b), let .known(q, a, b): return t + caution(q(s) ? a : b, s)
+        case let .when(_, a, b): return t + min(caution(a, s), caution(b, s))
+        case let .known(q, a, b): return t + caution(q(s) ? a : b, s)
+        case let .owe(a, w): return t - 2 * a * w
         case let .mod(n, d, w): return t + (Catalog.shop(s.shop).worth[n] ?? 0) * d * min(w ?? 6, 6) / 2
         case let .unless(q, a): return t + (q(s) ? 0 : caution(a, s))
         case .later, .promise: return t - 15_000
@@ -190,6 +196,7 @@ private func caution(_ e: [Effect], _ s: GameState) -> Int {
 private func worth(_ e: [Effect], _ g: Game, _ style: Player.Style) -> Int {
     let left = Game.weeks - g.state.week + 1
     let care = style == .people ? 3 : 1
+    let gift = e.reduce(0) { t, x in if case let .cash(a, _) = x { return t + max(0, a) }; return t }
     return e.reduce(0) { t, x in
         switch x {
         case let .cash(a, _): return t + a
@@ -200,9 +207,12 @@ private func worth(_ e: [Effect], _ g: Game, _ style: Player.Style) -> Int {
         case let .set(n, v): return t + (g.shop.worth[n] ?? 0) * (v - g.state.value(n)) * left
         case let .rep(a): return t + a * 2_000 * left
         case let .trust(p, a): return t + a * 700 * care * (g.trust(p) < 45 ? 2 : 1)
-        case let .chance(p, a, b): return t + (worth(a, g, style) * p + worth(b, g, style) * (1000 - p)) / 1000
-        case let .when(q, a, b), let .known(q, a, b): return t + worth(q(g.state) ? a : b, g, style)
-        case let .later(_, c), let .promise(_, _, c): return t + (g.shop.scene(c)!.options.map { worth($0.effects, g, style) }.max() ?? 0) * 9 / 10
+        case let .chance(_, a, b), let .when(_, a, b): return t + (worth(a, g, style) + worth(b, g, style)) / 2
+        case let .known(q, a, b): return t + worth(q(g.state) ? a : b, g, style)
+        case let .owe(a, w): return t - a * w
+        // Nobody says what comes later. Free money is assumed to cost a fifth more than it brings, anything else three hundred dollars.
+        case .later: return t - max(usd(300), gift * 6 / 5)
+        case let .promise(_, _, c): return t + (g.shop.scene(c)!.options.map { worth($0.effects, g, style) }.max() ?? 0) * 9 / 10
         case let .unless(q, a): return t + (q(g.state) ? 0 : worth(a, g, style))
         case .broke: return t - 6_000 * care
         default: return t
@@ -220,6 +230,12 @@ public let guides: [String: Guide] = [
         // 100 is normal; 112 is out of line.
         let boxes = g.state.ledger.sum(["cash/sales/box"], week: w) / max(1, g.state.value("price.box"))
         return rank(["cheese": f("pizza.cheese") * 100 / 200, "voids": 98 + (f("pizza.dough") - f("pizza.rung")) / 3, "deal": 60 + f("pizza.sides") * 6 / 100 / max(1, boxes)])
+    },
+    "laundry": Guide(proof: ["pipe": "night", "coins": "boxes", "hotel": "bags"],
+                     fixes: ["pipe": ["floor.dig", "floor.liner"], "coins": ["gus.settle", "gus.locks"], "hotel": ["hotel.weight", "hotel.cap", "hotel.end"]], first: "counters") { g in
+        let w = g.state.lastClosedWeek
+        func f(_ id: String) -> Int { abs(g.figure(id, week: w)!.value) }
+        return rank(["pipe": f("laundry.litres") * 100 / 70, "coins": 90 + (100 - f("laundry.found")) * 2, "hotel": f("laundry.perbag") * 8])
     },
 ]
 

@@ -11,6 +11,8 @@ public struct Report: Sendable {
     /// What each leak cost, from your first week to the last.
     public let leaks: [String: Cents]
     public let leaked: Cents
+    /// What it should have earned and did not, by leak.
+    public let missed: [String: Cents]
     /// Text keys, one per person.
     public let fates: [String]
     /// The second leak, if there was one, and when you closed it.
@@ -25,12 +27,13 @@ extension Game {
         let ending = s.ending ?? .handedOver
         switch ending {
         case .saved: l.append(.init(what: Phrase("score.saved"), points: 400))
-        case .sold: l.append(.init(what: Phrase("score.sold"), points: 150))
+        case .sold: l.append(.init(what: Phrase("score.sold"), points: 50))
         case .handedOver: l.append(.init(what: Phrase("score.handed"), points: 100))
         case .bust: l.append(.init(what: Phrase("score.bust"), points: 0))
         }
-        let share = max(0, min(1500, s.cash * 1000 / bankDemand))
-        l.append(.init(what: Phrase("score.cash", ["a": .money(s.cash), "b": .money(bankDemand)]), points: share / 5))
+        let counted = s.cash + (ending == .saved ? bankDemand : 0) // what the bank found before it took its last payment
+        let share = max(0, min(1500, counted * 1000 / bankDemand))
+        l.append(.init(what: Phrase("score.cash", ["a": .money(counted), "b": .money(bankDemand)]), points: share / 5))
         if let f = s.fixedWeek { l.append(.init(what: Phrase("score.found", ["n": .n(f)]), points: (13 - f) * 12)) }
         else { l.append(.init(what: Phrase("score.notfound"), points: 0)) }
         if let c = s.second {
@@ -48,6 +51,7 @@ extension Game {
         return Report(ending: ending, lines: l, score: score, grade: grade, cause: s.cause, foundWeek: s.fixedWeek, odd: s.second == s.decoy ? nil : s.decoy,
                       leaks: s.ledger.entries.filter { $0.book.hasPrefix("truth/") && $0.week > 0 }.reduce(into: [:]) { $0[String($1.book.dropFirst(6)), default: 0] -= $1.amount },
                       leaked: -s.ledger.entries.filter { $0.book.hasPrefix("truth/") && $0.week > 0 }.reduce(0) { $0 + $1.amount },
+                      missed: s.ledger.entries.filter { $0.book.hasPrefix("missed/") && $0.week > 0 }.reduce(into: [:]) { $0[String($1.book.dropFirst(7)), default: 0] -= $1.amount },
                       fates: shop.people.map { p in
                           let k = shop.gone[p]?(s) == true ? "gone" : trust(p) >= 58 ? "good" : trust(p) >= 40 ? "same" : "bad"
                           return "fate.\(shop.id).\(p).\(k)"
@@ -67,7 +71,7 @@ extension Game {
     public func beforeAndAfter() -> [(book: String, before: Cents, after: Cents)] {
         let last = state.lastClosedWeek, first = max(1, last - 1)
         func sums(_ w: ClosedRange<Int>) -> [String: Int] {
-            state.ledger.lines(["cash/"], except: ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering"], weeks: w)
+            state.ledger.lines(["cash/"], except: ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering", "cash/sold"], weeks: w)
                 .reduce(into: [:]) { $0[$1.book.split(separator: "/").map(String.init)[1], default: 0] += $1.amount }
         }
         let a = sums(0...0), b = sums(first...max(first, last)), n = max(first, last) - first + 1
