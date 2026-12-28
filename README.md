@@ -9,6 +9,7 @@ On haftada batan bir dükkânı kurtarma oyunu: paranın nereye kaçtığını b
 | `KOR-OYNANIS.md` | Oyunu ilk kez gören oyuncuların notları |
 | `Motor/Sources/TurnaroundEngine` | Kurallar (`Core`), dükkânlar (`Shops`), sayılar (`Numbers/*.json`), metinler (`Strings`) |
 | `Motor/Sources/TurnaroundUI` | Ekranlar, satın alma, kayıt |
+| `magaza` | Ad önerisi (`AD.md`), mağaza metinleri, yaş, gizlilik ve inceleme taslakları; sınama `python3 magaza/test_metin.py` |
 | `Uygulama` | iPhone projesi, StoreKit test dosyası |
 
 ## Çalıştırma
@@ -21,9 +22,12 @@ On haftada batan bir dükkânı kurtarma oyunu: paranın nereye kaçtığını b
 
 Uygulama: `Uygulama/Turnaround.xcodeproj` dosyasını Xcode'da aç, `Turnaround` şemasını çalıştır. Projeyi yeniden üretmek için `python3 Uygulama/Araclar/proje_uret.py`.
 
+## GitHub'da
+`.github/workflows/ci.yml`: her gönderimde ucuz dosya denetimi (Linux). `Motor/` ya da `Uygulama/` değişince macOS'ta testler, imzasız yayın derlemesi, paket ve simge denetimi; derleme 7 gün saklanır. Bir macOS çalışması 4-5 dakika sürer ve kotadan on katı düşer, bu yüzden küçük değişiklikleri biriktirip gönder.
+
 ## Yayından önce eksik
-- Simülatörde (iPhone SE, iOS 18.1) bir dükkân baştan sona oynandı; gerçek telefonda hiç çalıştırılmadı. Beş dükkânın ekranı: `goruntuler/`.
-- Simülatör derlemesinde uygulama ikonu yoktu (bu Mac ikon kataloğunu derleyemedi). Satın alma ve sesli okuyucu (VoiceOver, kulakla) denenmedi.
-- Satın alma ve VoiceOver cihazda denenmedi.
-- Simge adımı bu Mac'te derlenemedi (iOS bileşeni yok); derleme simge olmadan sınandı.
+- Pizzacı simülatörde baştan sona oynandı (iPhone SE, iOS 18.1); öteki dört dükkân henüz oynanmadı. Gerçek telefonda hiç çalıştırılmadı.
+- `goruntuler/` dükkân çizimleri eklenmeden önce çekildi, yenilenecek.
+- Satın alma ve sesli okuyucu (VoiceOver, kulakla) cihazda denenmedi.
+- Simge bu Mac'te derlenemiyor (iOS bileşeni yok), GitHub'da derlendiği görüldü (28 Aralık 2026).
 - Oyunun adı, App Store kaydı ve `dev.leventtcaan.turnaround` kimliği henüz alınmadı.

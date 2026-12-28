@@ -1,0 +1,10 @@
+{
+ "urun": "dev.leventtcaan.turnaround.full",
+ "referans": "Full version",
+ "tur": "non-consumable",
+ "aile_paylasimi": true,
+ "metin": {
+  "en-US": { "ad": "The whole street", "aciklama": "Four more shops. One-time purchase." },
+  "tr": { "ad": "Bütün sokak", "aciklama": "Dört dükkân daha. Tek seferlik." }
+ }
+}

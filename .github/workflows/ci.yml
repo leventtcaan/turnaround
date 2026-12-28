@@ -37,6 +37,8 @@ jobs:
         run: |
           for f in Motor/Sources/TurnaroundEngine/Numbers/*.json Uygulama/Turnaround.storekit; do python3 -m json.tool "$f" > /dev/null || { echo "::error::$f"; exit 1; }; done
           python3 -c 'import plistlib,sys; [plistlib.load(open(f,"rb")) for f in sys.argv[1:]]' Uygulama/Info.plist Uygulama/App/PrivacyInfo.xcprivacy
+      - name: Store texts
+        run: python3 magaza/test_metin.py
       - name: The Xcode project matches its generator
         run: python3 Uygulama/Araclar/proje_uret.py && git diff --exit-code -- Uygulama
 
