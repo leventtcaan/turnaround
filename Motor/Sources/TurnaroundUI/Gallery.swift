@@ -25,7 +25,7 @@ public enum Gallery {
     public static func run(to dir: URL, shop: String, language: String, dark: Bool, large: Bool, only: String?) {
         let store = Store(directory: nil, language: language, till: Till(full: false))
         func answered(_ g: Game) -> Game { var g = g; while let c = g.openCards.first { g.apply(.card(c.id, g.legalOptions(card: c.id)[0].id)) }; return g }
-        let w = store.words, early = game(shop, weeks: 0), mid = game(shop, weeks: 6), over = game(shop, weeks: 12)
+        let w = store.words, early = game(shop, weeks: 0), mid = game(shop, weeks: 6), over = game(shop, weeks: Game.weeks)
         let all: [(String, AnyView, CGFloat?)] = [
             ("home", AnyView(HomeView()), nil),
             ("letter", AnyView(LetterView(shop: Catalog.shop(shop))), nil),

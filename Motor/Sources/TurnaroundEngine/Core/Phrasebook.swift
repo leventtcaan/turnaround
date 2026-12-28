@@ -24,6 +24,7 @@ public struct Phrasebook: Sendable {
 
     public func say(_ p: Phrase) -> String {
         guard var t = text(p.key) else { return p.key }
+        if t.contains("{weeks}") { t = t.replacingOccurrences(of: "{weeks}", with: String(Game.weeks)) }
         for (k, v) in p.args { t = t.replacingOccurrences(of: "{\(k)}", with: say(v)) }
         return t
     }

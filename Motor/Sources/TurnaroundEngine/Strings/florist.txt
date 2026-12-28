@@ -974,7 +974,7 @@ tr: Zararı gösteren rakam istiyorlar. Sende öyle bir rakam yok. Aşk sabırl�
 en: The last flowers of the season
 tr: Mevsimin son çiçekleri
 # florist.lastweek.body
-en: The bank counts on Monday. For twelve weeks you have helped other people say things. Now you have one thing to ask, and one person to ask it.
+en: The bank counts on Monday. All these weeks you have helped other people say things. Now you have one thing to ask, and one person to ask it.
 tr: Banka pazartesi sayacak. On iki hafta boyunca başkalarının sözünü söylemesine yardım ettin. Şimdi senin isteyeceğin bir şey ve isteyeceğin bir kişi var.
 # florist.lastweek.kaplan
 en: Ask Mrs. Kaplan to wait for the rent

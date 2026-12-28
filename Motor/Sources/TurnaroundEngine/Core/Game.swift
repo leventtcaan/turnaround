@@ -4,7 +4,7 @@ public struct Game: Sendable {
     var quiet: Set<Int>?
     public let shop: Shop
 
-    public static let weeks = 12
+    public static let weeks = rules("game/weeks")
 
     public init(state: GameState) { self.state = state; shop = Catalog.shop(state.shop) }
 

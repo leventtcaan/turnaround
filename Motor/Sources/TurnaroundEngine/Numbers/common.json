@@ -1,4 +1,7 @@
 {
+  "game": {
+    "weeks": 10
+  },
   "start": {
     "reputation": 60,
     "trust": 50,
@@ -10,13 +13,15 @@
   "deck": {
     "two.odds": 600,
     "calm.odds": 600,
-    "calm.from": 8
+    "calm.from": 7
   },
   "bank": {
     "tail.weeks": 3,
+    "first.week": 4,
+    "second.week": 7,
     "overdraft": 60,
-    "deed.from": 9,
-    "deed.to": 10,
+    "deed.from": 8,
+    "deed.to": 9,
     "deed.fee": 400,
     "deed.spare": 1200,
     "deed.least": 2000,
@@ -27,8 +32,8 @@
     "handedOver": 100,
     "sold": 50,
     "deed": 150,
-    "found.week": 12,
-    "second.week": 15,
+    "found.week": 15,
+    "second.week": 18,
     "nosecond": 90,
     "person": 2,
     "kept": 25,

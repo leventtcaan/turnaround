@@ -14,7 +14,7 @@ extension Catalog {
         demand: [.normal: usd(num("shop/demand.normal")), .expert: usd(num("shop/demand.expert"))],
         opening: [.normal: usd(num("shop/opening.normal")), .expert: usd(num("shop/opening.expert"))],
         instalment: usd(num("shop/instalment")), tail: usd(num("shop/tail")),
-        payments: [4: usd(num("shop/payment.week4")), 8: usd(num("shop/payment.week8"))],
+        payments: [Shop.firstPayment: usd(num("shop/payment.first")), Shop.secondPayment: usd(num("shop/payment.second"))],
         setUp: { s, d in
             let hard = s.difficulty == .expert
             func odd(_ c: String) -> Bool { s.decoy == c }

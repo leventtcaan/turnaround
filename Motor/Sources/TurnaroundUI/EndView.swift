@@ -94,7 +94,7 @@ struct EndView: View {
         return Chart(Array(d.enumerated()), id: \.offset) { _, e in
             BarMark(x: .value("w", e.week), y: .value("a", -e.amount / 100), width: 13).foregroundStyle(e.book == "truth/\(game.state.cause)" ? Ink.red : Ink.ink.opacity(0.75))
         }
-        .chartXScale(domain: -1...13).chartXAxis { AxisMarks(values: [0, 4, 8, 12]) { AxisValueLabel().font(.typed(11, .caption2)) } }
+        .chartXScale(domain: -1...(Game.weeks + 1)).chartXAxis { AxisMarks(values: [0] + game.shop.payments.keys.sorted() + [Game.weeks]) { AxisValueLabel().font(.typed(11, .caption2)) } }
         .chartYAxis { AxisMarks(values: .automatic(desiredCount: 3)) { AxisGridLine().foregroundStyle(Ink.rule); AxisValueLabel().font(.typed(11, .caption2)) } }
         .frame(height: 130).accessibilityLabel(words.say("ui.end.where"))
     }

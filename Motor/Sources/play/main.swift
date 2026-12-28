@@ -38,7 +38,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
 @MainActor func table() {
     let w = g.state.lastClosedWeek
     if g.isOver { return ending() }
-    print("=== \(b.say("shop.\(shop).name")) · week \(g.state.week) of 12 · cash \(b.money(g.cash)) · the bank takes \(g.paymentsLeft.map { "\(b.money($0.amount)) at the end of week \($0.week)" }.joined(separator: ", "))\(g.state.pledge.map { " · " + b.say("ui.pledged", ["a": .money($0)]) } ?? "") ===")
+    print("=== \(b.say("shop.\(shop).name")) · week \(g.state.week) of \(Game.weeks) · cash \(b.money(g.cash)) · the bank takes \(g.paymentsLeft.map { "\(b.money($0.amount)) at the end of week \($0.week)" }.joined(separator: ", "))\(g.state.pledge.map { " · " + b.say("ui.pledged", ["a": .money($0)]) } ?? "") ===")
     if g.state.week > 1 { print(b.say(g.state.lastClosedWeek < 2 ? "ui.outlook.first" : "ui.outlook", ["a": .money(g.outlook), "n": .n(g.nextPayment.week)])) }
     let first = g.state.week == 1, waiting = first && !g.openCards.isEmpty
     print("\n\(w == 0 ? b.say("ui.oldownerweek") : b.say("ui.lastweek", ["n": .n(w)])): \(b.money(g.figure("profit", week: w)!.value, signed: true))   (where it comes from: play FILE why profit)")
@@ -157,7 +157,7 @@ case "history":
 case "person":
     guard a.count > 2, g.shop.people.contains(a[2]) else { fail("people: " + g.shop.people.joined(separator: ", ")) }
     print("\(name(a[2])), \(b.say("person.\(shop).\(a[2]).role")). Trust \(g.trust(a[2])) of 100")
-    for e in g.state.ledger.lines(["trust/\(a[2])"], weeks: -1...12) { print("  " + sum(e, .points)) }
+    for e in g.state.ledger.lines(["trust/\(a[2])"], weeks: -1...Game.weeks) { print("  " + sum(e, .points)) }
 case "card", "move":
     if a[1] == "move", a.count < 3 { moveList(); break }
     guard a.count > 3 else { fail("which option?") }

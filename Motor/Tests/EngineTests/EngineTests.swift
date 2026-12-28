@@ -169,7 +169,7 @@ final class EngineTests: XCTestCase {
     func testEveryGameEndsWithinTwelveWeeksInOneOfThreeWays() {
         everyGame { g, _ in
             XCTAssertNotNil(g.state.ending)
-            XCTAssertLessThanOrEqual(g.state.lastClosedWeek, 12)
+            XCTAssertLessThanOrEqual(g.state.lastClosedWeek, Game.weeks)
             if g.state.ending == .saved {
                 XCTAssertGreaterThanOrEqual(g.cash, 0)
                 XCTAssertEqual(g.state.ledger.entries.last { $0.book == "cash/debt" }?.amount, -g.bankDemand, "the last payment is on the last receipt")
@@ -529,7 +529,7 @@ final class EngineTests: XCTestCase {
             XCTAssertEqual(mine, try used(["Shops/\(shop.id.capitalized).swift"], "num"), shop.id)
             for (k, v) in n.all {
                 if k.hasSuffix("odds") { XCTAssertTrue((1...999).contains(v), "\(shop.id) \(k) \(v)") }
-                if k.hasSuffix(".weeks") || k.hasSuffix("/from") || k.hasSuffix("/to") { XCTAssertTrue((1...12).contains(v), "\(shop.id) \(k) \(v)") }
+                if k.hasSuffix(".weeks") || k.hasSuffix("/from") || k.hasSuffix("/to") { XCTAssertTrue((1...Game.weeks).contains(v), "\(shop.id) \(k) \(v)") }
                 if k.hasSuffix("from") { XCTAssertLessThanOrEqual(v, n(String(k.dropLast(4)) + "to"), "\(shop.id) \(k)") }
                 if k.hasSuffix(".min") { XCTAssertLessThanOrEqual(v, n(String(k.dropLast(4)) + ".max"), "\(shop.id) \(k)") }
             }
