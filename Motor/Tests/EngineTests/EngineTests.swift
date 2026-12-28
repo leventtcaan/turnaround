@@ -169,7 +169,7 @@ final class EngineTests: XCTestCase {
     func testEveryGameEndsWithinTwelveWeeksInOneOfThreeWays() {
         everyGame { g, _ in
             XCTAssertNotNil(g.state.ending)
-            XCTAssertLessThanOrEqual(g.state.lastClosedWeek, 12)
+            XCTAssertLessThanOrEqual(g.state.lastClosedWeek, Game.weeks)
             if g.state.ending == .saved {
                 XCTAssertGreaterThanOrEqual(g.cash, 0)
                 XCTAssertEqual(g.state.ledger.entries.last { $0.book == "cash/debt" }?.amount, -g.bankDemand, "the last payment is on the last receipt")
@@ -529,7 +529,7 @@ final class EngineTests: XCTestCase {
             XCTAssertEqual(mine, try used(["Shops/\(shop.id.capitalized).swift"], "num"), shop.id)
             for (k, v) in n.all {
                 if k.hasSuffix("odds") { XCTAssertTrue((1...999).contains(v), "\(shop.id) \(k) \(v)") }
-                if k.hasSuffix(".weeks") || k.hasSuffix("/from") || k.hasSuffix("/to") { XCTAssertTrue((1...12).contains(v), "\(shop.id) \(k) \(v)") }
+                if k.hasSuffix(".weeks") || k.hasSuffix("/from") || k.hasSuffix("/to") { XCTAssertTrue((1...Game.weeks).contains(v), "\(shop.id) \(k) \(v)") }
                 if k.hasSuffix("from") { XCTAssertLessThanOrEqual(v, n(String(k.dropLast(4)) + "to"), "\(shop.id) \(k)") }
                 if k.hasSuffix(".min") { XCTAssertLessThanOrEqual(v, n(String(k.dropLast(4)) + ".max"), "\(shop.id) \(k)") }
             }
@@ -567,6 +567,7 @@ final class EngineTests: XCTestCase {
             guard let way = g.wayOut() else { XCTAssertTrue(g.state.ending == .saved || g.state.ending == .sold); continue }
             if way.isEmpty { none += 1; continue }
             found += 1; XCTAssertLessThanOrEqual(way.count, 3)
+            for c in way where c.week == 1 { XCTAssertNotEqual(shop.scene(c.scene)!.kind, .move, "nothing can be changed in the first week") }
             var again = g
             // In whatever order they were found, the last one of them has to bring the game home.
             if way.count == 1 {
@@ -587,6 +588,16 @@ final class EngineTests: XCTestCase {
             let said = g.story(c).first { $0.key == "story.week" }
             if open.isEmpty { XCTAssertNil(said) } else { XCTAssertEqual(said?.args["a"], .money(open.reduce(0, +) / open.count / 100 * 100), "\(shop.id) \(c) \(s)") }
         } } }
+    }
+
+    /// An accusation without a measurement says so on the button, and stops saying so once there is one.
+    func testAnUnprovenAccusationIsMarked() {
+        var g = Game(shop: "pizza", seed: 5, difficulty: .normal, cause: "voids")
+        func talk() -> PriceTag { g.priceTag(g.shop.scene("danny")!.options.first { $0.id == "talk" }!.effects) }
+        XCTAssertTrue(talk().unproven)
+        while let c = g.openCards.first { g.apply(.card(c.id, g.legalOptions(card: c.id)[0].id)) }
+        XCTAssertTrue(g.apply(.look("tillroll"))); XCTAssertTrue(g.apply(.endWeek))
+        XCTAssertFalse(talk().unproven)
     }
 
     /// Nobody can promise something for after the bank has counted.

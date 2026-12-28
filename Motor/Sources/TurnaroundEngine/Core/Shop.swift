@@ -37,7 +37,7 @@ public indirect enum Effect: Sendable {
     case loan(Cents, weeks: Int, clear: Cents, card: String)
     /// The two answers to that card.
     case loanWeekly(String), loanClear(String)
-    /// Agrees to buy out the whole loan in week 12, at `deedPrice` on top of the last payment.
+    /// Agrees to buy out the whole loan in the last week, at `deedPrice` on top of the last payment.
     case pledge
     /// Drops every running change to a number: a new contract starts clean.
     case end(String)
@@ -67,7 +67,7 @@ public struct Scene: Sendable {
     public let when: Test
     public let args: @Sendable (GameState) -> [String: Arg]
     public let options: [Option]
-    public init(_ id: String, _ person: String? = nil, needs: [String] = [], weeks: ClosedRange<Int> = 1...12, kind: Kind = .drawn, owed: Bool = false,
+    public init(_ id: String, _ person: String? = nil, needs: [String] = [], weeks: ClosedRange<Int> = 1...Game.weeks, kind: Kind = .drawn, owed: Bool = false,
                 when: @escaping Test = { _ in true }, args: @escaping @Sendable (GameState) -> [String: Arg] = { _ in [:] }, _ options: [Option]) {
         self.id = id; self.person = person; self.needs = needs; self.owed = owed; self.weeks = weeks; self.kind = kind; self.when = when; self.args = args; self.options = options
     }
@@ -108,7 +108,7 @@ public struct Note: Sendable {
     public let weeks: ClosedRange<Int>
     public let urgent: Bool
     public let when: Test
-    public init(_ id: String, _ person: String, weeks: ClosedRange<Int> = 1...12, urgent: Bool = false, when: @escaping Test = { _ in true }) {
+    public init(_ id: String, _ person: String, weeks: ClosedRange<Int> = 1...Game.weeks, urgent: Bool = false, when: @escaping Test = { _ in true }) {
         self.id = id; self.person = person; self.weeks = weeks; self.urgent = urgent; self.when = when
     }
 }
@@ -145,6 +145,8 @@ public struct Shop: Sendable {
     /// Something the last owner signed for. It runs out after week `tailWeeks`.
     public let tail: Cents
     public static let tailWeeks = rules("bank/tail.weeks")
+    /// The weeks in which the bank takes its first two large payments.
+    public static let firstPayment = rules("bank/first.week"), secondPayment = rules("bank/second.week")
     /// Lump sums the bank expects on the way; the last one is `demand`.
     public let payments: [Int: Cents]
     public let setUp: @Sendable (inout GameState, inout Dice) -> Void

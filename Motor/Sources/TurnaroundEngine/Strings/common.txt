@@ -104,8 +104,8 @@ tr: Harbor Savings Bankası
 en: Cash
 tr: Kasa
 # figure.cash.about
-en: Everything you have. The bank takes its payments from here, and counts what is left at the end of week 12.
-tr: Elindeki bütün para. Banka ödemelerini buradan alıyor, 12. haftanın sonunda da kalanı sayacak.
+en: Everything you have. The bank takes its payments from here, and counts what is left at the end of week {weeks}.
+tr: Elindeki bütün para. Banka ödemelerini buradan alıyor, {weeks}. haftanın sonunda da kalanı sayacak.
 # figure.profit
 en: This week
 tr: Bu hafta
@@ -290,14 +290,14 @@ tr: kabul ederse {a} kasada kalır
 en: The bank's other offer
 tr: Bankanın öbür teklifi
 # any.deed.body
-en: Claire has done the sum twice. "You are going to make it," she says, as if it were a medical result. "So here is the other form. Pay {a} on top of the last payment in week 12, and from that day there is no loan. It will be tight. If there is enough for the last payment but not for this, you have only paid for the form. The last payment itself I need either way. Until then the weekly instalment stays."
-tr: Claire hesabı iki kez yapmış. "Başaracak gibisiniz," diyor, tahlil sonucu açıklar gibi. "O zaman öbür formu da göstereyim. 12. haftada son ödemenin üstüne {a} verirseniz kredi o gün biter. Kıl payı olur. Son ödemeye yetip buna yetmezse yalnız formun parası gider. Son ödemeyi her hâlde isterim. O güne kadar haftalık taksit sürer."
+en: Claire has done the sum twice. "You are going to make it," she says, as if it were a medical result. "So here is the other form. Pay {a} on top of the last payment in week {weeks}, and from that day there is no loan. It will be tight. If there is enough for the last payment but not for this, you have only paid for the form. The last payment itself I need either way. Until then the weekly instalment stays."
+tr: Claire hesabı iki kez yapmış. "Başaracak gibisiniz," diyor, tahlil sonucu açıklar gibi. "O zaman öbür formu da göstereyim. {weeks}. haftada son ödemenin üstüne {a} verirseniz kredi o gün biter. Kıl payı olur. Son ödemeye yetip buna yetmezse yalnız formun parası gider. Son ödemeyi her hâlde isterim. O güne kadar haftalık taksit sürer."
 # any.deed.take
 en: Sign it. The shop will be mine.
 tr: İmzala. Dükkân benim olacak.
 # any.deed.take.after
-en: She stamps it. The stamp is the friendly one. "At this rate you will be a little short," she says. "I thought you would like to know."
-tr: Damgalıyor, gülen suratlı damgayla. "Böyle giderse biraz eksik kalacak," diyor. "Bilmek istersiniz diye düşündüm."
+en: She stamps it. The stamp is the friendly one. "It will be close," she says. "I thought you would like to know."
+tr: Damgalıyor, gülen suratlı damgayla. "Kıl payı olacak," diyor. "Bilmek istersiniz diye düşündüm."
 # any.deed.no
 en: One payment at a time
 tr: Önce şu ödeme bitsin
@@ -436,3 +436,9 @@ tr: Sen kapatana kadar {a} kaybettirdi.
 # story.week
 en: Every week it stayed open cost the shop about {a}; since the repair, a good part of that has stayed in the shop.
 tr: Açık kaldığı her hafta dükkâna yaklaşık {a} zarardı; onarımdan sonra bunun iyi bir kısmı dükkânda kaldı.
+# tag.unproven
+en: you have no proof in hand; this can backfire
+tr: elinde kanıt yok, ters tepebilir
+# story.week.only
+en: Every week it stayed open cost the shop about {a}.
+tr: Açık kaldığı her hafta dükkâna yaklaşık {a} zarardı.

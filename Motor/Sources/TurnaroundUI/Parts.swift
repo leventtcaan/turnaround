@@ -125,7 +125,7 @@ struct Calendar12: View {
     let week: Int, due: Set<Int>
     var body: some View {
         HStack(alignment: .top, spacing: 5) {
-            ForEach(1...12, id: \.self) { n in
+            ForEach(1...Game.weeks, id: \.self) { n in
                 VStack(spacing: 1) { ZStack {
                     Rectangle().stroke(n == week ? Ink.red : Ink.ink.opacity(0.45), lineWidth: n == week ? 2 : 1)
                     if n < week { Text("✓").font(.hand(15)).foregroundStyle(Ink.ink) }

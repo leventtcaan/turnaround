@@ -935,8 +935,8 @@ tr: Yazdırıp vitrine as
 en: Somebody photographs it. For three weeks people order "the sad one".
 tr: Biri fotoğrafını çekiyor. Üç hafta boyunca insanlar "o hüzünlü olanı" sipariş ediyor.
 # books.review.funny.after.bad
-en: The man who wrote it sees the sign and does not come in. He had meant it as a compliment.
-tr: Yorumu yazan adam vitrindeki yazıyı görüyor, içeri girmiyor. Meğer iltifat etmiş.
+en: The man had meant his review as a compliment. He sees the sign and does not come in.
+tr: Yorumu yazan adam meğer onu iltifat diye yazmış. Vitrindeki yazıyı görüyor, içeri girmiyor.
 # books.bride
 en: A wedding on the ladder
 tr: Merdivende düğün

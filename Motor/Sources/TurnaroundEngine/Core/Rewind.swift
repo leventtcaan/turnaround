@@ -53,7 +53,7 @@ extension Game {
     private var idle: [Turn] {
         var g = fresh(), out: [Turn] = []
         for (i, c) in state.log.enumerated() {
-            if c == .endWeek, !g.state.movedThisWeek {
+            if c == .endWeek, !g.state.movedThisWeek, g.state.week > 1 { // in the first week you may only look
                 for m in g.legalMoves { out.append(Turn(id: i, week: g.state.week, scene: m.id, option: "", isMove: true, others: g.legalOptions(move: m.id).map(\.id))) }
             }
             g.apply(c)
@@ -110,7 +110,7 @@ extension Game {
         var g = self, out: [Change] = []
         for _ in 1...3 {
             var best: (change: Change, game: Game)?
-            for t in g.turns + g.idle where !out.contains(where: { $0.week == t.week && $0.scene == t.scene }) {
+            for t in g.turns.filter({ !($0.isMove && $0.week == 1) }) + g.idle where !out.contains(where: { $0.week == t.week && $0.scene == t.scene }) {
                 for o in t.others {
                     guard let r = g.rerun(t, to: o)?.game, r.state.ending != .sold else { continue }
                     if best.map({ rank(r) > rank($0.game) }) ?? true { best = (Change(week: t.week, scene: t.scene, instead: t.option, option: o), r) }

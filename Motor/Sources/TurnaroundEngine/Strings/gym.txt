@@ -5,8 +5,8 @@ tr: Demir Oda
 en: Down the stairs. Up the weights.
 tr: Merdivenden in, ağırlığı kaldır.
 # shop.gym.problem
-en: Every bench is taken. The account is empty.
-tr: Bütün sehpalar dolu. Hesap boş.
+en: Every bench is taken. There is less in the account every week.
+tr: Bütün sehpalar dolu. Hesaptaki para her hafta azalıyor.
 # shop.gym.intro
 en: A cellar under a soup restaurant, no windows, one radio, five hundred people a week. The last owner could lift two hundred kilos and could not open an envelope.
 tr: Bir çorbacının altında bodrum kat. Pencere yok, bir radyo var, haftada beş yüzden fazla kişi geliyor. Eski sahibi iki yüz kilo kaldırırmış ama bir zarfı açamazmış.
@@ -1056,8 +1056,8 @@ tr: Ona seri numaralarını oku
 en: You read from 201 to 208, then you stop. "And?" says Sofia. "That's all of them," you say. The bill is halved by lunch, with four hundred dollars back and an apology in capital letters.
 tr: 201'den 208'e kadar okuyup susuyorsun. "Sonra?" diyor Sofia. "Hepsi bu," diyorsun. Öğlene fatura yarıya iniyor, yanında dört yüz dolar iade ve büyük harflerle bir özür.
 # gym.sofia.return.after.no
-en: "Which numbers don't match?" says Sofia. You have nothing on paper that shows it. To help, she adds a service visit to every week. If you find a mismatch later, you can call again.
-tr: "Hangi numaralar tutmuyor?" diyor Sofia. Elinde bunu gösteren bir sayım yok. Yardımcı olmak için her haftaya bir servis ziyareti ekliyor. Sonra bir fark bulursan yine arayabilirsin.
+en: "Which numbers don't match?" says Sofia. Your count does not show a machine you pay for and do not have. To help, she adds a service visit to every week. If you find one later, you can call again.
+tr: "Hangi numaralar tutmuyor?" diyor Sofia. Sende, parasını ödediğin ama salonda olmayan bir makine gösteren bir sayım yok. Yardımcı olmak için her haftaya bir servis ziyareti ekliyor. Sonra bulursan yine arayabilirsin.
 # gym.sofia.switch
 en: Change to another company
 tr: Başka şirkete geç

@@ -227,3 +227,28 @@ Bu turda oyuncuya bitişten sonra ne yapabileceği **söylenmedi**; `redo` ve ö
 **Değişenler**
 - İlk hafta adım adım: zarar ve tek kart, sonra mesajlar ve "Neye bakacağını seç", sonra haftayı kapatma.
 - Oyuncuların takıldığı 19 cümle: kanıtsız sorguda ne olduğu ve hakkın yanmadığı, çelengin masrafı, Vic'in fiyatı indirmesi, kaçak ipuçlarının bitişteki anlatımı.
+
+## 11. tur: 10 haftalık oyun, dükkân başına bir oyuncu
+Kişiler ve sorular 10. turla aynı tutuldu. Bitişten sonra ne yapabilecekleri yine söylenmedi; komut kaydından okundu.
+
+| Dükkân | Sonuç | İyi bulduğu haftalar | Sürükleyen haftalar | Bitince |
+|---|---|---|---|---|
+| Pizzacı (tr) | kurtardı, A | 1-3, 8-9 ("9 en iyi an") | 4-5, 7 | bıraktı |
+| Çamaşırhane | krediyi kapattı, A+ | 1-3, 6-8 ("8 en iyi hafta") | 4-5; 9 "daha çok hesap" | bıraktı |
+| Kitapçı (tr) | ödeyemedi, D | 1-4, 7, 9 | 5-6 | bıraktı ("yarın belki") |
+| Spor salonu (tr) | krediyi kapattı, A+ | 1-3, 5-8 ("8 en heyecanlısı") | 4, 9 | bıraktı |
+| Çiçekçi | 8. haftada battı, F | 1-3 | 4-6 | bıraktı |
+
+**Karar: 10 hafta birleştirildi.** 12 haftada altı oyuncunun altısı son iki ara haftayı boş ya da sürükleyen bulmuştu. 10 haftada sona varan dört oyuncudan ikisi 9. haftayı zayıf buldu, üçü 8 ya da 9'u en iyi haftalar arasında saydı. Denge de tuttu.
+
+**Düzelmeyen:**
+- Kendiliğinden yeni oyun: yine 0 (son dört turda 20 oyuncu, 0).
+- **Boşluk öne kaydı:** beş oyuncunun beşi de 4-6. haftalar arasında sürüklendi. İlk kaçak kapanmış, ikincisi henüz başlamamış oluyor.
+- Uzun değişiklik listesinden üç oyuncu yakındı; okumadan geçiyorlar.
+- Banka tahmini hâlâ oynak (kitapçıda -2.002 -> 630 $).
+
+**Bulunan ve düzeltilen**
+- "Kazanılabilir miydi?" ilk haftada yapılması yasak olan bir hamleyi öneriyordu. Artık yalnız yapılabilecek şeyi söylüyor.
+- Kanıtsız suçlama haftalık değişiklik hakkını sessizce yakıyordu (dört turdur şikâyet). Düğmenin altında artık "elinde kanıt yok, ters tepebilir" yazıyor.
+- "Onarımdan sonra iyi bir kısmı dükkânda kaldı" cümlesi, onarımın ardından batan oyuncuya artık söylenmiyor.
+- Sekiz cümle açıklaştı. Bu düzeltmeler yeni oyuncuyla denenmedi.

@@ -40,7 +40,7 @@ extension Game {
         if lost > 0, took > 0 { p.append(Phrase("missed.\(shop.id).\(cause)", ["a": .money(lost)])) }
         if let w = state.closed[cause] {
             // The two sums above stop with the repair. What the repair was worth is what one more week would have cost.
-            if let a = weekly(cause) { p.append(Phrase("story.week", ["a": .money(a)])) }
+            if let a = weekly(cause) { p.append(Phrase(state.lastClosedWeek > w ? "story.week" : "story.week.only", ["a": .money(a)])) }
             p.append(Phrase(partly(cause) ? "story.mostly" : took > 0 ? "story.closed" : "story.early", ["n": .n(w)]))
         } else { p.append(Phrase("story.open")) }
         return p

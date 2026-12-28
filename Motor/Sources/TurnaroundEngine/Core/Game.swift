@@ -4,7 +4,7 @@ public struct Game: Sendable {
     var quiet: Set<Int>?
     public let shop: Shop
 
-    public static let weeks = 12
+    public static let weeks = rules("game/weeks")
 
     public init(state: GameState) { self.state = state; shop = Catalog.shop(state.shop) }
 
@@ -365,6 +365,8 @@ public struct PriceTag: Sendable, Equatable {
     public var sells = false
     /// What is in the till already; it stays yours when you sell.
     public var till: Cents = 0
+    /// It accuses somebody, and you have no measurement that backs it up.
+    public var unproven = false
     /// Weekly costs that come with a yes.
     public var ifYes: [Weekly] = []
     /// A favour: this much stays in the till if the answer is yes.
@@ -436,6 +438,7 @@ extension Game {
                 let sure = max(0, min(bill(a), bill(b))); t.now -= sure; t.perhaps += max(0, bill(a), bill(b)) - sure
             case .known(_, let a, _) where Game.favour(a) > 0: t.favour += Game.favour(a)
             case .known(let q, let a, let b):
+                if !q(state), a.contains(where: { if case .fixes = $0 { return true }; return false }) { t.unproven = true }
                 t.uncertain = t.uncertain || priceTag(q(state) ? a : b).uncertain; t.ifYes += priceTag(a).weekly.filter { $0.amount < 0 }
             case .sell(let p): t.now += p - paymentsLeft.reduce(0) { $0 + $1.amount } - state.debts.reduce(0) { $0 + ($1.left > 0 ? $1.clear ?? $1.amount * $1.left : 0) } - billsComing.reduce(0) { $0 + $1.1 }; t.sells = true; t.till = cash
             default: break

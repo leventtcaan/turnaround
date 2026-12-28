@@ -420,7 +420,7 @@ struct PeoplePage: View {
                     }
                     .buttonStyle(.plain)
                     if open == p {
-                        ForEach(Array(s.ledger.lines(["trust/\(p)"], weeks: -1...12).enumerated()), id: \.offset) { _, e in
+                        ForEach(Array(s.ledger.lines(["trust/\(p)"], weeks: -1...Game.weeks).enumerated()), id: \.offset) { _, e in
                             LedgerRow(label: words.say(e.why), value: e.amount, unit: .points, detail: e.week > 0 ? words.say("ui.week", ["n": .n(e.week)]) : nil)
                         }
                         LedgerRow(label: words.say("ui.trust"), value: game.trust(p), unit: .points, strong: true)

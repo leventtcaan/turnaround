@@ -17,8 +17,8 @@ tr: bölü
 en: Week by week
 tr: Hafta hafta
 # ui.weekof
-en: Week {n} of 12
-tr: 12 haftanın {n}. haftası
+en: Week {n} of {weeks}
+tr: {weeks} haftanın {n}. haftası
 # ui.week
 en: Week {n}
 tr: {n}. hafta

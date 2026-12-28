@@ -2,12 +2,12 @@
   "shop": {
     "demand.normal": 3500,
     "demand.expert": 3000,
-    "opening.normal": 10100,
-    "opening.expert": 10350,
+    "opening.normal": 11180,
+    "opening.expert": 11210,
     "instalment": 350,
     "tail": 300,
-    "payment.week4": 2500,
-    "payment.week8": 3000
+    "payment.first": 2500,
+    "payment.second": 3000
   },
   "start": {
     "customers.min": 664,
@@ -85,7 +85,7 @@
   },
   "window": {
     "from": 2,
-    "to": 11,
+    "to": 9,
     "glazier.cash": -380,
     "board.cash": -40,
     "board.customers": -20,
@@ -113,7 +113,7 @@
   },
   "rosa_leaves": {
     "from": 2,
-    "to": 11,
+    "to": 9,
     "when.rosa": 28,
     "stay.cash": -500,
     "stay.wage.rosa": 80,
@@ -137,7 +137,7 @@
   },
   "inspector": {
     "from": 3,
-    "to": 11,
+    "to": 9,
     "crew.cash": -350,
     "crew.rep": 1,
     "selves.trust.rosa": -5,
@@ -170,7 +170,7 @@
   },
   "roof": {
     "from": 2,
-    "to": 11,
+    "to": 9,
     "fix.cash": -420,
     "fix.odds": 650,
     "fix.good.rent": -210,
@@ -186,7 +186,7 @@
   },
   "evict": {
     "from": 3,
-    "to": 12,
+    "to": 10,
     "when.ines": 26,
     "pay.cash": -650,
     "pay.trust.ines": 22,
@@ -195,7 +195,7 @@
   },
   "school": {
     "from": 2,
-    "to": 11,
+    "to": 9,
     "take.cash": 480,
     "take.cost": -240,
     "take.trust.rosa": -4,
@@ -207,7 +207,7 @@
   },
   "critic": {
     "from": 3,
-    "to": 11,
+    "to": 9,
     "yes.when.yes": 60,
     "yes.yes.rep": 4,
     "yes.yes.customers": 24,
@@ -220,7 +220,7 @@
   },
   "ovendoor": {
     "from": 2,
-    "to": 8,
+    "to": 7,
     "part.cash": -280,
     "part.trust.rosa": 5,
     "wire.trust.rosa": -3,
@@ -237,7 +237,7 @@
   },
   "rival": {
     "from": 3,
-    "to": 11,
+    "to": 9,
     "match.customers": -8,
     "match.customers.weeks": 5,
     "match.bits": 210,
@@ -251,14 +251,14 @@
   },
   "outage": {
     "from": 2,
-    "to": 11,
+    "to": 9,
     "refund.cash": -190,
     "refund.rep": 2,
     "app.rep": -3
   },
   "tab": {
     "from": 2,
-    "to": 11,
+    "to": 9,
     "forget.trust.walt": 12,
     "ask.cash": 95,
     "ask.trust.walt": -12,
@@ -277,7 +277,7 @@
   },
   "quickcash": {
     "from": 4,
-    "to": 11,
+    "to": 9,
     "when.cash": 7000,
     "take.cash": 2500,
     "take.loan": 430,
@@ -286,7 +286,7 @@
   },
   "storm": {
     "from": 2,
-    "to": 11,
+    "to": 9,
     "candles.trust.rosa": 3,
     "candles.odds": 650,
     "candles.good.rep": 3,
@@ -298,7 +298,7 @@
   },
   "granddaughter": {
     "from": 2,
-    "to": 11,
+    "to": 9,
     "hire.wage.helpers": 170,
     "hire.room": 60,
     "hire.customers": 12,
@@ -311,7 +311,7 @@
   },
   "tax": {
     "from": 3,
-    "to": 8,
+    "to": 6,
     "pay.cash": -640,
     "split.owe": 95,
     "split.owe.weeks": 8,
@@ -326,7 +326,7 @@
   },
   "lamb": {
     "from": 2,
-    "to": 9,
+    "to": 7,
     "when.rosa": 40,
     "menu.cash": -130,
     "menu.trust.rosa": 10,
@@ -346,7 +346,7 @@
   },
   "thursday": {
     "from": 2,
-    "to": 11,
+    "to": 9,
     "yes.bits": 90,
     "yes.bits.weeks": 6,
     "yes.trust.danny": 9,
@@ -377,8 +377,8 @@
     "refuse.bad.cash": -1700
   },
   "lastweek": {
-    "from": 12,
-    "to": 12,
+    "from": 10,
+    "to": 10,
     "ines.when.ines": 56,
     "ines.yes.rent": -1100,
     "ines.yes.rent.weeks": 1,
@@ -401,8 +401,8 @@
     "plain.rep": 1
   },
   "buyer": {
-    "from": 8,
-    "to": 11,
+    "from": 7,
+    "to": 9,
     "no.rep": 1,
     "sell.sell": 9000
   },
@@ -531,7 +531,7 @@
   },
   "sign": {
     "from": 3,
-    "to": 12,
+    "to": 10,
     "sell.cash": 1300,
     "sell.customers": -13,
     "sell.trust.walt": -14,
@@ -563,24 +563,24 @@
     "second.to": 9,
     "second.when": 35,
     "deal.wings.from": 7,
-    "deal.wings.to": 10,
+    "deal.wings.to": 8,
     "full.from": 2,
-    "full.to": 11,
+    "full.to": 9,
     "full.when": 25,
     "tail.from": 4,
     "tail.to": 4,
     "voids.dough.from": 2,
-    "voids.dough.to": 11,
+    "voids.dough.to": 9,
     "voids.receipt.from": 2,
-    "voids.receipt.to": 11,
+    "voids.receipt.to": 9,
     "cheese.tub.from": 2,
-    "cheese.tub.to": 11,
+    "cheese.tub.to": 9,
     "cheese.prices.from": 2,
-    "cheese.prices.to": 11,
+    "cheese.prices.to": 9,
     "deal.packing.from": 2,
-    "deal.packing.to": 11,
+    "deal.packing.to": 9,
     "deal.value.from": 2,
-    "deal.value.to": 11,
+    "deal.value.to": 9,
     "odd.voids.from": 1,
     "odd.voids.to": 5,
     "odd.cheese.from": 1,
@@ -592,25 +592,25 @@
     "rosa.low.when": 42,
     "rosa.high.when": 72,
     "ines.rent.from": 2,
-    "ines.rent.to": 9,
+    "ines.rent.to": 8,
     "ines.low.when": 38,
     "walt.tuesday.from": 1,
-    "walt.tuesday.to": 10,
+    "walt.tuesday.to": 8,
     "walt.fifth.from": 4,
-    "walt.fifth.to": 11,
+    "walt.fifth.to": 9,
     "vic.basil.from": 3,
-    "vic.basil.to": 10,
+    "vic.basil.to": 8,
     "vic.basil.when": 40,
     "danny.rain.from": 3,
-    "danny.rain.to": 11,
+    "danny.rain.to": 9,
     "danny.shoes.from": 4,
-    "danny.shoes.to": 11,
+    "danny.shoes.to": 9,
     "bank.four.from": 3,
     "bank.four.to": 3,
-    "bank.nine.from": 9,
-    "bank.nine.to": 9,
-    "bank.last.from": 12,
-    "bank.last.to": 12
+    "bank.nine.from": 8,
+    "bank.nine.to": 8,
+    "bank.last.from": 10,
+    "bank.last.to": 10
   },
   "worth": {
     "customers": 1050,

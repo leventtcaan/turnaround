@@ -58,7 +58,7 @@ public struct GameState: Codable, Equatable, Sendable {
     public internal(set) var found: [String: Int] = [:]
     public internal(set) var debts: [Debt] = []
     public var fixedWeek: Int? { closed[cause] }
-    /// What you agreed to pay in week 12 on top of the last payment, and whether you did.
+    /// What you agreed to pay in the last week on top of the last payment, and whether you did.
     public internal(set) var pledge: Cents?
     public internal(set) var owned = false
     /// The price the bank named. It stays what it was, whatever you spend before you answer.
