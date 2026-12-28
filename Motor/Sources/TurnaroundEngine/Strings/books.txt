@@ -1037,8 +1037,8 @@ tr: Fotoğrafını çekiyor. Çıkarken bir roman alıyor, şarj aleti de var sa
 en: Sell him the shop
 tr: Dükkânı ona sat
 # books.buyer.sell.after
-en: You sign. Harriet turns the sign on the door, the way she has eight thousand times, and it says Closed.
-tr: İmzalıyorsun. Harriet kapıdaki levhayı sekiz bininci kez çeviriyor, bu sefer "Kapalı" yazıyor.
+en: You sign. The sign on the door has been turned eight thousand times. You turn it once more and it says Closed.
+tr: İmzalıyorsun. Kapıdaki levha sekiz bin kez çevrilmiş. Bir kez daha çeviriyorsun, "Kapalı" yazıyor.
 
 # books.janet
 en: Bexley and Janet
@@ -1134,8 +1134,8 @@ tr: İkinci el kitap {p}. Yenilerin fiyatı arkasında basılı ama senin de kur
 en: A dollar more on second-hand
 tr: İkinci el bir dolar artsın
 # books.prices.used.after
-en: Harriet writes the new prices so small that nobody feels them.
-tr: Harriet yeni fiyatları kimse hissetmesin diye minicik yazıyor.
+en: The new prices are written so small that nobody feels them.
+tr: Yeni fiyatlar kimse hissetmesin diye minicik yazılıyor.
 # books.prices.new
 en: A dollar more on new books
 tr: Yeni kitaplar bir dolar artsın
@@ -1224,8 +1224,8 @@ tr: Kırk bir tane, her birinin sarısı ayrı.
 en: New bulbs in all of them
 tr: Hepsine yeni ampul
 # books.lamps.led.after
-en: They found the warm ones. Harriet cannot tell the difference, and has said so with regret.
-tr: Sıcak ışıklısı bulunuyor. Harriet farkı anlayamıyor, bunu üzülerek itiraf ediyor.
+en: They make the warm kind now. Nobody can tell the difference, and some people are sorry about that.
+tr: Artık sıcak ışıklısı da var. Kimse farkı anlamıyor, buna üzülenler de var.
 # books.lamps.half
 en: Switch every second one off
 tr: Birini yak, birini söndür
@@ -1368,3 +1368,6 @@ tr: Kirayı aldım. Çekte tarih yoktu. Bu ya güvendir ya dikkatsizlik.
 # books.n.janet.lunch
 en: I'm in town Thursday! Lunch? I'll bring the catalogue! It's nine hundred pages!
 tr: Perşembe oradayım! Öğle yemeği? Kataloğu getiririm! Dokuz yüz sayfa!
+# books.janet.returns.again
+en: Call Janet again, with the box count
+tr: Kutu sayısıyla Janet'i yeniden ara

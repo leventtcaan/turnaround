@@ -251,8 +251,8 @@ tr: bu hafta {a} kazandırır
 en: could go either way
 tr: sonucu belli değil
 # tag.sells
-en: you get {a}, the game ends
-tr: {a} alırsın, oyun biter
+en: after all debts you keep {a}, the game ends
+tr: borçlar ödenince sana {a} kalır, oyun biter
 # line.payoff
 en: Bank, everything still owed
 tr: Banka, kalan borcun tamamı
@@ -274,3 +274,9 @@ tr: Dükkânın satışı
 # mood.gone
 en: no longer here
 tr: artık burada değil
+# tag.later
+en: the rest of the terms come later
+tr: şartların gerisi sonra belli olacak
+# group.rest
+en: Instalments, paid off at the end
+tr: Sonda kapatılan taksitler

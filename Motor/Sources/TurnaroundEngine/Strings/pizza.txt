@@ -708,8 +708,8 @@ tr: Kuyruk kısalıyor. Dilim kılığındaki adam sana el sallıyor.
 en: Open-kitchen night, free tasting
 tr: Açık mutfak gecesi, tadım bedava
 # pizza.rival.oven.after
-en: Rosa throws dough for the children until eleven. People remember what a real oven smells like.
-tr: Rosa on bire kadar çocuklar için hamur çeviriyor. İnsanlar gerçek fırın kokusunu hatırlıyor.
+en: Dough flies for the children until eleven. People remember what a real oven smells like.
+tr: On bire kadar çocuklar için hamur çevriliyor. İnsanlar gerçek fırın kokusunu hatırlıyor.
 # pizza.outage
 en: The app went down on Friday
 tr: Cuma günü uygulama çöktü
@@ -1087,8 +1087,8 @@ tr: Danny üç yıldır her gece dükkânı tek başına kapatıyor. Kanıtsız 
 en: Personal codes on the till, and a talk
 tr: Kasaya kişisel kod ve bir konuşma
 # pizza.danny.talk.after.yes
-en: You unroll the paper on the table. He reads his own code ninety times. "My brother owed people," he says. He will pay it back, seventy a week.
-tr: Ruloyu masaya açıyorsun. Kendi kodunu doksan kez okuyor. "Kardeşimin borcu vardı," diyor. Haftada yetmiş geri ödeyecek.
+en: You unroll the paper on the table. Forty cash orders, all after nine, all his shifts. He reads every line. "My brother owed people," he says. He will pay it back, seventy a week.
+tr: Ruloyu masaya açıyorsun. Kırk nakit sipariş, hepsi dokuzdan sonra, hepsi onun vardiyası. Her satırı okuyor. "Kardeşimin borcu vardı," diyor. Haftada yetmiş geri ödeyecek.
 # pizza.danny.talk.after.no
 en: "So what am I supposed to have done?" You have nothing that points to him. Everyone gets a code. Danny stops joking.
 tr: "Yani ben ne yapmışım?" Elinde onu gösteren bir şey yok. Herkese kod veriliyor. Danny şaka yapmayı bırakıyor.
@@ -1168,8 +1168,8 @@ tr: Pazartesiler sakin, hafta sonu on birden sonra ise hâlâ kapıyı çalan va
 en: Close on Mondays
 tr: Pazartesi kapat
 # pizza.mondays.close.after
-en: Rosa has two days off in a row for the first time in years. She paints a room.
-tr: Rosa yıllardır ilk kez üst üste iki gün izin yapıyor. Bir odasını boyuyor.
+en: The kitchen has two days off in a row for the first time in years. Somebody paints a room at home.
+tr: Mutfak yıllardır ilk kez üst üste iki gün izin yapıyor. Biri evde bir odayı boyuyor.
 # pizza.mondays.late
 en: Stay open until one on weekends
 tr: Hafta sonu bire kadar açık kal
@@ -1379,8 +1379,8 @@ tr: Kuzulu pizzanın menüye girmesi
 en: You read them the clause over the phone. There is typing. "That's been applied, thank you for your patience." 24% from now on.
 tr: Maddeyi telefonda okuyorsun. Klavye sesi geliyor. "Tanımlandı, sabrınız için teşekkür ederiz." Bundan sonra %24.
 # pizza.rentask.ask.after
-en: She puts on her glasses, checks your numbers and takes a hundred and forty a week off. "Bring Rosa's lamb next time."
-tr: Gözlüğünü takıyor, sayılarına bakıyor, kirayı haftada yüz kırk dolar indiriyor. "Bir dahakine Rosa'nın kuzusundan getir."
+en: She puts on her glasses, checks your numbers and takes a hundred and forty a week off. "Bring a pizza next time. Not the box."
+tr: Gözlüğünü takıyor, sayılarına bakıyor, kirayı haftada yüz kırk dolar indiriyor. "Bir dahakine pizza getir. Ama kutuyu değil."
 # pizza.tax.ignore.after.good
 en: Nothing happens. Weeks later you still listen for the letterbox.
 tr: Hiçbir şey olmuyor. Haftalar sonra bile posta kutusunun sesine kulak kesiliyorsun.
@@ -1447,3 +1447,9 @@ tr: Kanat yine zamlandı, biri de Ziyafet Kutusu'na ikinci şişeyi koymuş. Ye�
 # pizza.n.full
 en: People turned round at the door again. I have two hands and one oven.
 tr: Kapıdan dönenler oldu yine. İki elim var, bir de fırın.
+# pizza.danny.talk.again
+en: Go back to Danny with the till roll
+tr: Kasa rulosuyla Danny'ye geri dön
+# pizza.vic.confront.again
+en: Go back to Vic with the scale
+tr: Tartıyla Vic'e geri dön

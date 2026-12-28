@@ -1008,8 +1008,8 @@ tr: Altmış mavi torba, sekizer kiloluk; ipi fazlasına kapanmıyor.
 en: End the contract
 tr: Sözleşmeyi bitir
 # laundry.hotel.end.after
-en: At six o'clock no van comes. Nadia sits down for the first time this year.
-tr: Altıda araç gelmiyor. Nadia bu yıl ilk kez oturuyor.
+en: At six o'clock no van comes. For the first time this year the folding table is empty.
+tr: Altıda araç gelmiyor. Katlama masası bu yıl ilk kez boş.
 # laundry.floor
 en: The floor
 tr: Zemin
@@ -1062,7 +1062,7 @@ tr: Bir yıkama {p}. Makineler yalnız tam dolar alıyor; ya bir dolar artar ya 
 en: A dollar more per wash
 tr: Yıkama bir dolar artsın
 # laundry.prices.wash.after
-en: Gus changes the coin slots. People start filling the machines to the top.
+en: The coin slots are changed. People start filling the machines to the top.
 tr: Para yuvaları değişiyor. İnsanlar makineleri ağzına kadar doldurmaya başlıyor.
 # laundry.prices.fold
 en: Two dollars more for wash and fold
@@ -1275,3 +1275,9 @@ tr: Dört numara mırıldanmaya başlarsa sorun yok. Mırıldanmayı keserse ben
 # laundry.n.priya.towels
 en: Someone sent us one of your socks with the pillowcases. It has its own room now.
 tr: Biri yastık kılıflarının arasında bize bir çorabınızı yollamış. Artık kendi odası var.
+# laundry.hotel.weight.again
+en: Go back to Priya with the scale
+tr: Tartıyla Priya'ya geri dön
+# laundry.gus.settle.again
+en: Go back to Gus with the two boxes
+tr: İki kutuyla Gus'a geri dön

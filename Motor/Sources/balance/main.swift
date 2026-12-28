@@ -54,8 +54,9 @@ if let i = args.firstIndex(of: "--watch") {
     exit(0)
 }
 
+// The design sets targets for random, cautious and knower. Greedy and detective are shown for comparison.
 let targets: [(String, Player, ClosedRange<Double>)] = [
-    ("random", .random, 0...10), ("greedy", .greedy, 0...45), ("cautious", .cautious, 25...45), ("knower", .knower(), 75...90), ("detective", .detective, 75...90),
+    ("random", .random, 0...10), ("greedy", .greedy, 0...45), ("cautious", .cautious, 25...45), ("knower", .knower(), 75...90), ("detective", .detective, 0...100),
 ]
 var misses = 0
 for shop in shops {

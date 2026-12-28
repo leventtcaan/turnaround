@@ -54,7 +54,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
         print("\nCHANGE ONE THING THIS WEEK (optional): play FILE move ID OPTION")
         for m in g.legalMoves {
             print("   \(m.id): \(b.say("\(shop).\(m.id)")). \(b.say("\(shop).\(m.id).body", m.args(g.state)))")
-            for o in g.legalOptions(move: m.id) { print("      - \(o.id): \(b.say("\(shop).\(m.id).\(o.id)"))\(tag(o.effects))") }
+            for o in g.legalOptions(move: m.id) { print("      - \(o.id): \(b.say(g.label(m.id, o.id)))\(tag(o.effects))") }
         }
     }
     let due = g.state.promises.filter { $0.kept == nil }

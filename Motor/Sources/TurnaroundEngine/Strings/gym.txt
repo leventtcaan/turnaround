@@ -1,0 +1,1343 @@
+# shop.gym.name
+en: Iron Room
+tr: Demir Oda
+# shop.gym.sign
+en: Down the stairs. Up the weights.
+tr: Merdivenden in, ağırlığı kaldır.
+# shop.gym.problem
+en: Every bench is taken. The account is empty.
+tr: Bütün sehpalar dolu. Hesap boş.
+# shop.gym.intro
+en: A cellar under a soup restaurant, no windows, one radio, five hundred people a week. The last owner could lift two hundred kilos and could not open an envelope.
+tr: Bir çorbacının altında bodrum kat. Pencere yok, bir radyo var, haftada beş yüzden fazla kişi geliyor. Eski sahibi iki yüz kilo kaldırırmış ama bir zarfı açamazmış.
+# shop.gym.ask
+en: The place is full of people. Who is actually paying?
+tr: İçerisi insan dolu. Peki kim gerçekten para veriyor?
+# shop.gym.tail
+en: Old owner's gold membership with a rowing club, ends after week 3
+tr: Eski sahibin kürek kulübü üyeliği, 3. haftadan sonra bitiyor
+# cause.gym.declined
+en: The payments that never arrived
+tr: Hiç gelmeyen ödemeler
+# cause.gym.declined.how
+en: Cards expire. When a payment failed, the system wrote one red line and let the person in. One member in eight trained for nothing, and most of them did not even know. The clue was members against payments.
+tr: Kartların süresi doluyor. Ödeme çekilemeyince sistem kırmızı bir satır yazıp üyeyi içeri alıyordu. Sekiz üyeden biri bedava çalışıyordu, çoğunun haberi bile yoktu. İpucu üye sayısıyla ödeme sayısının farkıydı.
+# cause.gym.lease
+en: The machines that are not here
+tr: Burada olmayan makineler
+# cause.gym.lease.how
+en: Eight old machines went back two years ago and eight new ones came. FitLease went on billing for both. The clue was the cost per machine: twice the price in the contract.
+tr: İki yıl önce sekiz eski makine gitti, sekiz yenisi geldi. FitLease ikisinin de parasını almaya devam etti. İpucu makine başına kiraydı: sözleşmedeki fiyatın iki katı.
+# cause.gym.trainers
+en: Other people's trainers
+tr: Başkalarının antrenörleri
+# cause.gym.trainers.how
+en: Five trainers were running their own business on your floor. Their clients paid them, and they paid nobody. Marcus knew and did not know how to say it. The clue was the diary: far more people being coached than were booked.
+tr: Beş antrenör senin salonunda kendi işini yürütüyordu. Öğrencileri onlara ödüyordu, onlar kimseye. Marcus biliyordu ama nasıl söyleyeceğini bilmiyordu. İpucu ajandaydı: çalıştırılan kişi, yazılı randevudan kat kat fazlaydı.
+# truth.gym.declined
+en: Payments that bounced and were never chased
+tr: Çekilemeyen ve peşine düşülmeyen ödemeler
+# truth.gym.lease
+en: Rent for machines that are not here
+tr: Burada olmayan makinelerin kirası
+# truth.gym.trainers
+en: Coaching on your floor that nobody paid you for
+tr: Senin salonunda, sana ödenmeden yapılan antrenmanlar
+# odd.gym.declined
+en: A few cards had expired over the holidays. Dana was already calling them.
+tr: Birkaç kartın süresi tatilde dolmuş. Dana zaten arıyordu.
+# odd.gym.lease
+en: The ninth machine was in repair. You really were renting it.
+tr: Dokuzuncu makine tamirdeydi. Gerçekten senin kiraladığın makineydi.
+# odd.gym.trainers
+en: Marcus coaches his mother and her friends for free on Thursdays. You are not going to stop that.
+tr: Marcus perşembeleri annesini ve arkadaşlarını bedava çalıştırıyor. Buna karışacak değilsin.
+# end.gym.saved
+en: Claire counts the money on a weight bench. Then she looks around, puts down her bag and asks how much the bar weighs on its own. Twenty kilos. She lifts it once and says nothing about it to anyone.
+tr: Claire parayı bir sehpanın üstünde sayıyor. Sonra etrafa bakıyor, çantasını bırakıyor, barın tek başına kaç kilo olduğunu soruyor. Yirmi kilo. Bir kez kaldırıyor, kimseye de söylemiyor.
+# end.gym.savedblind
+en: You paid. It took everything you could lift, and you still do not know what was on the bar.
+tr: Ödedin. Kaldırabildiğin her şeyi kaldırdın ama barda ne vardı, hâlâ bilmiyorsun.
+# end.gym.handedOver
+en: One repetition short. The bank passes the keys to a chain that paints everything purple. Marcus stays, for the bar, he says.
+tr: Bir tekrar eksik kaldı. Banka anahtarları her yeri mora boyayan bir zincire veriyor. Marcus kalıyor, bar için, diyor.
+# end.gym.sold
+en: It is going to be storage for the soup restaurant. For years afterwards the potatoes have excellent mirrors.
+tr: Çorbacının deposu olacak. Patateslerin yıllarca çok güzel aynaları oluyor.
+# end.gym.bust
+en: The lights go off at six, the busiest hour. Nobody leaves for a while. In the dark you hear one last weight being put down, gently.
+tr: Işıklar en kalabalık saatte, altıda kesiliyor. Bir süre kimse gitmiyor. Karanlıkta son bir ağırlığın yavaşça yere konduğunu duyuyorsun.
+# person.gym.dana
+en: Dana Whitlock
+tr: Dana Whitlock
+# person.gym.dana.role
+en: Front desk, knows everybody's locker
+tr: Karşılamada, herkesin dolabını biliyor
+# person.gym.marcus
+en: Marcus Bell
+tr: Marcus Bell
+# person.gym.marcus.role
+en: Head trainer, very large, very shy
+tr: Baş antrenör, çok iri, çok çekingen
+# person.gym.sofia
+en: Sofia Reyes
+tr: Sofia Reyes
+# person.gym.sofia.role
+en: Accounts, FitLease
+tr: FitLease'in müşteri temsilcisi
+# person.gym.carl
+en: Carl Novak
+tr: Carl Novak
+# person.gym.carl.role
+en: Landlord, serves soup on top of you
+tr: Mülk sahibi, üst katında çorba satıyor
+# person.gym.bernice
+en: Bernice Fox
+tr: Bernice Fox
+# person.gym.bernice.role
+en: Seventy-one, deadlifts on Tuesdays
+tr: Yetmiş bir yaşında, salıları yerden ağırlık kaldırıyor
+# fate.gym.dana.good
+en: Dana knows the names of all their children now, and which of them have paid.
+tr: Dana artık herkesin çocuklarının adını da biliyor, kimin ödediğini de.
+# fate.gym.dana.same
+en: Dana still says "looking strong" to everybody, including the man who fixes the drain.
+tr: Dana hâlâ herkese "formdasın" diyor, gideri açan ustaya bile.
+# fate.gym.dana.bad
+en: Dana has stopped saying "looking strong". People train a little worse.
+tr: Dana artık kimseye "formdasın" demiyor. İnsanlar biraz daha kötü çalışıyor.
+# fate.gym.dana.gone
+en: Dana works at a hotel with a gym. She says it is always empty and it makes her sad.
+tr: Dana salonu olan bir otelde çalışıyor. Hep boş, içim sıkılıyor, diyor.
+# fate.gym.marcus.good
+en: Marcus came third in the nationals. He cried on the podium and then on the bus and then here.
+tr: Marcus ulusal yarışmada üçüncü oldu. Kürsüde ağladı, sonra otobüste, sonra burada.
+# fate.gym.marcus.same
+en: Marcus writes programmes for people in tiny handwriting and signs them with a smaller heart.
+tr: Marcus herkese minicik yazıyla program yazıyor, altına daha da küçük bir kalp çiziyor.
+# fate.gym.marcus.bad
+en: Marcus trains with his headphones on. There is nothing playing.
+tr: Marcus kulaklıkla çalışıyor. Bir şey çalmıyor.
+# fate.gym.sofia.good
+en: Sofia sends you a list every January: what you have, what you pay, and a question mark if they differ.
+tr: Sofia her ocakta bir liste yolluyor: neyin var, ne ödüyorsun, tutmuyorsa yanında bir soru işareti.
+# fate.gym.sofia.same
+en: Sofia says the new cross-trainer is "a journey". You already have stairs.
+tr: Sofia yeni eliptik makine için "bir yolculuk" diyor. Senin zaten merdivenin var.
+# fate.gym.sofia.bad
+en: FitLease answers your calls with music. It is always the same song and it is about trust.
+tr: FitLease telefonlarına müzikle cevap veriyor. Hep aynı şarkı, konusu da güven.
+# fate.gym.sofia.gone
+en: Sofia sells boats now. She is honest about how many there are.
+tr: Sofia artık tekne satıyor. Kaç tane olduğu konusunda dürüst.
+# fate.gym.carl.good
+en: Carl lowers soup to you through the old coal hatch at one o'clock. You send the pots back up clean.
+tr: Carl saat birde eski kömür kapağından aşağıya çorba indiriyor. Tencereleri yıkayıp yukarı yolluyorsunuz.
+# fate.gym.carl.same
+en: Carl has learned to put the bowls down between two drops.
+tr: Carl kâseleri iki gümbürtü arasında masaya koymayı öğrendi.
+# fate.gym.carl.bad
+en: Carl has bought heavier chairs. He moves them at night.
+tr: Carl daha ağır sandalyeler almış. Geceleri yerlerini değiştiriyor.
+# fate.gym.bernice.good
+en: Bernice pulled a hundred and ten kilos on her birthday and then carried her own cake down the stairs.
+tr: Bernice doğum gününde yüz on kilo kaldırdı, sonra kendi pastasını merdivenden kendisi indirdi.
+# fate.gym.bernice.same
+en: Bernice corrects the grip of strangers. They thank her later.
+tr: Bernice tanımadığı insanların tutuşunu düzeltiyor. Sonradan teşekkür ediyorlar.
+# fate.gym.bernice.bad
+en: Bernice trains at home with two buckets of sand. She tells people it is better.
+tr: Bernice evde iki kova kumla çalışıyor. Soranlara böylesi daha iyi diyor.
+
+# gym.line.paid
+en: Members whose payment went through
+tr: Ödemesi çekilen üye
+# gym.line.failed
+en: Members whose payment did not
+tr: Ödemesi çekilemeyen üye
+# gym.line.onfloor
+en: Machines on the floor
+tr: Salondaki makine
+# gym.line.coached.booked
+en: Booked with Marcus's team
+tr: Marcus'un ekibinden randevulu
+# gym.line.coached.floor
+en: Seen being coached, not in the diary
+tr: Çalıştırılırken görülen, ajandada olmayan
+# gym.line.sales.members
+en: Memberships
+tr: Üyelikler
+# gym.line.sales.sessions
+en: Your share of the coaching
+tr: Özel derslerden sana kalan
+# gym.line.sales.passes
+en: Day passes
+tr: Günlük giriş
+# gym.line.sales.shakes
+en: Shakes and water
+tr: Protein ve su
+# gym.line.stock
+en: Powder, milk, bottles
+tr: Toz, süt, şişe
+# gym.line.lease
+en: FitLease, machines
+tr: FitLease, makineler
+# gym.line.wage.dana
+en: Dana
+tr: Dana
+# gym.line.wage.marcus
+en: Marcus
+tr: Marcus
+# gym.line.wage.evening
+en: Evening desk
+tr: Akşam karşılama
+# gym.line.wage.cleaning
+en: Cleaning
+tr: Temizlik
+# gym.line.energy
+en: Hot water, light, air
+tr: Sıcak su, ışık, havalandırma
+# gym.line.bits
+en: Insurance, towels, chalk
+tr: Sigorta, havlu, magnezyum
+# figure.gym.dues
+en: Memberships
+tr: Üyelik geliri
+# figure.gym.dues.about
+en: The weekly payments that arrived.
+tr: Hesaba geçen haftalık ödemeler.
+# figure.gym.sessions
+en: Coaching sessions booked
+tr: Randevulu özel ders
+# figure.gym.sessions.about
+en: From Marcus's diary. You keep nine dollars of each.
+tr: Marcus'un ajandasından. Her birinden sana dokuz dolar kalıyor.
+# figure.gym.lease
+en: Machine rent
+tr: Makine kirası
+# figure.gym.lease.about
+en: What FitLease billed this week.
+tr: FitLease'in bu hafta kestiği fatura.
+# figure.gym.paid
+en: Paid, of every 100 members
+tr: Her 100 üyeden ödeyen
+# figure.gym.paid.about
+en: Payments against members who came. Ninety-eight is normal; there is always somebody with a new card.
+tr: Gelen üyeye karşılık çekilen ödeme. Doksan sekiz normal; mutlaka kartını yenileyen biri olur.
+# figure.gym.permachine
+en: Rent per machine on the floor
+tr: Salondaki makine başına kira
+# figure.gym.permachine.about
+en: The FitLease bill divided by the machines you can touch. The contract says $85.
+tr: FitLease faturası bölü dokunabildiğin makineler. Sözleşmede 85 $ yazıyor.
+# figure.gym.coached
+en: People coached, per 100 bookings
+tr: Her 100 randevuya karşılık çalıştırılan
+# figure.gym.coached.about
+en: Everybody being trained by somebody, against the diary. If the diary is complete, this is 100.
+tr: Birinin çalıştırdığı herkes, ajandaya karşılık. Ajanda tamsa 100 olur.
+# group.lease
+en: Machine rent
+tr: Makine kirası
+
+# gym.clipboard
+en: Stand at the door with a clipboard
+tr: Elinde listeyle kapıda dur
+# gym.clipboard.body
+en: Count people, payments and machines for a week. From now on Dana keeps the clipboard, and enjoys it.
+tr: Bir hafta insanları, ödemeleri, makineleri say. Bundan sonra listeyi Dana tutacak, hem de zevkle.
+# gym.clipboard.members
+en: Members who trained
+tr: Çalışmaya gelen üye
+# gym.clipboard.paid
+en: Payments that arrived
+tr: Hesaba geçen ödeme
+# gym.clipboard.booked
+en: Coaching sessions in the diary
+tr: Ajandadaki özel ders
+# gym.clipboard.coached
+en: People you saw being coached
+tr: Çalıştırılırken gördüğün kişi
+# gym.clipboard.lease
+en: Machine rent
+tr: Makine kirası
+# gym.clipboard.machines
+en: Machines on the floor
+tr: Salondaki makine
+# gym.clipboard.any
+en: Holding a clipboard, you are saluted twice.
+tr: Elinde liste olunca iki kişi sana hazır olda duruyor.
+# gym.declined
+en: Read the payment list
+tr: Ödeme listesini oku
+# gym.declined.body
+en: It is on the computer, in a folder called "later".
+tr: Bilgisayarda, "sonra" adlı bir klasörde.
+# gym.declined.now
+en: Failed payments last week
+tr: Geçen hafta çekilemeyen ödeme
+# gym.declined.month
+en: Of those, failing for more than a month
+tr: Bunlardan bir aydan uzun süredir çekilemeyen
+# gym.declined.called
+en: Of those, called by anyone
+tr: Bunlardan birinin aradığı
+# gym.declined.bad
+en: The list goes on for four screens. Some of the names you know. You held the door for one this morning.
+tr: Liste dört ekran sürüyor. Bazı adları tanıyorsun. Birine bu sabah kapıyı tuttun.
+# gym.declined.odd
+en: Holiday cards, mostly. Dana has put a tick next to each one she has reached.
+tr: Çoğunun kartı tatilde dolmuş. Dana ulaştıklarının yanına işaret koymuş.
+# gym.declined.fine
+en: Short list. One of them is you.
+tr: Kısa bir liste. Birinde senin adın var.
+# gym.serials
+en: Match the lease to the floor
+tr: Faturayı makinelerle karşılaştır
+# gym.serials.body
+en: Every machine has a number on a plate, always underneath, always sticky.
+tr: Her makinenin bir numarası var; hep altta, hep yapış yapış.
+# gym.serials.bill
+en: Machines on the bill
+tr: Faturadaki makine
+# gym.serials.here
+en: Machines on the floor
+tr: Salondaki makine
+# gym.serials.each
+en: Price of each, per week
+tr: Her birinin haftalık fiyatı
+# gym.serials.bad
+en: Eight numbers match. The other eight belong to machines you know only from a pale patch on the carpet.
+tr: Sekiz numara tutuyor. Öbür sekizinden geriye halıdaki açık renkli lekeler kalmış.
+# gym.serials.odd
+en: Number nine is a rowing machine in a workshop, waiting for a part from Finland.
+tr: Dokuzuncusu bir kürek makinesi. Tamirhanede, Finlandiya'dan parça bekliyor.
+# gym.serials.fine
+en: All there. You need to wash your hands.
+tr: Hepsi yerinde. Ellerini yıkaman lazım.
+# gym.diary
+en: Sit on a bench with Marcus's diary
+tr: Marcus'un ajandasıyla bir sehpaya otur
+# gym.diary.body
+en: Two evenings. Compare who is being coached with who is written down.
+tr: İki akşam. Kim çalıştırılıyor, kim yazılı, karşılaştır.
+# gym.diary.booked
+en: Written in the diary
+tr: Ajandada yazılı
+# gym.diary.seen
+en: Being coached on the floor
+tr: Salonda çalıştırılan
+# gym.diary.strangers
+en: Trainers who do not work here
+tr: Burada çalışmayan antrenör
+# gym.diary.bad
+en: One of them hands you his business card. Your address is on it.
+tr: İçlerinden biri sana kartvizitini uzatıyor. Üstünde senin adresin yazıyor.
+# gym.diary.odd
+en: Six ladies in lilac who call Marcus "darling". One of them is his mother.
+tr: Marcus'a "hayatım" diyen lila eşofmanlı altı hanım. Biri annesi.
+# gym.diary.fine
+en: Everyone is where the diary says. Marcus even writes down when he sneezes.
+tr: Herkes ajandanın dediği yerde. Marcus hapşırdığını bile yazıyor.
+# gym.sixoclock
+en: Try to train at six o'clock
+tr: Saat altıda çalışmayı dene
+# gym.sixoclock.body
+en: Go in as a member. Bring a towel and patience.
+tr: Üye gibi gir. Yanına havlu ve sabır al.
+# gym.sixoclock.members
+en: Members last week
+tr: Geçen haftaki üye
+# gym.sixoclock.away
+en: People who looked and left
+tr: Bakıp dönen
+# gym.sixoclock.room
+en: The most the room can take in a week
+tr: Salonun bir haftada kaldırabileceği
+# gym.sixoclock.full
+en: You wait eleven minutes for a bench and are told you are doing it wrong. New members need new racks first.
+tr: Sehpa için on bir dakika bekliyorsun, sonra yanlış yaptığını söylüyorlar. Yeni üyeden önce yeni sehpa lazım.
+# gym.sixoclock.slack
+en: Tight, but it works. Somebody spots you without being asked.
+tr: Sıkışık ama yürüyor. Biri istemeden gelip sana yardım ediyor.
+# gym.papers
+en: Read the lease
+tr: Kira sözleşmesini oku
+# gym.papers.body
+en: Carl keeps the original upstairs, under the bread.
+tr: Aslı yukarıda, Carl'da, ekmeklerin altında.
+# gym.papers.rent
+en: Your rent
+tr: Senin kiran
+# gym.papers.street
+en: A cellar this size, two streets away
+tr: İki sokak ötede aynı büyüklükte bodrum
+# gym.papers.any
+en: There is a clause about noise. There is soup on the clause.
+tr: Gürültüyle ilgili bir madde var. Maddenin üstünde çorba var.
+# gym.water
+en: Time the showers
+tr: Duşların süresini tut
+# gym.water.body
+en: With a stopwatch, from outside, looking at a wall.
+tr: Kronometreyle, dışarıdan, duvara bakarak.
+# gym.water.bill
+en: Water, light and air, a week
+tr: Haftalık su, ışık, havalandırma
+# gym.water.minutes
+en: An average shower
+tr: Ortalama bir duş
+# gym.water.new
+en: Saved each week with new shower heads
+tr: Yeni duş başlıklarıyla haftada kazanılan
+# gym.water.any
+en: Somebody in there sings the same verse four times. It is a good voice.
+tr: İçeride biri aynı kıtayı dört kez söylüyor. Sesi güzel.
+
+# gym.treadmill
+en: Treadmill three only goes uphill
+tr: Üç numaralı bant yalnız yokuş çıkıyor
+# gym.treadmill.body
+en: It started this morning. A man on it has been climbing for forty minutes because he does not want to make a fuss.
+tr: Bu sabah başladı. Üstündeki adam sorun çıkarmak istemediği için kırk dakikadır tırmanıyor.
+# gym.treadmill.fix
+en: Call the technician
+tr: Teknisyeni çağır
+# gym.treadmill.fix.after
+en: It goes flat again. The man thanks you and lies down.
+tr: Bant düzeliyor. Adam teşekkür edip yere uzanıyor.
+# gym.treadmill.sign
+en: Hang a sign: "Mountain"
+tr: Bir yazı as: "Dağ"
+# gym.treadmill.sign.after
+en: Two people love it. Everyone else queues for treadmill two.
+tr: İki kişi bayılıyor. Geri kalan herkes iki numaranın önünde sırada.
+# gym.treadmill.marcus
+en: Marcus thinks he can lift the front
+tr: Marcus önünü kaldırabileceğini düşünüyor
+# gym.treadmill.marcus.after.good
+en: He holds it up while you turn one screw. It takes nine minutes. He hums.
+tr: Sen tek bir vidayı çevirirken o havada tutuyor. Dokuz dakika sürüyor. Bir şarkı mırıldanıyor.
+# gym.treadmill.marcus.after.bad
+en: He can. The floor under it cannot.
+tr: Kaldırıyor. Ama altındaki zemin dayanmıyor.
+# gym.raise
+en: Dana has worked something out
+tr: Dana bir hesap yapmış
+# gym.raise.body
+en: "I say hello five hundred times a week," says Dana. "I divided my wage by it. I would like the hellos to go up a bit."
+tr: "Haftada beş yüz kere hoş geldin diyorum," diyor Dana. "Maaşımı ona böldüm. Hoş geldin başına biraz artış istiyorum."
+# gym.raise.yes
+en: Raise the price of a hello
+tr: Hoş geldinin fiyatını artır
+# gym.raise.yes.after
+en: On Monday you get one that is worth every cent.
+tr: Pazartesi sana her kuruşuna değen bir hoş geldin düşüyor.
+# gym.raise.later
+en: Promise it for next month
+tr: Gelecek ay için söz ver
+# gym.raise.later.after
+en: "I'll write it on the board," she says, and does, under "No dropping".
+tr: "Panoya yazayım," diyor ve yazıyor, "Ağırlıkları düşürmeyin"in altına.
+# gym.raise.no
+en: There is nothing to raise it with
+tr: Artıracak para yok
+# gym.raise.no.after
+en: On Tuesday people get a nod.
+tr: Salı günü insanlar baş selamıyla karşılanıyor.
+# gym.raise_due
+en: It is on the board
+tr: Panoda yazıyor
+# gym.raise_due.body
+en: Under "No dropping" it says "Dana, this month". Members have been reading it. Two of them have started asking.
+tr: "Ağırlıkları düşürmeyin"in altında "Dana, bu ay" yazıyor. Üyeler okumuş. İkisi sormaya başladı.
+# gym.raise_due.promise
+en: a raise
+tr: zam
+# gym.raise_due.pay
+en: Wipe it off the board, properly
+tr: Sözünü tut, panodan sil
+# gym.raise_due.pay.after
+en: Somebody claps. Then the whole free-weight area does. Dana hides behind the towels.
+tr: Biri alkışlıyor. Sonra bütün serbest ağırlık bölümü. Dana havluların arkasına saklanıyor.
+# gym.raise_due.bonus
+en: A one-time bonus
+tr: Bir seferlik ikramiye
+# gym.raise_due.bonus.after
+en: She takes it, and changes the board to "Dana, some of it".
+tr: Alıyor, panoyu da "Dana, bir kısmı" diye değiştiriyor.
+# gym.raise_due.break
+en: Wipe it off, say nothing
+tr: Sil, bir şey söyleme
+# gym.raise_due.break.after
+en: You can still read it if the light is right.
+tr: Işık doğru açıdan vurunca hâlâ okunuyor.
+# gym.dana_leaves
+en: A locker is empty
+tr: Bir dolap boş
+# gym.dana_leaves.body
+en: Dana has cleared out number one. "A hotel wants me," she says. "They have a fountain. I don't even like the fountain."
+tr: Dana bir numaralı dolabı boşaltmış. "Bir otel beni istiyor," diyor. "Fıskiyeleri var. Fıskiyeyi sevmiyorum bile."
+# gym.dana_leaves.stay
+en: Ask her to stay, and mean it
+tr: Kalmasını iste, ama gerçekten iste
+# gym.dana_leaves.stay.after
+en: She puts her shoes back in number one. "You should have opened with that," she says.
+tr: Ayakkabılarını bir numaraya geri koyuyor. "Lafa bununla başlayacaktın," diyor.
+# gym.dana_leaves.go
+en: Wish her luck with the fountain
+tr: Fıskiyeyle iyi şanslar dile
+# gym.dana_leaves.go.after
+en: The new man at the desk asks people for their number. Dana never had to.
+tr: Yeni gelen, insanlara üye numarasını soruyor. Dana'nın hiç sorması gerekmezdi.
+# gym.contest
+en: Marcus has something to say
+tr: Marcus'un bir diyeceği var
+# gym.contest.body
+en: It takes him four minutes. There is a competition. He has qualified. He would need a hotel, and "maybe not to go alone".
+tr: Söylemesi dört dakika sürüyor. Bir yarışma varmış. Katılmaya hak kazanmış. Bir otel lazım, bir de "belki yalnız gitmesem".
+# gym.contest.sponsor
+en: Pay for it, and close early to watch
+tr: Masrafını karşıla, erken kapatıp izleyin
+# gym.contest.sponsor.after.good
+en: He lifts it. Forty of you shout in a cellar at a small television. The next day strangers come in and ask for "the crying one".
+tr: Kaldırıyor. Bodrumda kırk kişi küçük bir televizyona bağırıyor. Ertesi gün tanımadığınız insanlar gelip "şu ağlayanı" soruyor.
+# gym.contest.sponsor.after.bad
+en: He does not lift it. Forty of you clap anyway. He watches the video of that part, not the other part.
+tr: Kaldıramıyor. Kırk kişi yine de alkışlıyor. Sonradan videonun o kısmını izliyor, öbür kısmını değil.
+# gym.contest.days
+en: Take the days off, good luck
+tr: İzin senin, bol şans
+# gym.contest.days.after
+en: He comes back with a small cup and does not mention it. Somebody finds it behind the kettlebells.
+tr: Küçük bir kupayla dönüyor, bahsetmiyor. Kupa sonradan ağırlıkların arkasından çıkıyor.
+# gym.contest.no
+en: We need you here that week
+tr: O hafta burada lazımsın
+# gym.contest.no.after
+en: "Of course," says Marcus. It takes him no time at all.
+tr: "Tabii," diyor Marcus. Bunu söylemesi hiç zaman almıyor.
+# gym.record
+en: Bernice wants a hundred
+tr: Bernice yüz istiyor
+# gym.record.body
+en: "Ninety-five is a number for other people," says Bernice. She wants to lift a hundred kilos on Friday, and she wants chairs.
+tr: "Doksan beş başkalarının sayısı," diyor Bernice. Cuma günü yüz kilo kaldırmak istiyor. Bir de sandalye istiyor.
+# gym.record.night
+en: Chairs, lights, cake
+tr: Sandalye, ışık, pasta
+# gym.record.night.after.good
+en: She lifts it, holds it, and tells the photographer to hurry up.
+tr: Kaldırıyor, tutuyor, fotoğrafçıya da elini çabuk tutmasını söylüyor.
+# gym.record.night.after.bad
+en: Ninety-seven and a half. She eats the cake standing up and books the next Friday.
+tr: Doksan yedi buçuk. Pastayı ayakta yiyor, bir sonraki cumayı ayırtıyor.
+# gym.record.quiet
+en: Friday, but just us
+tr: Cuma olur ama aramızda
+# gym.record.quiet.after
+en: She lifts it in front of six people and the radio. "Well," she says. "I know."
+tr: Altı kişinin ve radyonun önünde kaldırıyor. "Neyse," diyor. "Ben biliyorum ya."
+# gym.record.no
+en: Not at your age, not in here
+tr: Bu yaşta olmaz, burada hiç olmaz
+# gym.record.no.after
+en: She looks at you the way she looks at weights.
+tr: Sana ağırlıklara baktığı gibi bakıyor.
+# gym.ceiling
+en: There is plaster in the soup
+tr: Çorbaya sıva düşmüş
+# gym.ceiling.body
+en: Every time somebody drops a bar, Carl's floor jumps. Today it was the lentil. He has brought the bowl down to show you.
+tr: Biri barı her bıraktığında Carl'ın zemini zıplıyor. Bugün mercimeğe denk gelmiş. Göstermek için kâseyi getirmiş.
+# gym.ceiling.mats
+en: Buy thick mats
+tr: Kalın mat al
+# gym.ceiling.mats.after
+en: The bar lands like a book on a bed. Carl sends down a bowl without plaster.
+tr: Bar artık yatağa düşen kitap gibi iniyor. Carl aşağıya sıvasız bir kâse yolluyor.
+# gym.ceiling.rule
+en: No dropping between twelve and two
+tr: On ikiyle iki arası ağırlık bırakmak yok
+# gym.ceiling.rule.after
+en: For two hours a day grown men put things down as if a baby were asleep.
+tr: Günde iki saat koca adamlar ağırlıkları bebek uyuyormuş gibi bırakıyor.
+# gym.ceiling.no
+en: It is a gym
+tr: Burası spor salonu
+# gym.ceiling.no.after
+en: "It is a restaurant," says Carl. You are both right, and he owns it.
+tr: "Burası lokanta," diyor Carl. İkiniz de haklısınız ama mülk onun.
+# gym.evict
+en: A letter came down through the hatch
+tr: Kapaktan bir mektup indi
+# gym.evict.body
+en: No soup today. An envelope on a string. He wants the cellar back, for potatoes.
+tr: Bugün çorba yok. İpin ucunda bir zarf var. Bodrumu geri istiyor, patatesler için.
+# gym.evict.pay
+en: Pay for his ceiling and his patience
+tr: Tavanının ve sabrının bedelini öde
+# gym.evict.pay.after
+en: The string goes up with a cheque. After a while a spoon comes down. You take it as a yes.
+tr: İp çekle birlikte yukarı çıkıyor. Bir süre sonra bir kaşık iniyor. Bunu evet sayıyorsun.
+# gym.evict.raise
+en: Offer more rent than a potato
+tr: Patatesten fazla kira öner
+# gym.evict.raise.after
+en: He thinks about it for exactly one bowl.
+tr: Tam bir kâse boyunca düşünüyor.
+# gym.influencer
+en: A young man with a ring light
+tr: Halka ışıklı bir genç
+# gym.influencer.body
+en: He has ninety thousand followers and no shirt. He wants to film here all week, for free, "for the energy".
+tr: Doksan bin takipçisi var, tişörtü yok. Bütün hafta burada, bedava çekim yapmak istiyor, "enerjisi için".
+# gym.influencer.yes
+en: Let him film
+tr: Çekim yapsın
+# gym.influencer.yes.after.good
+en: Bernice walks through the shot with a hundred kilos. It is his most watched video ever.
+tr: Bernice kadraja yüz kiloyla giriyor. En çok izlenen videosu oluyor.
+# gym.influencer.yes.after.bad
+en: He films people who did not want to be filmed. Some of them are lawyers.
+tr: Çekilmek istemeyenleri de çekiyor. Bazıları avukat.
+# gym.influencer.fee
+en: Two hundred and fifty, and a shirt
+tr: İki yüz elli dolar ve bir tişört
+# gym.influencer.fee.after.good
+en: He pays. The shirt turns out to be the hard part.
+tr: Parayı veriyor. Zor olan tişörtmüş.
+# gym.influencer.fee.after.bad
+en: He films outside instead. In the rain. It has energy.
+tr: Dışarıda, yağmurda çekiyor. Enerjisi var.
+# gym.influencer.no
+en: People come here to be ugly in peace
+tr: İnsanlar buraya rahat rahat çirkin olmaya geliyor
+# gym.influencer.no.after
+en: Someone writes that sentence on the wall, neatly. It stays.
+tr: Biri bu cümleyi duvara özenle yazıyor. Orada kalıyor.
+# gym.pulse
+en: Pulse opens. Five dollars a week.
+tr: Pulse açılıyor. Haftası beş dolar.
+# gym.pulse.body
+en: White walls, a smoothie wall, a robot at the door that says your name nearly right.
+tr: Beyaz duvarlar, içecek duvarı, kapıda adını neredeyse doğru söyleyen bir robot.
+# gym.pulse.match
+en: Lower the price for five weeks
+tr: Beş hafta fiyat indir
+# gym.pulse.match.after
+en: They stay. They also ask why it was not five dollars before.
+tr: Gitmiyorlar. Ama önceden neden beş dolar olmadığını soruyorlar.
+# gym.pulse.hold
+en: Let them go and look
+tr: Gidip baksınlar
+# gym.pulse.hold.after
+en: They go, they look, they drink something green. Some of them are gone for weeks.
+tr: Gidiyorlar, bakıyorlar, yeşil bir şey içiyorlar. Bazıları haftalarca dönmüyor.
+# gym.pulse.guest
+en: Bring a friend on Saturdays
+tr: Cumartesileri arkadaşını getir
+# gym.pulse.guest.after
+en: On their second visit the friends are greeted by name. The robot cannot do that.
+tr: İkinci gelişlerinde arkadaşlara adıyla hoş geldin deniyor. Robot bunu yapamıyor.
+# gym.drain
+en: The drain in the men's showers
+tr: Erkekler duşunun gideri
+# gym.drain.body
+en: It has started to make a sound. Marcus says it sounds like his uncle. Nobody asks.
+tr: Ses çıkarmaya başladı. Marcus dayısına benziyor diyor. Kimse sormuyor.
+# gym.drain.plumber
+en: Call a plumber
+tr: Tesisatçı çağır
+# gym.drain.plumber.after
+en: He pulls out something long and does not say what it was. He charges for not saying.
+tr: Uzun bir şey çıkarıyor, ne olduğunu söylemiyor. Söylememenin parasını da alıyor.
+# gym.drain.cleaner
+en: Pay the cleaner for an extra hour a day
+tr: Temizlikçiye günde bir saat fazla öde
+# gym.drain.cleaner.after
+en: It gurgles less. She has named it, and it is your name.
+tr: Daha az gurulduyor. Temizlikçi ona bir ad vermiş, senin adını.
+# gym.drain.bleach
+en: Pour something in and leave quickly
+tr: İçine bir şey dök, hızla uzaklaş
+# gym.drain.bleach.after.good
+en: Silence. For ten minutes the whole gym smells very clean.
+tr: Sessizlik. Salon on dakika boyunca çok temiz kokuyor.
+# gym.drain.bleach.after.bad
+en: Silence. It is the kind of silence that is planning something.
+tr: Sessizlik. Bir şey planlayan türden bir sessizlik.
+# gym.flood
+en: The drain has answered
+tr: Gider cevap verdi
+# gym.flood.body
+en: Four centimetres of water in the changing room and a single flip-flop sailing past the lockers.
+tr: Soyunma odasında dört santim su var. Dolapların önünden tek bir terlik yüzerek geçiyor.
+# gym.flood.night
+en: Emergency plumber, all night
+tr: Acil tesisatçı, bütün gece
+# gym.flood.night.after
+en: Open again at seven. The flip-flop is on the front desk, waiting for its owner.
+tr: Yedide yine açıksınız. Terlik karşılamada, sahibini bekliyor.
+# gym.flood.close
+en: Close, mop, dry
+tr: Kapat, sil, kurut
+# gym.flood.close.after
+en: Marcus carries the wet benches up the stairs one at a time and down again the next day.
+tr: Marcus ıslak sehpaları tek tek yukarı taşıyor, ertesi gün yine aşağı.
+# gym.powder
+en: A tub the size of a child
+tr: Çocuk boyunda bir kutu
+# gym.powder.body
+en: "Nineteen hundred dollars today," says the man, "and you put our powder on your counter. Minimum order each week, but look at you, you'll sell that in a day." The powder is called REVENGE.
+tr: "Bugün bin dokuz yüz dolar," diyor adam, "siz de tozumuzu tezgâha koyun. Haftalık en az bir sipariş var ama siz bunu bir günde satarsınız." Tozun adı İNTİKAM.
+# gym.powder.take
+en: Put REVENGE on the counter
+tr: İNTİKAM'ı tezgâha koy
+# gym.powder.take.after
+en: It tastes of blackcurrant and chalk. Marcus drinks one to be polite and has to sit down.
+tr: Frenk üzümü ve tebeşir tadında. Marcus ayıp olmasın diye bir tane içiyor, sonra oturması gerekiyor.
+# gym.powder.no
+en: No REVENGE today
+tr: Bugün İNTİKAM yok
+# gym.powder.no.after
+en: He leaves a sample. The drain gets it.
+tr: Bir numune bırakıyor. Gidere dökülüyor.
+# gym.powder_bill
+en: The bill for REVENGE
+tr: İNTİKAM'ın faturası
+# gym.powder_bill.body
+en: "Three hundred and ten a week for nine weeks, or 2,300 to end the agreement." There are eleven tubs in the boiler room. You sold a spoon.
+tr: "Dokuz hafta boyunca haftada üç yüz on ya da anlaşmayı bitirmek için 2.300." Kazan dairesinde on bir kutu var. Bir kaşık satmışsın.
+# gym.powder_bill.weekly
+en: Pay by the week
+tr: Haftalık öde
+# gym.powder_bill.weekly.after
+en: A new tub arrives every Monday. You start to use them as steps.
+tr: Her pazartesi yeni bir kutu geliyor. Basamak olarak kullanmaya başlıyorsunuz.
+# gym.powder_bill.clear
+en: Pay it off
+tr: Hepsini öde
+# gym.powder_bill.clear.after
+en: It is a dish best served cold, and it was not worth the money.
+tr: İntikam soğuk yenir derler. Bu paraya hiç yenmezmiş.
+# gym.police
+en: Eleven police officers who cannot climb a rope
+tr: İpe tırmanamayan on bir polis
+# gym.police.body
+en: Their fitness test is on Friday. The sergeant wants the floor for three mornings and complete silence about it.
+tr: Cuma günü yeterlik sınavları var. Komiser salonu üç sabahlığına istiyor, bir de bu konuda tam sessizlik.
+# gym.police.take
+en: Three mornings, the usual price
+tr: Üç sabah, her zamanki fiyat
+# gym.police.take.after
+en: Ten of them pass. The eleventh now trains on Tuesdays, next to Bernice, afraid of her.
+tr: Onu geçiyor. On birincisi artık salıları Bernice'in yanında, ondan korkarak çalışıyor.
+# gym.police.price
+en: Charge for the silence too
+tr: Sessizliğin de parasını iste
+# gym.police.price.after.good
+en: The sergeant pays in cash and calls it "catering".
+tr: Komiser nakit ödüyor, fişe "yemek" yazdırıyor.
+# gym.police.price.after.bad
+en: They train in the car park. Everyone sees.
+tr: Otoparkta çalışıyorlar. Herkes görüyor.
+# gym.police.no
+en: Mornings are for members
+tr: Sabahlar üyelerin
+# gym.police.no.after
+en: On Friday you hear a siren going very slowly.
+tr: Cuma günü çok yavaş giden bir siren sesi duyuyorsun.
+# gym.lockers
+en: A watch is missing from locker nineteen
+tr: On dokuz numaralı dolaptan bir saat kayıp
+# gym.lockers.body
+en: The sign says you are not responsible. The man is reading the sign out loud, slowly, with everyone listening.
+tr: Yazıda sorumluluk kabul edilmez diyor. Adam yazıyı yüksek sesle, ağır ağır okuyor, herkes dinliyor.
+# gym.lockers.pay
+en: Pay for the watch
+tr: Saatin parasını öde
+# gym.lockers.pay.after
+en: He finds it in his other shoe in April and sends you half back. Nobody has ever done that.
+tr: Saati nisanda öbür ayakkabısının içinde buluyor, yarısını geri yolluyor. Bunu yapan ilk insan.
+# gym.lockers.sign
+en: The sign is clear
+tr: Yazı açık
+# gym.lockers.sign.after
+en: It is. So is everybody's opinion of it.
+tr: Öyle. Herkesin bu konudaki fikri de açık.
+# gym.lockers.watch
+en: Let Dana ask around
+tr: Dana bir soruştursun
+# gym.lockers.watch.after.good
+en: She has it in an hour. She will not say from whom, only that he is seven and sorry.
+tr: Bir saatte buluyor. Kimden aldığını söylemiyor, yalnız yedi yaşında ve üzgün olduğunu söylüyor.
+# gym.lockers.watch.after.bad
+en: She asks everybody. Everybody now checks their own locker, twice, and you pay for the watch.
+tr: Herkese soruyor. Artık herkes kendi dolabını iki kez kontrol ediyor. Saatin parasını sen ödüyorsun.
+# gym.sauna
+en: Somebody lives in the sauna
+tr: Biri saunada yaşıyor
+# gym.sauna.body
+en: A blanket, three books, a toothbrush. He is a member. He has paid every single week, on time, and he folds the towels before you open.
+tr: Bir battaniye, üç kitap, bir diş fırçası. Adam üye. Her hafta aksatmadan ödemiş, siz açmadan havluları da katlıyormuş.
+# gym.sauna.let
+en: You have not seen anything
+tr: Sen bir şey görmedin
+# gym.sauna.let.after.good
+en: The changing rooms have never been this clean. One day the toothbrush is gone and there is a thank-you card.
+tr: Soyunma odaları hiç bu kadar temiz olmamıştı. Bir gün diş fırçası gidiyor, yerinde bir teşekkür kartı var.
+# gym.sauna.let.after.bad
+en: Somebody turns the sauna on. He is fine. He is well known now.
+tr: Biri saunayı çalıştırıyor. Adama bir şey olmuyor. Ama artık herkes tanıyor.
+# gym.sauna.job
+en: Offer him the morning cleaning
+tr: Sabah temizliğini ona öner
+# gym.sauna.job.after
+en: In two weeks he has a room. In three he has opinions about your mop.
+tr: İki haftada bir odası oluyor. Üç haftada paspasın hakkında görüşleri.
+# gym.sauna.out
+en: He has to go
+tr: Gitmesi lazım
+# gym.sauna.out.after
+en: He asks if the week he has paid for can be moved to somebody else. Dana goes to check the towels.
+tr: Parasını ödediği haftanın başkasına verilip verilemeyeceğini soruyor. Dana havlulara bakmaya gidiyor.
+# gym.levy
+en: The sunbed that was never there
+tr: Hiç olmamış solaryum
+# gym.levy.body
+en: The last owner registered a sunbed, for reasons nobody remembers, and never paid the licence. Claire's yellow note: "I checked twice. There is no sunbed. There is a bill."
+tr: Eski sahibi kimsenin hatırlamadığı bir nedenle solaryum kaydettirmiş, ruhsat ücretini de hiç ödememiş. Claire'in sarı notu: "İki kez baktım. Solaryum yok. Fatura var."
+# gym.levy.pay
+en: Pay for the sunbed
+tr: Solaryumun parasını öde
+# gym.levy.pay.after
+en: You are now legally tanned.
+tr: Artık yasal olarak bronzsun.
+# gym.levy.split
+en: Eight weekly payments
+tr: Sekiz haftalık taksit
+# gym.levy.split.after
+en: A little more in all. The clerk asks if it gets warm.
+tr: Toplamda biraz fazla. Memur solaryumun ısınıp ısınmadığını soruyor.
+# gym.levy.ignore
+en: No sunbed, no bill
+tr: Solaryum yoksa fatura da yok
+# gym.levy.ignore.after.good
+en: The office moves to another building and the sunbed is lost on the way.
+tr: Daire başka binaya taşınıyor, solaryum yolda kayboluyor.
+# gym.levy.ignore.after.bad
+en: A quiet month. Somewhere a file is getting browner.
+tr: Sessiz bir ay. Bir yerde bir dosya bronzlaşıyor.
+# gym.levy_back
+en: The sunbed, again
+tr: Yine solaryum
+# gym.levy_back.body
+en: With a fine, for lying about the sunbed you do not have.
+tr: Olmayan solaryum hakkında yalan söylediğin için cezasıyla birlikte.
+# gym.levy_back.pay
+en: Pay it all
+tr: Hepsini öde
+# gym.levy_back.pay.after
+en: They send a certificate. It hangs above the treadmills now.
+tr: Bir belge yolluyorlar. Artık koşu bantlarının üstünde asılı.
+# gym.levy_back.fight
+en: Invite them to find it
+tr: Gelip bulmalarını iste
+# gym.levy_back.fight.after.good
+en: Two officials search a cellar for a sunbed for an hour. One of them joins the gym.
+tr: İki memur bir saat boyunca bodrumda solaryum arıyor. Biri salona üye oluyor.
+# gym.levy_back.fight.after.bad
+en: They find the sauna. It has no licence either.
+tr: Saunayı buluyorlar. Onun da ruhsatı yokmuş.
+# gym.inspector
+en: The man who measures doors
+tr: Kapı ölçen adam
+# gym.inspector.body
+en: The emergency exit must open outwards, be eighty centimetres wide and not have a punching bag in front of it.
+tr: Acil çıkış dışarı açılmalı, seksen santim olmalı, önünde de kum torbası durmamalı.
+# gym.inspector.fix
+en: Have it done properly
+tr: Usulüne uygun yaptır
+# gym.inspector.fix.after
+en: The door opens. There is an alley behind it. Nobody knew there was an alley.
+tr: Kapı açılıyor. Arkasında bir sokak var. Orada sokak olduğunu bilen yokmuş.
+# gym.inspector.selves
+en: Dana, Marcus, a saw, tonight
+tr: Bu gece Dana, Marcus ve bir testere
+# gym.inspector.selves.after.good
+en: Eighty centimetres exactly. Marcus walks through it sideways to be sure.
+tr: Tam seksen santim. Marcus emin olmak için yan yan geçiyor.
+# gym.inspector.selves.after.bad
+en: Seventy-eight. The man measures twice, sadly, and writes the fine.
+tr: Yetmiş sekiz. Adam üzülerek iki kez ölçüyor, cezayı yazıyor.
+# gym.lease
+en: Carl offers a longer lease
+tr: Carl uzun sözleşme öneriyor
+# gym.lease.body
+en: Two years, nine hundred and fifty now, a hundred and fifty-five less every week. "I like to know who is under me," he says.
+tr: İki yıl; şimdi dokuz yüz elli, sonra her hafta yüz elli beş eksik. "Altımda kim var bilmek isterim," diyor.
+# gym.lease.sign
+en: Sign it over a bowl of soup
+tr: Bir kâse çorbanın başında imzala
+# gym.lease.sign.after
+en: The soup is on the house. The spoon is not, he counts the spoons.
+tr: Çorba ondan. Kaşık değil, kaşıkları sayıyor.
+# gym.lease.no
+en: Not yet
+tr: Daha değil
+# gym.lease.no.after
+en: "Eat anyway," says Carl.
+tr: "Yine de ye," diyor Carl.
+# gym.seniors
+en: Bernice has friends
+tr: Bernice'in arkadaşları var
+# gym.seniors.body
+en: Fifteen women between sixty-eight and eighty-four want to train at ten in the morning, when it is empty. "Half price," says Bernice. "We will not be here as long."
+tr: Yaşları altmış sekizle seksen dört arasında on beş kadın, salonun boş olduğu sabah onda çalışmak istiyor. "Yarı fiyatına," diyor Bernice. "Zaten daha az vaktimiz var."
+# gym.seniors.half
+en: Half price at ten
+tr: Saat onda yarı fiyat
+# gym.seniors.half.after
+en: They take over the radio on the first day. By Thursday the evening people ask for that station.
+tr: İlk günden radyoya el koyuyorlar. Perşembeye akşamcılar da o kanalı istiyor.
+# gym.seniors.full
+en: Full price, same as everyone
+tr: Herkes gibi tam fiyat
+# gym.seniors.full.after.good
+en: "Good," says Bernice. "They would have been insulted by less." They come.
+tr: "İyi," diyor Bernice. "Azına alınırlardı." Geliyorlar.
+# gym.seniors.full.after.bad
+en: They walk in the park instead. You see them go past, fast.
+tr: Parkta yürüyorlar. Önünden geçtiklerini görüyorsun, hızlılar.
+# gym.seniors.no
+en: We are not insured for that
+tr: Sigortamız bunu karşılamaz
+# gym.seniors.no.after
+en: "For what?" asks Bernice. She waits for the answer. It is a long wait.
+tr: "Neyi?" diyor Bernice. Cevabı bekliyor. Uzun sürüyor.
+# gym.tab
+en: Bernice broke a mirror
+tr: Bernice bir ayna kırdı
+# gym.tab.body
+en: With a shoe, at a wasp. The wasp is fine. The mirror was a hundred and ten dollars.
+tr: Ayakkabıyla, eşek arısına. Arının bir şeyi yok. Ayna yüz on dolardı.
+# gym.tab.forget
+en: Sweep it up and say it was old
+tr: Süpür, zaten eskiydi de
+# gym.tab.forget.after
+en: She brings a mirror from home. It has a gold frame and cherubs. It stays.
+tr: Evden bir ayna getiriyor. Altın yaldızlı, melekli. Kalıyor.
+# gym.tab.coach
+en: She can work it off: teach
+tr: Ders verip ödesin
+# gym.tab.coach.after
+en: She teaches six men to deadlift. They call her "Coach" and mean it.
+tr: Altı adama yerden kaldırmayı öğretiyor. Ona "hocam" diyorlar, ciddi ciddi.
+# gym.tab.ask
+en: Ask for the money
+tr: Parasını iste
+# gym.tab.ask.after
+en: She counts out a hundred and ten in tens, licking her thumb, looking at you the whole time.
+tr: Yüz on doları onluklarla sayıyor. Başparmağını yalıyor, gözünü de senden ayırmıyor.
+# gym.claim
+en: FitLease against Iron Room
+tr: FitLease, Demir Oda'ya karşı
+# gym.claim.body
+en: You cancelled without saying what was wrong. The contract has a page about people who do that.
+tr: Sorunun ne olduğunu söylemeden iptal ettin. Sözleşmede bunu yapanlar için ayrı bir sayfa var.
+# gym.claim.pay
+en: Pay the cancellation fee
+tr: Fesih bedelini öde
+# gym.claim.pay.after
+en: The receipt says "Thank you for moving with us".
+tr: Makbuzda "Bizimle hareket ettiğiniz için teşekkürler" yazıyor.
+# gym.claim.refuse
+en: Tell them the bill was wrong
+tr: Fatura yanlıştı de
+# gym.claim.refuse.after.good
+en: "Wrong how?" they write. Then somebody there counts, goes quiet, and settles.
+tr: "Nesi yanlıştı?" diye yazıyorlar. Sonra orada biri sayıyor, susuyor ve anlaşıyorlar.
+# gym.claim.refuse.after.bad
+en: "Wrong how?" asks the judge. You say it was a feeling.
+tr: "Nesi yanlıştı?" diyor hâkim. İçime öyle doğdu diyorsun.
+# gym.lastweek
+en: The last set
+tr: Son set
+# gym.lastweek.body
+en: Monday the bank counts. You are allowed one person to help you with the bar. Pick someone who would.
+tr: Pazartesi banka sayacak. Barı kaldırırken yanında bir kişi durabilir. Duracak birini seç.
+# gym.lastweek.carl
+en: Ask Carl to wait for the rent
+tr: Carl'dan kirayı beklemesini iste
+# gym.lastweek.carl.after.yes
+en: The answer comes down on a string: "Spring." There is soup with it.
+tr: Cevap ipin ucunda iniyor: "Bahar." Yanında çorba da var.
+# gym.lastweek.carl.after.no
+en: The string comes down empty.
+tr: İp boş iniyor.
+# gym.lastweek.bernice
+en: An open day, if Bernice brings her people
+tr: Bernice çevresini getirirse açık gün
+# gym.lastweek.bernice.after.yes
+en: She has been to a great many funerals and knows everyone. They all come. Three of them join on the spot, one is ninety.
+tr: Çok cenazeye gitmiş, herkesi tanıyor. Hepsi geliyor. Üçü hemen üye oluyor, biri doksan yaşında.
+# gym.lastweek.bernice.after.no
+en: Bernice comes. She has brought her own water.
+tr: Bernice geliyor. Suyunu da kendi getirmiş.
+# gym.lastweek.dana
+en: Ask Dana to wait for her pay
+tr: Dana'dan maaşını beklemesini iste
+# gym.lastweek.dana.after.yes
+en: "Looking strong," says Dana, and goes back to the door.
+tr: "Formdasın," diyor Dana ve kapıya dönüyor.
+# gym.lastweek.dana.after.no
+en: "I say hello for a living," says Dana. "It has to be a living."
+tr: "Ben hoş geldin diyerek geçiniyorum," diyor Dana. "Geçinmem lazım."
+# gym.lastweek.plain
+en: Nobody. One more repetition.
+tr: Hiç kimse. Bir tekrar daha.
+# gym.lastweek.plain.after
+en: You stay after closing and lift something. It is heavier than it looks. It goes up.
+tr: Kapanıştan sonra kalıp bir şey kaldırıyorsun. Göründüğünden ağır. Kalkıyor.
+# gym.buyer
+en: A woman who sells silence
+tr: Sessizlik satan bir kadın
+# gym.buyer.body
+en: She runs meditation rooms and loves that there are no windows. Nine thousand two hundred, and the bank is paid from it. Behind her somebody drops eighty kilos. She does not blink.
+tr: Meditasyon odaları işletiyor, pencere olmamasına bayılıyor. Dokuz bin iki yüz veriyor, banka da bundan ödenir. Arkasında biri seksen kilo düşürüyor. Gözünü kırpmıyor.
+# gym.buyer.no
+en: We are using it
+tr: Kullanıyoruz
+# gym.buyer.no.after
+en: She breathes in, breathes out, and leaves a card that smells of cedar.
+tr: Nefes alıyor, veriyor, sedir kokan bir kart bırakıyor.
+# gym.buyer.sell
+en: Sell it to her
+tr: Ona sat
+# gym.buyer.sell.after
+en: You sign on a bench. For the first time you hear how the lights hum.
+tr: Bir sehpanın üstünde imzalıyorsun. Lambaların uğultusunu ilk kez duyuyorsun.
+
+# gym.payments
+en: Payments that fail
+tr: Çekilemeyen ödemeler
+# gym.payments.body
+en: The system tries once, writes a red line and gives up. It has never told anyone about the red lines.
+tr: Sistem bir kez deniyor, kırmızı bir satır yazıp vazgeçiyor. Kırmızı satırlardan da kimseye bahsetmiyor.
+# gym.payments.call
+en: Dana calls everyone on the list
+tr: Dana listedeki herkesi arasın
+# gym.payments.call.after.yes
+en: Most are mortified and pay on the phone. A few had not been here since spring and had been feeling guilty about it for free.
+tr: Çoğu mahcup olup telefonda ödüyor. Birkaçı bahardan beri gelmemiş, bedavaya vicdan azabı çekiyormuş.
+# gym.payments.call.after.no
+en: Almost everyone had paid. They say so, one by one, some of them quite loudly.
+tr: Neredeyse herkes ödemişmiş. Bunu tek tek söylüyorlar, bazıları epey yüksek sesle.
+# gym.payments.system
+en: A new system that tries again
+tr: Vazgeçmeyen yeni bir sistem
+# gym.payments.system.after.yes
+en: It tries on Monday, on Thursday, and then it sends a polite message at the worst possible moment. It works.
+tr: Pazartesi deniyor, perşembe deniyor, sonra olabilecek en kötü anda kibar bir mesaj yolluyor. İşe yarıyor.
+# gym.payments.system.after.no
+en: Everybody has to type in their card again. Nobody's card had been the problem.
+tr: Herkesin kartını yeniden girmesi gerekiyor. Oysa kimsenin kartında sorun yokmuş.
+# gym.sofia
+en: FitLease and Sofia
+tr: FitLease ve Sofia
+# gym.sofia.body
+en: You rent the machines by the week, eighty-five dollars each. The bill is one line long.
+tr: Makineleri haftalık kiralıyorsun, tanesi seksen beş dolar. Fatura tek satır.
+# gym.sofia.return
+en: Read her the serial numbers
+tr: Ona seri numaralarını oku
+# gym.sofia.return.after.yes
+en: You read eight numbers, then you stop. "And?" says Sofia. "That's all of them," you say. The bill is halved by lunch, with an apology in capital letters.
+tr: Sekiz numara okuyup susuyorsun. "Sonra?" diyor Sofia. "Hepsi bu," diyorsun. Öğlene fatura yarıya iniyor, yanında büyük harflerle bir özür.
+# gym.sofia.return.after.no
+en: "Which numbers?" says Sofia. You have not written any down. She adds a service visit, to help.
+tr: "Hangi numaralar?" diyor Sofia. Not almamışsın. Yardımcı olmak için bir servis ziyareti ekliyor.
+# gym.sofia.switch
+en: Change to another company
+tr: Başka şirkete geç
+# gym.sofia.switch.after
+en: For two weeks there are holes where machines used to be. The new ones are a different green.
+tr: İki hafta boyunca makinelerin yeri boş duruyor. Yenilerin yeşili başka.
+# gym.trainers
+en: Who coaches here
+tr: Burada kim ders veriyor
+# gym.trainers.body
+en: Marcus and two part-timers, on paper. You keep nine dollars of each session.
+tr: Kâğıt üstünde Marcus ve iki yarı zamanlı. Her dersten sana dokuz dolar kalıyor.
+# gym.trainers.fee
+en: Everyone who coaches pays the floor fee
+tr: Ders veren herkes salon payı ödesin
+# gym.trainers.fee.after.yes
+en: You put the count on the bench. Marcus goes red to the shoulders. "I didn't want to make it a thing," he says. By Friday four of the five have paid. The fifth has moved to the park.
+tr: Sayımı sehpaya koyuyorsun. Marcus omuzlarına kadar kızarıyor. "Mesele çıksın istemedim," diyor. Cumaya beşinden dördü ödemiş. Beşincisi parka taşınmış.
+# gym.trainers.fee.after.no
+en: "Who do you mean?" asks Marcus, looking at his shoes. You do not know who you mean.
+tr: "Kimi kastediyorsun?" diyor Marcus, ayakkabılarına bakarak. Kimi kastettiğini sen de bilmiyorsun.
+# gym.trainers.ban
+en: Only our own trainers from now on
+tr: Bundan sonra yalnız bizim antrenörler
+# gym.trainers.ban.after.yes
+en: Five strangers pack up their rubber bands. Most of their clients look at Marcus, who looks at the floor, and then says yes.
+tr: Beş yabancı lastiklerini topluyor. Öğrencilerinin çoğu Marcus'a bakıyor. Marcus yere bakıyor, sonra evet diyor.
+# gym.trainers.ban.after.no
+en: You have banned Marcus's mother. And a man who was only showing his son how to stand.
+tr: Marcus'un annesini yasaklamış oldun. Bir de oğluna nasıl duracağını gösteren bir babayı.
+# gym.prices
+en: Prices
+tr: Fiyatlar
+# gym.prices.body
+en: Membership is {p} a week. It is written on the wall in the old owner's own hand.
+tr: Üyelik haftada {p}. Eski sahibin el yazısıyla duvarda yazıyor.
+# gym.prices.member
+en: A dollar more a week
+tr: Haftada bir dolar daha
+# gym.prices.member.after
+en: You repaint one number. Everyone who comes down the stairs reads it out loud.
+tr: Tek bir rakamı boyuyorsun. Merdivenden inen herkes yüksek sesle okuyor.
+# gym.prices.pass
+en: Three dollars more for a day pass
+tr: Günlük giriş üç dolar artsın
+# gym.prices.pass.after
+en: People in town for one day do not argue. They have a train.
+tr: Şehre bir günlüğüne gelenler tartışmıyor. Yetişecek trenleri var.
+# gym.classes
+en: Classes
+tr: Grup dersleri
+# gym.classes.body
+en: The back room holds twelve people, or sixteen who like each other.
+tr: Arka oda on iki kişilik, birbirini seven on altı kişi de sığar.
+# gym.classes.morning
+en: Six in the morning, before work
+tr: Sabah altıda, işten önce
+# gym.classes.morning.after
+en: They arrive in the dark and leave in the light. They are unbearable about it at work.
+tr: Karanlıkta gelip aydınlıkta çıkıyorlar. İşte bunu anlata anlata bitiremiyorlar.
+# gym.classes.punch
+en: Hang six punching bags
+tr: Altı kum torbası as
+# gym.classes.punch.after
+en: Two accountants discover something about themselves.
+tr: İki muhasebeci kendileri hakkında bir şey keşfediyor.
+# gym.hours
+en: Opening hours
+tr: Çalışma saatleri
+# gym.hours.body
+en: Seven to ten, every day. Sundays are for people avoiding their families.
+tr: Her gün yediden ona. Pazarları ailesinden kaçanlar geliyor.
+# gym.hours.night
+en: Open until two in the morning
+tr: Gece ikiye kadar aç
+# gym.hours.night.after
+en: Nurses, bakers, one man who only stretches. Carl hears all of them.
+tr: Hemşireler, fırıncılar, yalnız esneme yapan bir adam. Carl hepsini duyuyor.
+# gym.hours.sunday
+en: Close on Sundays
+tr: Pazarları kapat
+# gym.hours.sunday.after
+en: Carl serves a Sunday lunch without a single wave in the soup.
+tr: Carl pazar öğlen servisini çorbada tek bir dalga olmadan yapıyor.
+# gym.showers
+en: The showers
+tr: Duşlar
+# gym.showers.body
+en: Hot, long and free. It is the best thing about the place and the most expensive.
+tr: Sıcak, uzun ve bedava. Buranın en güzel şeyi, en pahalısı da.
+# gym.showers.heads
+en: New shower heads that use half
+tr: Yarısını harcayan yeni başlıklar
+# gym.showers.heads.after
+en: Nobody notices. The singer adds a verse.
+tr: Kimse fark etmiyor. Şarkı söyleyen bir kıta ekliyor.
+# gym.showers.cold
+en: Hot water until eight only
+tr: Sıcak su yalnız sekize kadar
+# gym.showers.cold.after
+en: At one minute past eight there is a scream, and then another one, lower.
+tr: Sekizi bir geçe bir çığlık, sonra daha kalın bir çığlık daha.
+# gym.bar
+en: The shake counter
+tr: Protein tezgâhı
+# gym.bar.body
+en: Four dollars, half of it powder. People buy one when they are proud.
+tr: Dört dolar, yarısı toz. İnsanlar kendileriyle gurur duyunca alıyor.
+# gym.bar.fridge
+en: A fridge with a glass door
+tr: Cam kapaklı bir dolap
+# gym.bar.fridge.after
+en: You can see the cold. People stand in front of it, breathing.
+tr: Soğuk dışarıdan görünüyor. İnsanlar önünde durup nefes alıyor.
+# gym.bar.own
+en: Dana mixes them fresh
+tr: Dana taze taze yapsın
+# gym.bar.own.after
+en: There is a peanut one called the Bernice. It holds you up.
+tr: Fıstıklı bir tane var, adı Bernice. İnsanı ayakta tutuyor.
+# gym.space
+en: The room by the stairs
+tr: Merdivenin yanındaki oda
+# gym.space.body
+en: It is full of the old owner's trophies. One is for fishing.
+tr: Eski sahibin kupalarıyla dolu. Biri balıkçılıktan.
+# gym.space.kids
+en: A corner for children
+tr: Çocuk köşesi
+# gym.space.kids.after
+en: Parents get forty minutes. The children lift the parents' keys and make the right noises.
+tr: Anne babalar kırk dakika kazanıyor. Çocuklar anahtarlıkları kaldırıp doğru sesleri çıkarıyor.
+# gym.space.racks
+en: Two more racks
+tr: İki sehpa daha
+# gym.space.racks.after
+en: The queue at six becomes two short queues that nod at each other.
+tr: Altıdaki kuyruk, birbirine selam veren iki kısa kuyruğa dönüşüyor.
+# gym.rentask
+en: The rent
+tr: Kira
+# gym.rentask.body
+en: Carl does his sums on the back of a menu. You could bring your own.
+tr: Carl hesabı menünün arkasında yapıyor. Sen kendi hesabını getirebilirsin.
+# gym.rentask.ask
+en: Show him the cellar two streets away
+tr: İki sokak ötedeki bodrumu göster
+# gym.rentask.ask.after
+en: "That one floods," says Carl. "But fine." Seventy a week less, written on a menu, under the goulash.
+tr: "Orayı su basıyor," diyor Carl. "Ama hadi." Menüye, gulaşın altına yazıyor: haftada yetmiş dolar eksik.
+# gym.flyers
+en: Spread the word
+tr: Salonu duyur
+# gym.flyers.body
+en: There is no window, so nobody knows you are here except everybody who does.
+tr: Vitrin yok. Burayı bilenlerden başka bilen yok.
+# gym.flyers.friend
+en: Members bring one friend each
+tr: Her üye bir arkadaşını getirsin
+# gym.flyers.friend.after
+en: The friends are weaker and very happy.
+tr: Arkadaşlar daha güçsüz ve çok mutlu.
+# gym.flyers.office
+en: Cards on every desk in the office block
+tr: İş hanındaki her masaya kart
+# gym.flyers.office.after
+en: A whole department comes on Monday. By Thursday it is a smaller department.
+tr: Pazartesi bütün bir departman geliyor. Perşembeye daha küçük bir departman.
+# gym.oldmachines
+en: Your own old machines
+tr: Sana ait eski makineler
+# gym.oldmachines.body
+en: Two of the machines here are really yours, from 1988, and squeak in tune. A film crew will pay six hundred.
+tr: Buradaki makinelerin ikisi gerçekten senin, 1988'den kalma, uyumlu gıcırdıyorlar. Bir film ekibi altı yüz veriyor.
+# gym.oldmachines.sell
+en: Sell them to the film people
+tr: Filmcilere sat
+# gym.oldmachines.sell.after
+en: It is quieter. Marcus did his first press on one of them. He tells you afterwards.
+tr: Ortalık sessizleşti. Marcus ilk ağırlığını birinde kaldırmış. Bunu sonradan söylüyor.
+
+# gym.n.dana.hello
+en: Hi! Looking strong! I say that to everyone. You do look a bit tired, though.
+tr: Selam! Formdasın! Herkese böyle derim. Ama sen biraz yorgun görünüyorsun.
+# gym.n.marcus.hello
+en: hello. i am marcus. i am the large one. sorry about the noise
+tr: merhaba. ben marcus. iri olan. gürültü için özür dilerim
+# gym.n.tail
+en: The rowing club has let you go, so three hundred a week stays with you now. The first large payment leaves at the end of this week.
+tr: Kürek kulübü seni bıraktı, haftada üç yüz dolar sende kalıyor. İlk büyük ödeme bu haftanın sonunda çıkıyor.
+# gym.n.bank.three
+en: First large payment at the end of week 4. I would come and remind you in person, but I have seen the stairs.
+tr: İlk büyük ödeme 4. haftanın sonunda. Gelip yüz yüze hatırlatırdım ama merdiveni gördüm.
+# gym.n.bank.nine
+en: Two payments received. I have moved your file from the bottom drawer to the middle one.
+tr: İki ödemeyi de aldık. Dosyanı alt çekmeceden orta çekmeceye aldım.
+# gym.n.bank.last
+en: Monday, nine. I am told I should wear flat shoes.
+tr: Pazartesi, dokuz. Düz ayakkabı giymemi söylediler.
+# gym.n.second
+en: It was going up, wasn't it? I could feel it at the door. Now it's stuck again and I don't think it's the same thing.
+tr: Düzeliyordu, değil mi? Kapıdan bile belliydi. Şimdi yine takıldı ve bence bu seferki başka bir şey.
+# gym.n.declined.red
+en: The computer has a lot of red on it lately. It lets them in anyway, so I let them in.
+tr: Bilgisayarda son zamanlarda çok kırmızı var. O yine de içeri alıyor, ben de alıyorum.
+# gym.n.declined.friend
+en: My friend Ruth lost her bank card in March. She says you are very good about it. Good about what, I said.
+tr: Arkadaşım Ruth martta banka kartını kaybetti. Sizin çok anlayışlı olduğunuzu söylüyor. Neyi anlamışlar, dedim.
+# gym.n.lease.sofia
+en: Just checking in on the whole family of machines! Everyone comfortable? You have one of our larger families!
+tr: Makine ailenizi bir sorayım dedim! Herkes rahat mı? En kalabalık ailelerimizden birisiniz!
+# gym.n.lease.dust
+en: there are marks on the carpet where something used to be. i do my stretching there. i wonder about it sometimes
+tr: halıda eskiden bir şey duran yerlerin izi var. esnememi orada yapıyorum. bazen merak ediyorum
+# gym.n.trainers.shirts
+en: Who are these boys in the tight orange shirts? One of them told me to breathe. I have been breathing since 1950.
+tr: Bu dar turuncu tişörtlü çocuklar kim? Biri bana nefes al dedi. Ben daha o doğmadan nefes alıyordum.
+# gym.n.trainers.keys
+en: A man asked me today where "his" bench was. He had a client with him. He seemed so sure that I showed him.
+tr: Bugün bir adam bana "kendi" sehpasını sordu. Yanında öğrencisi vardı. O kadar emindi ki gösterdim.
+# gym.n.odd.declined
+en: Lots of cards ran out over the holidays. I'm calling them one by one, don't panic.
+tr: Tatilde birçok kartın süresi dolmuş. Tek tek arıyorum, telaş yapma.
+# gym.n.odd.lease
+en: the rowing machine is still in the workshop. they are waiting for a part. it is from finland
+tr: kürek makinesi hâlâ tamirhanede. parça bekliyorlar. finlandiya'dan gelecekmiş
+# gym.n.odd.trainers
+en: my mum comes on thursdays with some friends. i don't write it down. i hope that is ok
+tr: annem perşembeleri birkaç arkadaşıyla geliyor. ajandaya yazmıyorum. umarım sorun olmaz
+# gym.n.after.payments
+en: Somebody finally rang Ruth. She paid in full and is now insufferable about her honesty.
+tr: Sonunda biri Ruth'u aramış. Hepsini ödedi, şimdi de dürüstlüğünü anlata anlata bitiremiyor.
+# gym.n.after.sofia
+en: Corrected! And I checked every other gym on my list too. You've ruined my week, thank you.
+tr: Düzeltildi! Listemdeki öbür salonlara da baktım. Haftamı mahvettiniz, teşekkür ederim.
+# gym.n.after.sofiagone
+en: I'm sad to lose you. I'd say call me if the new ones break, but I think you'd enjoy it too much.
+tr: Sizi kaybettiğime üzüldüm. Yeniler bozulursa arayın derdim ama buna fazla sevinirsiniz.
+# gym.n.after.fee
+en: they pay now. one of them said thank you. i should have told you before. i practised it in the car
+tr: artık ödüyorlar. biri teşekkür etti. sana önceden söylemeliydim. arabada prova yapmıştım
+# gym.n.after.ban
+en: the others are gone. it is quieter. somebody asked me to be strict with them. i am trying
+tr: öbürleri gitti. daha sakin. biri bana sert davran dedi. deniyorum
+# gym.n.after.prices
+en: Fourteen dollars. In 1974 I paid that for a coat. I still have the coat.
+tr: On dört dolar. 1974'te o paraya palto almıştım. Palto hâlâ duruyor.
+# gym.n.full
+en: People keep coming down, looking and going back up. There is no space at six. I counted the backs.
+tr: İnsanlar iniyor, bakıyor, geri çıkıyor. Altıda yer yok. Sırtları saydım.
+# gym.n.dana.low
+en: Hello.
+tr: Merhaba.
+# gym.n.dana.high
+en: You looked tired so I told everyone you were in a meeting. You were asleep on the mats.
+tr: Yorgun görünüyordun, herkese toplantıda dedim. Matların üstünde uyuyordun.
+# gym.n.dana.towels
+en: We own two hundred towels. Forty are here. I'd like to know what kind of house has a hundred and sixty towels.
+tr: İki yüz havlumuz var. Kırkı burada. Yüz altmış havlusu olan ev nasıl bir ev, merak ediyorum.
+# gym.n.marcus.mirror
+en: a boy asked how i got big. i said soup. it is not a lie
+tr: bir çocuk nasıl böyle iri olduğumu sordu. çorba dedim. yalan sayılmaz
+# gym.n.marcus.eggs
+en: i left thirty eggs in the staff fridge. they are counted. i am not angry
+tr: personel dolabına otuz yumurta bıraktım. saydım. kızgın değilim
+# gym.n.bernice.hip
+en: The doctor says to take it easy. I took his chair and lifted it. We understand each other now.
+tr: Doktor kendini yorma dedi. Sandalyesini alıp kaldırdım. Artık anlaşıyoruz.
+# gym.n.bernice.grandson
+en: My grandson asked me to open a jar in front of his friends. Best day of my year.
+tr: Torunum arkadaşlarının önünde benden kavanoz açmamı istedi. Yılın en güzel günüydü.
+# gym.n.carl.soup
+en: At 12:40 today my minestrone made a circle. Then another circle. I am only telling you what I saw.
+tr: Bugün 12.40'ta çorbamda bir halka oluştu. Sonra bir halka daha. Gördüğümü söylüyorum, o kadar.
+# gym.n.sofia.new
+en: We have a new machine that simulates walking up stairs! I thought of you right away!
+tr: Merdiven çıkmayı taklit eden yeni bir makinemiz var! Hemen aklıma siz geldiniz!
+# gym.sofia.return.again
+en: Call Sofia again, with the numbers
+tr: Numaralarla Sofia'yı yeniden ara
+# gym.trainers.fee.again
+en: Go back to Marcus with the count
+tr: Sayımla Marcus'a geri dön

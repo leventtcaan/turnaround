@@ -17,5 +17,6 @@ let package = Package(
         .target(name: "Players", dependencies: ["TurnaroundEngine"]),
         .executableTarget(name: "balance", dependencies: ["TurnaroundEngine", "Players"]),
         .testTarget(name: "EngineTests", dependencies: ["TurnaroundEngine", "Players"]),
+        .testTarget(name: "AppTests", dependencies: ["TurnaroundUI", "TurnaroundEngine"]),
     ]
 )

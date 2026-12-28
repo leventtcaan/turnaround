@@ -11,14 +11,14 @@ extension Catalog {
         staff: ["nadia"],
         causes: ["pipe", "coins", "hotel"],
         demand: [.normal: usd(3_500), .expert: usd(3_000)],
-        opening: [.normal: usd(10_800), .expert: usd(10_850)],
+        opening: [.normal: usd(10_800), .expert: usd(10_800)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
             let hard = s.difficulty == .expert
             func odd(_ c: String) -> Bool { s.decoy == c }
             s.vars = [
-                "customers": s.cause == "hotel" ? d.int(598...612) : d.int(590...604), "room": 700, "wordpower": 26, "drift": 150,
+                "customers": s.cause == "hotel" ? d.int(590...603) : d.int(590...604), "room": 700, "wordpower": 26, "drift": 150,
                 "price.wash": usd(4), "price.dry": usd(2), "service": 95, "price.service": usd(18),
                 "hotelbags": 60, "price.hotel": usd(17), "hotelload": odd("hotel") ? (hard ? 13 : 12) : 10,
                 "litres": odd("pipe") ? (hard ? 76 : 70) : 60, "pipe": 0,
@@ -109,12 +109,12 @@ extension Catalog {
                 Option("one", [.mod("customers", 18, weeks: 1), .trust("omar", 6)]),
                 Option("no", [.trust("omar", -12)]),
             ]),
-            Scene("conference", "priya", weeks: 2...10, when: { !$0.did("hotel", "end") }, [
+            Scene("conference", "priya", needs: ["nadia"], weeks: 2...10, when: { !$0.did("hotel", "end") }, [
                 Option("take", [.cash(usd(510), "cash/catering"), .cash(-usd(270), "cash/catering"), .trust("priya", 10), .trust("nadia", -5)]),
                 Option("double", [.chance(450, [.cash(usd(900), "cash/catering"), .cash(-usd(270), "cash/catering"), .trust("nadia", -5)], [.trust("priya", -8)])]),
                 Option("no", [.trust("priya", -8)]),
             ]),
-            Scene("lint", weeks: 3...9, [
+            Scene("lint", needs: ["nadia"], weeks: 3...9, [
                 Option("crew", [.cash(-usd(310)), .mod("gasfix", -usd(20))]),
                 Option("selves", [.trust("nadia", -6), .chance(700, [], [.cash(-usd(420)), .rep(-2)])]),
                 Option("ignore", [.chance(450, [], [.later(3, "smoke")])]),
@@ -123,7 +123,7 @@ extension Catalog {
                 Option("dryer", [.cash(-usd(820))]),
                 Option("close", [.cash(-usd(380)), .mod("customers", -130, weeks: 1), .rep(-2)]),
             ]),
-            Scene("washo", weeks: 3...9, [
+            Scene("washo", needs: ["nadia"], weeks: 3...9, [
                 Option("match", [.mod("bits", usd(190), weeks: 5), .mod("customers", -10, weeks: 5)]),
                 Option("hold", [.mod("customers", -44, weeks: 5)]),
                 Option("fold", [.cash(-usd(180)), .mod("customers", -26, weeks: 5), .mod("service", 7, weeks: 5), .rep(1)]),
@@ -133,12 +133,12 @@ extension Catalog {
                 Option("sell", [.cash(usd(340)), .chance(600, [], [.rep(-6)])]),
             ]),
             Scene("arcade", weeks: 3...8, when: { $0.cash < usd(7_500) }, [
-                Option("take", [.cash(usd(1_700)), .later(1, "arcade_bill")]),
+                Option("take", [.cash(usd(1_700)), .loan(usd(270), weeks: 9, clear: usd(2_050), card: "arcade_bill")]),
                 Option("no", []),
             ]),
             Scene("arcade_bill", kind: .agenda, [
-                Option("weekly", [.owe(usd(270), weeks: 9)]),
-                Option("return", [.cash(-usd(2_050))]),
+                Option("weekly", [.loanWeekly("arcade_bill")]),
+                Option("return", [.loanClear("arcade_bill")]),
             ]),
             Scene("warm", "nadia", weeks: 3...11, [
                 Option("stay", [.trust("nadia", 7), .chance(700, [.rep(1)], [.rep(-2)])]),

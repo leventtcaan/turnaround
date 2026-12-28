@@ -23,7 +23,7 @@ struct EndingGate: View {
     var body: some View {
         ZStack {
             EndView(game: game)
-            if receipt, game.state.ending != .sold { WeekTurn(game: game, week: game.state.lastClosedWeek) { withAnimation { receipt = false } } }
+            if receipt { WeekTurn(game: game, week: game.state.ending == .sold ? game.state.week : game.state.lastClosedWeek) { withAnimation { receipt = false } } }
         }
     }
 }
@@ -52,7 +52,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(Catalog.shops.enumerated()), id: \.element.id) { i, s in door(s, i) }
                 }
-                if !store.till.full, Catalog.shops.count > 1 { offer }
+                if !store.till.full, Catalog.shops.count == 5 { offer } // the page promises four more shops
             }
             .padding(.horizontal, 22).padding(.vertical, 18)
         }
@@ -65,7 +65,7 @@ struct HomeView: View {
 
     private var challenge: some View {
         let c = store.challenge
-        return Button { if store.challengeResult == nil { store.startChallenge() } } label: {
+        return Button { if store.unread("challenge") { store.open = "challenge" } else if store.challengeResult == nil { store.startChallenge() } } label: {
             VStack(alignment: .leading, spacing: 5) {
                 Handwritten(text: words.say("ui.challenge", ["n": .n(c.number)]), size: 22, color: Ink.ink)
                 Text(words.say("ui.challenge.about", ["shop": .word("shop.\(c.shop).name")])).font(.prose)
@@ -77,13 +77,13 @@ struct HomeView: View {
             }
             .multilineTextAlignment(.leading).foregroundStyle(Ink.ink).sticky(tilt: -0.8)
         }
-        .buttonStyle(.plain).disabled(store.challengeResult != nil)
+        .buttonStyle(.plain).disabled(store.challengeResult != nil && !store.unread("challenge"))
     }
 
     private func door(_ s: Shop, _ i: Int) -> some View {
-        let owned = store.owns(s.id), running = store.unfinished(s.id), best = store.best(s.id)
+        let owned = store.owns(s.id), running = store.unfinished(s.id), best = store.best(s.id), unread = store.unread(s.id)
         return Button {
-            if running != nil, owned { store.open = s.id } else if owned { letter = ShopID(id: s.id) } else { buying = true }
+            if running != nil || unread, owned { store.open = s.id } else if owned { letter = ShopID(id: s.id) } else { buying = true }
         } label: {
             HStack(alignment: .top, spacing: 14) {
                 ShopMark(id: s.id).frame(width: 46, height: 46).opacity(owned ? 1 : 0.55).accessibilityHidden(true)
@@ -95,6 +95,7 @@ struct HomeView: View {
                     }
                     Text(words.say("shop.\(s.id).problem")).font(.prose).foregroundStyle(Ink.faint)
                     if let running, owned { Handwritten(text: words.say("ui.continue", ["n": .n(running.week)]), size: 17) }
+                    else if unread, owned { Handwritten(text: words.say("ui.openreport"), size: 17) }
                     else if !owned { Handwritten(text: words.say("ui.infull"), size: 17, color: Ink.faint) }
                     else if best != nil { Text(words.say("ui.causesfound", ["a": .n(store.causesFound(s.id).count), "b": .n(s.causes.count)])).font(.typed(13, .footnote)).foregroundStyle(Ink.faint) }
                 }

@@ -11,7 +11,7 @@ extension Catalog {
         staff: ["harriet", "theo"],
         causes: ["order", "postage", "card"],
         demand: [.normal: usd(3_500), .expert: usd(3_000)],
-        opening: [.normal: usd(10_050), .expert: usd(10_250)],
+        opening: [.normal: usd(10_150), .expert: usd(10_200)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
@@ -71,7 +71,7 @@ extension Catalog {
             w.truth("card", books * max(0, w.value("free") - 60) / 1000 * w.value("price.new"))
         },
         cards: [
-            Scene("drip", weeks: 2...8, [
+            Scene("drip", needs: ["harriet"], weeks: 2...8, [
                 Option("roofer", [.cash(-usd(360))]),
                 Option("bucket", [.cash(-usd(60)), .mod("customers", -13, weeks: 3)]),
                 Option("move", [.trust("harriet", -4), .chance(600, [.rep(1)], [.cash(-usd(340)), .rep(-1)])]),
@@ -115,7 +115,7 @@ extension Catalog {
                 Option("home", [.trust("lund", 7), .trust("theo", -4)]),
                 Option("out", [.trust("harriet", -8), .trust("theo", -8), .rep(-1)]),
             ]),
-            Scene("boiler", weeks: 3...9, [
+            Scene("boiler", needs: ["harriet"], weeks: 3...9, [
                 Option("fix", [.cash(-usd(330))]),
                 Option("heaters", [.cash(-usd(90)), .mod("energy", usd(55), weeks: 5), .trust("harriet", -4)]),
                 Option("kick", [.chance(500, [.trust("theo", 3)], [.later(3, "boiler_dies")])]),
@@ -130,12 +130,12 @@ extension Catalog {
                 Option("notes", [.cash(-usd(110)), .mod("customers", -19, weeks: 5), .trust("harriet", 5), .rep(1)]),
             ]),
             Scene("window", "janet", weeks: 3...8, when: { $0.cash < usd(7_500) && !$0.did("janet") }, [
-                Option("take", [.cash(usd(1_800)), .later(1, "window_bill")]),
+                Option("take", [.cash(usd(1_800)), .loan(usd(290), weeks: 9, clear: usd(2_150), card: "window_bill")]),
                 Option("no", []),
             ]),
             Scene("window_bill", kind: .agenda, [
-                Option("weekly", [.owe(usd(290), weeks: 9)]),
-                Option("clear", [.cash(-usd(2_150))]),
+                Option("weekly", [.loanWeekly("window_bill")]),
+                Option("clear", [.loanClear("window_bill")]),
             ]),
             Scene("tab", "lund", weeks: 2...9, [
                 Option("forget", [.trust("lund", 12)]),
@@ -224,7 +224,7 @@ extension Catalog {
             ]),
             Scene("corner", "harriet", kind: .move, [
                 Option("chairs", [.cash(-usd(280)), .mod("customers", 7), .rep(2), .trust("lund", 6)]),
-                Option("cards", [.cash(-usd(230)), .mod("bits", -usd(38))]),
+                Option("cards", [.cash(-usd(230)), .mod("bits", -usd(32))]),
             ]),
             Scene("hours", kind: .move, [
                 Option("late", [.mod("wage.weekend", usd(170)), .mod("customers", 21), .trust("theo", -4)], when: { !$0.did("hours") }),
@@ -235,11 +235,11 @@ extension Catalog {
                 Option("street", [.mod("used", 24), .mod("customers", 3), .trust("harriet", -3), .mod("bits", usd(40))]),
             ]),
             Scene("online", "theo", kind: .move, [
-                Option("list", [.cash(-usd(130)), .mod("parcels", 8), .trust("theo", 5)], when: { !$0.did("post", "collect") }),
+                Option("list", [.cash(-usd(130)), .mod("parcels", 6), .trust("theo", 5)], when: { !$0.did("post", "collect") }),
                 Option("photos", [.mod("parcels", 7), .mod("bits", usd(30)), .trust("theo", 3)], when: { !$0.did("post", "collect") }),
             ]),
             Scene("lamps", kind: .move, [
-                Option("led", [.cash(-usd(410)), .mod("energy", -usd(60))], when: { $0.looked("meter") }),
+                Option("led", [.cash(-usd(410)), .mod("energy", -usd(50))], when: { $0.looked("meter") }),
                 Option("half", [.mod("energy", -usd(40)), .rep(-1), .trust("harriet", -5)]),
             ]),
             Scene("rentask", "adeyemi", kind: .move, [
@@ -286,7 +286,7 @@ extension Catalog {
                 .init([.init("books.papers.rent", s.value("rent"), .money), .init("books.papers.street", usd(1_960), .money)], remark: s.remark("books.papers", "any"), proof: false)
             },
             Look("meter", when: { !$0.looked("meter") && !$0.did("lamps") }) { s in
-                .init([.init("books.meter.bill", s.value("energy"), .money), .init("books.meter.lamps", 41, .count), .init("books.meter.new", usd(60), .money)], remark: s.remark("books.meter", "any"), proof: false)
+                .init([.init("books.meter.bill", s.value("energy"), .money), .init("books.meter.lamps", 41, .count), .init("books.meter.new", usd(50), .money)], remark: s.remark("books.meter", "any"), proof: false)
             },
         ],
         notes: [

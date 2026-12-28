@@ -63,7 +63,11 @@ public struct GameState: Codable, Equatable, Sendable {
     public internal(set) var soldFor: Cents?
     public internal(set) var cardsPerWeek: [Int: Int] = [:]
 
-    public struct Debt: Codable, Equatable, Sendable { public var amount: Cents, left: Int, why: Phrase }
+    public struct Debt: Codable, Equatable, Sendable {
+        public var amount: Cents, left: Int, why: Phrase, from: Int
+        /// The card that names the terms, and what it takes to be rid of it at once.
+        public var card: String?, clear: Cents?
+    }
     struct Appointment: Codable, Equatable, Sendable { var week: Int, card: String }
 
     public func has(_ flag: String) -> Bool { flags.contains(flag) }

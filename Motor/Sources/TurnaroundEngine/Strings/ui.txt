@@ -343,3 +343,6 @@ tr: Kaçak sanılan ama olmayan
 # ui.end.cost
 en: It took {a} while you were here.
 tr: Sen buradayken {a} götürdü.
+# ui.openreport
+en: Finished. Open the report.
+tr: Bitti. Karneyi aç.

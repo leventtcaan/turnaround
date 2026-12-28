@@ -13,7 +13,7 @@ public enum Player: Sendable, Equatable {
     /// Knows the cause from the start, checks it, fixes it, then runs the shop sensibly with one slip in five.
     case knower(Style = .balanced, fix: Int? = nil)
     /// Does not know the cause. Reads the same figures a player sees, checks the most suspicious one first,
-    /// and fixes only what it has measured. Runs the shop like the knower.
+    /// and fixes only what it has measured. Decides on what the buttons say; everything they leave out it can only guess.
     case detective
     /// Follows a fixed list of moves without looking at anything; runs cards like the knower. Used to look for a plan that always wins.
     case script([String])
@@ -52,7 +52,7 @@ public func play(_ player: Player, shop: String, cause: String, seed: UInt64, di
         // The leak first, then the people at the door, then the shop.
         var moved = false
         if let m = fix(player, g, guide, proven, &dice) { moved = g.apply(m) }
-        for c in g.openCards { _ = g.apply(.card(c.id, answer(player, g, c, &dice))); if g.isOver { break } }
+        while let c = g.openCards.first { _ = g.apply(.card(c.id, answer(player, g, c, &dice))); if g.isOver { break } }
         if g.isOver { break }
         if !moved, let m = move(player, g, guide, &line, &dice) { g.apply(m) }
         precondition(g.apply(.endWeek))
@@ -124,12 +124,13 @@ private func answer(_ p: Player, _ g: Game, _ c: Scene, _ d: inout Dice) -> Stri
         if d.chance(200) { return d.pick(stay).id }
         var style = Player.Style.balanced
         if case let .knower(s, _) = p { style = s }
-        return stay.max { worth($0.effects, g, style) < worth($1.effects, g, style) }!.id
+        let blind = p == .detective
+        return stay.max { worth($0.effects, g, style, blind: blind) < worth($1.effects, g, style, blind: blind) }!.id
     }
 }
 
 private func move(_ p: Player, _ g: Game, _ guide: Guide, _ line: inout [String], _ d: inout Dice) -> Choice? {
-    guard g.canMove else { return nil }
+    guard g.canMove, !(p == .detective && g.state.week == 1) else { return nil } // the app keeps the first week of a first game closed for changes
     var all: [(String, Option)] = []
     for m in g.legalMoves { for o in g.legalOptions(move: m.id) { all.append((m.id, o)) } }
     guard !all.isEmpty else { return nil }
@@ -152,8 +153,9 @@ private func move(_ p: Player, _ g: Game, _ guide: Guide, _ line: inout [String]
         if d.chance(200) { let m = d.pick(plain); return .move(m.0, m.1.id) }
         var style = Player.Style.balanced
         if case let .knower(s, _) = p { style = s }
-        let best = plain.max { worth($0.1.effects, g, style) < worth($1.1.effects, g, style) }!
-        return worth(best.1.effects, g, style) > 0 ? .move(best.0, best.1.id) : nil
+        let blind = p == .detective
+        let best = plain.max { worth($0.1.effects, g, style, blind: blind) < worth($1.1.effects, g, style, blind: blind) }!
+        return worth(best.1.effects, g, style, blind: blind) > 0 ? .move(best.0, best.1.id) : nil
     }
 }
 
@@ -165,6 +167,8 @@ private func cashNow(_ e: [Effect], _ s: GameState) -> Int {
         case let .cash(a, _): return t + a
         case let .chance(_, a, b), let .when(_, a, b): return t + (cashNow(a, s) + cashNow(b, s)) / 2 // the button only says "could go either way"
         case let .known(q, a, b): return t + cashNow(q(s) ? a : b, s)
+        case let .unless(q, a): return t + (q(s) ? 0 : cashNow(a, s))
+        case let .loanClear(c): return t - s.debts.filter { $0.card == c }.reduce(0) { $0 + ($1.clear ?? 0) }
         default: return t
         }
     }
@@ -186,14 +190,24 @@ private func caution(_ e: [Effect], _ s: GameState) -> Int {
         case let .owe(a, w): return t - 2 * a * w
         case let .mod(n, d, w): return t + (Catalog.shop(s.shop).worth[n] ?? 0) * d * min(w ?? 6, 6) / 2
         case let .unless(q, a): return t + (q(s) ? 0 : caution(a, s))
-        case .later, .promise: return t - 15_000
+        case .later, .promise, .loan: return t - 15_000
+        case let .loanWeekly(c): return t - 2 * s.debts.filter { $0.card == c }.reduce(0) { $0 + $1.amount * $1.left }
+        case let .loanClear(c): return t - 2 * s.debts.filter { $0.card == c }.reduce(0) { $0 + ($1.clear ?? 0) }
         default: return t
         }
     }
 }
 
 /// Rough worth in cents until week 12, the way a sensible player would guess it.
-private func worth(_ e: [Effect], _ g: Game, _ style: Player.Style) -> Int {
+///
+/// `blind` is a player who sees only what the button says: money and bills are read off the tag, the size of everything else is a guess
+/// that can be off by up to 70 percent, nobody tells them how an answer depends on trust, and what a promise will cost is not known.
+private func worth(_ e: [Effect], _ g: Game, _ style: Player.Style, blind: Bool = false) -> Int {
+    func guess(_ v: Int, _ what: String) -> Int {
+        guard blind else { return v }
+        var d = Dice(seed: g.state.seed, week: g.state.week, stream: "guess/\(what)\(v)")
+        return v * d.int(30...170) / 100
+    }
     let left = Game.weeks - g.state.week + 1
     let care = style == .people ? 3 : 1
     let gift = e.reduce(0) { t, x in if case let .cash(a, _) = x { return t + max(0, a) }; return t }
@@ -201,17 +215,23 @@ private func worth(_ e: [Effect], _ g: Game, _ style: Player.Style) -> Int {
         switch x {
         case let .cash(a, _): return t + a
         case let .mod(n, d, w):
-            let v = (g.shop.worth[n] ?? 0) * d * min(w ?? left, left)
+            var v = (g.shop.worth[n] ?? 0) * d * min(w ?? left, left)
+            if g.shop.worth[n] != -1 { v = guess(v, n) }
             let grows = n == "customers" || n == "room"
             return t + (style == .cutter && grows ? v / 2 : style == .grower && !grows ? v / 2 : v)
-        case let .set(n, v): return t + (g.shop.worth[n] ?? 0) * (v - g.state.value(n)) * left
-        case let .rep(a): return t + a * 2_000 * left
-        case let .trust(p, a): return t + a * 700 * care * (g.trust(p) < 45 ? 2 : 1)
-        case let .chance(_, a, b), let .when(_, a, b): return t + (worth(a, g, style) + worth(b, g, style)) / 2
+        case let .set(n, v): return t + guess((g.shop.worth[n] ?? 0) * (v - g.state.value(n)) * left, n)
+        case let .rep(a): return t + guess(a * 2_000 * left, "rep")
+        case let .trust(p, a): return t + guess(a * 700 * care * (g.trust(p) < 45 ? 2 : 1), p)
+        case let .chance(_, a, b), let .when(_, a, b): return t + (worth(a, g, style, blind: blind) + worth(b, g, style, blind: blind)) / 2
+        case let .known(_, a, b) where blind: return t + (worth(a, g, style, blind: blind) + worth(b, g, style, blind: blind)) / 2
         case let .known(q, a, b): return t + worth(q(g.state) ? a : b, g, style)
         case let .owe(a, w): return t - a * w
         // Nobody says what comes later. Free money is assumed to cost a fifth more than it brings, anything else three hundred dollars.
-        case .later: return t - max(usd(300), gift * 6 / 5)
+        case .later: return t - usd(300)
+        case .loan: return t - max(usd(300), gift * 6 / 5)
+        case let .loanWeekly(c): return t - g.state.debts.filter { $0.card == c }.reduce(0) { $0 + $1.amount * $1.left }
+        case let .loanClear(c): return t - g.state.debts.filter { $0.card == c }.reduce(0) { $0 + ($1.clear ?? 0) }
+        case .promise where blind: return t - usd(300)
         case let .promise(_, _, c): return t + (g.shop.scene(c)!.options.map { worth($0.effects, g, style) }.max() ?? 0) * 9 / 10
         case let .unless(q, a): return t + (q(g.state) ? 0 : worth(a, g, style))
         case .broke: return t - 6_000 * care
@@ -242,6 +262,12 @@ public let guides: [String: Guide] = [
         let w = g.state.lastClosedWeek
         func f(_ id: String) -> Int { abs(g.figure(id, week: w)!.value) }
         return rank(["order": 100 + (f("books.arrive") - 100) * 3, "postage": f("books.perparcel") / 7, "card": 50 + f("books.free") * 6])
+    },
+    "gym": Guide(proof: ["declined": "declined", "lease": "serials", "trainers": "diary"],
+                 fixes: ["declined": ["payments.call", "payments.system"], "lease": ["sofia.return", "sofia.switch"], "trainers": ["trainers.fee", "trainers.ban"]], first: "clipboard") { g in
+        let w = g.state.lastClosedWeek
+        func f(_ id: String) -> Int { abs(g.figure(id, week: w)!.value) }
+        return rank(["declined": 92 + (100 - f("gym.paid")) * 3, "lease": f("gym.permachine") / 87, "trainers": f("gym.coached") - 2])
     },
 ]
 

@@ -9,7 +9,7 @@ func randomGame(_ shop: String, seed: UInt64, difficulty: Difficulty, eachWeek: 
     var log: [Choice] = []
     while !g.isOver {
         for c in g.legalLooks where dice.chance(200) && g.canLook { play(.look(c)) }
-        for c in g.openCards { play(.card(c.id, dice.pick(g.legalOptions(card: c.id)).id)) ; if g.isOver { break } }
+        while let c = g.openCards.first { play(.card(c.id, dice.pick(g.legalOptions(card: c.id)).id)) ; if g.isOver { break } }
         if g.isOver { break }
         if g.canMove, dice.chance(800), let m = g.legalMoves.isEmpty ? nil : dice.pick(g.legalMoves) {
             play(.move(m.id, dice.pick(g.legalOptions(move: m.id)).id))
@@ -125,7 +125,7 @@ final class EngineTests: XCTestCase {
         everyGame { g, _ in
             XCTAssertEqual(g.figure("usual", week: 0)!.value, g.figure("profit", week: 0)!.value)
             for w in 1...max(1, g.state.lastClosedWeek) where w <= g.state.lastClosedWeek {
-                let odd = g.state.ledger.entries.filter { $0.week == w && ["cash/oneoff", "cash/debt", "cash/catering", "cash/sold"].contains($0.book) }.reduce(0) { $0 + $1.amount }
+                let odd = g.state.ledger.entries.filter { $0.week == w && ["cash/oneoff", "cash/debt", "cash/catering", "cash/sold", "cash/rest"].contains($0.book) }.reduce(0) { $0 + $1.amount }
                 XCTAssertEqual(g.figure("usual", week: w)!.value + odd, g.figure("profit", week: w)!.value)
             }
         }
@@ -221,7 +221,7 @@ final class EngineTests: XCTestCase {
             let (g, _) = randomGame("pizza", seed: s, difficulty: .normal)
             guard g.state.did("quickbill", "weekly"), g.state.ending != .bust else { continue }
             seen += 1
-            let paid = g.state.ledger.entries.filter { ["cash/loan", "cash/debt"].contains($0.book) && ($0.why.args["what"] == .word("pizza.quickbill")) }.reduce(0) { $0 - $1.amount }
+            let paid = g.state.ledger.entries.filter { ["cash/loan", "cash/rest"].contains($0.book) && ($0.why.args["what"] == .word("pizza.quickcash")) }.reduce(0) { $0 - $1.amount }
             XCTAssertEqual(paid, usd(430) * 8, "seed \(s)")
         }
         XCTAssertGreaterThan(seen, 5)
@@ -238,6 +238,83 @@ final class EngineTests: XCTestCase {
                 XCTAssertTrue(g.state.debts.allSatisfy { $0.left == 0 })
             }
             XCTAssertGreaterThan(sold, 0, shop.id)
+        }
+    }
+
+    /// Taking the money and selling the shop in the same week does not make the loan go away, and the button says what is left.
+    func testSellingWithAnOpenLoanPaysIt() {
+        for shop in Catalog.shops {
+            var tried = 0
+            for s in UInt64(1)...300 {
+                var g = Game(shop: shop.id, seed: s, difficulty: .normal)
+                var dice = Dice(seed: s, week: 0, stream: "loan")
+                var borrowed = false
+                while !g.isOver {
+                    while let c = g.openCards.first(where: { $0.id != "buyer" }) ?? g.openCards.first {
+                        let o = g.legalOptions(card: c.id)
+                        let loan = o.first { $0.effects.contains { if case .loan = $0 { return true }; return false } }
+                        if loan != nil { borrowed = true }
+                        if c.id == "buyer", borrowed {
+                            let sell = o.first { $0.id == "sell" }!, keep = g.cash + g.priceTag(sell.effects).now
+                            XCTAssertTrue(g.apply(.card("buyer", "sell")))
+                            XCTAssertEqual(g.cash, keep, "\(shop.id) \(s)")
+                            XCTAssertTrue(g.state.debts.allSatisfy { $0.left == 0 })
+                            XCTAssertGreaterThan(g.state.ledger.entries.filter { ["cash/rest", "cash/loan"].contains($0.book) || ($0.book == "cash/oneoff" && $0.amount < -usd(2_000)) }.count, 0, "the loan was paid somewhere")
+                            tried += 1; break
+                        }
+                        g.apply(.card(c.id, (loan ?? dice.pick(o.filter { $0.id != "sell" })).id))
+                    }
+                    if g.isOver { break }
+                    XCTAssertTrue(g.apply(.endWeek))
+                }
+            }
+            XCTAssertGreaterThan(tried, 3, shop.id)
+        }
+    }
+
+    /// "At this rate" counts instalments from the plan: with nothing else going on it is exactly what the bank will find.
+    func testTheOutlookCountsAgreedInstalments() {
+        for shop in Catalog.shops {
+            for s in seeds {
+                _ = randomGame(shop.id, seed: s, difficulty: .normal) { g in
+                    guard !g.isOver else { return }
+                    let last = g.state.lastClosedWeek, next = g.nextPayment.week
+                    let usual = g.figure("usual", week: last)!.value - g.state.ledger.sum(["cash/loan"], week: last)
+                    var cash = g.cash, debts = g.state.debts
+                    for w in (last + 1)...next {
+                        cash += usual
+                        for i in debts.indices where debts[i].left > 0 && debts[i].from <= w { cash -= debts[i].amount; debts[i].left -= 1 }
+                    }
+                    if next == Game.weeks { cash -= debts.reduce(0) { $0 + $1.amount * $1.left } }
+                    XCTAssertEqual(g.outlook, cash, "\(shop.id) \(s) week \(last)")
+                }
+            }
+        }
+    }
+
+    /// A new oven settles the card about the old one.
+    func testACardGoesAwayWhenItsReasonDoes() {
+        var seen = 0
+        for s in UInt64(1)...400 {
+            var g = Game(shop: "pizza", seed: s, difficulty: .normal)
+            while !g.isOver {
+                if g.openCards.contains(where: { ["ovendoor", "ovendies"].contains($0.id) }), g.canMove {
+                    XCTAssertTrue(g.apply(.move("oven", "new"))); seen += 1
+                    XCTAssertFalse(g.openCards.contains { ["ovendoor", "ovendies"].contains($0.id) })
+                    break
+                }
+                while let c = g.openCards.first { let o = g.legalOptions(card: c.id); g.apply(.card(c.id, (o.first { $0.id != "sell" } ?? o[0]).id)) }
+                g.apply(.endWeek)
+            }
+        }
+        XCTAssertGreaterThan(seen, 20)
+    }
+
+    /// Each cause comes up about as often as the others.
+    func testCausesAreDealtEvenly() {
+        for shop in Catalog.shops {
+            let dealt = (1...3000).map { Game(shop: shop.id, seed: UInt64($0), difficulty: .normal).state.cause }
+            for c in shop.causes { let n = dealt.filter { $0 == c }.count; XCTAssertTrue((880...1120).contains(n), "\(shop.id) \(c): \(n)") }
         }
     }
 

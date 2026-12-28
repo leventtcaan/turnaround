@@ -71,7 +71,7 @@ extension Game {
     public func beforeAndAfter() -> [(book: String, before: Cents, after: Cents)] {
         let last = state.lastClosedWeek, first = max(1, last - 1)
         func sums(_ w: ClosedRange<Int>) -> [String: Int] {
-            state.ledger.lines(["cash/"], except: ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering", "cash/sold"], weeks: w)
+            state.ledger.lines(["cash/"], except: ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering", "cash/sold", "cash/rest"], weeks: w)
                 .reduce(into: [:]) { $0[$1.book.split(separator: "/").map(String.init)[1], default: 0] += $1.amount }
         }
         let a = sums(0...0), b = sums(first...max(first, last)), n = max(first, last) - first + 1

@@ -15,13 +15,23 @@ public struct Finished: Codable, Equatable, Sendable, Identifiable {
 @Observable @MainActor
 public final class Store {
     /// Raised when a rule change would make an unfinished game play differently.
-    nonisolated static let rules = 2
+    nonisolated static let rules = 3
 
     struct File: Codable {
         var rules = Store.rules
         var games: [String: GameState] = [:]
         var finished: [Finished] = []
         var learned = false
+
+        init() {}
+        /// Results must survive any change to the rules, so each part is read on its own and a game that no longer fits is dropped alone.
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            rules = (try? c.decode(Int.self, forKey: .rules)) ?? 0
+            finished = (try? c.decode([Finished].self, forKey: .finished)) ?? []
+            learned = (try? c.decode(Bool.self, forKey: .learned)) ?? !finished.isEmpty
+            games = rules == Store.rules ? (try? c.decode([String: GameState].self, forKey: .games)) ?? [:] : [:]
+        }
     }
 
     private var file = File()
@@ -54,6 +64,8 @@ public final class Store {
         get { open.flatMap { file.games[$0] }.map(Game.init(state:)) }
         set { if let open { file.games[open] = newValue?.state; save() } }
     }
+    /// Finished, but the report has not been closed yet; it opens again after the app was shut.
+    func unread(_ slot: String) -> Bool { file.games[slot]?.ending != nil }
     func unfinished(_ slot: String) -> GameState? { file.games[slot].flatMap { $0.ending == nil ? $0 : nil } }
 
     func start(_ shop: String, _ d: Difficulty) {
