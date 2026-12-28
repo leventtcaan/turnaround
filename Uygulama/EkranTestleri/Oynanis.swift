@@ -117,22 +117,27 @@ import XCTest
         wait(id)
         if ["endweek", "cash", "close"].contains(id) || id.hasPrefix("page.") { return false }
         let b = app.buttons[id].firstMatch, (top, bottom) = band
-        for n in 0..<25 {
+        var gain: CGFloat = 1, last: CGFloat = 0 // a list that glides past the mark is brought back in smaller and smaller steps
+        for n in 0..<14 {
             let f = b.frame, room = bottom - top
             if f.minY >= top && f.maxY <= bottom || f.height > room && f.minY < top + room / 2 && f.maxY > top + room / 2 { return n > 0 }
-            drag(max(-room * 0.8, min(room * 0.8, f.midY - (top + bottom) / 2)), top, bottom)
+            let d = f.midY - (top + bottom) / 2
+            if d * last < 0 { gain *= 0.6 }
+            last = d; drag(max(-room * 0.8, min(room * 0.8, d * gain)), top, bottom)
         }
         XCTFail("\(id) stays out of reach at \(b.frame), page \(top)-\(bottom)"); return true
     }
     private func drag(_ d: CGFloat, _ top: CGFloat, _ bottom: CGFloat) {
         let x = app.frame.width - 9, mid = (top + bottom) / 2, step = abs(d) < 24 ? (d < 0 ? -24 : 24) : d, o = app.coordinate(withNormalizedOffset: .zero)
-        o.withOffset(CGVector(dx: x, dy: mid + step / 2)).press(forDuration: 0.03, thenDragTo: o.withOffset(CGVector(dx: x, dy: mid - step / 2)), withVelocity: 900, thenHoldForDuration: 0.12)
+        o.withOffset(CGVector(dx: x, dy: mid + step / 2)).press(forDuration: 0.03, thenDragTo: o.withOffset(CGVector(dx: x, dy: mid - step / 2)), withVelocity: 700, thenHoldForDuration: 0.3)
     }
 
     // MARK: eyes
 
     private func shot(_ name: String, store: Bool = false) {
         count += 1
+        let banner = XCUIApplication(bundleIdentifier: "com.apple.springboard").otherElements["NotificationShortLookView"].firstMatch
+        if banner.exists { _ = banner.waitForNonExistence(timeout: 12) }
         let f = folder.appendingPathComponent(String(format: "%03d-%@%@.png", count, name, store ? "+" : ""))
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: f)
     }

@@ -77,8 +77,8 @@ tr: {n} kg
 en: {n} g
 tr: {n} g
 # unit.litres
-en: {n} l
-tr: {n} l
+en: {n} L
+tr: {n} L
 # unit.minutes
 en: {n} min
 tr: {n} dk

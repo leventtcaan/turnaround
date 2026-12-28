@@ -1,7 +1,7 @@
 name: Screens
 
 # Plays shops from start to end on the simulator. It costs macOS minutes, so it runs only when asked:
-# push ekran/<shop>-<mode> for one game (ekran/laundry-en), or any other ekran/<name> for four shops in every mode.
+# push ekran/<name>. Shops and modes in the name choose what is played (ekran/laundry-en, ekran/books-gym); without any, four shops in all three modes.
 on:
   push:
     branches: ["ekran/**"]
@@ -27,8 +27,11 @@ jobs:
     steps:
       - id: p
         run: |
-          N="${GITHUB_REF_NAME#ekran/}"; SHOPS='["laundry","books","gym","florist"]'; MODES="en tr large"
-          if [[ "$N" =~ ^(pizza|laundry|books|gym|florist)(-(en|tr|large))?$ ]]; then SHOPS="[\"${BASH_REMATCH[1]}\"]"; MODES="${BASH_REMATCH[3]:-$MODES}"; fi
+          SHOPS=""; MODES=""
+          for t in $(echo "${GITHUB_REF_NAME#ekran/}" | tr -c 'a-z\n' ' '); do
+            case "$t" in pizza|laundry|books|gym|florist) SHOPS="$SHOPS,\"$t\"";; en|tr|large) MODES="$MODES $t";; esac
+          done
+          SHOPS="[${SHOPS#,}]"; [ "$SHOPS" != "[]" ] || SHOPS='["laundry","books","gym","florist"]'; MODES="${MODES:-en tr large}"
           { echo "shops=$SHOPS"; echo "modes=$MODES"; } | tee -a "$GITHUB_OUTPUT"
 
   build:
