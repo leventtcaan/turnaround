@@ -13,7 +13,7 @@ Busy and Broke is a single-player business puzzle. No account, login or special 
 
 HOW TO SEE THE CORE MECHANIC (about 2 minutes)
 1. Launch the game and tap "Lucky's Pizza". Read the bank's letter and tap "Take the keys".
-2. The first screen shows sales going up and cash going down. Tap "Look at his receipts" to match three receipts with their bills, or "Skip".
+2. The first screen shows sales going up and cash going down. Tap "Look at the last owner's receipts" to match three receipts with their bills, or "Skip".
 3. In week 1, answer the card below the shop scene. The small print under each option shows its certain cost.
 4. Tap "Choose what to check" and pick "Count the kitchen". The answer comes the following week.
 5. Tap "Close week 1". The till prints the week; tap "Open the shop".

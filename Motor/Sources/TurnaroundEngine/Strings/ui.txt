@@ -398,8 +398,8 @@ tr: O değil. Adetlere bak.
 en: The more it sold, the poorer the shop got. That offer ended with the last owner. Something bigger did not.
 tr: Ne kadar çok sattıysa dükkân o kadar fakirleşmiş. Bu kampanya eski sahiple birlikte bitti. Daha büyük bir şey bitmedi.
 # ui.open.look
-en: Look at his receipts
-tr: Fişlerine bak
+en: Look at the last owner's receipts
+tr: Eski sahibin fişlerine bak
 # ui.open.skip
 en: Skip
 tr: Geç
