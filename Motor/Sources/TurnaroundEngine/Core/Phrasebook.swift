@@ -87,12 +87,13 @@ extension Phrasebook {
     /// The honest small print under an option.
     public func tag(_ t: PriceTag) -> String {
         var p: [String] = []
-        if t.sells { return say("tag.sells", ["a": .money(t.now)]) }
+        if t.sells { return say("tag.sells", ["a": .money(t.now + t.till)]) }
         if t.now != 0 { p.append(say(t.now < 0 ? "tag.pay" : "tag.get", ["a": .money(abs(t.now))])) }
         for w in t.weekly {
             let how = w.amount < 0 ? "tag.costs" : "tag.saves"
             p.append(w.weeks.map { say($0 == 1 ? how + ".once" : how + ".for", ["a": .money(abs(w.amount)), "n": .n($0)]) } ?? say(how, ["a": .money(abs(w.amount))]))
         }
+        for w in t.ifYes { p.append(say(w.weeks == nil ? "tag.ifyes" : "tag.ifyes.for", ["a": .money(-w.amount), "n": .n(w.weeks ?? 0)])) }
         if t.rest != 0 { p.append(say("tag.rest", ["a": .money(t.rest)])) }
         if t.favour != 0 { p.append(say("tag.favour", ["a": .money(t.favour)])) }
         if t.perhaps != 0 { p.append(say("tag.perhaps", ["a": .money(t.perhaps)])) }

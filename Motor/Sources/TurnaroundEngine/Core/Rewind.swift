@@ -11,6 +11,8 @@ public struct Rerun: Sendable {
     public let week: Int
     /// Cash when that week closed, as it was and as it would have been.
     public let before: Cents, after: Cents
+    /// What was in the till on the last day, before the bank took its last payment.
+    public let endBefore: Cents, endAfter: Cents
     /// How the game ends if everything else is played as you played it.
     public let game: Game
 }
@@ -19,7 +21,7 @@ extension Game {
     private func fresh() -> Game { Game(shop: state.shop, seed: state.seed, difficulty: state.difficulty, cause: state.cause) }
 
     /// Cash at the end of a week, before the bank took its last payment.
-    private func till(_ week: Int) -> Cents {
+    func till(_ week: Int) -> Cents {
         let w = min(week, state.lastClosedWeek)
         return state.ledger.entries.filter { $0.week <= w && $0.book.hasPrefix("cash/") && !($0.why.key == "line.lastpayment" || $0.why.key == "line.deed") }.reduce(0) { $0 + $1.amount }
     }
@@ -64,6 +66,6 @@ extension Game {
             g.apply(c)
         }
         while !g.isOver { answerTheRest(); g.apply(.endWeek) }
-        return Rerun(week: t.week, before: till(t.week), after: g.till(t.week), game: g)
+        return Rerun(week: t.week, before: till(t.week), after: g.till(t.week), endBefore: till(Game.weeks), endAfter: g.till(Game.weeks), game: g)
     }
 }

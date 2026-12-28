@@ -86,7 +86,7 @@
   },
   "hands": {
     "from": 2,
-    "to": 6,
+    "to": 11,
     "yes.wage.mei": 90,
     "yes.trust.mei": 15,
     "later.trust.mei": 4,
@@ -117,7 +117,7 @@
   },
   "sister": {
     "from": 2,
-    "to": 7,
+    "to": 11,
     "days.wage.helper": 190,
     "days.wage.helper.weeks": 1,
     "days.trust.jonah": 13,
@@ -172,7 +172,7 @@
   },
   "bees": {
     "from": 1,
-    "to": 8,
+    "to": 11,
     "keeper.cash": -90,
     "keeper.rep": 2,
     "keeper.trust.kaplan": 4,
@@ -227,7 +227,7 @@
   },
   "lobby": {
     "from": 2,
-    "to": 8,
+    "to": 11,
     "yes.bits": -120,
     "yes.bits.weeks": 6,
     "yes.trust.mei": -5,
@@ -288,7 +288,7 @@
   },
   "rose": {
     "from": 1,
-    "to": 8,
+    "to": 11,
     "gift.cash": -60,
     "gift.trust.kaplan": 12,
     "story.trust.kaplan": 6,

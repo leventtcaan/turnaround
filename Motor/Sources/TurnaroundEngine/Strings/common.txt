@@ -167,8 +167,8 @@ tr: Banka borcunu kapattın
 en: Sold while it was still worth something
 tr: Hâlâ bir değeri varken sattın
 # score.handed
-en: Handed over, doors still open
-tr: Devredildi, kapısı açık kaldı
+en: Handed over to the bank
+tr: Bankaya devredildi
 # score.bust
 en: Closed for good in week {n}
 tr: {n}. haftada tamamen kapandı
@@ -290,8 +290,8 @@ tr: kabul ederse {a} kasada kalır
 en: The bank's other offer
 tr: Bankanın öbür teklifi
 # any.deed.body
-en: Claire has done the sum twice. "You are going to make it," she says, as if it were a medical result. "So here is the other form. Pay {a} on top of the last payment in week 12, and from that day there is no loan. It will be tight. If the money is not there, nothing happens to the shop; you have only paid for the form. Until then the weekly instalment stays."
-tr: Claire hesabı iki kez yapmış. "Başaracaksınız," diyor, tahlil sonucu açıklar gibi. "O zaman öbür formu da göstereyim. 12. haftada son ödemenin üstüne {a} verirseniz kredi o gün biter. Kıl payı olur. Para yetmezse dükkâna bir şey olmaz, yalnız formun parası gider. O güne kadar haftalık taksit sürer."
+en: Claire has done the sum twice. "You are going to make it," she says, as if it were a medical result. "So here is the other form. Pay {a} on top of the last payment in week 12, and from that day there is no loan. It will be tight. If there is enough for the last payment but not for this, you have only paid for the form. The last payment itself I need either way. Until then the weekly instalment stays."
+tr: Claire hesabı iki kez yapmış. "Başaracak gibisiniz," diyor, tahlil sonucu açıklar gibi. "O zaman öbür formu da göstereyim. 12. haftada son ödemenin üstüne {a} verirseniz kredi o gün biter. Kıl payı olur. Son ödemeye yetip buna yetmezse yalnız formun parası gider. Son ödemeyi her hâlde isterim. O güne kadar haftalık taksit sürer."
 # any.deed.take
 en: Sign it. The shop will be mine.
 tr: İmzala. Dükkân benim olacak.
@@ -409,3 +409,18 @@ tr: {what}: işin malzemesi ve emeği
 # story.odd
 en: Until then the numbers were only a little odd, and it cost you next to nothing.
 tr: O zamana kadar sayılar yalnız biraz tuhaftı, sana neredeyse hiçbir şeye mal olmuyordu.
+# line.street.other.up
+en: A good month for this kind of work
+tr: Bu işin iyi bir ayı
+# line.street.other.down
+en: A slow month for this kind of work
+tr: Bu işin durgun bir ayı
+# work.room
+en: places for customers
+tr: kişilik yer
+# tag.ifyes
+en: a yes costs {a} a week, for good
+tr: evet derse haftada {a} gider, kalıcı
+# tag.ifyes.for
+en: a yes costs {a} a week for {n} weeks
+tr: evet derse {n} hafta, haftada {a} gider

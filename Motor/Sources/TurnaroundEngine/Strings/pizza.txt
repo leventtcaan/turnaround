@@ -234,7 +234,7 @@ en: Marchetti's price per kilo
 tr: Marchetti'nin kilo fiyatı
 # pizza.weigh.market
 en: Same cheese at the wholesale market
-tr: Aynı peynirin toptancı halindeki fiyatı
+tr: Aynı peynir, toptancı halinde
 # pizza.weigh.bad
 en: The driver signs the slip without looking at the scale. He does not look at you either.
 tr: Şoför tartıya bakmadan fişi imzalıyor. Sana da bakmıyor.
@@ -523,7 +523,7 @@ en: Walt shakes on it. They like being expected.
 tr: Walt elini sıkıyor. Beklendiğini duymak hoşuna gidiyor.
 # pizza.league.tables.after.bad
 en: They try the taco place first. They stay at the taco place.
-tr: Önce tacocuyu deniyorlar. Tacocuda kalıyorlar.
+tr: Önce tacocuyu deniyorlar. Sonra da orada kalıyorlar.
 # pizza.league.no
 en: Tuesdays are full enough
 tr: Salılar yeterince dolu
@@ -1266,7 +1266,7 @@ en: Nineteen years. You could have called.
 tr: On dokuz yıl. Bir telefon edebilirdin.
 # pizza.n.after.danny
 en: Till closed to the cent tonight. I took a photo of it. I know you didn't ask.
-tr: Bu akşam kasa kuruşu kuruşuna kapandı. Fotoğrafını çektim. İstemediğini biliyorum.
+tr: Bu akşam kasa kuruşu kuruşuna kapandı. Fotoğrafını çektim. Sen istemedin, biliyorum.
 # pizza.n.after.fired
 en: Everyone is asking me why Danny left. What do I tell them?
 tr: Herkes bana Danny'nin neden gittiğini soruyor. Ne diyeyim?
@@ -1492,3 +1492,6 @@ tr: Maç gecesi, bir alana bir bedava
 # slip.pizza.c.bill
 en: Dough, cheese, and a driver who hates football
 tr: Hamur, peynir, bir de futboldan nefret eden bir kurye
+# pizza.queue.short
+en: The kitchen was short of something last week. When that is over, it can feed more people than this.
+tr: Geçen hafta mutfakta bir şey eksikti. O geçince bundan fazlasını doyurur.

@@ -26,8 +26,8 @@ tr: Kartların süresi doluyor. Ödeme çekilemeyince sistem kırmızı bir sat�
 en: The machines that are not here
 tr: Burada olmayan makineler
 # cause.gym.lease.how
-en: Eight old machines had long gone back to FitLease. Then their computer found them again, and you were billed for the eight you have and the eight you don't. The clue was the rent per machine: twice the eighty-five dollars it should be.
-tr: Sekiz eski makine çoktan FitLease'e geri gitmişti. Sonra bilgisayarları onları yeniden buldu; elindeki sekizin de, olmayan sekizin de parası kesildi. İpucu makine başına kiraydı: olması gereken 85 doların iki katı.
+en: Eight machines went back to FitLease long before you came. Then their computer found them again, and you were billed for the eight you have and the eight you don't. The clue was the rent per machine: twice the eighty-five dollars it should be.
+tr: Sen gelmeden çok önce sekiz makine FitLease'e iade edilmişti. Sonra bilgisayarları onları yeniden buldu; elindeki sekizin de, olmayan sekizin de parası kesildi. İpucu makine başına kiraydı: olması gereken 85 doların iki katı.
 # cause.gym.trainers
 en: Other people's trainers
 tr: Başkalarının antrenörleri
@@ -974,8 +974,8 @@ tr: Carl'dan kirayı beklemesini iste
 en: The answer comes down on a string: "Spring." There is soup with it.
 tr: Cevap ipin ucunda iniyor: "Bahar." Yanında çorba da var.
 # gym.lastweek.carl.after.no
-en: The string comes down empty. That is a no.
-tr: İp boş iniyor. Bu bir hayır.
+en: Carl lowers the string from upstairs with nothing on it. That is a no.
+tr: Carl yukarıdan ipi boş sarkıtıyor. Bu bir hayır.
 # gym.lastweek.bernice
 en: An open day, if Bernice brings her people
 tr: Bernice çevresini getirirse açık gün
@@ -1057,7 +1057,7 @@ en: You read from 201 to 208, then you stop. "And?" says Sofia. "That's all of t
 tr: 201'den 208'e kadar okuyup susuyorsun. "Sonra?" diyor Sofia. "Hepsi bu," diyorsun. Öğlene fatura yarıya iniyor, yanında dört yüz dolar iade ve büyük harflerle bir özür.
 # gym.sofia.return.after.no
 en: "Which numbers don't match?" says Sofia. You have none. She adds a service visit to every week, to help.
-tr: "Hangi numaralar tutmuyor?" diyor Sofia. Elinde öyle bir numara yok. Yardımcı olmak için her haftaya bir servis ziyareti ekliyor.
+tr: "Hangi numaralar tutmuyor?" diyor Sofia. Sende öyle bir numara yok. Yardımcı olmak için her haftaya bir servis ziyareti ekliyor.
 # gym.sofia.switch
 en: Change to another company
 tr: Başka şirkete geç
@@ -1077,8 +1077,8 @@ tr: Ders veren herkes salon payı ödesin
 en: You put the count on the bench. Marcus goes red to the shoulders. "I didn't want to make it a thing," he says. By Friday four of the five have paid. The fifth has moved to the park.
 tr: Sayımı sehpaya koyuyorsun. Marcus omuzlarına kadar kızarıyor. "Mesele çıksın istemedim," diyor. Cumaya beşinden dördü ödemiş. Beşincisi parka taşınmış.
 # gym.trainers.fee.after.no
-en: "Who do you mean?" asks Marcus, looking at his shoes. Nothing you have counted says who. Some people who only came with a friend stop coming.
-tr: "Kimi kastediyorsun?" diyor Marcus, ayakkabılarına bakarak. Saydıklarının hiçbiri kim olduğunu söylemiyor. Yalnız arkadaşıyla gelen birkaç kişi artık gelmiyor.
+en: "Who do you mean?" asks Marcus, looking at his shoes. You have not counted anybody. Some people who only came with a friend stop coming.
+tr: "Kimi kastediyorsun?" diyor Marcus, ayakkabılarına bakarak. Kimseyi saymamışsın, söyleyecek isim yok. Yalnız arkadaşıyla gelen birkaç kişi de artık gelmiyor.
 # gym.trainers.ban
 en: Only our own trainers from now on
 tr: Bundan sonra yalnız bizim antrenörler
@@ -1368,3 +1368,6 @@ tr: Arkadaşını getir, içecek bizden
 # slip.gym.c.bill
 en: Bananas, protein, a second pair of legs on the machines
 tr: Muz, protein tozu, makinelerde fazladan bir çift bacak
+# gym.sixoclock.short
+en: Part of the room was closed off last week. When it is back, there is space again.
+tr: Geçen hafta salonun bir kısmı kapalıydı. Açılınca yine yer olacak.

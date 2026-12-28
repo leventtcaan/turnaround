@@ -552,7 +552,7 @@ en: Sixty copies, twelve dollars
 tr: Altmış tane, on iki dolardan
 # books.schoolorder.take.after
 en: Theo carries them over himself. A boy asks if there is a film.
-tr: Theo kendisi götürüyor. Bir çocuk filmi var mı diye soruyor.
+tr: Theo kendisi götürüyor. Çocuklardan biri filmi var mı diye soruyor.
 # books.schoolorder.price
 en: Ask for full price
 tr: Tam fiyat iste
@@ -1032,7 +1032,7 @@ en: The ceiling is not for sale
 tr: Tavan satılık değil
 # books.buyer.no.after
 en: He photographs it. On the way out he buys a novel, thinking it comes with a charger.
-tr: Fotoğrafını çekiyor. Çıkarken bir roman alıyor, şarj aleti de var sanmış.
+tr: Fotoğrafını çekiyor. Çıkarken bir roman alıyor, yanında şarj aleti verildiğini sanıyor.
 # books.buyer.sell
 en: Sell him the shop
 tr: Dükkânı ona sat
@@ -1282,8 +1282,8 @@ tr: Günaydın. Polisiyeler solda, kasa takılıyor, burada kitaba "içerik" den
 en: Hi, I'm Theo, I do the parcels. If you find a page with no numbers on it, that's mine.
 tr: Selam, ben Theo, kargolara bakıyorum. Numarasız bir sayfa bulursan o benim.
 # books.n.tail
-en: The poetry prize has been awarded for the last time. That is three hundred a week back in your pocket, and the first large payment leaves at the end of this one.
-tr: Şiir ödülü son kez verildi. Haftada üç yüz dolar cebinde kalıyor. İlk büyük ödeme de bu haftanın sonunda çıkıyor.
+en: The last owner had also promised three hundred a week to a poetry prize. It has been awarded for the last time, so that money stays with you. The first large payment leaves at the end of this week.
+tr: Eski sahibi bir şiir ödülüne haftada üç yüz dolar söz vermişti. Ödül son kez verildi, o para artık sende kalıyor. İlk büyük ödeme de bu haftanın sonunda çıkıyor.
 # books.n.bank.three
 en: The first large payment is due at the end of week 4. I am told people like you prefer things in writing.
 tr: İlk büyük ödeme 4. haftanın sonunda. Sizin meslekte her şeyin yazılısı makbulmüş, öyle söylediler.
@@ -1295,7 +1295,7 @@ en: Monday at nine. Please have the money somewhere I can find it. Last time I w
 tr: Pazartesi dokuzda. Parayı lütfen bulabileceğim bir yere koyun. Geçen sefer elime kitap ayracı verdiler.
 # books.n.second
 en: We were getting better, I had a feeling about it. Now the feeling is gone and so is some money.
-tr: Düzeliyorduk, içime öyle doğmuştu. Şimdi o his gitti, bir miktar para da onunla gitti.
+tr: Düzeliyoruz gibi gelmişti bana. O his gitti, yanında biraz para da götürdü.
 # books.n.order.boxes
 en: Van came again on Wednesday. I put the boxes with the other boxes. Do we have a plan for the boxes?
 tr: Çarşamba yine kamyonet geldi. Kutuları öbür kutuların yanına koydum. Kutular için bir planımız var mı?

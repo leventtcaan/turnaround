@@ -63,22 +63,25 @@ public struct GameState: Codable, Equatable, Sendable {
     public internal(set) var owned = false
     /// The price the bank named. It stays what it was, whatever you spend before you answer.
     public internal(set) var offer: Cents?
-    /// What running changes to wages and bills will add or take until the end of week `to`, against weeks like the last one.
-    /// Their dates are known, so a forecast has to count them: a new man starts, a favour runs out.
-    func agreed(through to: Int) -> Cents {
+    /// What the running changes to wages and bills come to in week `w`. Their dates are known: a new man starts, a favour runs out.
+    private func agreed(_ w: Int, once: Bool) -> Cents {
+        mods.reduce(0) { $1.from <= w && w <= ($1.until ?? w) && (once || $1.until != $1.from) && ($1.target.hasPrefix("wage.") || Game.bills.contains($1.target)) ? $0 + $1.delta : $0 }
+    }
+    /// What the coming weeks should bring: the last two on average, because one good week proves nothing, with every agreed change on its own date.
+    /// Loans and the old owner's last contract are left to the caller; they end on a day of their own.
+    func expected(through to: Int) -> Cents {
         let last = lastClosedWeek
         guard to > last else { return 0 }
-        return mods.filter { $0.target.hasPrefix("wage.") || Game.bills.contains($0.target) }.reduce(0) { sum, m in
-            func on(_ w: Int) -> Bool { m.from <= w && (m.until == nil || w <= m.until!) }
-            let inLast = on(last) && m.until != m.from
-            return sum + ((last + 1)...to).reduce(0) { $0 + (inLast ? m.delta : 0) - (on($1) ? m.delta : 0) }
-        }
+        let weeks = last >= 2 ? [last - 1, last] : [last]
+        let plain = weeks.reduce(0) { sum, w in
+            sum + ledger.sum(["cash/"], except: Shop.notUsual, week: w) - ledger.sum(["cash/loan"], week: w) + (w <= Shop.tailWeeks ? Catalog.shop(shop).tail : 0) + agreed(w, once: false)
+        } / weeks.count / 100 * 100
+        return ((last + 1)...to).reduce(0) { $0 + plain - agreed($1, once: true) }
     }
     /// What the bank asks for the whole loan: a tenth more than a week like the last one would leave. Nil while the shop is not safe.
     var deedPrice: Cents? {
         guard lastClosedWeek > 0 else { return nil }
-        let plain = ledger.sum(["cash/"], except: Shop.notUsual, week: lastClosedWeek) - ledger.sum(["cash/loan"], week: lastClosedWeek)
-        let spare = cash + plain * (Game.weeks - lastClosedWeek) + agreed(through: Game.weeks) - debts.reduce(0) { $0 + $1.amount * $1.left } - Catalog.shop(shop).demand[difficulty]!
+        let spare = cash + expected(through: Game.weeks) - debts.reduce(0) { $0 + $1.amount * $1.left } - Catalog.shop(shop).demand[difficulty]!
         return spare < usd(rules("bank/deed.spare")) ? nil : max(usd(rules("bank/deed.least")), (spare * rules("bank/deed.percent") / 100 + usd(99)) / usd(100) * usd(100))
     }
     public internal(set) var bounced = false
@@ -188,7 +191,7 @@ public struct Week: Sendable {
             let reach = s.vars["drift"] ?? 85
             var t = Dice(seed: s.seed, week: (w - 1) / 4, stream: "street/" + book)
             let drift = (s.vars[base] ?? 0) * t.int(-reach...reach) / 1000
-            count(book, drift, drift > 0 ? "line.street.up\(1 + (w - 1) / 4)" : "line.street.down\(1 + (w - 1) / 4)"); n += drift
+            count(book, drift, book != "customers" ? (drift > 0 ? "line.street.other.up" : "line.street.other.down") : drift > 0 ? "line.street.up\(1 + (w - 1) / 4)" : "line.street.down\(1 + (w - 1) / 4)"); n += drift
         }
         let word = (s.reputation - 50) * (word ?? s.vars["wordpower"] ?? 20) / 10
         count(book, word, "line.word"); n += word

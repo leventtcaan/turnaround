@@ -1104,8 +1104,8 @@ tr: Kilometreleri sor
 en: You put the two numbers on the counter. He looks at them for a long time. "My sister," he says. "Three nights a week. There's no train." You find a volunteer who drives there. Jonah still fetches her halfway once a week, ninety kilometres, and pays forty dollars towards it.
 tr: İki sayıyı tezgâha koyuyorsun. Uzun uzun bakıyor. "Kız kardeşim," diyor. "Haftada üç gece. Tren yok." Oraya giden gönüllü bir şoför buluyorsunuz. Jonah haftada bir kez onu yarı yoldan alıyor, doksan kilometre; bunun için kırk dolar ödüyor.
 # florist.jonah.talk.after.no
-en: "What kilometres?" asks Jonah, too quickly. Nothing you have in your hand says he is wrong.
-tr: "Hangi kilometreler?" diyor Jonah, fazla hızlı. Elinde onu yalanlayan bir şey yok.
+en: "What kilometres?" asks Jonah, too quickly. You have not read the clock in the van yourself, so there is nothing to put on the counter.
+tr: "Hangi kilometreler?" diyor Jonah, fazla hızlı. Kamyonetin sayacına kendin bakmadın, tezgâha koyacak bir şeyin yok.
 # florist.jonah.keys
 en: The keys stay in the shop at night
 tr: Anahtarlar gece dükkânda kalsın

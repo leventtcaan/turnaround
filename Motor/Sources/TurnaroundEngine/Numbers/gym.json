@@ -62,7 +62,7 @@
   },
   "treadmill": {
     "from": 2,
-    "to": 8,
+    "to": 11,
     "fix.cash": -340,
     "sign.customers": -9,
     "sign.customers.weeks": 4,
@@ -104,7 +104,7 @@
   },
   "contest": {
     "from": 2,
-    "to": 7,
+    "to": 11,
     "sponsor.cash": -320,
     "sponsor.trust.marcus": 14,
     "sponsor.odds": 500,
@@ -201,7 +201,7 @@
   },
   "powder": {
     "from": 3,
-    "to": 8,
+    "to": 11,
     "when.cash": 7500,
     "take.cash": 1900,
     "take.loan": 310,
@@ -286,7 +286,7 @@
   },
   "seniors": {
     "from": 1,
-    "to": 8,
+    "to": 11,
     "half.customers": 16,
     "half.customers.weeks": 6,
     "half.half": 16,

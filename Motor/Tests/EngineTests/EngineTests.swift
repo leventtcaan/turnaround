@@ -281,15 +281,14 @@ final class EngineTests: XCTestCase {
                 _ = randomGame(shop.id, seed: s, difficulty: .normal) { g in
                     guard !g.isOver else { return }
                     let last = g.state.lastClosedWeek, next = g.nextPayment.week
-                    let usual = g.figure("usual", week: last)!.value - g.state.ledger.sum(["cash/loan"], week: last) + (last <= Shop.tailWeeks ? shop.tail : 0)
-                    var cash = g.cash, debts = g.state.debts
-                    // Wages and bills whose change has a date: counted week by week, against what last week already held.
+                    // An ordinary week is the mean of the last two, without anything that has a date: loans, the old contract, changed wages and bills.
                     let bills = g.state.mods.filter { $0.target.hasPrefix("wage.") || Game.bills.contains($0.target) }
-                    func extra(_ w: Int) -> Int { bills.filter { $0.from <= w && w <= ($0.until ?? 99) }.reduce(0) { $0 + $1.delta } }
-                    let held = bills.filter { $0.until != $0.from && $0.from <= last && last <= ($0.until ?? 99) }.reduce(0) { $0 + $1.delta }
-                    for w in (last + 1)...next { cash -= extra(w) - held }
+                    func dated(_ w: Int, _ once: Bool) -> Int { bills.filter { $0.from <= w && w <= ($0.until ?? 99) && (once || $0.until != $0.from) }.reduce(0) { $0 + $1.delta } }
+                    func plain(_ w: Int) -> Int { g.figure("usual", week: w)!.value - g.state.ledger.sum(["cash/loan"], week: w) + (w <= Shop.tailWeeks ? shop.tail : 0) + dated(w, false) }
+                    let usual = (last >= 2 ? (plain(last) + plain(last - 1)) / 2 : plain(last)) / 100 * 100
+                    var cash = g.cash, debts = g.state.debts
                     for w in (last + 1)...next {
-                        cash += usual - (w <= Shop.tailWeeks ? shop.tail : 0)
+                        cash += usual - dated(w, true) - (w <= Shop.tailWeeks ? shop.tail : 0)
                         for i in debts.indices where debts[i].left > 0 && debts[i].from <= w { cash -= debts[i].amount; debts[i].left -= 1 }
                     }
                     if next == Game.weeks { cash -= debts.reduce(0) { $0 + $1.amount * $1.left } }

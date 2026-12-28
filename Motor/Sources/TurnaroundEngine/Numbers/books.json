@@ -67,7 +67,7 @@
   },
   "drip": {
     "from": 2,
-    "to": 8,
+    "to": 11,
     "roofer.cash": -360,
     "bucket.cash": -60,
     "bucket.customers": -13,
@@ -80,7 +80,7 @@
   },
   "glasses": {
     "from": 2,
-    "to": 6,
+    "to": 11,
     "yes.wage.harriet": 85,
     "yes.trust.harriet": 15,
     "later.trust.harriet": 4,
@@ -212,7 +212,7 @@
   },
   "window": {
     "from": 3,
-    "to": 8,
+    "to": 11,
     "when.cash": 7500,
     "take.cash": 1800,
     "take.loan": 290,

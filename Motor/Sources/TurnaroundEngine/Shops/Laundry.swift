@@ -272,7 +272,7 @@ extension Catalog {
                 let w = s.lastClosedWeek, n = s.ledger.sum(["customers"], week: w)
                 return .init([.init("laundry.saturday.served", n, .count), .init("laundry.saturday.away", s.ledger.sum(["turnedaway"], week: w), .count),
                               .init("laundry.saturday.room", s.lasting("room") - max(0, s.ledger.sum(["hotelloads"], week: w) - num("look/room")) * num("look/room.2") / 10, .count)],
-                             remark: s.remark("laundry.saturday", s.ledger.sum(["turnedaway"], week: w) > 0 ? "full" : "slack"), proof: false)
+                             remark: s.remark("laundry.saturday", s.ledger.sum(["turnedaway"], week: s.lastClosedWeek) > 0 && s.value("room") < s.lasting("room") ? "short" : s.ledger.sum(["turnedaway"], week: w) > 0 ? "full" : "slack"), proof: false)
             },
             Look("vents", when: { !$0.looked("vents") && !$0.did("dryers", "new") }) { s in
                 .init([.init("laundry.vents.bill", -s.ledger.sum(["cash/gas"], week: s.lastClosedWeek), .money), .init("laundry.vents.lint", s.did("dryers", "clean") ? 0 : usd(num("look/vents.lint")), .money), .init("laundry.vents.new", usd(num("look/vents.new")), .money)],
@@ -321,6 +321,7 @@ extension Catalog {
             FigureDef("laundry.hotel", .money, ["cash/sales/hotel"], good: 1),
             FigureDef("laundry.water", .money, ["cash/water"], good: 1),
             FigureDef("laundry.gas", .money, ["cash/gas"], good: 1),
+            FigureDef("laundry.soap", .money, ["cash/soap"], good: 1),
             FigureDef("wages", .money, ["cash/wages"], good: 1),
             FigureDef("fixed", .money, ["cash/rent", "cash/repairs", "cash/bits", "cash/loan", "cash/bank"], good: 1),
             FigureDef("laundry.loads", .count, ["loads"], needs: "counters"),

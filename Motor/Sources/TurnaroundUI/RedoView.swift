@@ -66,7 +66,7 @@ struct RedoView: View {
             Text(words.say("ui.redo.was", ["what": .word(name(x.turn, x.turn.option))])).font(.prose)
             Handwritten(text: words.say("ui.redo.instead", ["what": .word(name(x.turn, x.option))]), size: 21)
             pair("ui.redo.week", ["n": .n(r.week)], words.money(r.before), words.money(r.after), better: r.after - r.before)
-            pair("ui.redo.end", [:], words.money(game.cash), words.money(r.game.cash), better: r.game.cash - game.cash)
+            pair("ui.redo.end", [:], words.money(r.endBefore), words.money(r.endAfter), better: r.endAfter - r.endBefore)
             pair("ui.redo.how", [:], stamp(game), stamp(r.game), better: 0)
             if store.open != "challenge", let g = game.changed(x.turn, to: x.option), !g.isOver {
                 Button(words.say("ui.redo.go")) { dismiss(); store.carryOn(g) }.buttonStyle(PenButton(loud: true)).padding(.top, 4)
@@ -75,7 +75,7 @@ struct RedoView: View {
         }
         .foregroundStyle(Ink.ink).sticky(tilt: 0)
     }
-    private func stamp(_ g: Game) -> String { words.say("stamp.\((g.state.ending ?? .handedOver).rawValue)") }
+    private func stamp(_ g: Game) -> String { words.say(g.state.owned ? "stamp.owned" : "stamp.\((g.state.ending ?? .handedOver).rawValue)") }
     private func pair(_ key: String, _ args: [String: Arg], _ a: String, _ b: String, better: Int) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(words.say(key, args)).font(.small)

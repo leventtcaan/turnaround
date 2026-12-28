@@ -48,13 +48,11 @@ public struct Game: Sendable {
     public var paymentsLeft: [(week: Int, amount: Cents)] {
         (shop.payments.map { ($0.key, $0.value) } + [(Game.weeks, bankDemand)]).filter { $0.0 > state.lastClosedWeek }.sorted { $0.0 < $1.0 }
     }
-    /// Cash when the bank next calls, if every week until then goes like the last one.
+    /// Cash when the bank next calls, if the coming weeks go like the last two.
     public var outlook: Cents {
-        // Instalments and the old owner's last bill have an end date, so they are taken from the plan and not from last week.
-        let last = state.lastClosedWeek, n = nextPayment.week - last
-        let plain = (figure("usual", week: last)?.value ?? 0) - state.ledger.sum(["cash/loan"], week: last) + (last <= Shop.tailWeeks ? shop.tail : 0)
+        let last = state.lastClosedWeek
         let tail = shop.tail * max(0, min(nextPayment.week, Shop.tailWeeks) - last)
-        return cash + plain * n + state.agreed(through: nextPayment.week) - tail - state.debts.reduce(0) { $0 + $1.amount * min($1.left, max(0, nextPayment.week - max($1.from, last + 1) + 1)) } - (nextPayment.week == Game.weeks ? dueAtTheEnd : 0)
+        return cash + state.expected(through: nextPayment.week) - tail - state.debts.reduce(0) { $0 + $1.amount * min($1.left, max(0, nextPayment.week - max($1.from, last + 1) + 1)) } - (nextPayment.week == Game.weeks ? dueAtTheEnd : 0)
     }
     /// Instalments that would still be open when the bank counts. They are due that day.
     public var dueAtTheEnd: Cents { state.debts.reduce(0) { $0 + $1.amount * max(0, $1.left - max(0, Game.weeks - max($1.from, state.lastClosedWeek + 1) + 1)) } }
@@ -363,6 +361,10 @@ public struct PriceTag: Sendable, Equatable {
     /// There is a catch, and nobody has said yet what it is.
     public var later = false
     public var sells = false
+    /// What is in the till already; it stays yours when you sell.
+    public var till: Cents = 0
+    /// Weekly costs that come with a yes.
+    public var ifYes: [Weekly] = []
     /// A favour: this much stays in the till if the answer is yes.
     public var favour: Cents = 0
     /// Fewer customers a week, for good. The least and the most, over every way it can turn out.
@@ -374,7 +376,7 @@ public struct PriceTag: Sendable, Equatable {
     /// Fewer customers for some weeks only, when that is certain.
     public struct Away: Sendable, Equatable { public let n: Int, weeks: Int }
     public var away: [Away] = []
-    static let work = ["deliveries", "sessions", "passes", "parcels", "service", "hotelbags", "weddings"]
+    static let work = ["deliveries", "sessions", "passes", "parcels", "service", "hotelbags", "weddings", "room"]
     /// What it can cost on top of `now`, depending on something the player cannot see from here.
     public var perhaps: Cents = 0
 }
@@ -430,8 +432,9 @@ extension Game {
                 t.uncertain = true
                 let sure = max(0, min(bill(a), bill(b))); t.now -= sure; t.perhaps += max(0, bill(a), bill(b)) - sure
             case .known(_, let a, _) where Game.favour(a) > 0: t.favour += Game.favour(a)
-            case .known(let q, let a, let b): t.uncertain = t.uncertain || priceTag(q(state) ? a : b).uncertain
-            case .sell(let p): t.now += p - paymentsLeft.reduce(0) { $0 + $1.amount } - state.debts.reduce(0) { $0 + ($1.left > 0 ? $1.clear ?? $1.amount * $1.left : 0) } - billsComing.reduce(0) { $0 + $1.1 }; t.sells = true
+            case .known(let q, let a, let b):
+                t.uncertain = t.uncertain || priceTag(q(state) ? a : b).uncertain; t.ifYes += priceTag(a).weekly.filter { $0.amount < 0 }
+            case .sell(let p): t.now += p - paymentsLeft.reduce(0) { $0 + $1.amount } - state.debts.reduce(0) { $0 + ($1.left > 0 ? $1.clear ?? $1.amount * $1.left : 0) } - billsComing.reduce(0) { $0 + $1.1 }; t.sells = true; t.till = cash
             default: break
             }
         }

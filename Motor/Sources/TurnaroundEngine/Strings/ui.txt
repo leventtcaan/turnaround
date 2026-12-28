@@ -335,8 +335,8 @@ tr: Özel siparişler
 en: One-off bills and income
 tr: Tek seferlik gelir gider
 # ui.outlook
-en: If sales stay like last week, and wages and bills go as agreed, you will have {a} when the bank calls in week {n}, before you pay it.
-tr: Satış geçen haftaki gibi kalırsa, maaş ve faturalar da konuşulduğu gibi giderse, banka {n}. haftada geldiğinde, ödemeden önce kasada {a} olacak.
+en: If sales go like the last two weeks, and wages and bills as agreed, you will have {a} when the bank calls in week {n}, before you pay it.
+tr: Satış son iki haftadaki gibi giderse, maaş ve faturalar da konuşulduğu gibi olursa, banka {n}. haftada geldiğinde, ödemeden önce kasada {a} olacak.
 # ui.end.odd
 en: What only looked like a leak
 tr: Kaçak sanılan ama olmayan
@@ -419,8 +419,8 @@ tr: Yerine: {what}
 en: Cash, end of week {n}
 tr: {n}. haftanın sonunda kasa
 # ui.redo.end
-en: Cash at the end
-tr: En sonda kasa
+en: Cash on the last day, before the bank
+tr: Son gün, bankadan önce kasa
 # ui.redo.then
 en: You
 tr: Sen
@@ -439,3 +439,6 @@ tr: Sonucunu değiştirmez.
 # ui.open.gone
 en: {a} lost on each
 tr: her birinde {a} gidiyor
+# stamp.owned
+en: Saved, and yours
+tr: Kurtuldu, artık senin

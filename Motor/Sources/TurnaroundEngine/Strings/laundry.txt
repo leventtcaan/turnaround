@@ -1312,3 +1312,12 @@ tr: Yorgan, boyu fark etmez
 # slip.laundry.c.bill
 en: Two hours in the big dryer, each
 tr: Tanesi büyük kurutucuda iki saat
+# laundry.saturday.short
+en: Some of the machines were out last week. When they are back, there is room again.
+tr: Geçen hafta makinelerin bir kısmı devre dışıydı. Dönünce yine yer olacak.
+# figure.laundry.soap
+en: Detergent
+tr: Deterjan
+# figure.laundry.soap.about
+en: For the washing you do for other people.
+tr: Başkası için yıkadığın çamaşırların deterjanı.
