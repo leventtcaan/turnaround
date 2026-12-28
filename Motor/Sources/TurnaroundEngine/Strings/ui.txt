@@ -472,3 +472,48 @@ tr: Üç şeyi değiştirmek yetmiyordu. Daha ilk haftalarda başka bir yol gere
 # ui.check.again
 en: You checked this in week {n}. You can check it again in week {m}.
 tr: Buna {n}. haftada baktın. {m}. haftada yeniden bakabilirsin.
+# ui.front.rest
+en: The rest
+tr: Kalanı
+# ui.front.left
+en: Left for you
+tr: Sana kalan
+# ui.front.unpaid
+en: Not covered by sales
+tr: Satışın yetmediği
+# ui.front.pizza
+en: The week's bills, cut up
+tr: Haftanın giderleri, dilim dilim
+# ui.front.laundry
+en: What the machines earned, and what ran down the drain
+tr: Makinelerin kazandığı ve gidere akan
+# ui.front.laundry.coins
+en: Coins
+tr: Makineler
+# ui.front.laundry.service
+en: Wash-and-fold
+tr: Yıka-katla
+# ui.front.laundry.hotel
+en: Hotel
+tr: Otel
+# ui.front.laundry.drain
+en: Water, gas, soap
+tr: Su, gaz, deterjan
+# ui.front.books
+en: The bills on one shelf, as long as your sales
+tr: Giderler, satışın kadar uzun bir rafta
+# ui.front.books.shelf
+en: The shelf: what came in
+tr: Raf: gelen para
+# ui.front.books.off
+en: Fell off the end
+tr: Raftan düşen
+# ui.front.gym
+en: What came in, against what went out
+tr: Bir uçta gelen, öbür uçta giden
+# ui.front.gym.in
+en: Came in
+tr: Gelen
+# ui.front.florist
+en: Your till, week by week. The stakes are what the bank takes
+tr: Kasan, hafta hafta. Çubuklar bankanın alacağı

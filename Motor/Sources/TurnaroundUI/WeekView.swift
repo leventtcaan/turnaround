@@ -32,7 +32,7 @@ struct WeekView: View {
             .scrollDismissesKeyboard(.never).id("\(page.rawValue)\(game.state.week)")
             footer
         }
-        .background(Desk())
+        .background(Desk(shop: game.shop.id))
         .sheet(item: $why) { WhySheet(game: game, id: $0.id, week: $0.week).presentationDetents([.medium, .large]) }
         .overlay { if let turned { WeekTurn(game: game, weeks: turned...max(turned, game.state.lastClosedWeek)) { page = .today; self.turned = nil } } }
         .sensoryFeedback(.impact(weight: .light), trigger: game.state.history.count)
@@ -49,7 +49,7 @@ struct WeekView: View {
                 Spacer()
                 Color.clear.frame(width: 44, height: 44)
             }
-            Calendar12(week: game.state.week, due: Set(game.shop.payments.keys).union([Game.weeks]))
+            WeekRow(shop: game.shop.id, week: game.state.week, due: Set(game.shop.payments.keys).union([Game.weeks]))
             Button { why = Asked(id: "cash", week: game.state.week) } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(words.money(game.cash)).font(.typed(26, bold: true, .title)).lineLimit(1).minimumScaleFactor(0.55).layoutPriority(1).foregroundStyle(game.cash < 0 ? Ink.red : Ink.ink)
@@ -160,6 +160,8 @@ struct TodayPage: View {
                     .overlay { if w == 0 { PenLoop(seed: 5).stroke(Ink.red, lineWidth: 1.8).padding(-4) } }
             }
             .buttonStyle(.plain).padding(.leading, -8).accessibilityLabel(words.say("ui.net") + ", " + words.money(f.value, signed: true)).accessibilityHint(words.say("ui.tapwhy"))
+            // In the very first week the loss and the card come first.
+            if !short || game.openCards.isEmpty { ShopFront(game: game, week: w, ask: ask).padding(.vertical, 8) }
             let bank = -game.state.ledger.sum(["cash/debt"], week: w)
             if bank > 0 { Text(words.say("ui.withbank", ["a": .money(bank)])).font(.prose).foregroundStyle(Ink.ink).fixedSize(horizontal: false, vertical: true) }
             Text(words.say("ui.tapwhy")).font(.small).foregroundStyle(Ink.faint)

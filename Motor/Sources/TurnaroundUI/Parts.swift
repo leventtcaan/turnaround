@@ -130,28 +130,6 @@ struct TextButton: View {
     }
 }
 
-/// A box for each week, one ticked each Monday.
-struct Calendar12: View {
-    @Environment(\.words) private var words
-    let week: Int, due: Set<Int>
-    var body: some View {
-        HStack(alignment: .top, spacing: 5) {
-            ForEach(1...Game.weeks, id: \.self) { n in
-                VStack(spacing: 1) { ZStack {
-                    Rectangle().stroke(n == week ? Ink.red : Ink.ink.opacity(0.45), lineWidth: n == week ? 2 : 1)
-                    if n < week { Text("✓").font(.hand(15)).foregroundStyle(Ink.ink) }
-                    if n == week { Text("\(n)").font(.typed(12, bold: true)).foregroundStyle(Ink.red) }
-                }
-                .frame(maxWidth: 26).frame(height: 26)
-                    Text(due.contains(n) ? "$" : " ").font(.typed(12, bold: true)).foregroundStyle(n < week ? Ink.faint : Ink.red)
-                }
-            }
-        }
-        .dynamicTypeSize(...DynamicTypeSize.large)
-        .accessibilityElement(children: .ignore).accessibilityLabel(words.say("ui.weekof", ["n": .n(week)]))
-    }
-}
-
 struct FindingNote: View {
     @Environment(\.words) private var words
     let shop: String, result: LookResult
@@ -168,6 +146,6 @@ struct FindingNote: View {
             }
             Text(words.say(result.finding.remark)).font(.system(.callout, design: .serif).italic()).padding(.top, 2)
         }
-        .foregroundStyle(Ink.ink).sticky()
+        .foregroundStyle(Ink.ink).padding(.top, 6).sticky().overlay(alignment: .top) { NoteHead(shop: shop).rotationEffect(.degrees(-0.7)) }
     }
 }

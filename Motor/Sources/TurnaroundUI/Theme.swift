@@ -90,10 +90,20 @@ struct Torn: Shape {
 
 /// Squared paper behind everything.
 struct Desk: View {
+    /// Each shop keeps its books on its own paper; the street uses plain ruled paper.
+    var shop = ""
     var body: some View {
         Canvas { c, size in
             var p = Path()
-            for y in stride(from: 28.0, through: size.height, by: 28) { p.move(to: CGPoint(x: 0, y: y)); p.addLine(to: CGPoint(x: size.width, y: y)) }
+            func across(_ y: CGFloat) { p.move(to: CGPoint(x: 0, y: y)); p.addLine(to: CGPoint(x: size.width, y: y)) }
+            func down(_ x: CGFloat) { p.move(to: CGPoint(x: x, y: 0)); p.addLine(to: CGPoint(x: x, y: size.height)) }
+            switch shop {
+            case "laundry": for y in stride(from: 28.0, through: size.height, by: 56) { across(y); across(y + 4) }
+            case "gym": for y in stride(from: 24.0, through: size.height, by: 24) { across(y) }; for x in stride(from: 12.0, through: size.width, by: 24) { down(x) }
+            case "florist": for y in stride(from: 24.0, through: size.height, by: 24) { for x in stride(from: 12.0, through: size.width, by: 24) { p.addEllipse(in: CGRect(x: x, y: y, width: 1.4, height: 1.4)) } }
+            case "books": for y in stride(from: 28.0, through: size.height, by: 28) { across(y) }; down(9)
+            default: for y in stride(from: 28.0, through: size.height, by: 28) { across(y) }
+            }
             c.stroke(p, with: .color(Ink.rule.opacity(0.45)), lineWidth: 0.6)
         }
         .background(Ink.paper).ignoresSafeArea().accessibilityHidden(true)
