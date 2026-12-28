@@ -2,10 +2,13 @@ import Foundation
 import Players
 import TurnaroundEngine
 
-// swift run -c release balance [shop ...] [--seeds N] [--table] [--start]
+// swift run -c release balance [shop ...] [--seeds N] [--from N] [--table] [--cash]
 var args = Array(CommandLine.arguments.dropFirst())
 var seeds = 2_000
 if let i = args.firstIndex(of: "--seeds") { seeds = Int(args[i + 1])!; args.removeSubrange(i...(i + 1)) }
+// Tuning uses seeds 1...N. --from measures on seeds nobody has tuned against.
+nonisolated(unsafe) var from = 0
+if let i = args.firstIndex(of: "--from") { from = Int(args[i + 1])!; args.removeSubrange(i...(i + 1)) }
 let table = args.contains("--table"); args.removeAll { $0 == "--table" }
 let spread = args.contains("--cash"); args.removeAll { $0 == "--cash" }
 let shops = args.isEmpty ? Catalog.shops.map(\.id) : args
@@ -21,7 +24,7 @@ func run(_ p: Player, _ shop: String, _ cause: String, _ d: Difficulty, _ n: Int
     DispatchQueue.concurrentPerform(iterations: chunks) { c in
         var t = Tally()
         for s in stride(from: c + 1, through: n, by: chunks) {
-            let r = play(p, shop: shop, cause: cause, seed: UInt64(s), difficulty: d), g = r.game
+            let r = play(p, shop: shop, cause: cause, seed: UInt64(from + s), difficulty: d), g = r.game
             t.n += 1
             switch g.state.ending! { case .saved: t.saved += 1; case .handedOver: t.handed += 1; case .sold: t.sold += 1; case .bust: t.bust += 1 }
             t.cash += g.cash / 100; t.sq += (g.cash / 100) * (g.cash / 100); t.start += g.state.ledger.sum(["cash/"], except: ["cash/opening"], week: 0) / 100

@@ -286,3 +286,54 @@ tr: Yerine gelen
 # tag.favour
 en: {a} stays in the till if they say yes
 tr: kabul ederse {a} kasada kalır
+# any.deed
+en: The bank's other offer
+tr: Bankanın öbür teklifi
+# any.deed.body
+en: Claire has done the sum twice. "You are going to make it," she says, as if it were a medical result. "So here is the other form. {a} on top of the last payment in week 12, and there is no loan any more. Nobody from the bank ever comes here again. Except me, as a customer."
+tr: Claire hesabı iki kez yapmış. "Başaracaksınız," diyor, tahlil sonucu açıklar gibi. "O zaman öbür formu da göstereyim. 12. haftadaki son ödemenin üstüne {a} verirseniz kredi biter. Bankadan bir daha kimse gelmez. Ben hariç, o da müşteri olarak."
+# any.deed.take
+en: Sign it. The shop will be mine.
+tr: İmzala. Dükkân benim olacak.
+# any.deed.take.after
+en: She stamps it. The stamp is the friendly one. "At this rate you will be a little short," she says. "I thought you would like to know."
+tr: Damgalıyor, hem de güler yüzlü damgayla. "Böyle giderse biraz eksik kalacak," diyor. "Bilmek istersiniz diye düşündüm."
+# any.deed.no
+en: One payment at a time
+tr: Önce şu ödeme bitsin
+# any.deed.no.after
+en: "Very sensible," says Claire, and puts the form back in her bag, slowly, in case you change your mind.
+tr: "Çok mantıklı," diyor Claire. Fikrini değiştirirsin diye formu çantasına ağır ağır koyuyor.
+# line.deed
+en: Bank, the whole loan
+tr: Banka, kredinin tamamı
+# deed.yes
+en: And the loan is gone. The shop is yours, down to the last screw.
+tr: Kredi de bitti. Dükkân son vidasına kadar senin.
+# deed.no
+en: The whole loan was too much this time. The shop stays open, and so does the loan.
+tr: Kredinin tamamına bu sefer yetmedi. Dükkân açık kalıyor, kredi de sürüyor.
+# score.deed
+en: Bought out the whole loan
+tr: Kredinin tamamını kapattın
+# score.nodeed
+en: Signed for the whole loan, fell short
+tr: Kredinin tamamı için imzaladın, yetmedi
+# story.began
+en: It began in week {n}.
+tr: {n}. haftada başladı.
+# story.inherited
+en: It was there when you came.
+tr: Sen geldiğinde vardı.
+# story.took
+en: It took {a} from you.
+tr: Senden {a} götürdü.
+# story.closed
+en: You closed it in week {n}.
+tr: {n}. haftada kapattın.
+# story.early
+en: You closed it in week {n}, before it cost you anything.
+tr: {n}. haftada, sana hiçbir şeye mal olmadan kapattın.
+# story.open
+en: You never closed it.
+tr: Hiç kapatmadın.

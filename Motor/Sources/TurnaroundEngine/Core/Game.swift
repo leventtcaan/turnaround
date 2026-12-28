@@ -128,6 +128,16 @@ public struct Game: Sendable {
         return "end.\(shop.id).\(e)" + (shop.withoutThem.contains(e) && isGone(shop.people[0]) ? ".gone" : "")
     }
 
+    /// How the bank's other offer turned out, if you took it.
+    public var deedText: String? { state.pledge == nil || state.ending != .saved ? nil : state.owned ? "deed.yes" : "deed.no" }
+
+    /// Bills for earlier decisions that are on the table or on their way, at what it costs to pay them.
+    private var billsComing: [(Scene, Cents)] {
+        (openCards.map(\.id) + state.agenda.map(\.card)).compactMap(shop.scene).filter { $0.owed && stillStands($0) }.map { s in
+            (s, s.options[0].effects.reduce(0) { if case let .cash(a, _) = $1 { return $0 - a }; return $0 })
+        }
+    }
+
     // MARK: playing
 
     /// Applies a choice. Returns false, and changes nothing, if the rules do not allow it.
@@ -203,11 +213,13 @@ public struct Game: Sendable {
             case let .loanWeekly(card): for i in state.debts.indices where state.debts[i].card == card { state.debts[i].clear = nil }
             case let .loanClear(card):
                 for i in state.debts.indices where state.debts[i].card == card { state.post("cash/oneoff", -(state.debts[i].clear ?? 0), label); state.debts[i].left = 0 }
+            case .pledge: state.pledge = state.deedPrice
             case let .end(t): for i in state.mods.indices where state.mods[i].target == t { state.mods[i].until = min(state.mods[i].until ?? .max, state.week - 1) }
             case let .sell(price):
                 let owed = paymentsLeft.reduce(0) { $0 + $1.amount }
                 state.soldFor = price; state.post("cash/sold", price, label)
                 state.post("cash/debt", -owed, Phrase("line.payoff"))
+                for (s, a) in billsComing { state.post("cash/rest", -a, Phrase("line.rest", ["what": .word("\(shop.id).\(s.id)")])) }
                 settleDebts(); state.ending = .sold
             }
         }
@@ -248,7 +260,10 @@ public struct Game: Sendable {
         } else { state.bounced = false }
         if state.week == Game.weeks {
             state.ending = state.cash >= bankDemand ? .saved : .handedOver
-            if state.ending == .saved { state.post("cash/debt", -bankDemand, Phrase("line.lastpayment")) }
+            if state.ending == .saved {
+                state.post("cash/debt", -bankDemand, Phrase("line.lastpayment"))
+                if let p = state.pledge, state.cash >= p { state.post("cash/debt", -p, Phrase("line.deed")); state.owned = true }
+            }
             return
         }
         state.week += 1
@@ -292,7 +307,7 @@ public struct Game: Sendable {
     }
 
     private mutating func sendMessages() {
-        let ready = shop.notes.filter { !state.seen.contains($0.id) && $0.weeks.contains(state.week) && $0.when(state) && (!isGone($0.person) || $0.id.hasPrefix("n.after")) }
+        let ready = shop.notes.filter { !state.seen.contains($0.id) && $0.weeks.contains(state.week) && $0.when(state) && (!isGone($0.person) || ($0.id.hasPrefix("n.after") && $0.person != shop.people[0])) }
             .map { ($0, order($0.id, "note/")) }.sorted { ($0.0.urgent ? 0 : 1, $0.1) < ($1.0.urgent ? 0 : 1, $1.1) }.map(\.0)
         var from: Set<String> = []
         for n in ready where from.count < 2 && !from.contains(n.person) {
@@ -344,7 +359,7 @@ extension Game {
             case .chance, .when: t.uncertain = true
             case .known(_, let a, _) where Game.favour(a) > 0: t.favour += Game.favour(a)
             case .known(let q, let a, let b): t.uncertain = t.uncertain || priceTag(q(state) ? a : b).uncertain
-            case .sell(let p): t.now += p - paymentsLeft.reduce(0) { $0 + $1.amount } - state.debts.reduce(0) { $0 + ($1.left > 0 ? $1.clear ?? $1.amount * $1.left : 0) }; t.sells = true
+            case .sell(let p): t.now += p - paymentsLeft.reduce(0) { $0 + $1.amount } - state.debts.reduce(0) { $0 + ($1.left > 0 ? $1.clear ?? $1.amount * $1.left : 0) } - billsComing.reduce(0) { $0 + $1.1 }; t.sells = true
             default: break
             }
         }

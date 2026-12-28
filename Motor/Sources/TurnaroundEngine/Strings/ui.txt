@@ -335,8 +335,8 @@ tr: Özel siparişler
 en: One-off bills and income
 tr: Tek seferlik gelir gider
 # ui.outlook
-en: If the coming weeks go like this one, you will have {a} when the bank calls in week {n}.
-tr: Önündeki haftalar da böyle geçerse, banka {n}. haftada geldiğinde kasada {a} olacak.
+en: If the coming weeks go like this one, you will have {a} when the bank calls in week {n}, before you pay it.
+tr: Önündeki haftalar da böyle geçerse, banka {n}. haftada geldiğinde, ödemeden önce kasada {a} olacak.
 # ui.end.odd
 en: What only looked like a leak
 tr: Kaçak sanılan ama olmayan
@@ -352,3 +352,6 @@ tr: Kaydedilemedi, telefon dolu olabilir. Uygulama açık kaldıkça oyunun kayb
 # ui.unsaved.retry
 en: Try again
 tr: Yeniden dene
+# ui.pledged
+en: Whole loan: {a} more
+tr: Kredinin tamamı: {a} daha

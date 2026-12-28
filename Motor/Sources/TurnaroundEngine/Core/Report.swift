@@ -21,6 +21,18 @@ public struct Report: Sendable {
 }
 
 extension Game {
+    /// When a leak began, what it took and when it stopped. One that was stopped before it cost anything says so.
+    public func story(_ cause: String) -> [Phrase] {
+        var p: [Phrase] = []
+        let took = -state.ledger.entries.filter { $0.book == "truth/" + cause && $0.week > 0 }.reduce(0) { $0 + $1.amount }
+        p.append(cause == state.second ? Phrase("story.began", ["n": .n(state.secondWeek)]) : Phrase("story.inherited"))
+        if took > 0 { p.append(Phrase("story.took", ["a": .money(took)])) }
+        let lost = -state.ledger.entries.filter { $0.book == "missed/" + cause && $0.week > 0 }.reduce(0) { $0 + $1.amount }
+        if lost > 0, took > 0 { p.append(Phrase("missed.\(shop.id).\(cause)", ["a": .money(lost)])) }
+        if let w = state.closed[cause] { p.append(Phrase(took > 0 ? "story.closed" : "story.early", ["n": .n(w)])) } else { p.append(Phrase("story.open")) }
+        return p
+    }
+
     public func report() -> Report {
         let s = state
         var l: [Report.Line] = []
@@ -31,9 +43,10 @@ extension Game {
         case .handedOver: l.append(.init(what: Phrase("score.handed"), points: 100))
         case .bust: l.append(.init(what: Phrase("score.bust"), points: 0))
         }
-        let counted = s.cash + (ending == .saved ? bankDemand : 0) // what the bank found before it took its last payment
+        let counted = s.cash + (ending == .saved ? bankDemand : 0) + (s.owned ? s.pledge ?? 0 : 0) // what the bank found before it took its last payment
         let share = max(0, min(1500, counted * 1000 / bankDemand))
         l.append(.init(what: Phrase("score.cash", ["a": .money(counted), "b": .money(bankDemand)]), points: share / 5))
+        if s.pledge != nil, ending == .saved { l.append(.init(what: Phrase(s.owned ? "score.deed" : "score.nodeed"), points: s.owned ? 150 : 0)) }
         if let f = s.fixedWeek { l.append(.init(what: Phrase("score.found", ["n": .n(f)]), points: (13 - f) * 12)) }
         else { l.append(.init(what: Phrase("score.notfound"), points: 0)) }
         if let c = s.second {
@@ -71,7 +84,7 @@ extension Game {
     public func beforeAndAfter() -> [(book: String, before: Cents, after: Cents)] {
         let last = state.lastClosedWeek, first = max(1, last - 1)
         func sums(_ w: ClosedRange<Int>) -> [String: Int] {
-            state.ledger.lines(["cash/"], except: ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering", "cash/sold", "cash/rest"], weeks: w)
+            state.ledger.lines(["cash/"], except: Shop.notUsual, weeks: w)
                 .reduce(into: [:]) { $0[$1.book.split(separator: "/").map(String.init)[1], default: 0] += $1.amount }
         }
         let a = sums(0...0), b = sums(first...max(first, last)), n = max(first, last) - first + 1

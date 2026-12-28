@@ -9,10 +9,10 @@ en: Empty shelves on Friday. Empty account on Monday.
 tr: Cuma raflar boş. Pazartesi kasa boş.
 # shop.florist.intro
 en: A narrow shop between a pharmacy and a church, which covers most occasions. The last owner gave credit to grooms, widowers and anyone who cried.
-tr: Bir eczaneyle bir kilisenin arasında dar bir dükkân; hayattaki çoğu gün için uygun yer. Eski sahibi damatlara, dullara ve ağlayan herkese veresiye yazarmış.
+tr: Bir eczaneyle bir kilisenin arasında dar bir dükkân; hayatın çoğu günü için biçilmiş yer. Eski sahibi damatlara, dullara ve ağlayan herkese veresiye yazarmış.
 # shop.florist.ask
 en: You sell everything that lives. What is dying?
-tr: Canlı olan her şeyi satıyorsun. Peki ne ölüyor?
+tr: Canlı olan her şeyi satıyorsun. Peki ölen ne?
 # shop.florist.tail
 en: Old owner's Sunday market stall, ends after week 3
 tr: Eski sahibin pazar tezgâhı, 3. haftadan sonra bitiyor
@@ -20,26 +20,26 @@ tr: Eski sahibin pazar tezgâhı, 3. haftadan sonra bitiyor
 en: The Full Garden
 tr: Bahçe Paketi
 # cause.florist.weddings.how
-en: A brochure from years ago offers "The Full Garden": an arch, sixteen tables, four hundred stems, one small price. Brides kept finding it. Each wedding cost more than it paid. The clue was the cost against the price.
-tr: Yıllar önceki bir broşürde "Bahçe Paketi" var: bir kemer, on altı masa, dört yüz dal, küçücük bir fiyat. Gelinler onu bulmaya devam etti. Her düğün kazandırdığından fazlasını götürdü. İpucu maliyetin fiyata oranıydı.
+en: A brochure from years ago offers "The Full Garden": two arches, sixteen tables, four hundred stems, one small price. The brides found it again and showed each other. Each wedding cost more than it paid. The clue was the cost against the price.
+tr: Yıllar önceki bir broşürde "Bahçe Paketi" var: iki kemer, on altı masa, dört yüz dal, küçücük bir fiyat. Gelinler onu yeniden bulup birbirine gösterdi. Her düğün kazandırdığından fazlasını götürdü. İpucu maliyetin fiyata oranıydı.
 # cause.florist.cold
 en: The cold room at night
 tr: Gece ısınan soğuk oda
 # cause.florist.cold.how
-en: The door seal was torn and the motor gave up around midnight. By morning it was cold again and nobody knew. The flowers knew. The clue was the bin: a quarter of what you bought.
-tr: Kapının lastiği yırtılmıştı, motor da gece yarısı pes ediyordu. Sabaha oda yine soğuk oluyor, kimse anlamıyordu. Çiçekler anlıyordu. İpucu çöptü: aldığın çiçeğin dörtte biri.
+en: The door seal was torn and the motor gave up around midnight. By morning it was cold again and nobody knew. The flowers knew. The clue was the bin: more than one stem in five.
+tr: Kapının lastiği yırtılmıştı, motor da gece yarısı pes ediyordu. Sabaha oda yine soğuk oluyor, kimse anlamıyordu. Çiçekler anlıyordu. İpucu çöptü: beş daldan birinden fazlası.
 # cause.florist.van
 en: The van's other journeys
 tr: Kamyonetin öbür yolculukları
 # cause.florist.van.how
-en: You pay the van by the kilometre. Three nights a week Jonah drove his sister to a hospital two hours away. He had been trying to tell you since the day you came. The clue was kilometres per delivery.
-tr: Kamyonetin parasını kilometreyle ödüyorsun. Jonah haftada üç gece kız kardeşini iki saat ötedeki hastaneye götürüyordu. Geldiğin günden beri söylemeye çalışıyordu. İpucu teslimat başına kilometreydi.
+en: You pay the van by the kilometre. Three nights a week Jonah drove his sister to a hospital two hours away. He had been trying to tell you. The clue was kilometres per delivery.
+tr: Kamyonetin parasını kilometreyle ödüyorsun. Jonah haftada üç gece kız kardeşini iki saat ötedeki hastaneye götürüyordu. Kaç kez söylemeye çalıştı. İpucu teslimat başına kilometreydi.
 # truth.florist.weddings
 en: Lost on every Full Garden
 tr: Her Bahçe Paketi'nde verilen zarar
 # missed.florist.weddings
-en: And {a} those weddings would have earned at an honest price.
-tr: Ayrıca o düğünler doğru fiyatla {a} kazandırırdı.
+en: At $630 for 330 stems, the same weddings would have earned you {a}.
+tr: Aynı düğünler 330 dal için 630 $ olsaydı sana {a} kazandırırdı.
 # truth.florist.cold
 en: Flowers that died in the night
 tr: Gece ölen çiçekler
@@ -210,8 +210,8 @@ tr: Sigorta, kâğıt, kurdele
 en: Deliveries
 tr: Teslimat
 # figure.florist.deliveries.about
-en: Bouquets Jonah took to a door, and why there were that many.
-tr: Jonah'nın kapıya götürdüğü buketler ve nedeni.
+en: Bouquets taken to a door, and why there were that many.
+tr: Kapıya götürülen buketler ve nedeni.
 # figure.florist.flowers
 en: Flowers bought
 tr: Alınan çiçek
@@ -225,11 +225,11 @@ tr: Düğün geliri
 en: What the couples paid.
 tr: Çiftlerin ödediği.
 # figure.florist.van
-en: Van
-tr: Kamyonet
+en: Van or courier
+tr: Kamyonet ya da kurye
 # figure.florist.van.about
-en: Leased at $1.10 for every kilometre it moves, whoever it moves for.
-tr: Kilometresi 1,10 $ ile kiralık; kim için gittiği fark etmiyor.
+en: The van costs $1.10 for every kilometre it moves, whoever it moves for. A courier would charge by the door.
+tr: Kamyonetin her kilometresi 1,10 $; kim için gittiği fark etmiyor. Kurye olsa kapı başına alırdı.
 # figure.florist.binned
 en: Binned, of every 100 stems
 tr: Her 100 daldan çöpe giden
@@ -352,8 +352,8 @@ tr: Kapanıştan sonra yapılan
 en: Three nights, about two hundred each time. On the passenger seat there is a blanket and a crossword, half done.
 tr: Üç gece, her seferinde iki yüz kadar. Yan koltukta bir battaniye ve yarım kalmış bir bulmaca var.
 # florist.odometer.odd
-en: Six extra kilometres on the rainy days. On the seat there is one rose petal.
-tr: Yağmurlu günlerde altışar kilometre fazla. Koltukta tek bir gül yaprağı var.
+en: A few extra kilometres on the rainy days, all before closing. On the seat there is one rose petal.
+tr: Yağmurlu günlerde birkaç kilometre fazla, hepsi kapanıştan önce. Koltukta tek bir gül yaprağı var.
 # florist.odometer.fine
 en: Every kilometre has a name and a street.
 tr: Her kilometrenin bir adı, bir sokağı var.
@@ -406,8 +406,8 @@ tr: Çiçeklerin üstündeki lamba
 en: Saved each week with cool ones
 tr: Isınmayan lambalarla haftada kazanılan
 # florist.meter.any
-en: It was the radio. The song was nearly over, too.
-tr: Radyoymuş. Şarkı da tam bitiyormuş.
+en: What made them shout was the radio. The song was nearly over, too.
+tr: Bağırtan, radyonun fişiymiş. Şarkı da tam bitiyormuş.
 
 # florist.mixup
 en: Two cards, two doors
@@ -1014,7 +1014,7 @@ en: The pharmacist from next door
 tr: Yandaki eczacı
 # florist.buyer.body
 en: She needs a bigger shop. People are not well. Nine thousand dollars, and the bank is paid from it. She has always liked your smell, she says, and turns red.
-tr: Daha büyük bir yere ihtiyacı var. İnsanlar iyi değil. Dokuz bin dolar veriyor, banka da bundan ödenir. Kokunuzu hep sevdim diyor ve kızarıyor.
+tr: Hasta çok, eczaneye sığmıyor. Dokuz bin dolar veriyor, banka da bundan ödenir. Kokunuzu hep sevdim diyor ve kızarıyor.
 # florist.buyer.no
 en: The smell stays
 tr: Koku kalıyor
@@ -1084,7 +1084,7 @@ en: Buy fresh every morning, store less
 tr: Her sabah taze al, az sakla
 # florist.cold.daily.after.yes
 en: Pieter charges more for small boxes. The bins are light. The lids close.
-tr: Pieter küçük kutuya daha fazla alıyor. Çöpler hafif. Kapakları kapanıyor.
+tr: Pieter'den az az, sık sık alıyorsun; küçük kutu biraz daha pahalı. Çöpler hafif. Kapakları kapanıyor.
 # florist.cold.daily.after.no
 en: Pieter is delighted. You see him every day at five, and it was not the flowers that were tired.
 tr: Pieter memnun. Her sabah beşte onu görüyorsun. Yorgun olan çiçekler değilmiş.
@@ -1098,11 +1098,11 @@ tr: Kamyonet kilometreyle kiralık. Anahtarlar gece gündüz Jonah'da, çünkü 
 en: Ask him about the kilometres
 tr: Kilometreleri sor
 # florist.jonah.talk.after.yes
-en: You put the two numbers on the counter. He looks at them for a long time. "My sister," he says. "Three nights a week. There's no train." You find a volunteer driver for two of the nights, and he pays towards the third.
-tr: İki sayıyı tezgâha koyuyorsun. Uzun uzun bakıyor. "Kız kardeşim," diyor. "Haftada üç gece. Tren yok." İki gece için gönüllü bir şoför buluyorsunuz, üçüncünün parasına o da katılıyor.
+en: You put the two numbers on the counter. He looks at them for a long time. "My sister," he says. "Three nights a week. There's no train." You find a volunteer who drives there. Jonah still fetches her halfway once a week, ninety kilometres, and pays forty dollars towards it.
+tr: İki sayıyı tezgâha koyuyorsun. Uzun uzun bakıyor. "Kız kardeşim," diyor. "Haftada üç gece. Tren yok." Oraya giden gönüllü bir şoför buluyorsunuz. Jonah haftada bir kez onu yarı yoldan alıyor, doksan kilometre; bunun için kırk dolar ödüyor.
 # florist.jonah.talk.after.no
-en: "What kilometres?" asks Jonah, too quickly. You have no number to say back.
-tr: "Hangi kilometreler?" diyor Jonah, fazla hızlı. Karşılık verecek bir sayın yok.
+en: "What kilometres?" asks Jonah, too quickly. Nothing you have in your hand says he is wrong.
+tr: "Hangi kilometreler?" diyor Jonah, fazla hızlı. Elinde onu yalanlayan bir şey yok.
 # florist.jonah.keys
 en: The keys stay in the shop at night
 tr: Anahtarlar gece dükkânda kalsın
@@ -1132,7 +1132,7 @@ en: Two dollars more for delivery
 tr: Teslimat iki dolar artsın
 # florist.prices.delivery.after
 en: Guilty people do not notice. In-laws do.
-tr: Suçlular fark etmiyor. Kayınvalideler ediyor.
+tr: Suçlular fark etmiyor. Kayınvalideler fark ediyor.
 # florist.window
 en: The window
 tr: Vitrin
@@ -1234,7 +1234,7 @@ en: Spread the word
 tr: Dükkânı duyur
 # florist.flyers.body
 en: Everyone forgets a birthday. You could forget it for them a little less.
-tr: Herkes bir doğum günü unutur. Sen onlar için biraz daha az unutabilirsin.
+tr: Herkes bir doğum günü unutur. Onların yerine sen hatırlayabilirsin.
 # florist.flyers.cards
 en: Reminder cards, sent to everyone
 tr: Herkese hatırlatma kartı yolla
@@ -1249,7 +1249,7 @@ en: The nurses tape one of your cards to the lift, at eye level.
 tr: Hemşireler kartlarından birini asansöre, göz hizasına yapıştırıyor.
 # florist.bench
 en: The old binding bench
-tr: Eski bağlama tezgâhı
+tr: Eski buket tezgâhı
 # florist.bench.body
 en: Oak, sixty years old, with a dip where everyone's elbow goes. A restaurant will pay five hundred and fifty for it.
 tr: Meşe, altmış yıllık, herkesin dirseğini koyduğu yer çukurlaşmış. Bir lokanta beş yüz elli veriyor.
@@ -1267,8 +1267,8 @@ tr: Günaydın. Sapları çapraz kes, suyu değiştir, bir erkeğe karanfilin uc
 en: I'm Jonah, I do the van. There was something I wanted to ask you. It can wait. Welcome!
 tr: Ben Jonah, kamyonet bende. Sana bir şey soracaktım. Sonra da olur. Hoş geldin!
 # florist.n.tail
-en: The market stall is no longer yours, and nor is its three hundred a week. The first large payment leaves at the end of this week.
-tr: Pazar tezgâhı artık senin değil, haftalık üç yüz doları da. İlk büyük ödeme bu haftanın sonunda çıkıyor.
+en: The last owner had also signed for a Sunday market stall, three hundred a week. That contract has run out, so the money stays with you. The first large payment leaves at the end of this week.
+tr: Eski sahibi haftada üç yüz dolara bir pazar tezgâhı da kiralamıştı. O sözleşme bitti, para artık sende kalıyor. İlk büyük ödeme bu haftanın sonunda çıkıyor.
 # florist.n.bank.three
 en: The first large payment is due at the end of week 4. I had this printed on a card, but it looked like condolences.
 tr: İlk büyük ödeme 4. haftanın sonunda. Bunu karta bastırmıştım ama taziye gibi durdu.
@@ -1365,3 +1365,6 @@ tr: Bir düğünün hesabıyla Grace'e geri dön
 # florist.jonah.talk.again
 en: Go back to Jonah with the two numbers
 tr: İki sayıyla Jonah'ya geri dön
+# florist.thermometer.small
+en: Still warm at three. But there is almost nothing left in there to ruin.
+tr: Gece üçte yine ılık. Ama içeride bozulacak pek bir şey kalmamış.

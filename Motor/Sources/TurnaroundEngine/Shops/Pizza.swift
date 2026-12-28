@@ -218,7 +218,7 @@ extension Catalog {
                 Option("split", [.owe(usd(95), weeks: 8)]),
                 Option("ignore", [.chance(350, [], [.later(4, "taxback")])]),
             ]),
-            Scene("taxback", "bank", kind: .agenda, [
+            Scene("taxback", "bank", kind: .agenda, owed: true, [
                 Option("pay", [.cash(-usd(900))]),
                 Option("fight", [.chance(250, [.cash(-usd(560))], [.cash(-usd(1_150))])]),
             ]),
@@ -236,11 +236,11 @@ extension Catalog {
                 Option("once", [.cash(-usd(60)), .mod("customers", 14, weeks: 1), .trust("danny", 2)]),
                 Option("no", [.trust("danny", -6)]),
             ]),
-            Scene("lawyer", "danny", kind: .agenda, [
+            Scene("lawyer", "danny", kind: .agenda, owed: true, [
                 Option("settle", [.cash(-usd(900))]),
                 Option("court", [.trust("rosa", -8), .chance(350, [.cash(-usd(300))], [.cash(-usd(1_500)), .rep(-3)])]),
             ]),
-            Scene("notice", "vic", kind: .agenda, [
+            Scene("notice", "vic", kind: .agenda, owed: true, [
                 Option("pay", [.cash(-usd(800))]),
                 Option("refuse", [.trust("rosa", -4), .chance(350, [.cash(-usd(250))], [.cash(-usd(1_300))])]),
             ]),
@@ -355,7 +355,7 @@ extension Catalog {
                       remark: s.remark("pizza.papers", "any"), proof: false)
             },
             Look("meter", when: { !$0.looked("meter") && !$0.has("newoven") }) { s in
-                .init([.init("pizza.meter.bill", s.value("energy"), .money), .init("pizza.meter.oven", usd(310), .money), .init("pizza.meter.new", usd(215), .money)],
+                .init([.init("pizza.meter.bill", -s.ledger.sum(["cash/energy"], week: s.lastClosedWeek), .money), .init("pizza.meter.oven", usd(310), .money), .init("pizza.meter.new", usd(215), .money)],
                       remark: s.remark("pizza.meter", "any"), proof: false)
             },
         ],

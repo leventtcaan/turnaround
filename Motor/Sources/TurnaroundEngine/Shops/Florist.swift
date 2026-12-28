@@ -11,7 +11,7 @@ extension Catalog {
         staff: ["mei", "jonah"],
         causes: ["weddings", "cold", "van"],
         demand: [.normal: usd(3_500), .expert: usd(3_050)],
-        opening: [.normal: usd(9_480), .expert: usd(9_300)],
+        opening: [.normal: usd(9_480), .expert: usd(9_240)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
@@ -79,7 +79,7 @@ extension Catalog {
             let each = w.value("wstems") * 10 / 9 * w.value("stem") + w.value("whands")
             let lost = weddings * max(0, each - w.value("price.wedding")) / 100 * 100
             w.truth("weddings", lost)
-            w.missed("weddings", weddings * usd(200))
+            w.missed("weddings", weddings * (usd(630) - 330 * 10 / 9 * w.value("stem") - usd(120)) / 100 * 100)
             let fresh = ((loose + bride) * 10 + 8) / 9
             w.truth("cold", max(0, all - fresh) * w.value("stem") / 100 * 100)
             w.truth("van", courier ? 0 : max(0, w.value("detour")) * w.value("km") / 100 * 100)
@@ -161,7 +161,7 @@ extension Catalog {
                 Option("split", [.owe(usd(94), weeks: 8)]),
                 Option("ignore", [.chance(350, [], [.later(4, "levy_back")])]),
             ]),
-            Scene("levy_back", "bank", kind: .agenda, [
+            Scene("levy_back", "bank", kind: .agenda, owed: true, [
                 Option("pay", [.cash(-usd(890))]),
                 Option("fight", [.chance(250, [.cash(-usd(550))], [.cash(-usd(1_130))])]),
             ]),
@@ -181,7 +181,7 @@ extension Catalog {
             Scene("rose", "kaplan", weeks: 1...8, [
                 Option("gift", [.cash(-usd(60)), .trust("kaplan", 12)]),
                 Option("story", [.trust("kaplan", 6), .mod("customers", 8, weeks: 4)]),
-                Option("charge", [.trust("kaplan", -12)]),
+                Option("charge", [.cash(usd(3)), .trust("kaplan", -12)]),
             ]),
             Scene("ticket", "jonah", weeks: 2...10, when: { !$0.did("jonah", "courier") }, [
                 Option("pay", [.cash(-usd(180)), .trust("jonah", 6)]),
@@ -192,7 +192,7 @@ extension Catalog {
                 Option("tell", [.rep(2), .chance(500, [.cash(usd(160)), .rep(1)], [])]),
                 Option("sell", [.cash(usd(380)), .chance(600, [], [.rep(-6)])]),
             ]),
-            Scene("claim", "grace", kind: .agenda, [
+            Scene("claim", "grace", kind: .agenda, owed: true, [
                 Option("pay", [.cash(-usd(820))]),
                 Option("refuse", [.rep(-1), .chance(350, [.cash(-usd(260))], [.cash(-usd(1_280))])]),
             ]),
@@ -277,13 +277,13 @@ extension Catalog {
                              remark: s.remark("florist.quote", bad ? "bad" : s.decoy == "weddings" ? "odd" : "fine"), proof: bad)
             },
             Look("thermometer", proves: "cold", when: { $0.stale("thermometer") }) { s in
-                let bad = s.value("waste") > 200
-                return .init([.init("florist.thermometer.evening", 4, .count), .init("florist.thermometer.night", bad ? 15 : s.decoy == "cold" ? 6 : 4, .count), .init("florist.thermometer.want", 4, .count)],
-                             remark: s.remark("florist.thermometer", bad ? "bad" : s.decoy == "cold" ? "odd" : "fine"), proof: bad)
+                let bad = s.value("waste") > 200, small = !bad && s.did("cold", "daily") && s.closed["cold"] != nil && !s.did("cold", "repair")
+                return .init([.init("florist.thermometer.evening", 4, .count), .init("florist.thermometer.night", bad || small ? 15 : s.decoy == "cold" ? 6 : 4, .count), .init("florist.thermometer.want", 4, .count)],
+                             remark: s.remark("florist.thermometer", bad ? "bad" : small ? "small" : s.decoy == "cold" ? "odd" : "fine"), proof: bad)
             },
             Look("odometer", proves: "van", when: { $0.stale("odometer") && !$0.did("jonah", "courier") }) { s in
                 let w = s.lastClosedWeek, x = s.value("detour"), bad = x > 200, n = s.ledger.sum(["deliveries"], week: w)
-                return .init([.init("florist.odometer.all", n * 6 + x, .count), .init("florist.odometer.list", n * 6, .count), .init("florist.odometer.night", x * 94 / 100, .count)],
+                return .init([.init("florist.odometer.all", n * 6 + x, .count), .init("florist.odometer.list", n * 6, .count), .init("florist.odometer.night", bad ? x * 94 / 100 : 0, .count)],
                              remark: s.remark("florist.odometer", bad ? "bad" : x > 0 ? "odd" : "fine"), proof: bad)
             },
             Look("morning", when: { !$0.looked("morning") }) { s in
@@ -295,7 +295,7 @@ extension Catalog {
                 .init([.init("florist.papers.rent", s.value("rent"), .money), .init("florist.papers.street", usd(2_300), .money)], remark: s.remark("florist.papers", "any"), proof: false)
             },
             Look("meter", when: { !$0.looked("meter") && !$0.did("lamps") }) { s in
-                .init([.init("florist.meter.bill", s.value("energy"), .money), .init("florist.meter.lamps", 26, .count), .init("florist.meter.new", usd(45), .money)], remark: s.remark("florist.meter", "any"), proof: false)
+                .init([.init("florist.meter.bill", -s.ledger.sum(["cash/energy"], week: s.lastClosedWeek), .money), .init("florist.meter.lamps", 26, .count), .init("florist.meter.new", usd(45), .money)], remark: s.remark("florist.meter", "any"), proof: false)
             },
         ],
         notes: [

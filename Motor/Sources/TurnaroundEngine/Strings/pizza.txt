@@ -1069,8 +1069,8 @@ tr: Vic'i oturt, faturaları birlikte incele
 en: You put his invoice next to your scale. Vic looks at both for a long time. "My brother does the loading," he says, and writes a cheque.
 tr: Faturasını tartının yanına koyuyorsun. Vic ikisine uzun uzun bakıyor. "Yüklemeyi kardeşim yapıyor," deyip çek yazıyor.
 # pizza.vic.confront.after.no
-en: "What did you weigh? When?" You have nothing to show him. He leaves insulted, and the next invoices are dearer.
-tr: "Neyi tarttın? Ne zaman?" Gösterecek bir şeyin yok. Kırılıp gidiyor, sonraki faturalar daha pahalı geliyor.
+en: "What exactly is short?" You have nothing to show him. He leaves insulted, and the next invoices are dearer.
+tr: "Eksik olan ne, söyle." Gösterecek bir şeyin yok. Kırılıp gidiyor, sonraki faturalar daha pahalı geliyor.
 # pizza.vic.switch
 en: Move to Northfield Dairy
 tr: Northfield Süt'e geç

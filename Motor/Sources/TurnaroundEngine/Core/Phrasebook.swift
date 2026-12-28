@@ -19,10 +19,11 @@ public struct Phrasebook: Sendable {
     }
 
     public var keys: [String] { Array(words.keys) }
-    public func text(_ key: String) -> String? { words[key] }
+    /// A scene that is the same in every shop has its words once, under "any." instead of the shop's name.
+    public func text(_ key: String) -> String? { words[key] ?? key.firstIndex(of: ".").flatMap { words["any" + key[$0...]] } }
 
     public func say(_ p: Phrase) -> String {
-        guard var t = words[p.key] else { return p.key }
+        guard var t = text(p.key) else { return p.key }
         for (k, v) in p.args { t = t.replacingOccurrences(of: "{\(k)}", with: say(v)) }
         return t
     }
@@ -33,7 +34,7 @@ public struct Phrasebook: Sendable {
         case let .n(n): return number(n)
         case let .money(c): return money(c)
         case let .percent(p): return format(p, .percent)
-        case let .word(k): return words[k] ?? k
+        case let .word(k): return text(k) ?? k
         }
     }
 

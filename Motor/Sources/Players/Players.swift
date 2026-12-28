@@ -237,6 +237,7 @@ private func worth(_ e: [Effect], _ g: Game, _ style: Player.Style, blind: Bool 
         case let .promise(_, _, c): return t + (g.shop.scene(c)!.options.map { worth($0.effects, g, style) }.max() ?? 0) * 9 / 10
         case let .unless(q, a): return t + (q(g.state) ? 0 : worth(a, g, style))
         case .broke: return t - 6_000 * care
+        case .pledge: return t - usd(300) // more to pay in week 12; no test player reaches for it
         default: return t
         }
     }

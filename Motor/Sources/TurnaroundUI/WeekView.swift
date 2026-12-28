@@ -52,7 +52,11 @@ struct WeekView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(words.money(game.cash)).font(.typed(26, bold: true, .title)).foregroundStyle(game.cash < 0 ? Ink.red : Ink.ink)
                     Spacer(minLength: 6)
-                    Text(words.say("ui.bankwants", ["a": .money(game.nextPayment.amount), "n": .n(game.nextPayment.week)])).font(.small).foregroundStyle(Ink.faint).multilineTextAlignment(.trailing)
+                    VStack(alignment: .trailing, spacing: 1) {
+                        Text(words.say("ui.bankwants", ["a": .money(game.nextPayment.amount), "n": .n(game.nextPayment.week)])).foregroundStyle(Ink.faint)
+                        if let p = game.state.pledge { Text(words.say("ui.pledged", ["a": .money(p)])).foregroundStyle(Ink.red) }
+                    }
+                    .font(.small).multilineTextAlignment(.trailing)
                 }
                 .contentShape(Rectangle())
             }
@@ -144,7 +148,7 @@ struct TodayPage: View {
             .buttonStyle(.plain).padding(.leading, -8).accessibilityHint(words.say("ui.tapwhy"))
             Text(words.say("ui.tapwhy")).font(.small).foregroundStyle(Ink.faint)
             Text(words.say("ui.outlook", ["a": .money(game.outlook), "n": .n(game.nextPayment.week)])).font(.prose)
-                .foregroundStyle(game.outlook < game.nextPayment.amount ? Ink.red : Ink.ink).fixedSize(horizontal: false, vertical: true)
+                .foregroundStyle(game.outlook < game.nextPayment.amount + (game.state.pledge ?? 0) ? Ink.red : Ink.ink).fixedSize(horizontal: false, vertical: true)
             let c = game.biggestChanges(week: w)
             if !c.isEmpty {
                 VStack(spacing: 0) { ForEach(c, id: \.book) { LedgerRow(label: words.say(group($0.book, shop: game.shop.id)), value: $0.change, unit: .money) } }

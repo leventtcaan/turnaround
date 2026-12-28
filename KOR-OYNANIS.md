@@ -39,3 +39,24 @@ Ortak sonuç: ilk iki hafta çok seviliyor, neden fazla kolay bulunuyor, sonras�
 - Karttan sonra gerçekten çıkan para yazılıyor.
 - Karnede kaçak sanılan zararsız tuhaflık da açıklanıyor, her kaçağın bedeli ayrı yazılıyor.
 - İşten çıkarılan kişinin satırı defterde iki kez görünmüyor.
+
+## 3. tur: beş dükkân, beş oyun
+| Oyuncu | Dükkân, zorluk | Sonuç | Emin olduğu haftalar | Sıkıldığı yer |
+|---|---|---|---|---|
+| J, on dakikası olan | pizzacı, normal | kurtardı, A+ | 3 ve hiç (ikincisini fark etmeden kapatmış) | 5'ten sonra, "uygulamayı kapatırdım" |
+| K, hemşire | çamaşırhane, normal | kurtardı, A+ | 3 ve 8 | 9-12 |
+| L, emekli edebiyat öğretmeni (tr) | kitapçı, normal | kurtardı, A+ | 2 ve 7 | 9-11 |
+| M, emekli muhasebeci | spor salonu, uzman | kurtardı, A+ | 2 ve 7 | 10-11 |
+| N, içgüdüyle oynayan (tr) | çiçekçi, normal | kurtardı, A | 2-3 ve 8 | 5-6 ve 11 |
+
+Teşhis beş dükkânda da adil bulundu, "fazla kolay" diyen üç kişi var. En çok sevilen şey insanlar ve cümleler. Beşinin de ortak şikâyeti: iki kaçak kapanınca son haftalar boş geçiyor. J altı dolar ödemezdi, öbür dördü bir dükkân daha oynardı.
+
+**Değişenler**
+- Güvende olan dükkâna 9-10. haftada bankadan isteğe bağlı büyük bir hedef geliyor: kredinin tamamını kapatmak. Tutar oyuncunun gidişatının biraz üstünde; yetmezse yalnız ücreti yanıyor.
+- Karnede her kaçağın ne zaman başladığı, ne götürdüğü ve ne zaman kapandığı yazıyor. "Sana hiçbir şeye mal olmadan kapattın" da var. Sonradan başlayan kaçağın metni artık "iki yıldır sürüyordu" demiyor.
+- Satılan eski çamaşır makineleri artık damlatmıyor. Kapasiteyi düşüreceği satmadan önce yazıyor.
+- Onarılmayan soğuk oda gece yine 15 derece görünüyor.
+- Bir şeyi ölçüp temiz bulan oyuncuya "ölçmedin" denmiyor.
+- Banka tahmininin ödemeden önceki kasa olduğu yazıyor.
+- 25'e yakın Türkçe cümle düzeltildi.
+

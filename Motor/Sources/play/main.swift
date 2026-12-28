@@ -48,7 +48,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
         print("  " + b.say("\(shop).\(c.id).body", c.args(g.state)))
         for o in g.legalOptions(card: c.id) { print("   - \(o.id): \(b.say("\(shop).\(c.id).\(o.id)"))\(tag(o.effects))") }
     }
-    if g.canLook { print("\nCHECK ONE THING THIS WEEK (answer next Monday): play FILE look ID"); for l in g.legalLooks { print("   - \(l): \(b.say("\(shop).\(l)")). \(b.say("\(shop).\(l).body"))") } }
+    if !g.legalLooks.isEmpty { print("\nCHECK ONE THING THIS WEEK (answer next Monday): play FILE look ID"); for l in g.legalLooks { print("   - \(l): \(b.say("\(shop).\(l)")). \(b.say("\(shop).\(l).body"))") } }
     else if let c = g.state.checking { print("\nYou are checking: \(b.say("\(shop).\(c)"))") }
     if g.canMove {
         print("\nCHANGE ONE THING THIS WEEK (optional): play FILE move ID OPTION")
@@ -67,14 +67,17 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
 }
 @MainActor func ending() {
     let r = g.report()
-    print("=== THE END: \(r.ending.rawValue) · cash \(b.money(g.cash)) of \(b.money(g.bankDemand)) ===\n\(b.say(g.endingText))")
+    print("=== THE END: \(r.ending.rawValue) · \(b.money(g.cash)) left after everything was paid ===\n\(b.say(g.endingText))")
     print("\nWHERE THE MONEY WENT: \(b.say("cause.\(shop).\(r.cause)")). \(b.say("cause.\(shop).\(r.cause).how")) The leaks took \(b.money(r.leaked)) while you were here.")
     for l in r.lines { print("  \(l.points)  \(b.say(l.what))") }
     print("  = \(r.score)  grade \(r.grade)")
+    print(g.story(r.cause).map { b.say($0) }.joined(separator: " "))
+    if let d = g.deedText { print(b.say(d)) }
     if let c = r.second { print("THE SECOND LEAK: \(b.say("cause.\(shop).\(c)")). \(b.say("cause.\(shop).\(c).how"))") }
     for (c, a) in r.leaks.sorted(by: { $0.key < $1.key }) { print("  \(b.say("cause.\(shop).\(c)")) took \(b.money(a))") }
+    if let c = r.second { print("  " + g.story(c).map { b.say($0) }.joined(separator: " ")) }
     if let o = r.odd { print("NOT A LEAK: \(b.say("odd.\(shop).\(o)"))") }
-    print("BEFORE AND AFTER (a normal week)"); for x in g.beforeAndAfter() { print("  \(x.book): \(b.money(x.before)) -> \(b.money(x.after))") }
+    print("BEFORE AND AFTER (a normal week)"); for x in g.beforeAndAfter() { print("  \(b.say("group.\(x.book)")): \(b.money(x.before)) -> \(b.money(x.after))") }
     for f in r.fates { print("  \(b.say(f))") }
 }
 

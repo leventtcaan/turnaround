@@ -20,14 +20,14 @@ tr: Eski sahibin kürek kulübü üyeliği, 3. haftadan sonra bitiyor
 en: The payments that never arrived
 tr: Hiç gelmeyen ödemeler
 # cause.gym.declined.how
-en: Cards expire. When a payment failed, the system wrote one red line and let the person in. One member in eight trained for nothing, and most of them did not even know. The clue was members against payments.
-tr: Kartların süresi doluyor. Ödeme çekilemeyince sistem kırmızı bir satır yazıp üyeyi içeri alıyordu. Sekiz üyeden biri bedava çalışıyordu, çoğunun haberi bile yoktu. İpucu üye sayısıyla ödeme sayısının farkıydı.
+en: Cards expire. When a payment failed, the system wrote one red line and let the person in. More than one member in ten trained for nothing, and most of them did not even know. The clue was members against payments.
+tr: Kartların süresi doluyor. Ödeme çekilemeyince sistem kırmızı bir satır yazıp üyeyi içeri alıyordu. On üyeden birinden fazlası bedava çalışıyordu, çoğunun haberi bile yoktu. İpucu üye sayısıyla ödeme sayısının farkıydı.
 # cause.gym.lease
 en: The machines that are not here
 tr: Burada olmayan makineler
 # cause.gym.lease.how
-en: Eight old machines went back two years ago and eight new ones came. FitLease went on billing for both. The clue was the cost per machine: twice the price in the contract.
-tr: İki yıl önce sekiz eski makine gitti, sekiz yenisi geldi. FitLease ikisinin de parasını almaya devam etti. İpucu makine başına kiraydı: sözleşmedeki fiyatın iki katı.
+en: Eight old machines had long gone back to FitLease. Then their computer found them again, and you were billed for the eight you have and the eight you don't. The clue was the cost per machine: twice the price in the contract.
+tr: Sekiz eski makine çoktan FitLease'e geri gitmişti. Sonra bilgisayarları onları yeniden buldu; elindeki sekizin de, olmayan sekizin de parası kesildi. İpucu makine başına kiraydı: sözleşmedeki fiyatın iki katı.
 # cause.gym.trainers
 en: Other people's trainers
 tr: Başkalarının antrenörleri
@@ -180,8 +180,8 @@ tr: Protein ve su
 en: Powder, milk, bottles
 tr: Toz, süt, şişe
 # gym.line.lease
-en: FitLease, machines
-tr: FitLease, makineler
+en: Machine rent, as billed
+tr: Makine kirası, faturaya göre
 # gym.line.wage.dana
 en: Dana
 tr: Dana
@@ -216,8 +216,8 @@ tr: Marcus'un ajandasından. Her birinden sana dokuz dolar kalıyor.
 en: Machine rent
 tr: Makine kirası
 # figure.gym.lease.about
-en: What FitLease billed this week.
-tr: FitLease'in bu hafta kestiği fatura.
+en: What the leasing company billed this week.
+tr: Kiralama şirketinin bu hafta kestiği fatura.
 # figure.gym.paid
 en: Paid, of every 100 members
 tr: Her 100 üyeden ödeyen
@@ -228,8 +228,8 @@ tr: Gelen üyeye karşılık çekilen ödeme. Doksan sekiz normal; mutlaka kart�
 en: Rent per machine on the floor
 tr: Salondaki makine başına kira
 # figure.gym.permachine.about
-en: The FitLease bill divided by the machines you can touch. The contract says $85.
-tr: FitLease faturası bölü dokunabildiğin makineler. Sözleşmede 85 $ yazıyor.
+en: The leasing bill divided by the machines you can touch. The contract says $85.
+tr: Kira faturası bölü dokunabildiğin makineler. Sözleşmede 85 $ yazıyor.
 # figure.gym.coached
 en: People coached, per 100 bookings
 tr: Her 100 randevuya karşılık çalıştırılan
@@ -276,9 +276,9 @@ tr: Bilgisayarda, "sonra" adlı bir klasörde.
 # gym.declined.now
 en: Failed payments last week
 tr: Geçen hafta çekilemeyen ödeme
-# gym.declined.month
-en: Of those, failing for more than a month
-tr: Bunlardan bir aydan uzun süredir çekilemeyen
+# gym.declined.expired
+en: Of those, card out of date
+tr: Bunlardan kartının süresi dolmuş olan
 # gym.declined.called
 en: Of those, called by anyone
 tr: Bunlardan birinin aradığı
@@ -286,8 +286,8 @@ tr: Bunlardan birinin aradığı
 en: The list goes on for four screens. Some of the names you know. You held the door for one this morning.
 tr: Liste dört ekran sürüyor. Bazı adları tanıyorsun. Birine bu sabah kapıyı tuttun.
 # gym.declined.odd
-en: Holiday cards, mostly. Dana has put a tick next to each one she has reached.
-tr: Çoğunun kartı tatilde dolmuş. Dana ulaştıklarının yanına işaret koymuş.
+en: Holiday cards, mostly. There is a tick next to each one somebody has reached.
+tr: Çoğunun kartının süresi tatilde dolmuş. Ulaşılanların yanında işaret var.
 # gym.declined.fine
 en: Short list. One of them is you.
 tr: Kısa bir liste. Birinde senin adın var.
@@ -301,8 +301,8 @@ tr: Her makinenin bir numarası var; hep altta, hep yapış yapış.
 en: Machines on the bill
 tr: Faturadaki makine
 # gym.serials.here
-en: Machines on the floor
-tr: Salondaki makine
+en: Leased machines on the floor
+tr: Salondaki kiralık makine
 # gym.serials.each
 en: Price of each, per week
 tr: Her birinin haftalık fiyatı
@@ -1056,8 +1056,8 @@ tr: Ona seri numaralarını oku
 en: You read eight numbers, then you stop. "And?" says Sofia. "That's all of them," you say. The bill is halved by lunch, with an apology in capital letters.
 tr: Sekiz numara okuyup susuyorsun. "Sonra?" diyor Sofia. "Hepsi bu," diyorsun. Öğlene fatura yarıya iniyor, yanında büyük harflerle bir özür.
 # gym.sofia.return.after.no
-en: "Which numbers?" says Sofia. You have not written any down. She adds a service visit, to help.
-tr: "Hangi numaralar?" diyor Sofia. Not almamışsın. Yardımcı olmak için bir servis ziyareti ekliyor.
+en: "Which numbers don't match?" says Sofia. You have none. She adds a service visit to every week, to help.
+tr: "Hangi numaralar tutmuyor?" diyor Sofia. Elinde öyle bir numara yok. Yardımcı olmak için her haftaya bir servis ziyareti ekliyor.
 # gym.sofia.switch
 en: Change to another company
 tr: Başka şirkete geç
@@ -1077,8 +1077,8 @@ tr: Ders veren herkes salon payı ödesin
 en: You put the count on the bench. Marcus goes red to the shoulders. "I didn't want to make it a thing," he says. By Friday four of the five have paid. The fifth has moved to the park.
 tr: Sayımı sehpaya koyuyorsun. Marcus omuzlarına kadar kızarıyor. "Mesele çıksın istemedim," diyor. Cumaya beşinden dördü ödemiş. Beşincisi parka taşınmış.
 # gym.trainers.fee.after.no
-en: "Who do you mean?" asks Marcus, looking at his shoes. You do not know who you mean.
-tr: "Kimi kastediyorsun?" diyor Marcus, ayakkabılarına bakarak. Kimi kastettiğini sen de bilmiyorsun.
+en: "Who do you mean?" asks Marcus, looking at his shoes. Nothing you have counted says who. Some people who only came with a friend stop coming.
+tr: "Kimi kastediyorsun?" diyor Marcus, ayakkabılarına bakarak. Saydıklarının hiçbiri kim olduğunu söylemiyor. Yalnız arkadaşıyla gelen birkaç kişi artık gelmiyor.
 # gym.trainers.ban
 en: Only our own trainers from now on
 tr: Bundan sonra yalnız bizim antrenörler
@@ -1230,8 +1230,8 @@ tr: Pazartesi bütün bir departman geliyor. Perşembeye daha küçük bir depar
 en: Your own old machines
 tr: Sana ait eski makineler
 # gym.oldmachines.body
-en: Two of the machines here are really yours, from 1988, and squeak in tune. A film crew will pay six hundred.
-tr: Buradaki makinelerin ikisi gerçekten senin, 1988'den kalma, uyumlu gıcırdıyorlar. Bir film ekibi altı yüz veriyor.
+en: Apart from the leased ones you own two machines, from 1988, and they squeak in tune. A film crew will pay six hundred.
+tr: Kiralıkların dışında iki makine senin, 1988'den kalma, uyumlu gıcırdıyorlar. Bir film ekibi altı yüz veriyor.
 # gym.oldmachines.sell
 en: Sell them to the film people
 tr: Filmcilere sat
@@ -1258,8 +1258,8 @@ tr: İki ödemeyi de aldık. Dosyanı alt çekmeceden orta çekmeceye aldım.
 en: Monday, nine. I am told I should wear flat shoes.
 tr: Pazartesi, dokuz. Düz ayakkabı giymemi söylediler.
 # gym.n.second
-en: It was going up, wasn't it? I could feel it at the door. Now it's stuck again and I don't think it's the same thing.
-tr: Düzeliyordu, değil mi? Kapıdan bile belliydi. Şimdi yine takıldı ve bence bu seferki başka bir şey.
+en: The money was getting better, wasn't it? I could feel it at the door. Now it's stuck again and I don't think it's the same thing.
+tr: Para düzeliyordu, değil mi? Kapıdan bile belliydi. Şimdi yine takıldı ve bence bu seferki başka bir şey.
 # gym.n.declined.red
 en: The computer has a lot of red on it lately. It lets them in anyway, so I let them in.
 tr: Bilgisayarda son zamanlarda çok kırmızı var. O yine de içeri alıyor, ben de alıyorum.
@@ -1341,3 +1341,6 @@ tr: Numaralarla Sofia'yı yeniden ara
 # gym.trainers.fee.again
 en: Go back to Marcus with the count
 tr: Sayımla Marcus'a geri dön
+# gym.serials.extra
+en: Numbers on the bill that no machine has
+tr: Faturada olup hiçbir makinede olmayan numara

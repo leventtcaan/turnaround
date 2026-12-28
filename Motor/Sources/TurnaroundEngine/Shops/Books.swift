@@ -45,7 +45,7 @@ extension Catalog {
         withoutThem: ["handedOver"],
         simulate: { w in
             let served = w.crowd(room: nil, noise: w.value("noise"))
-            let parcels = w.crowd("parcels", base: "parcels", room: nil, noise: 60, word: 3)
+            let parcels = w.s.did("post", "collect") ? 0 : w.crowd("parcels", base: "parcels", room: nil, noise: 60, word: 3)
             let books = served * 11 / 10, free = books * max(0, w.value("free")) / 1000, used = served * max(0, w.value("used")) / 1000
             let extra = max(0, w.value("extra")), bought = books + parcels
             w.count("books/out", books - free, "books.line.out.shop"); w.count("books/out", free, "books.line.out.free"); w.count("books/out", parcels, "books.line.out.parcels")
@@ -161,7 +161,7 @@ extension Catalog {
                 Option("split", [.owe(usd(92), weeks: 8)]),
                 Option("ignore", [.chance(350, [], [.later(4, "levy_back")])]),
             ]),
-            Scene("levy_back", "bank", kind: .agenda, [
+            Scene("levy_back", "bank", kind: .agenda, owed: true, [
                 Option("pay", [.cash(-usd(880))]),
                 Option("fight", [.chance(250, [.cash(-usd(540))], [.cash(-usd(1_120))])]),
             ]),
@@ -174,7 +174,7 @@ extension Catalog {
                 Option("tea", [.trust("harriet", 2), .chance(550, [.mod("customers", 14, weeks: 6)], [])]),
                 Option("no", [.trust("harriet", -9)]),
             ]),
-            Scene("review", "theo", weeks: 2...10, [
+            Scene("review", "theo", weeks: 2...10, when: { !$0.did("post", "collect") }, [
                 Option("refund", [.cash(-usd(85)), .rep(1), .mod("parcels", 4, weeks: 4)]),
                 Option("argue", [.trust("theo", 5), .rep(-2), .mod("parcels", -8, weeks: 4)]),
                 Option("funny", [.chance(500, [.rep(2), .mod("parcels", 12, weeks: 3)], [.rep(-2), .mod("parcels", -9, weeks: 3)])]),
@@ -184,7 +184,7 @@ extension Catalog {
                 Option("free", [.rep(2), .mod("customers", 8, weeks: 2)]),
                 Option("no", []),
             ]),
-            Scene("claim", "janet", kind: .agenda, [
+            Scene("claim", "janet", kind: .agenda, owed: true, [
                 Option("pay", [.cash(-usd(850))]),
                 Option("refuse", [.trust("theo", -3), .chance(350, [.cash(-usd(260))], [.cash(-usd(1_300))])]),
             ]),
@@ -213,7 +213,7 @@ extension Catalog {
                 Option("slow", [.when({ $0.value("courier") > 900 }, [.set("courier", 540), .mod("parcels", -14), .fixes("postage")], [.set("courier", 520), .mod("parcels", -26), .rep(-2)])]),
                 Option("charge", [.when({ $0.value("courier") > 900 }, [.set("courier", 700), .mod("postcharge", usd(2)), .mod("parcels", -14), .trust("theo", -4), .fixes("postage")],
                                                                        [.mod("postcharge", usd(2)), .mod("parcels", -30), .trust("theo", -4), .rep(-2)])]),
-                Option("collect", [.set("courier", 560), .mod("parcels", -70), .mod("customers", 40), .trust("theo", -16), .rep(-1), .fixes("postage")]),
+                Option("collect", [.set("courier", 560), .set("parcels", 0), .mod("customers", 55), .trust("theo", -16), .rep(-1), .fixes("postage")]),
             ]),
             Scene("card", "harriet", kind: .move, when: { !$0.did("card") }, [
                 Option("new", [.cash(-usd(340)), .when({ $0.value("free") > 110 }, [.set("free", 62), .mod("customers", -12), .fixes("card")], [.mod("customers", -24), .rep(-2)])]),
@@ -274,8 +274,10 @@ extension Catalog {
                              remark: s.remark("books.parcel", bad ? "bad" : c > 600 ? "odd" : "fine"), proof: bad)
             },
             Look("stamps", proves: "card", when: { $0.stale("stamps") && !$0.did("card", "stop") }) { s in
-                let w = s.lastClosedWeek, free = s.ledger.sum(["freebooks"], week: w), sold = s.ledger.sum(["books/out"], week: w), bad = s.value("free") > 110
-                return .init([.init("books.stamps.full", free, .count), .init("books.stamps.possible", sold * 6 / 100, .count), .init("books.stamps.same", bad ? free - sold * 6 / 100 : s.decoy == "card" ? 3 : 0, .count)],
+                let w = s.lastClosedWeek, free = s.ledger.sum(["freebooks"], week: w), bad = s.value("free") > 110
+                // Cards are filled over the counter only; six books in a hundred are honestly free.
+                let counter = s.ledger.sum(["books/out"], week: w) - s.ledger.sum(["parcels"], week: w), honest = counter * 6 / 100
+                return .init([.init("books.stamps.full", free, .count), .init("books.stamps.possible", honest, .count), .init("books.stamps.same", bad ? free - honest : s.decoy == "card" ? 3 : 0, .count)],
                              remark: s.remark("books.stamps", bad ? "bad" : s.decoy == "card" ? "odd" : "fine"), proof: bad)
             },
             Look("afternoon", when: { !$0.looked("afternoon") }) { s in
@@ -287,7 +289,7 @@ extension Catalog {
                 .init([.init("books.papers.rent", s.value("rent"), .money), .init("books.papers.street", usd(1_960), .money)], remark: s.remark("books.papers", "any"), proof: false)
             },
             Look("meter", when: { !$0.looked("meter") && !$0.did("lamps") }) { s in
-                .init([.init("books.meter.bill", s.value("energy"), .money), .init("books.meter.lamps", 41, .count), .init("books.meter.new", usd(50), .money)], remark: s.remark("books.meter", "any"), proof: false)
+                .init([.init("books.meter.bill", -s.ledger.sum(["cash/energy"], week: s.lastClosedWeek), .money), .init("books.meter.lamps", 41, .count), .init("books.meter.new", usd(50), .money)], remark: s.remark("books.meter", "any"), proof: false)
             },
         ],
         notes: [
@@ -328,7 +330,7 @@ extension Catalog {
             FigureDef("books.parcels", .count, ["parcels"], good: 1),
             FigureDef("books.stock", .money, ["cash/stock"], good: 1),
             FigureDef("books.post", .money, ["cash/post"], good: 1),
-            FigureDef("books.takings", .money, ["cash/sales"], over: ["books/out"], good: 1),
+            FigureDef("books.takings", .money, ["cash/sales/shop", "cash/sales/online"], over: ["books/out"], good: 1),
             FigureDef("wages", .money, ["cash/wages"], good: 1),
             FigureDef("fixed", .money, ["cash/rent", "cash/energy", "cash/bits", "cash/loan", "cash/bank"], good: 1),
             FigureDef("books.arrive", .count, ["books/in"], over: ["books/out"], scale: 100, good: -1, needs: "inventory"),

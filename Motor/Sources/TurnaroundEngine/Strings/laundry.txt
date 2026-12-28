@@ -26,14 +26,14 @@ tr: Çatlak bir boru gece gündüz akıyordu ve her litresini sen ödüyordun. �
 en: The coin boxes
 tr: Bozuk para kutuları
 # cause.laundry.coins.how
-en: Gus empties the boxes on Sundays. The old owner owed him three thousand dollars, so he had been collecting it himself, a fistful at a time. The clue was the counters: more washes than coins.
-tr: Kutuları pazar günleri Gus boşaltıyor. Eski sahibin ona üç bin dolar borcu varmış, o da avuç avuç kendi tahsil ediyormuş. İpucu sayaçlardı: yıkama sayısı bozuk paradan fazlaydı.
+en: Gus empties the boxes on Sundays. The old owner owed him three thousand dollars, so he had been collecting it himself, a fistful at a time. The clue was in the counters and the boxes: more washes than coins.
+tr: Kutuları pazar günleri Gus boşaltıyor. Eski sahibin ona üç bin dolar borcu varmış, o da avuç avuç kendi tahsil ediyormuş. İpucu sayaçlarda ve kutulardaydı: yıkama sayısı bozuk paradan fazlaydı.
 # cause.laundry.hotel
 en: The Hotel Corso bags
 tr: Hotel Corso'nun torbaları
 # cause.laundry.hotel.how
-en: The hotel paid by the bag, so somebody there bought bigger bags. Each one took two and a half machines and most of Nadia's evening. The clue was the overtime, and the loads per bag.
-tr: Otel torba başına ödüyordu, biri de daha büyük torba almış. Her torba iki buçuk makineyi ve Nadia'nın akşamını yiyordu. İpucu fazla mesai ve torba başına yıkamaydı.
+en: The hotel paid by the bag, so somebody there bought bigger bags. Each one took more than two machines and a slice of Nadia's evening. The clue was the overtime, and the loads per bag.
+tr: Otel torba başına ödüyordu, biri de daha büyük torba almış. Her torba iki makineden fazlasını ve Nadia'nın akşamından bir dilimi yiyordu. İpucu fazla mesai ve torba başına yıkamaydı.
 # truth.laundry.pipe
 en: Water nobody washed anything in
 tr: İçinde hiçbir şey yıkanmayan su
@@ -44,8 +44,8 @@ tr: Kasaya hiç ulaşmayan bozuk para
 en: Hotel washing nobody paid for
 tr: Parası ödenmeyen otel çamaşırı
 # odd.laundry.pipe
-en: The old washers use more water than the new ones. It is on their plate, and it is not worth digging for.
-tr: Eski makineler yenilerden çok su harcıyor. Etiketlerinde yazıyor, yeri kazmaya değmez.
+en: Two valves on the old washers drip. It is a bucket a night, and it is not worth digging for.
+tr: Eski makinelerin iki vanası damlatıyor. Gecede bir kova, yeri kazmaya değmez.
 # odd.laundry.coins
 en: Machine four sometimes eats a coin and runs for free. Omar had told you.
 tr: Dört numara bazen parayı yutup bedava çalışıyor. Omar söylemişti.
@@ -213,8 +213,8 @@ tr: Sigorta, torba, ışık
 en: Coins from the machines
 tr: Makinelerden çıkan para
 # figure.laundry.coins.about
-en: What Gus brings in from the boxes every Sunday.
-tr: Gus'ın her pazar kutulardan getirdiği.
+en: What came out of the boxes this Sunday.
+tr: Bu pazar kutulardan çıkan.
 # figure.laundry.service
 en: Wash-and-fold bags
 tr: Yıka-katla torbası
@@ -993,8 +993,8 @@ tr: Priya'dan kiloya göre ödemesini iste
 en: You put one bag on the scale between you. She looks at the number, then at the ceiling. "Purchasing changed the bags," she says. From Monday it is twenty-seven dollars a bag.
 tr: Aranızdaki tartıya bir torba koyuyorsun. Rakama bakıyor, sonra tavana. "Torbaları satın alma değiştirdi," diyor. Pazartesiden itibaren torbası yirmi yedi dolar.
 # laundry.hotel.weight.after.no
-en: "Heavier than what?" asks Priya. You do not have a number. She does: the one in the contract.
-tr: "Neye göre ağır?" diyor Priya. Sende bir rakam yok. Onda var: sözleşmedeki.
+en: "Heavier than what?" asks Priya. You have no number that says so. She has one: the one in the contract.
+tr: "Neye göre ağır?" diyor Priya. Bunu gösteren bir rakamın yok. Onda var: sözleşmedeki.
 # laundry.hotel.cap
 en: Send your own bags, one size
 tr: Kendi torbalarını yolla, tek boy
@@ -1026,8 +1026,8 @@ tr: Üç gün toz. Karoların altından daha eski karolar çıkıyor, daha da g�
 en: Push a plastic liner through
 tr: İçinden plastik kılıf geçir
 # laundry.floor.liner.after.yes
-en: The man listens to the floor with a stick. "Nearly," he says. The meter almost stops at night.
-tr: Usta bir çubukla zemini dinliyor. "Neredeyse," diyor. Sayaç gece neredeyse duruyor.
+en: The man listens to the floor with a stick. "Nearly," he says. The meter still turns at night, but slowly.
+tr: Usta bir çubukla zemini dinliyor. "Neredeyse," diyor. Sayaç gece yine dönüyor, ama ağır ağır.
 # laundry.floor.liner.after.no
 en: The man listens to the floor with a stick. "Nothing wrong with this one," he says, and hands you the bill.
 tr: Usta bir çubukla zemini dinliyor. "Bunun bir şeyi yok," diyor ve faturayı uzatıyor.
@@ -1038,8 +1038,8 @@ tr: Gus ve para kutuları
 en: He has the only key and does the only repairs. The old owner left owing him money, and he says so to everyone but you.
 tr: Tek anahtar onda, tamirleri de bir tek o yapıyor. Eski sahip ona borçlu gitmiş; bunu senden başka herkese söylüyor.
 # laundry.gus.settle
-en: Sit down with him and the counters
-tr: Sayaçlarla birlikte karşısına otur
+en: Sit down with him and talk about the coins
+tr: Karşısına otur, bozuk paraları konuş
 # laundry.gus.settle.after.yes
 en: He looks at the two piles of coins. "Three thousand," he says. "He owed me three thousand." You agree on sixty-five a week, and he gives you the second key.
 tr: İki bozuk para yığınına bakıyor. "Üç bin," diyor. "Bana üç bin borcu vardı." Haftada altmış beşe anlaşıyorsunuz, ikinci anahtarı sana veriyor.
@@ -1176,8 +1176,8 @@ tr: İlk arayan perde de yıkıyor musunuz diye soruyor. Artık yıkıyorsunuz.
 en: The two oldest washers
 tr: En eski iki makine
 # laundry.oldest.body
-en: A collector of old machines, which is apparently a thing, offers five hundred for the pair.
-tr: Eski makine koleksiyoncusu diye bir şey varmış; ikisine beş yüz veriyor.
+en: A collector of old machines, which is apparently a thing, offers five hundred for the pair. They still wash seventy-five loads a week between them.
+tr: Eski makine koleksiyoncusu diye bir şey varmış; ikisine beş yüz veriyor. İkisi hâlâ haftada yetmiş beş yıkama yapıyor.
 # laundry.oldest.sell
 en: Sell them
 tr: Sat
@@ -1208,7 +1208,7 @@ en: We were doing better. Now the week feels right and the money is wrong again.
 tr: Düzeliyorduk. Hafta iyi geçiyor ama para yine tutmuyor. Bu yeni bir şey.
 # laundry.n.pipe.floor
 en: The tiles by the drain are warm and wet in the morning. I mop before I open. Nobody spilled anything.
-tr: Giderin yanındaki karolar sabahları ıslak. Açmadan paspas atıyorum. Kimse bir şey dökmedi.
+tr: Giderin yanındaki karolar sabahları ılık ve ıslak. Açmadan paspas atıyorum. Kimse bir şey dökmedi.
 # laundry.n.pipe.night
 en: I hear water in the wall at three in the morning. Do you wash at night? If yes, stop. If no, worry.
 tr: Gece üçte duvarda su sesi duyuyorum. Gece mi yıkıyorsun? Öyleyse yapma. Değilse endişelen.
@@ -1284,3 +1284,6 @@ tr: İki kutuyla Gus'a geri dön
 # end.laundry.handedOver.gone
 en: It is short by not very much. The bank hands the keys to two sisters who already own a laundry across the river. They ask you what the switch by the back door does, and you tell them you never found out.
 tr: Az bir şey eksik kaldı. Banka anahtarları nehrin karşısında çamaşırhanesi olan iki kız kardeşe veriyor. Arka kapının yanındaki düğmenin ne işe yaradığını soruyorlar, sen de hiç öğrenemediğini söylüyorsun.
+# laundry.night.small
+en: The red wheel turns, slowly. The sleeve holds, but a little still finds its way out.
+tr: Kırmızı çark dönüyor, ama ağır ağır. Kılıf tutuyor, yine de biraz su yolunu buluyor.

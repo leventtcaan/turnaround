@@ -16,6 +16,7 @@ struct EndView: View {
                     Text(words.say("shop.\(shop).name")).font(.system(.title2, design: .serif).weight(.bold))
                     Stamp(text: words.say("stamp.\(r.ending.rawValue)"), good: r.ending == .saved).frame(maxWidth: .infinity)
                     Text(words.say(game.endingText)).font(.system(.title3, design: .serif))
+                    if let d = game.deedText { Handwritten(text: words.say(d), size: 21, color: Ink.red) }
                 }
                 section("ui.end.where") {
                     leak(r, r.cause, found: r.foundWeek, first: true)
@@ -63,9 +64,7 @@ struct EndView: View {
         return VStack(alignment: .leading, spacing: 4) {
             Text(words.say(first ? "ui.end.first" : "ui.end.second", ["what": .word("cause.\(shop).\(c)")])).font(.system(.body, design: .serif).weight(.bold))
             Text(words.say("cause.\(shop).\(c).how")).font(.prose)
-            if let a = r.leaks[c], a > 0 { Text(words.say("ui.end.cost", ["a": .money(a)])).font(.typed(14, .footnote)) }
-            if let m = r.missed[c], m > 0 { Text(words.say("missed.\(shop).\(c)", ["a": .money(m)])).font(.small) }
-            Text(found.map { words.say("ui.end.closed", ["n": .n($0)]) } ?? words.say("ui.end.neverclosed")).font(.small).foregroundStyle(found == nil ? Ink.red : Ink.green)
+            Text(game.story(c).map { words.say($0) }.joined(separator: " ")).font(.small).foregroundStyle(found == nil ? Ink.red : Ink.green)
         }
         .padding(.bottom, 6)
     }

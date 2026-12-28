@@ -9,7 +9,7 @@ en: Everybody loves it. It loses money every single week.
 tr: Herkes seviyor. Her hafta istisnasız zarar ediyor.
 # shop.books.intro
 en: Two floors, one ladder, a smell people pay to stand in. The last owner knew every book by its first sentence and no bill by its last line.
-tr: İki kat, bir merdiven, insanların sırf koklamak için girdiği bir koku. Eski sahibi her kitabı ilk cümlesinden tanırmış, hiçbir faturanın son satırına bakmamış.
+tr: İki kat, bir merdiven ve insanları sırf içine çekmek için içeri sokan bir koku. Eski sahibi her kitabı ilk cümlesinden tanırmış, hiçbir faturanın son satırına bakmamış.
 # shop.books.ask
 en: The books leave the shop. Where does the money go?
 tr: Kitaplar dükkândan çıkıyor. Peki para nereye gidiyor?
@@ -20,8 +20,8 @@ tr: Eski sahibin şiir ödülü, 3. haftadan sonra bitiyor
 en: The standing order
 tr: Kimsenin durdurmadığı sipariş
 # cause.books.order.how
-en: Two years ago somebody ticked "every week until further notice". Boxes came, nobody opened them, and you paid for each one. The clue was in the count: more books in than out.
-tr: İki yıl önce biri "aksi bildirilene kadar her hafta" kutusunu işaretlemiş. Kutular geldi, kimse açmadı, sen hepsinin parasını ödedin. İpucu sayımdaydı: giren kitap çıkandan fazlaydı.
+en: Years ago somebody ticked "every week until further notice", and Bexley's new computer took the tick at its word. Boxes came, nobody opened them, and you paid for each one. The clue was in the count: more books in than out.
+tr: Yıllar önce biri "aksi bildirilene kadar her hafta" kutusunu işaretlemiş, Bexley'nin yeni bilgisayarı da bunu ciddiye almış. Kutular geldi, kimse açmadı, sen hepsinin parasını ödedin. İpucu sayımdaydı: giren kitap çıkandan fazlaydı.
 # cause.books.postage
 en: The next-day parcels
 tr: Ertesi gün giden kargolar
@@ -219,8 +219,8 @@ tr: İnternet siparişlerini yollamanın bedeli.
 en: Earned per book that left
 tr: Çıkan kitap başına gelir
 # figure.books.takings.about
-en: All sales divided by the books that left the shop, paid for or not.
-tr: Bütün satışlar bölü dükkândan çıkan kitaplar, parası ödensin ödenmesin.
+en: New books and orders, divided by the new books that left the shop, paid for or not. Second-hand is not in it.
+tr: Yeni kitap ve sipariş geliri bölü dükkândan çıkan yeni kitaplar, parası ödensin ödenmesin. İkinci el bunun dışında.
 # figure.books.arrive
 en: Books in, for every 100 out
 tr: Çıkan her 100 kitaba karşılık giren
@@ -314,7 +314,7 @@ en: A man on a motorcycle takes it. "Tomorrow, wherever you are," he says. It is
 tr: Paketi motosikletli bir adam alıyor. "Nerede olursanız olun yarın kapınızda," diyor. Bir yemek kitabı, dört sokak öteye gidiyor.
 # books.parcel.odd
 en: Ordinary post, except for an atlas on its way to Norway.
-tr: Normal posta. Yalnız bir atlas Norveç'e gidiyor.
+tr: Hepsi normal posta. Yalnızca biri uzağa gidiyor: Norveç'e bir atlas.
 # books.parcel.fine
 en: Brown paper, string, a stamp. Theo ties a good knot.
 tr: Kahverengi kâğıt, ip, pul. Theo iyi düğüm atıyor.
@@ -337,8 +337,8 @@ tr: Dokuz damgası da aynı olan kart
 en: Same ink, same angle, same smudge on every one. Harriet's stamp has never been straight in its life.
 tr: Hepsinde aynı mürekkep, aynı açı, aynı leke. Harriet'in damgası hayatında hiç düz basmamış.
 # books.stamps.odd
-en: A few have two stamps on the same date. Harriet looks at the ceiling.
-tr: Birkaçında aynı tarihte iki damga var. Harriet tavana bakıyor.
+en: A few have two stamps on the same date. Somebody was generous on a rainy day.
+tr: Birkaçında aynı tarihte iki damga var. Yağmurlu bir günde birinin eli bol gelmiş.
 # books.stamps.fine
 en: Crooked, blurred, one upside down. Honest work.
 tr: Yamuk, bulanık, biri ters. Dürüst iş.
@@ -392,7 +392,7 @@ en: Saved each week with new bulbs
 tr: Yeni ampullerle haftada kazanılan
 # books.meter.any
 en: The one over the philosophy shelf has been flickering since before you were born.
-tr: Felsefe rafının üstündeki, sen doğmadan önce titremeye başlamış.
+tr: Felsefe rafının üstündeki, sen doğmadan önce göz kırpmaya başlamış.
 
 # books.drip
 en: It is raining on the poets
@@ -612,7 +612,7 @@ en: Professor Lund lives alone
 tr: Profesör Lund yalnız yaşıyor
 # books.cat.home.after
 en: He carries it home inside his coat and is late the next day, for the first time.
-tr: Paltosunun içinde eve götürüyor, ertesi gün ilk kez geç kalıyor.
+tr: Kediyi paltosunun içine sokup eve götürüyor. Ertesi gün ilk kez geç kalıyor.
 # books.cat.out
 en: Put it back outside
 tr: Dışarı bırak
@@ -765,13 +765,13 @@ en: Two years is a long time
 tr: İki yıl uzun süre
 # books.lease.no.after
 en: "It is," he agrees, and puts the cap back on the pen.
-tr: "Öyle," diyor ve kalemin kapağını takıyor.
+tr: "Uzun, evet," diyor ve kalemin kapağını takıyor.
 # books.stairs
 en: The fourth step
 tr: Dördüncü basamak
 # books.stairs.body
 en: It moves. Everyone who works here knows to skip it. Yesterday a customer did not know. She is fine, her soup is not.
-tr: Oynuyor. Burada çalışan herkes atlamayı biliyor. Dün bir müşteri bilmiyordu. Kendisi iyi, çorbası değil.
+tr: Oynuyor. Burada çalışan herkes atlamayı biliyor. Dün bir müşteri bilmiyordu. Müşteriye bir şey olmadı, çorbasına oldu.
 # books.stairs.fix
 en: Fix it now, send him the bill
 tr: Şimdi yaptır, faturayı ona yolla
@@ -902,8 +902,8 @@ tr: Burada, çayla
 en: They bring their own wine in the teapot.
 tr: Çaydanlıkta kendi şaraplarını getiriyorlar.
 # books.bookclub.tea.after.bad
-en: They read the book from the library.
-tr: Kitabı kütüphaneden alıp okuyorlar.
+en: They come, and they stay late. They have all borrowed the book from the library.
+tr: Geliyorlar, geç saate kadar da kalıyorlar. Kitabı hepsi kütüphaneden almış.
 # books.bookclub.no
 en: Not in the shop
 tr: Dükkânda olmaz
@@ -932,11 +932,11 @@ tr: Çok iyi bir cevap. Sorun da bu.
 en: Print it and hang it in the window
 tr: Yazdırıp vitrine as
 # books.review.funny.after.good
-en: Somebody photographs it. For two weeks people order "the sad one".
-tr: Biri fotoğrafını çekiyor. İki hafta boyunca insanlar "o hüzünlü olanı" sipariş ediyor.
+en: Somebody photographs it. For three weeks people order "the sad one".
+tr: Biri fotoğrafını çekiyor. Üç hafta boyunca insanlar "o hüzünlü olanı" sipariş ediyor.
 # books.review.funny.after.bad
-en: He walks past the window. He had meant it as a compliment.
-tr: Adam vitrinin önünden geçiyor. Meğer iltifat etmiş.
+en: The man who wrote it sees the sign and does not come in. He had meant it as a compliment.
+tr: Yorumu yazan adam vitrindeki yazıyı görüyor, içeri girmiyor. Meğer iltifat etmiş.
 # books.bride
 en: A wedding on the ladder
 tr: Merdivende düğün
@@ -1053,8 +1053,8 @@ tr: Açılmamış kutuları geri yolla
 en: You read her the box count. A long pause. "Oh, that tick," says Janet. They take back what they can and the van stops coming on Wednesdays.
 tr: Kutu sayısını okuyorsun. Uzun bir sessizlik. "Ha, o işaret," diyor Janet. Alabildiklerini geri alıyorlar, çarşamba kamyoneti artık gelmiyor.
 # books.janet.returns.after.no
-en: "Which boxes?" asks Janet. You had expected to know by now.
-tr: "Hangi kutuları?" diyor Janet. O sorunun cevabını sen de bilmiyorsun.
+en: "Which boxes?" asks Janet. You have none to name.
+tr: "Hangi kutuları?" diyor Janet. Söyleyebileceğin bir kutu yok.
 # books.janet.cancel
 en: Cancel every automatic order
 tr: Bütün otomatik siparişleri iptal et
@@ -1108,7 +1108,7 @@ en: Ten squares, one stamp, a drawing of an owl. The tenth book is free and has 
 tr: On kare, bir damga, bir baykuş çizimi. Onuncu kitap 1994'ten beri bedava.
 # books.card.new
 en: New cards, numbered, with a new stamp
-tr: Yeni kartlar, numaralı, yeni damgalı
+tr: Numaralı yeni kartlar, yeni bir damga
 # books.card.new.after.yes
 en: A young man reads the notice twice, puts a whole stack of owls back in his bag and leaves.
 tr: Genç bir adam duyuruyu iki kez okuyor, bir deste baykuşu çantasına geri koyup çıkıyor.
@@ -1153,7 +1153,7 @@ en: Two more armchairs
 tr: İki koltuk daha
 # books.corner.chairs.after
 en: Within a day both have regulars. Within a week the regulars have rules.
-tr: Bir günde ikisinin de müdavimi oluyor. Bir haftada müdavimlerin kuralları oluyor.
+tr: İki koltuk bir günde sahibini buluyor. Bir haftaya kalmadan kuralları da oluyor.
 # books.corner.cards
 en: Postcards and pencils
 tr: Kartpostal ve kurşun kalem
@@ -1286,7 +1286,7 @@ en: The poetry prize has been awarded for the last time. That is three hundred a
 tr: Şiir ödülü son kez verildi. Haftada üç yüz dolar cebinde kalıyor. İlk büyük ödeme de bu haftanın sonunda çıkıyor.
 # books.n.bank.three
 en: The first large payment is due at the end of week 4. I am told people like you prefer things in writing.
-tr: İlk büyük ödeme 4. haftanın sonunda. Sizin gibilerin yazılı bilgiyi sevdiğini söylediler.
+tr: İlk büyük ödeme 4. haftanın sonunda. Sizin meslekte her şeyin yazılısı makbulmüş, öyle söylediler.
 # books.n.bank.nine
 en: Two payments received. My manager asked whether the shop is real. I said I had smelled it.
 tr: İki ödemeyi de aldık. Müdürüm dükkân gerçek mi diye sordu. Kokladım dedim.

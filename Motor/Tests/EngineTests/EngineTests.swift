@@ -381,6 +381,63 @@ final class EngineTests: XCTestCase {
         XCTAssertGreaterThan(seen, 20)
     }
 
+    /// Selling the shop does not make a bill for something you did disappear.
+    func testSellingPaysTheBillsThatAreComing() {
+        for (shop, move, option, card) in [("pizza", "vic", "switch", "notice"), ("pizza", "danny", "fire", "lawyer"), ("florist", "grace", "stop", "claim"), ("gym", "sofia", "switch", "claim"), ("books", "janet", "switch", "claim")] {
+            var seen = 0
+            for s in UInt64(1)...60 {
+                var g = Game(shop: shop, seed: s, difficulty: .normal)
+                while !g.isOver {
+                    while let c = g.openCards.first(where: { $0.id != "buyer" }) { let o = g.legalOptions(card: c.id); g.apply(.card(c.id, (o.first { $0.id == "no" } ?? o[0]).id)) }
+                    if g.openCards.contains(where: { $0.id == "buyer" }) {
+                        let sell = g.legalOptions(card: "buyer").first { $0.id == "sell" }!, before = g.priceTag(sell.effects).now
+                        if g.apply(.move(move, option)) {
+                            let tag = g.priceTag(sell.effects).now, bill = -g.shop.scene(card)!.options[0].effects.reduce(0) { if case let .cash(a, _) = $1 { return $0 + a }; return $0 }
+                            XCTAssertEqual(tag, before - bill, shop); let keep = g.cash + tag
+                            g.apply(.card("buyer", "sell")); XCTAssertEqual(g.cash, keep); seen += 1
+                            break
+                        }
+                        g.apply(.card("buyer", "no"))
+                    }
+                    g.apply(.endWeek)
+                }
+            }
+            XCTAssertGreaterThan(seen, 0, "\(shop) \(card)")
+        }
+    }
+
+    /// The whole loan is a goal for a shop that is already safe: declining changes nothing, falling short loses the fee and not the shop.
+    func testTheWholeLoanIsOnlyEverABonus() {
+        var met = 0, missed = 0, offered = 0
+        for shop in Catalog.shops {
+            for s in UInt64(1)...40 {
+                var state = Game(shop: shop.id, seed: s, difficulty: .normal).state
+                state.post("cash/oneoff", usd(s % 2 == 0 ? 9_000 : 14_000), Phrase("line.rent"))
+                var g = Game(state: state)
+                while !g.isOver {
+                    while let c = g.openCards.first {
+                        let o = g.legalOptions(card: c.id)
+                        if c.id == "deed" {
+                            offered += 1
+                            XCTAssertTrue(g.state.leaks.isEmpty); XCTAssertGreaterThanOrEqual(g.state.deedPrice!, usd(2_000))
+                            XCTAssertTrue(g.apply(.card("deed", "take"))); XCTAssertNotNil(g.state.pledge)
+                        } else { g.apply(.card(c.id, (o.first { $0.id != "sell" } ?? o[0]).id)) }
+                    }
+                    if let m = g.legalMoves.first(where: { m in g.state.leaks.keys.contains { c in g.legalOptions(move: m.id).contains { $0.effects.contains { if case .fixes(c) = $0 { return true }; return false } } } }) {
+                        let o = g.legalOptions(move: m.id).first { $0.effects.contains { if case .fixes = $0 { return true }; return false } }!
+                        g.apply(.move(m.id, o.id))
+                    }
+                    while let c = g.openCards.first { g.apply(.card(c.id, g.legalOptions(card: c.id).first { $0.id != "sell" }!.id)) }
+                    g.apply(.endWeek)
+                }
+                guard let p = g.state.pledge else { continue }
+                if g.state.owned { met += 1; XCTAssertEqual(g.state.ending, .saved); XCTAssertGreaterThanOrEqual(g.cash, 0) }
+                else if g.state.ending == .saved { missed += 1; XCTAssertLessThan(g.cash, p) }
+            }
+        }
+        XCTAssertGreaterThan(offered, 20); XCTAssertGreaterThan(met, 3); XCTAssertGreaterThan(missed, 3)
+    }
+
     /// Each cause comes up about as often as the others.
     func testCausesAreDealtEvenly() {
         for shop in Catalog.shops {

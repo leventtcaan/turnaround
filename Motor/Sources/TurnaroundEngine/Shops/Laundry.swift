@@ -11,7 +11,7 @@ extension Catalog {
         staff: ["nadia"],
         causes: ["pipe", "coins", "hotel"],
         demand: [.normal: usd(3_500), .expert: usd(3_000)],
-        opening: [.normal: usd(10_800), .expert: usd(10_800)],
+        opening: [.normal: usd(10_800), .expert: usd(10_750)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
@@ -59,6 +59,7 @@ extension Catalog {
             w.count("coins/found", due - short, "laundry.line.coins.found")
             w.money("sales/coins", due - short, "laundry.line.sales.coins")
             w.money("sales/service", service, x: w.value("price.service"), "laundry.line.sales.service")
+            for m in w.s.activeMods("discount") { w.s.post("cash/sales/service", -m.delta, m.why) }
             w.money("sales/hotel", bags, x: w.value("price.hotel"), "laundry.line.sales.hotel")
 
             let washed = loads * w.value("litres") / 1000, water = washed + w.value("pipe")
@@ -156,12 +157,12 @@ extension Catalog {
                 Option("split", [.owe(usd(90), weeks: 8)]),
                 Option("dispute", [.chance(380, [.cash(-usd(180))], [.later(3, "arrears_back")])]),
             ]),
-            Scene("arrears_back", "bank", kind: .agenda, [
+            Scene("arrears_back", "bank", kind: .agenda, owed: true, [
                 Option("pay", [.cash(-usd(840))]),
                 Option("cutoff", [.cash(-usd(380)), .mod("customers", -90, weeks: 1)]),
             ]),
             Scene("kits", weeks: 2...8, [
-                Option("yes", [.mod("service", 13, weeks: 6), .mod("bits", usd(75), weeks: 6), .rep(1)]),
+                Option("yes", [.mod("service", 13, weeks: 6), .mod("discount", usd(78), weeks: 6), .rep(1)]),
                 Option("full", [.chance(420, [.mod("service", 13, weeks: 6), .rep(1)], [])]),
                 Option("no", []),
             ]),
@@ -170,11 +171,11 @@ extension Catalog {
                 Option("clip", [.chance(600, [.trust("omar", 8)], [.cash(-usd(260)), .trust("omar", 2)])]),
                 Option("leave", [.mod("customers", -19, weeks: 4)]),
             ]),
-            Scene("gus_invoice", "gus", kind: .agenda, [
+            Scene("gus_invoice", "gus", kind: .agenda, owed: true, [
                 Option("pay", [.cash(-usd(1_100))]),
                 Option("refuse", [.rep(-2), .chance(350, [.cash(-usd(300))], [.cash(-usd(1_300))])]),
             ]),
-            Scene("hotel_notice", "priya", kind: .agenda, [
+            Scene("hotel_notice", "priya", kind: .agenda, owed: true, [
                 Option("pay", [.cash(-usd(700))]),
                 Option("refuse", [.chance(350, [.cash(-usd(200))], [.cash(-usd(1_150))])]),
             ]),
@@ -249,11 +250,11 @@ extension Catalog {
                              remark: s.remark("laundry.counters", "any"), proof: false)
             },
             Look("night", proves: "pipe", when: { $0.stale("night") }) { s in
-                let bad = s.value("pipe") > 20, l = s.value("pipe") * 1000 * 8 / 168
-                return .init([.init("laundry.night.close", 0, .litres), .init("laundry.night.open", bad ? l : s.decoy == "pipe" ? 38 : 6, .litres)],
-                             remark: s.remark("laundry.night", bad ? "bad" : s.decoy == "pipe" ? "odd" : "fine"), proof: bad)
+                let bad = s.value("pipe") > 20, small = s.value("pipe") > 0, l = s.value("pipe") * 1000 * 8 / 168
+                return .init([.init("laundry.night.close", 0, .litres), .init("laundry.night.open", small ? l : s.decoy == "pipe" && !s.did("oldest") ? 38 : 6, .litres)],
+                             remark: s.remark("laundry.night", bad ? "bad" : small ? "small" : s.decoy == "pipe" && !s.did("oldest") ? "odd" : "fine"), proof: bad)
             },
-            Look("boxes", proves: "coins", when: { $0.stale("boxes") }) { s in
+            Look("boxes", proves: "coins", when: { $0.stale("boxes") && !$0.did("gus", "locks") }) { s in
                 let bad = s.value("short") > 100, due = s.ledger.sum(["coins/due"], week: s.lastClosedWeek) / 14 / 100 * 100
                 return .init([.init("laundry.boxes.yours", due * (1000 - (bad ? 10 : 0)) / 1000 / 100 * 100, .money),
                               .init("laundry.boxes.gus", due * (1000 - s.value("short")) / 1000 / 100 * 100, .money)],
@@ -327,6 +328,6 @@ extension Catalog {
             FigureDef("laundry.perbag", .tenths, ["hotelloads"], over: ["bags"], scale: 10, good: -1, needs: "counters"),
         ],
         worth: ["customers": 540, "room": 60, "price.wash": 780, "price.service": 90, "service": 1_530, "hotelbags": 1_400, "gasfix": -1, "gus": -1, "overtime": -1,
-                "wage.nadia": -1, "wage.saturday": -1, "wage.evening": -1, "rent": -1, "bits": -1]
+                "wage.nadia": -1, "wage.saturday": -1, "wage.evening": -1, "rent": -1, "bits": -1, "discount": -1]
     )
 }

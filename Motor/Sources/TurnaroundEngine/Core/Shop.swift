@@ -37,6 +37,8 @@ public indirect enum Effect: Sendable {
     case loan(Cents, weeks: Int, clear: Cents, card: String)
     /// The two answers to that card.
     case loanWeekly(String), loanClear(String)
+    /// Agrees to buy out the whole loan in week 12, at `deedPrice` on top of the last payment.
+    case pledge
     /// Drops every running change to a number: a new contract starts clean.
     case end(String)
 }
@@ -53,6 +55,8 @@ public struct Option: Sendable {
 /// A card (someone walks in) or a move (you decide to change something): a question with options.
 public struct Scene: Sendable {
     public let id: String
+    /// A bill for something you did. Selling the shop does not make it go away: the first answer is paid from the price.
+    public let owed: Bool
     public let person: String?
     /// People who must still be around for this to happen.
     public let needs: [String]
@@ -63,9 +67,9 @@ public struct Scene: Sendable {
     public let when: Test
     public let args: @Sendable (GameState) -> [String: Arg]
     public let options: [Option]
-    public init(_ id: String, _ person: String? = nil, needs: [String] = [], weeks: ClosedRange<Int> = 1...12, kind: Kind = .drawn,
+    public init(_ id: String, _ person: String? = nil, needs: [String] = [], weeks: ClosedRange<Int> = 1...12, kind: Kind = .drawn, owed: Bool = false,
                 when: @escaping Test = { _ in true }, args: @escaping @Sendable (GameState) -> [String: Arg] = { _ in [:] }, _ options: [Option]) {
-        self.id = id; self.person = person; self.needs = needs; self.weeks = weeks; self.kind = kind; self.when = when; self.args = args; self.options = options
+        self.id = id; self.person = person; self.needs = needs; self.owed = owed; self.weeks = weeks; self.kind = kind; self.when = when; self.args = args; self.options = options
     }
 }
 
@@ -151,7 +155,7 @@ public struct Shop: Sendable {
     /// Endings that are told differently when the first of `people` has left.
     public var withoutThem: [String] = []
     public let simulate: @Sendable (inout Week) -> Void
-    public let cards: [Scene]
+    public internal(set) var cards: [Scene]
     public let moves: [Scene]
     public let looks: [Look]
     public let notes: [Note]
@@ -161,10 +165,13 @@ public struct Shop: Sendable {
 
     public func scene(_ id: String) -> Scene? { cards.first { $0.id == id } ?? moves.first { $0.id == id } }
 
+    /// Money that says nothing about an ordinary week.
+    static let notUsual = ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering", "cash/sold", "cash/rest"]
+
     static let common: [FigureDef] = [
         FigureDef("cash", .money, ["cash/"], period: .carried, good: 1),
         FigureDef("profit", .money, ["cash/"], except: ["cash/opening"], good: 1),
-        FigureDef("usual", .money, ["cash/"], except: ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering", "cash/sold", "cash/rest"], good: 1),
+        FigureDef("usual", .money, ["cash/"], except: notUsual, good: 1),
         FigureDef("sales", .money, ["cash/sales"], good: 1),
         FigureDef("reputation", .points, ["reputation"], period: .allTime, good: 1),
     ]
@@ -204,6 +211,14 @@ public struct Shop: Sendable {
 }
 
 public enum Catalog {
-    public static let shops: [Shop] = [pizza, laundry, books, gym, florist]
+    public static let shops: [Shop] = [pizza, laundry, books, gym, florist].map { var s = $0; s.cards.append(deed); return s }
+
+    /// For a shop that is safe with weeks to spare: something to play the last month for. Turning it down costs nothing,
+    /// and falling short of it only loses the fee; the bank's own demand stays what it was.
+    /// Its words start with "any." because they are the same in every shop.
+    private static let deed = Scene("deed", "bank", weeks: 9...10, kind: .forced, when: { $0.leaks.isEmpty && $0.deedPrice != nil }, args: { ["a": .money($0.deedPrice ?? 0)] }, [
+        Option("take", [.pledge, .cash(-usd(400))]),
+        Option("no", []),
+    ])
     public static func shop(_ id: String) -> Shop { shops.first { $0.id == id }! }
 }
