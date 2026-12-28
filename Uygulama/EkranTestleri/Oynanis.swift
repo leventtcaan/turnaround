@@ -135,8 +135,17 @@ import XCTest
         }
         // The report card and the grade, below the part that tells the answer.
         let title = app.staticTexts[words.say("ui.end.card")].firstMatch, bottom = app.frame.height - 40
-        for _ in 0..<30 { let d = title.frame.minY - 90; if abs(d) < 24 { break }; drag(max(-500, min(500, d)), 70, bottom) }
-        XCTAssertLessThan(abs(title.frame.minY - 90), 60); keep("8-son")
+        var gain: CGFloat = 1, last: CGFloat = 0
+        for _ in 0..<30 {
+            let d = title.frame.minY - 90
+            if abs(d) < 24 { break }
+            if d * last < 0 { gain *= 0.6 }
+            last = d; drag(max(-500, min(500, d * gain)), 70, bottom)
+        }
+        // The heading and the grade are whole; the leaks and the people above them are off the screen.
+        let grade = app.staticTexts[g.report().grade].firstMatch
+        XCTAssertGreaterThan(title.frame.minY, 62); XCTAssertLessThan(title.frame.minY, 130)
+        XCTAssertTrue(grade.isHittable && grade.frame.maxY < app.frame.height - 34, "grade at \(grade.frame)"); keep("8-son")
 
         // Another shop, then the purchase page of somebody who has not bought it.
         app.terminate(); app.launchEnvironment["TRY_CAUSE"] = Catalog.shop("books").causes[0]; app.launch()
@@ -193,8 +202,9 @@ import XCTest
         XCTFail("\(id) stays out of reach at \(b.frame), page \(top)-\(bottom)"); return true
     }
     private func drag(_ d: CGFloat, _ top: CGFloat, _ bottom: CGFloat) {
+        let speed = XCUIGestureVelocity(max(80, min(1200, abs(d) * 2.5))) // a short correction at full speed would throw the page
         let x = app.frame.width - 9, mid = (top + bottom) / 2, step = abs(d) < 24 ? (d < 0 ? -24 : 24) : d, o = app.coordinate(withNormalizedOffset: .zero)
-        o.withOffset(CGVector(dx: x, dy: mid + step / 2)).press(forDuration: 0.03, thenDragTo: o.withOffset(CGVector(dx: x, dy: mid - step / 2)), withVelocity: 1200, thenHoldForDuration: 0.15)
+        o.withOffset(CGVector(dx: x, dy: mid + step / 2)).press(forDuration: 0.03, thenDragTo: o.withOffset(CGVector(dx: x, dy: mid - step / 2)), withVelocity: speed, thenHoldForDuration: 0.2)
     }
 
     // MARK: eyes
