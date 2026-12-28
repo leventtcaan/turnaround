@@ -11,6 +11,7 @@ struct WeekView: View {
     @State private var page = Page.today
     @State private var why: Asked?
     @State private var turned: Int?
+    @State private var checking = false
     let game: Game
 
     init(game: Game, page: Page = .today) { self.game = game; _page = State(initialValue: page) }
@@ -89,15 +90,17 @@ struct WeekView: View {
     }
 
     private var endWeek: some View {
-        let open = game.openCards.count
+        let open = game.openCards.count, lookFirst = store.learning && game.state.week == 1 && game.state.checking == nil && !game.legalLooks.isEmpty
         return Button {
+            if open == 0 && lookFirst { checking = true; return }
             let w = game.state.week
             store.play(.endWeek)
             withAnimation(.easeOut(duration: 0.25)) { turned = w }
         } label: {
-            Text(open > 0 ? words.say("ui.answerfirst") : words.say("ui.endweek", ["n": .n(game.state.week)]))
+            Text(open > 0 ? words.say("ui.answerfirst") : lookFirst ? words.say("ui.check.choose") : words.say("ui.endweek", ["n": .n(game.state.week)]))
         }
         .buttonStyle(PenButton(loud: open == 0)).disabled(open > 0).opacity(open > 0 ? 0.72 : 1)
+        .sheet(isPresented: $checking) { CheckSheet(game: game) }
     }
 }
 
@@ -114,10 +117,12 @@ struct TodayPage: View {
         let s = game.state, w = s.lastClosedWeek
         VStack(alignment: .leading, spacing: 22) {
             if store.learning { Lesson(game: game) }
-            summary(w)
+            // The very first week opens one thing at a time: the loss, the card, then the people and what to check.
+            let first = store.learning && s.week == 1, waiting = first && !game.openCards.isEmpty
+            summary(w, short: first)
             ForEach(s.looks.filter { $0.week == w && w > 0 }, id: \.id) { FindingNote(shop: s.shop, result: $0) }
             let mail = s.messages.filter { $0.week == s.week }
-            if !mail.isEmpty {
+            if !mail.isEmpty && !waiting {
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(Array(mail.enumerated()), id: \.offset) { _, m in
                         VStack(alignment: .leading, spacing: 2) {
@@ -130,15 +135,15 @@ struct TodayPage: View {
                 .foregroundStyle(Ink.ink).padding(.leading, 14).overlay(alignment: .leading) { Rectangle().fill(Ink.red.opacity(0.55)).frame(width: 1.5) }
             }
             ForEach(s.table, id: \.self) { CardView(game: game, id: $0) }
-            checkRow
-            changeRow
+            if !first || s.checking != nil { checkRow }
+            if !first { changeRow }
         }
         .sheet(isPresented: $checking) { CheckSheet(game: game) }
         .sheet(isPresented: $changing) { ChangeSheet(game: game) }
     }
 
     /// The last week in three lines. The first one you see is the old owner's.
-    private func summary(_ w: Int) -> some View {
+    private func summary(_ w: Int, short: Bool) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(w == 0 ? words.say("ui.oldownerweek") : words.say("ui.lastweek", ["n": .n(w)])).font(.system(.title3, design: .serif).weight(.bold))
             let f = game.figure("profit", week: w)!
@@ -151,8 +156,8 @@ struct TodayPage: View {
             let bank = -game.state.ledger.sum(["cash/debt"], week: w)
             if bank > 0 { Text(words.say("ui.withbank", ["a": .money(bank)])).font(.prose).foregroundStyle(Ink.ink).fixedSize(horizontal: false, vertical: true) }
             Text(words.say("ui.tapwhy")).font(.small).foregroundStyle(Ink.faint)
-            Text(words.say(game.state.lastClosedWeek < 2 ? "ui.outlook.first" : "ui.outlook", ["a": .money(game.outlook), "n": .n(game.nextPayment.week)])).font(.prose)
-                .foregroundStyle(game.outlook < game.nextPayment.amount + (game.state.pledge ?? 0) ? Ink.red : Ink.ink).fixedSize(horizontal: false, vertical: true)
+            if !short { Text(words.say(game.state.lastClosedWeek < 2 ? "ui.outlook.first" : "ui.outlook", ["a": .money(game.outlook), "n": .n(game.nextPayment.week)])).font(.prose)
+                .foregroundStyle(game.outlook < game.nextPayment.amount + (game.state.pledge ?? 0) ? Ink.red : Ink.ink).fixedSize(horizontal: false, vertical: true) }
             let c = game.biggestChanges(week: w)
             if !c.isEmpty {
                 VStack(spacing: 0) { ForEach(c, id: \.book) { LedgerRow(label: words.say(group($0.book, shop: game.shop.id)), value: $0.change, unit: .money) } }
@@ -186,7 +191,7 @@ struct TodayPage: View {
             if let d = s.history.last(where: { $0.isMove && $0.week == s.week }) {
                 Handwritten(text: words.say("\(s.shop).\(d.scene).\(d.option)"), size: 20, color: Ink.ink)
                 Text(words.say(d.outcome)).font(.prose)
-            } else if game.legalMoves.isEmpty || (store.learning && s.week == 1) {
+            } else if game.legalMoves.isEmpty {
                 Text(words.say(s.week == 1 ? "ui.change.notyet" : "ui.nothingtochange")).font(.prose).foregroundStyle(Ink.faint)
             } else {
                 Text(words.say("ui.change.about")).font(.prose).foregroundStyle(Ink.faint)
