@@ -65,10 +65,14 @@ struct RedoView: View {
         return VStack(alignment: .leading, spacing: 10) {
             Text(words.say("ui.redo.was", ["what": .word(name(x.turn, x.turn.option))])).font(.prose)
             Handwritten(text: words.say("ui.redo.instead", ["what": .word(name(x.turn, x.option))]), size: 21)
+            if let o = r.outcome { Text(words.say(o)).font(.prose).fixedSize(horizontal: false, vertical: true) }
             pair("ui.redo.week", ["n": .n(r.week)], words.money(r.before), words.money(r.after), better: r.after - r.before)
             pair(r.sold ? "ui.redo.end.sold" : "ui.redo.end", [:], words.money(r.endBefore), words.money(r.endAfter), better: r.endAfter - r.endBefore)
             pair("ui.redo.how", [:], stamp(game), stamp(r.game), better: 0)
-            if r.strangers > 0 { Text(words.say(r.strangers == 1 ? "ui.redo.stranger" : "ui.redo.strangers", ["n": .n(r.strangers)])).font(.small) }
+            ForEach(Array(r.turned.prefix(2).enumerated()), id: \.offset) { _, d in
+                Text(words.say("ui.redo.turned", ["n": .n(d.week), "what": .word("\(game.shop.id).\(d.scene).\(d.option)")]) + " " + words.say(d.outcome)).font(.small).fixedSize(horizontal: false, vertical: true)
+            }
+            if !r.strangers.isEmpty { Text(words.say(r.strangers.count == 1 ? "ui.redo.stranger" : "ui.redo.strangers", ["n": .n(r.strangers.count)]) + " " + r.strangers.map { words.say("\(game.shop.id).\($0)") }.joined(separator: " · ")).font(.small).fixedSize(horizontal: false, vertical: true) }
             if store.open != "challenge", let g = game.changed(x.turn, to: x.option), !g.isOver {
                 Button(words.say("ui.redo.go")) { dismiss(); store.carryOn(g) }.buttonStyle(PenButton(loud: true)).padding(.top, 4)
                 Text(words.say("ui.redo.go.about")).font(.small)

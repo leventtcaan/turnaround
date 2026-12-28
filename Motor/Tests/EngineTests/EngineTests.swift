@@ -584,6 +584,7 @@ final class EngineTests: XCTestCase {
                     let mine = Dictionary(grouping: g.state.history.filter { !$0.isMove }, by: \.scene), later = r.game.state.history.filter { $0.week > t.week }
                     for d in later where d.isMove { XCTAssertTrue(g.state.history.contains { $0.isMove && $0.week == d.week && $0.scene == d.scene && $0.option == d.option }) }
                     for d in later where !d.isMove && d.scene != t.scene { if let m = mine[d.scene], !m.contains(where: { $0.option == d.option }) { swapped += 1 }; answers += 1 }
+                    if !o.isEmpty { XCTAssertNotNil(r.outcome) }
                     if r.game.state.ending == .sold { XCTAssertEqual(r.endAfter, r.game.cash); XCTAssertEqual(r.endBefore, g.cash) }
                     XCTAssertEqual(r.game.state.ledger.entries.filter { $0.week < t.week }, g.state.ledger.entries.filter { $0.week < t.week })
                 }

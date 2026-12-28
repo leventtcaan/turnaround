@@ -437,8 +437,8 @@ tr: Pazartesi sana her kuruşuna değen bir hoş geldin düşüyor.
 en: Promise it for next month
 tr: Gelecek ay için söz ver
 # gym.raise.later.after
-en: "I'll write it on the board," she says, and does, under "No dropping".
-tr: "Panoya yazayım," diyor ve yazıyor, "Ağırlıkları düşürmeyin"in altına.
+en: "I'll write it on the board," she says, and does, between the class times and a lost glove.
+tr: "Panoya yazayım," diyor ve yazıyor; ders saatleriyle kayıp bir eldivenin arasına.
 # gym.raise.no
 en: There is nothing to raise it with
 tr: Artıracak para yok
@@ -449,8 +449,8 @@ tr: Salı günü insanlar baş selamıyla karşılanıyor.
 en: It is on the board
 tr: Panoda yazıyor
 # gym.raise_due.body
-en: Under "No dropping" it says "Dana, this month". Members have been reading it. Two of them have started asking.
-tr: "Ağırlıkları düşürmeyin"in altında "Dana, bu ay" yazıyor. Üyeler okumuş. İkisi sormaya başladı.
+en: On the board, next to the lost glove, it says "Dana, this month". Members have been reading it. Two of them have started asking.
+tr: Panoda, kayıp eldivenin yanında "Dana, bu ay" yazıyor. Üyeler okumuş. İkisi sormaya başladı.
 # gym.raise_due.promise
 en: a raise
 tr: zam
@@ -1056,8 +1056,8 @@ tr: Ona seri numaralarını oku
 en: You read from 201 to 208, then you stop. "And?" says Sofia. "That's all of them," you say. The bill is halved by lunch, with four hundred dollars back and an apology in capital letters.
 tr: 201'den 208'e kadar okuyup susuyorsun. "Sonra?" diyor Sofia. "Hepsi bu," diyorsun. Öğlene fatura yarıya iniyor, yanında dört yüz dolar iade ve büyük harflerle bir özür.
 # gym.sofia.return.after.no
-en: "Which numbers don't match?" says Sofia. You have none. She adds a service visit to every week, to help.
-tr: "Hangi numaralar tutmuyor?" diyor Sofia. Sende öyle bir numara yok. Yardımcı olmak için her haftaya bir servis ziyareti ekliyor.
+en: "Which numbers don't match?" says Sofia. You have nothing on paper that shows it. To help, she adds a service visit to every week. If you find a mismatch later, you can call again.
+tr: "Hangi numaralar tutmuyor?" diyor Sofia. Elinde bunu gösteren bir sayım yok. Yardımcı olmak için her haftaya bir servis ziyareti ekliyor. Sonra bir fark bulursan yine arayabilirsin.
 # gym.sofia.switch
 en: Change to another company
 tr: Başka şirkete geç
@@ -1092,8 +1092,8 @@ tr: Marcus'un annesini yasaklamış oldun. Bir de oğluna nasıl duracağını g
 en: Prices
 tr: Fiyatlar
 # gym.prices.body
-en: Membership is {p} a week. It is written on the wall in the old owner's own hand.
-tr: Üyelik haftada {p}. Eski sahibin el yazısıyla duvarda yazıyor.
+en: Membership is {p} a week. The price is painted on the wall by the door.
+tr: Üyelik haftada {p}. Fiyat kapının yanındaki duvarda boyayla yazıyor.
 # gym.prices.member
 en: A dollar more a week
 tr: Haftada bir dolar daha

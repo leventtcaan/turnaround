@@ -201,3 +201,29 @@ Bu dört dükkânın ilk taslağı dükkân başına 12-40 dakika sürdü (yapay
 - 20'ye yakın cümle düzeltildi.
 
 **Sonradan bulunan kusur:** bu turda oyuncuların gördüğü `redo` rakamlarına tam güvenilmez. Bağımsız inceleme, denemelerin %20'sinde sonraki kararların bir hafta kaydığını buldu. Düzeltildi; incelemecinin kendi hesabıyla 8.658 denemenin hepsi artık tutuyor. "Beş oyuncu `redo`yu denedi" gözlemi bundan etkilenmez, "ne gördüler de bıraktılar" kısmı etkilenmiş olabilir. Düzeltilmiş hâli yeni bir oyuncuyla denenmedi.
+
+## 10. tur: sade ilk hafta, yönlendirmesiz altı oyuncu
+Bu turda oyuncuya bitişten sonra ne yapabileceği **söylenmedi**; `redo` ve öbür dükkânlar yalnız oyunun kendi bitiş ekranında yazıyordu. Ne yaptıkları komut kaydından okundu (450 komut). İkinci tur sorusu sorulmadı.
+
+| Oyuncu | Dükkân | Sonuç | Kaçaklardan emin olduğu hafta | Bitince ne yaptı (kayıttan) |
+|---|---|---|---|---|
+| mağaza çalışanı, akşam oyuncusu (tr) | pizzacı | kurtardı, krediyi kapattı, A+ | 3 ve 6 | bıraktı |
+| otobüs şoförü, molada | çamaşırhane | kurtardı, A+ | 2 ve 6 | bıraktı |
+| hemşire, dizi seven (tr) | kitapçı | ödeyemedi, D | 3 ve 7 | bıraktı |
+| rekabetçi, kart oyunu seven | spor salonu | kurtardı, A | 2 ve 7 | bıraktı ("pizzacıyı başka gün deneyebilirim") |
+| emekli (tr) | çiçekçi | kurtardı, A | 3 ve 7 | bıraktı |
+| muhasebeci, zor seviye | pizzacı | kurtardı, A; ikinci kaçağı kapatamadı | 2, ikincisi hiç | bıraktı ("9. haftada bırakmaya yakındım") |
+
+### Sonuç, olumsuzuyla
+- **Altı oyuncunun altısı da bitiş ekranında bıraktı.** Ne ikinci tur ne `redo`. Son üç turda toplam: 15 oyuncu, 0 yeni oyun.
+- **9. turdaki "altıda beşi `redo`yu denedi" sonucu geçersiz sayılmalı.** O turda görev metni `redo`yu adıyla anıyordu. Anılmayınca kimse açmadı. Yani `redo` kendiliğinden çeken bir özellik değil.
+- **8-11. haftalar hâlâ zayıf.** Altı oyuncunun altısı da 10-11'i boş ya da sürükleyen buldu; üçü bunu 7-8'den başlattı. Neden aynı: iki kaçak da kapanınca bakılacak bir şey kalmıyor. 11. hafta yalnız bir oyunda kendiliğinden geçti. Gerilim yalnız paranın kıl payı yettiği ya da bankanın büyük teklifinin geldiği oyunlarda sürdü. Kart eklemek bunu çözmedi; gerçek çözüm oyunu kısaltmak (ör. 10 hafta) olur ve dengeyi baştan ölçmek ister. Bu turda yapılmadı.
+- **İlk hafta düzeldi:** altı oyuncunun altısı da ne yapacağını anladı. Kalan yük 2. haftadaki yaklaşık 14 maddelik değişiklik listesi (bir oyuncu) ve ilk kontrol listesi (bir oyuncu). Önceki "metin duvarı" şikâyetinin bir kısmı deneme aracındandı: metin sürümü uygulamanın ayrı sayfalarını tek seferde döküyordu.
+- Banka tahmini son haftalarda sert oynuyor (kitapçıda 2.986 -> 1.277 -> 664 -> -132 $). Sayı, son iki haftaya göre doğru hesaplanıyor; müşteri düşerken fazla iyimser kalıyor.
+
+### `redo`, istek üzerine
+İki oyuncuya bitmiş oyunlarında `redo`yu açmaları **ayrıca söylendi**; bu yüzden kendiliğinden sayılmaz. Altı denemede kendi oyunlarıyla çelişen rakam bulmadılar. İki eksik buldular: ekran sonucun *nedenini* söylemiyordu, görülmemiş soruların adını vermiyordu. İkisi de eklendi: verilen öbür cevabın ne getirdiği, sonradan değişen cevaplar ("12. haftada şu da değişirdi: ...") ve görülmemiş soruların adları. Kaybeden oyuncu için "kazanılabilir miydi?" sorusu hâlâ açık.
+
+**Değişenler**
+- İlk hafta adım adım: zarar ve tek kart, sonra mesajlar ve "Neye bakacağını seç", sonra haftayı kapatma.
+- Birden çok oyuncunun takıldığı 18 cümle: kanıtsız sorguda ne olduğu ve hakkın yanmadığı, çelengin masrafı, Vic'in fiyatı indirmesi, kaçak ipuçlarının bitişteki anlatımı.

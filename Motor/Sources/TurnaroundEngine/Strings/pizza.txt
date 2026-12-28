@@ -20,8 +20,8 @@ tr: Kuyruktaki herkes para ödüyor. Peki bu para nereye gidiyor?
 en: The Feast Box
 tr: Ziyafet Kutusu
 # cause.pizza.deal.how
-en: The box cost more to fill than it sold for, so the busiest thing you sold lost money. The clue was the sides bill: too big for the number of boxes.
-tr: Kutunun içi satış fiyatından pahalıya geliyordu; en çok emek isteyen ürün para kaybettiriyordu. İpucu yan ürün faturasıydı: kutu sayısına göre fazla kabarıktı.
+en: The box cost more to fill than it sold for, so the busiest thing you sold lost money. The clue was the bill for sides and drinks: share it out over the boxes, add three pizzas, and it is more than the price.
+tr: Kutunun içi satış fiyatından pahalıya geliyordu; en çok emek isteyen ürün para kaybettiriyordu. İpucu yan ürün ve içecek faturasıydı: kutulara böl, üç pizzayı ekle, fiyatı geçiyor.
 # cause.pizza.cheese
 en: The cheese deliveries
 tr: Peynir teslimatı
@@ -32,8 +32,8 @@ tr: Faturalarda, aracın getirdiğinden beşte bir ile dörtte bir arası fazla 
 en: The evening till
 tr: Akşam kasası
 # cause.pizza.voids.how
-en: After nine, cash orders were rung up, paid for, and then cancelled. The pizzas left the shop; the money left with Danny. The clue was the dough: far more was baked than the till ever saw.
-tr: Dokuzdan sonra nakit siparişler kasaya giriliyor, parası alınıyor, sonra iptal ediliyordu. Pizza dükkândan çıkıyordu, para Danny'yle. İpucu hamurdu: kasanın gördüğünden çok daha fazlası pişiyordu.
+en: After nine, cash orders were paid for and then cancelled, as if nobody had ever ordered them. The pizzas left the shop; the money left with Danny. The clue was the dough: far more was baked than the till ever saw.
+tr: Dokuzdan sonra nakit siparişlerin parası alınıyor, sonra sipariş hiç verilmemiş gibi iptal ediliyordu. Pizza dükkândan çıkıyordu, para Danny'yle. İpucu hamurdu: kasanın gördüğünden çok daha fazlası pişiyordu.
 # truth.pizza.deal
 en: Lost on every Feast Box, and the packing help
 tr: Her Ziyafet Kutusu'nda verilen zarar ve paketleme yardımı
@@ -1030,8 +1030,8 @@ tr: Tezgâhta, peçetelerin yanında imzalıyorsun.
 en: The Feast Box
 tr: Ziyafet Kutusu
 # pizza.box.body
-en: Three pizzas and all the sides for {p}. It is what the queue is famous for.
-tr: Üç pizza ve bütün yanındakiler {p}. Kapıdaki kuyruk bunun sayesinde.
+en: Three pizzas and all the sides for {p}. The old owner built his queue on it.
+tr: Üç pizza ve bütün yanındakiler {p}. Eski sahibi o kuyruğu bununla kurmuş.
 # pizza.box.raise
 en: Raise it by $7
 tr: 7 $ artır
@@ -1066,8 +1066,8 @@ tr: Sen daha ehliyet almadan Vic buraya mal veriyordu. Eksik teslimat gösterirs
 en: Sit Vic down and go through the invoices
 tr: Vic'i oturt, faturaları birlikte incele
 # pizza.vic.confront.after.yes
-en: You put his invoice next to your scale. Vic looks at both for a long time. "My brother does the loading," he says, and writes a cheque.
-tr: Faturasını tartının yanına koyuyorsun. Vic ikisine uzun uzun bakıyor. "Yüklemeyi kardeşim yapıyor," deyip çek yazıyor.
+en: You put his invoice next to your scale. Vic looks at both for a long time. "The loader is new," he says, and writes a cheque. From now on a kilo costs what it costs at the market.
+tr: Faturasını tartının yanına koyuyorsun. Vic ikisine uzun uzun bakıyor. "Yüklemeyi yapan çocuk yeni," deyip çek yazıyor. Bundan sonra peynirin kilosu toptancı halindeki fiyattan.
 # pizza.vic.confront.after.no
 en: "What exactly is short?" You have nothing to show him. He leaves insulted, and the next invoices are dearer.
 tr: "Eksik olan ne, söyle." Gösterecek bir şeyin yok. Kırılıp gidiyor, sonraki faturalar daha pahalı geliyor.
@@ -1090,8 +1090,8 @@ tr: Kasaya kişisel kod ve bir konuşma
 en: You unroll the paper on the table. {n} cash orders in one week, all after nine, all on his shifts. He reads every line. "My brother owed people," he says. He will pay it back, seventy a week.
 tr: Ruloyu masaya açıyorsun. Bir haftada {n} nakit sipariş, hepsi dokuzdan sonra, hepsi onun vardiyasında. Her satırı okuyor. "Kardeşimin borcu vardı," diyor. Haftada yetmiş geri ödeyecek.
 # pizza.danny.talk.after.no
-en: "So what am I supposed to have done?" You have nothing that points to him. Everyone gets a code. Danny stops joking.
-tr: "Yani ben ne yapmışım?" Elinde onu gösteren bir şey yok. Herkese kod veriliyor. Danny şaka yapmayı bırakıyor.
+en: "So what am I supposed to have done?" You have nothing that points to him. Everyone gets a code, so fewer pizzas go out that nobody remembered to ring up. Danny stops joking.
+tr: "Yani ben ne yapmışım?" Elinde onu gösteren bir şey yok. Herkese kod veriliyor; kasaya girmesi unutulan pizzalar azalıyor. Danny şaka yapmayı bırakıyor.
 # pizza.danny.fire
 en: Let him go
 tr: İşten çıkar

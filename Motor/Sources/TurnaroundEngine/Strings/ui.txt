@@ -449,8 +449,11 @@ tr: Satış geçen haftaki gibi giderse, maaş ve faturalar da konuşulduğu gib
 en: Cash when it was over
 tr: Oyun bittiğinde kasa
 # ui.redo.stranger
-en: This way a question came up that you never got. It was given the cheapest answer.
-tr: Bu yolda, senin hiç görmediğin bir soru geldi. Ona en ucuz cevap verildi.
+en: This way a question came up that you never got, and it was given the cheapest answer:
+tr: Bu yolda, senin hiç görmediğin bir soru geldi; ona en ucuz cevap verildi:
 # ui.redo.strangers
-en: This way {n} questions came up that you never got. They were given the cheapest answers.
-tr: Bu yolda, senin hiç görmediğin {n} soru geldi. Onlara en ucuz cevaplar verildi.
+en: This way {n} questions came up that you never got, and they were given the cheapest answers:
+tr: Bu yolda, senin hiç görmediğin {n} soru geldi; onlara en ucuz cevaplar verildi:
+# ui.redo.turned
+en: This also went differently in week {n}: "{what}".
+tr: {n}. haftada şu da değişirdi: "{what}".

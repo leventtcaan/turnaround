@@ -1053,8 +1053,8 @@ tr: Açılmamış kutuları geri yolla
 en: You read her the box count. A long pause. "Oh, that tick," says Janet. They take back what they can and the van stops coming on Wednesdays.
 tr: Kutu sayısını okuyorsun. Uzun bir sessizlik. "Ha, o işaret," diyor Janet. Alabildiklerini geri alıyorlar, çarşamba kamyoneti artık gelmiyor.
 # books.janet.returns.after.no
-en: "Which boxes?" asks Janet. You have none to name.
-tr: "Hangi kutuları?" diyor Janet. Söyleyebileceğin bir kutu yok.
+en: "Which boxes?" asks Janet. You have no count that shows too many. If you find one later, you can call again.
+tr: "Hangi kutuları?" diyor Janet. Fazla kutu olduğunu gösteren bir sayımın yok. Sonra bulursan yine arayabilirsin.
 # books.janet.cancel
 en: Cancel every automatic order
 tr: Bütün otomatik siparişleri iptal et

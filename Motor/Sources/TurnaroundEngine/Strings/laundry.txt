@@ -20,8 +20,8 @@ tr: Eski sahibin kurutucu kirası, 3. haftadan sonra bitiyor
 en: The pipe under the floor
 tr: Zeminin altındaki boru
 # cause.laundry.pipe.how
-en: A cracked pipe ran day and night, and you paid for every litre of it. The clue was the water per load: far more than the plate on the machine says.
-tr: Çatlak bir boru gece gündüz akıyordu ve her litresini sen ödüyordun. İpucu yıkama başına suydu: makinenin etiketinde yazandan çok fazlaydı.
+en: A cracked pipe ran day and night, and you paid for every litre of it. The clue was the water: the bill went up and the number of loads did not.
+tr: Çatlak bir boru gece gündüz akıyordu, her litresini sen ödüyordun. İpucu suydu: fatura arttı, yıkama sayısı artmadı.
 # cause.laundry.coins
 en: The coin boxes
 tr: Bozuk para kutuları
@@ -400,8 +400,8 @@ tr: Fener al. Maske al.
 en: Weekly gas bill
 tr: Haftalık gaz faturası
 # laundry.vents.lint
-en: Saved each week with clean ducts
-tr: Borular temizlenirse haftada kazanılan
+en: Still to be saved each week by cleaning the ducts
+tr: Borular temizlenirse haftada kazanılacak
 # laundry.vents.new
 en: Saved each week with two newer dryers
 tr: İki yeni kurutucuyla haftada kazanılan
@@ -1035,8 +1035,8 @@ tr: Usta bir çubukla zemini dinliyor. "Bunun bir şeyi yok," diyor. Zemini geri
 en: Gus and the coin boxes
 tr: Gus ve para kutuları
 # laundry.gus.body
-en: He has the only key and does the only repairs. The old owner left owing him money, and he says so to everyone but you.
-tr: Tek anahtar onda, tamirleri de bir tek o yapıyor. Eski sahip ona borçlu gitmiş; bunu senden başka herkese söylüyor.
+en: He has the only key and does the only repairs. The old owner left owing him money, and he has not forgotten it.
+tr: Tek anahtar onda, tamirleri de bir tek o yapıyor. Eski sahip ona borçlu gitmiş; bunu unutmuş değil.
 # laundry.gus.settle
 en: Sit down with him and talk about the coins
 tr: Karşısına otur, bozuk paraları konuş

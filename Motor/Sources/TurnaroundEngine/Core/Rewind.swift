@@ -16,7 +16,9 @@ public struct Rerun: Sendable {
     /// Otherwise: what was in the till on the last day, before the bank took its last payment.
     public let endBefore: Cents, endAfter: Cents
     /// Questions you never got in your own game. They were answered in the cheapest way, without borrowing.
-    public let strangers: Int
+    public let strangers: [String]
+    /// What came of the other answer, and later answers of yours that turned out differently because of it.
+    public let outcome: Phrase?, turned: [Decision]
     /// How the game ends if everything else is played as you played it.
     public let game: Game
 }
@@ -61,7 +63,7 @@ extension Game {
     /// A card that comes in another week gets the answer you gave it. A question you never got is answered in the cheapest way.
     public func rerun(_ t: Turn, to option: String) -> Rerun? {
         guard var g = changed(t, to: option) else { return nil }
-        var plan: [Int: [Choice]] = [:], mine: [String: [String]] = [:], strangers = 0, w = fresh()
+        var plan: [Int: [Choice]] = [:], mine: [String: [String]] = [:], strangers: [String] = [], w = fresh()
         for (i, c) in state.log.enumerated() {
             if i > t.id, c != .endWeek { plan[w.state.week, default: []].append(c) }
             if i != t.id, case let .card(s, o) = c { mine[s, default: []].append(o) }
@@ -75,13 +77,17 @@ extension Game {
             while !g.isOver, let c = g.openCards.first {
                 if (mine[c.id] ?? []).contains(where: { g.apply(.card(c.id, $0)) }) { continue }
                 let safe = g.legalOptions(card: c.id).filter { !g.priceTag($0.effects).sells }, free = safe.filter { !g.priceTag($0.effects).later }, o = free.isEmpty ? safe : free
-                if mine[c.id] == nil, c.id != t.scene { strangers += 1 }
+                if mine[c.id] == nil, c.id != t.scene { strangers.append(c.id) }
                 guard let cheap = o.max(by: { g.priceTag($0.effects).now < g.priceTag($1.effects).now }), g.apply(.card(c.id, cheap.id)) else { return nil }
             }
             if !g.isOver, !g.apply(.endWeek) { return nil }
         }
         g.quiet = nil
         let sold = state.ending == .sold || g.state.ending == .sold
-        return Rerun(week: t.week, before: till(t.week), after: g.till(t.week), sold: sold, endBefore: sold ? cash : till(Game.weeks), endAfter: sold ? g.cash : g.till(Game.weeks), strangers: strangers, game: g)
+        let told = option.isEmpty ? nil : g.state.history.first { $0.week == t.week && $0.scene == t.scene && $0.option == option }?.outcome
+        let turned = g.state.history.filter { d in
+            d.week >= t.week && d.scene != t.scene && state.history.contains { $0.scene == d.scene && $0.option == d.option && $0.week == d.week && $0.outcome.key != d.outcome.key }
+        }
+        return Rerun(week: t.week, before: till(t.week), after: g.till(t.week), sold: sold, endBefore: sold ? cash : till(Game.weeks), endAfter: sold ? g.cash : g.till(Game.weeks), strangers: strangers, outcome: told, turned: turned, game: g)
     }
 }

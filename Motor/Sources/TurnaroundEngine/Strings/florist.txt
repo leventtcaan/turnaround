@@ -32,14 +32,14 @@ tr: Kapının lastiği yırtılmıştı, motor da gece yarısı pes ediyordu. Sa
 en: The van's other journeys
 tr: Kamyonetin öbür yolculukları
 # cause.florist.van.how
-en: You pay the van by the kilometre. Three nights a week Jonah drove his sister to a hospital two hours away. He had been trying to tell you. The clue was kilometres per delivery.
-tr: Kamyonetin parasını kilometreyle ödüyorsun. Jonah haftada üç gece kız kardeşini iki saat ötedeki hastaneye götürüyordu. Kaç kez söylemeye çalıştı. İpucu teslimat başına kilometreydi.
+en: You pay the van by the kilometre. Three nights a week Jonah drove his sister to a hospital two hours away. He was afraid to ask. The clue was kilometres per delivery.
+tr: Kamyonetin parasını kilometreyle ödüyorsun. Jonah haftada üç gece kız kardeşini iki saat ötedeki hastaneye götürüyordu. Sormaya çekinmişti. İpucu teslimat başına kilometreydi.
 # truth.florist.weddings
 en: Lost on every Full Garden
 tr: Her Bahçe Paketi'nde verilen zarar
 # missed.florist.weddings
-en: At $630 for 330 stems, the same weddings would have earned you {a}.
-tr: Aynı düğünler 330 dal için 630 $ olsaydı sana {a} kazandırırdı.
+en: With 330 stems and a price of $630 each, the same weddings would have earned you {a}.
+tr: Aynı düğünlerin her biri 330 dalla yapılıp 630 dolara satılsaydı sana {a} kazandırırdı.
 # truth.florist.cold
 en: Flowers that died in the night
 tr: Gece ölen çiçekler
@@ -373,8 +373,8 @@ tr: Alan
 en: Bouquets that were an apology
 tr: Özür için alınan buket
 # florist.morning.any
-en: The sorry ones never ask the price. They get the good ribbon, and nobody charges for it. It costs you a few cents, and it is the custom here.
-tr: Özür dilemeye gelen fiyat sormuyor. Ona iyi kurdele bağlanıyor, parası da alınmıyor. Sana maliyeti birkaç sent; buranın âdeti bu.
+en: The sorry ones never ask the price of the good ribbon, and nobody charges for it. It costs you a few cents, and it is the custom here.
+tr: Özür dilemeye gelene iyi kurdele bağlanıyor, kurdelenin parası da alınmıyor. Sana maliyeti birkaç sent; buranın âdeti bu.
 # florist.papers
 en: Ask to see the lease
 tr: Kira sözleşmesini iste
@@ -560,8 +560,8 @@ tr: Meğer Mei'nin bir tavan arası dolusu varmış. Vitrin çok sakin bir sonba
 en: Forty wreaths by nine
 tr: Dokuza kadar kırk çelenk
 # florist.funeral.body
-en: The old bandmaster has died and the whole town wants to send something. Six hundred and twenty dollars, one night, and every ribbon has to be spelled right.
-tr: Yaşlı bando şefi ölmüş, bütün şehir bir şey yollamak istiyor. Altı yüz yirmi dolar, bir gece, her kurdelenin yazısı da doğru olacak.
+en: The old bandmaster has died and the whole town wants to send something. Six hundred and twenty dollars, two hundred and sixty of it for flowers and extra hands, one night, and every ribbon has to be spelled right.
+tr: Yaşlı bando şefi ölmüş, bütün şehir bir şey yollamak istiyor. Altı yüz yirmi dolar; iki yüz altmışı çiçeğe ve ek ele gider. Bir gece var, her kurdelenin yazısı da doğru olacak.
 # florist.funeral.night
 en: Work through the night
 tr: Bütün gece çalışın
@@ -851,8 +851,8 @@ tr: "Ben sana lavaboyu verdim," diyor. "Duvarı vermedim."
 en: Prop it up with a bucket
 tr: Altına kova koy
 # florist.sink.bucket.after
-en: Mei now washes vases at an angle. The vases come out clean at an angle.
-tr: Mei artık vazoları eğik yıkıyor. Vazolar eğik temizleniyor.
+en: The new sink is a bucket, so Mei washes the vases at an angle. They come out clean at an angle.
+tr: Yeni lavabo bir kova. Mei vazoları eğik tutup yıkıyor. Vazolar eğik temizleniyor.
 # florist.sink.withhold
 en: No rent until it is on the wall
 tr: Duvara dönene kadar kira yok
@@ -1297,8 +1297,8 @@ tr: Cumartesi gelen gülleri attım. Bir gül pazartesiye yaşlanmaz.
 en: I do not sleep. At three in the morning your back wall is not humming. For sixty years it has hummed.
 tr: Ben uyumam. Gece üçte arka duvarın uğuldamıyor. Altmış yıldır uğuldar.
 # florist.n.van.fuel
-en: The van's tyres are new again. I walk to work, so perhaps I do not understand tyres.
-tr: Kamyonetin lastikleri yine yenilenmiş. Ben işe yürüyerek geliyorum, belki de lastikten anlamıyorum.
+en: The van has new tyres again. I walk to work. Do they always wear out so fast?
+tr: Kamyonetin lastikleri yine yenilenmiş. Ben işe yürüyerek geliyorum. Hep bu kadar çabuk mu eskir?
 # florist.n.van.street
 en: Your van was not in the street on Tuesday night. Nor on Thursday. I notice an empty space. I am a widow.
 tr: Salı gecesi kamyonetin sokakta yoktu. Perşembe de. Boş yeri fark ederim. Ben dul bir kadınım.
