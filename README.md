@@ -31,8 +31,10 @@ Uygulama: `Uygulama/Turnaround.xcodeproj` dosyasını Xcode'da aç, `Turnaround`
 `gallery.yml`: `resim/<ad>` dalı gönderilince bütün ekranları simülatörsüz çizer (1-2 dakika). `screens.yml`: `ekran/<dükkân>-<en|tr|large>` dalı gönderilince dükkânları simülatörde baştan sona oynar.
 
 ## Yayından önce eksik
-- Pizzacı simülatörde baştan sona oynandı (iPhone SE, iOS 18.1); öteki dört dükkân henüz oynanmadı. Gerçek telefonda hiç çalıştırılmadı.
-- `goruntuler/` dükkân çizimleri eklenmeden önce çekildi, yenilenecek.
+- Yeni görünümle GitHub'da baştan sona oynandı (iPhone 17 Pro Max): spor salonu ve çiçekçi İngilizce, kitapçı Türkçe. Çamaşırhane İngilizce ve Türkçe oynandı ama eski görünümle. Pizzacı eski görünümle, iPhone SE'de oynandı.
+- En büyük yazı boyunda baştan sona oynanış henüz bitmedi; bulunan kusurlar düzeltildi, düzeltme derlenip görülmedi.
+- Gerçek telefonda hiç çalıştırılmadı.
+- `goruntuler/en` ve `goruntuler/tr`: mağaza için seçilen ham ekranlar (1320x2868); çerçeve ve başlık yok.
 - Satın alma ve sesli okuyucu (VoiceOver, kulakla) cihazda denenmedi.
 - Simge bu Mac'te derlenemiyor (iOS bileşeni yok), GitHub'da derlendiği görüldü (28 Aralık 2026).
 - Ad seçildi (28 Aralık 2026) ama App Store Connect'te henüz alınmadı; App Store kaydı ve `dev.leventtcaan.turnaround` kimliği henüz alınmadı.
