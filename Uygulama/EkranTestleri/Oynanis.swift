@@ -99,23 +99,25 @@ import XCTest
         let language = mode.hasSuffix("tr") ? "tr" : "en"
         words = Phrasebook(language: language)
         folder = URL(fileURLWithPath: env["EKRAN"] ?? NSTemporaryDirectory()).appendingPathComponent("magaza-\(language)")
-        let save = folder.appendingPathComponent("save"); try? FileManager.default.removeItem(at: folder)
-        try FileManager.default.createDirectory(at: save, withIntermediateDirectories: true)
+        try? FileManager.default.removeItem(at: folder)
         let cause = Catalog.shop("pizza").causes[0]
         let found = (1...400 as ClosedRange<UInt64>).lazy.map { ($0, screenplay(.knower(), shop: "pizza", cause: cause, seed: $0)) }.first { $0.1.end.state.ending == .saved && $0.1.end.state.lastClosedWeek == Game.weeks }
         let (seed, play) = try XCTUnwrap(found)
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language == "en" ? "en_US" : "tr_TR"]
-        app.launchEnvironment = ["TRY_DIR": save.path, "TRY_SEED": "\(seed)", "TRY_CAUSE": cause]
-        app.launch()
+        func begin(_ name: String, _ more: [String: String]) throws {
+            let d = folder.appendingPathComponent(name); try FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+            if app.state == .runningForeground { app.terminate() }; app.launchEnvironment = ["TRY_DIR": d.path, "TRY_SEED": "\(seed)", "TRY_CAUSE": cause].merging(more) { $1 }; app.launch()
+        }
 
-        wait("shop.pizza"); keep("1-sokak")
-        press("shop.pizza")
-        // On a busy machine the first tap after a cold start can be lost; the full playthroughs still allow one tap only.
-        if !app.buttons["takekeys"].firstMatch.waitForExistence(timeout: 20) { print("first tap lost"); press("shop.pizza") }
-        press("takekeys"); wait("open.next"); Thread.sleep(forTimeInterval: 1.8); keep("3-grafik"); press("open.next")
-        for x in ["b", "a", "c"] { press("slip.\(x)"); press("bill.\(x)") }
-        press("open.done"); wait("endweek"); keep("2-pizza-hafta1")
+        // The purchase page of somebody who has not bought it, and another shop. Each starts with nothing saved.
+        try begin("buy", ["TRY_PRICE": language == "en" ? "$5.99" : "5,99 $"])
+        enter("shop.books", "close"); keep("inceleme-tam")
+        try begin("books", ["TRY_CAUSE": Catalog.shop("books").causes[0]])
+        enter("shop.books", "takekeys"); receipts(); keep("7-kitapci")
+
+        try begin("save", [:]); wait("shop.pizza"); keep("1-sokak")
+        enter("shop.pizza", "takekeys"); receipts("3-grafik"); keep("2-pizza-hafta1")
         var g = Game(shop: "pizza", seed: seed, difficulty: .normal, cause: cause)
         for c in play.moves {
             let w = g.state.week
@@ -149,12 +151,18 @@ import XCTest
         let grade = app.descendants(matching: .any)[words.say("ui.grade", ["g": .word(g.report().grade)])].firstMatch
         XCTAssertGreaterThan(title.frame.minY, 62); XCTAssertLessThan(title.frame.minY, 130)
         XCTAssertTrue(grade.exists && grade.isHittable && grade.frame.maxY < app.frame.height - 34, "grade at \(grade.frame)"); keep("8-son")
-
-        // Another shop, then the purchase page of somebody who has not bought it.
-        app.terminate(); app.launchEnvironment["TRY_CAUSE"] = Catalog.shop("books").causes[0]; app.launch()
-        press("shop.books"); press("takekeys"); wait("open.next"); Thread.sleep(forTimeInterval: 1.8); press("open.next"); wait("endweek"); keep("7-kitapci")
-        app.terminate(); app.launchEnvironment["TRY_PRICE"] = language == "en" ? "$5.99" : "5,99 $"; app.launch()
-        press("shop.books"); wait("close"); keep("inceleme-tam")
+    }
+    /// On a busy machine the first tap after a cold start can be lost; the full playthroughs still allow one tap only.
+    private func enter(_ shop: String, _ next: String) {
+        press(shop)
+        if !app.buttons[next].firstMatch.waitForExistence(timeout: 20) { print("first tap lost"); press(shop) }
+        wait(next)
+    }
+    /// The keys, the two lines, and the old owner's receipts, up to the first week.
+    private func receipts(_ name: String? = nil) {
+        press("takekeys"); wait("open.next"); Thread.sleep(forTimeInterval: 1.8); if let name { keep(name) }; press("open.next")
+        for x in ["b", "a", "c"] { press("slip.\(x)"); press("bill.\(x)") }
+        press("open.done"); wait("endweek")
     }
     private func keep(_ name: String) {
         Thread.sleep(forTimeInterval: 0.9) // nothing half faded in
