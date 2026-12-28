@@ -4,7 +4,7 @@ import StoreKit
 /// The one thing for sale: the full version, once.
 @Observable @MainActor
 public final class Till {
-    public static let productID = "com.leventceylan.turnaround.full"
+    public static let productID = "dev.leventtcaan.turnaround.full"
     public enum Problem: Sendable { case offline, failed, pending, nothing }
 
     public private(set) var full: Bool

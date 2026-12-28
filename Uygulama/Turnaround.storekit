@@ -10,7 +10,7 @@
         { "description" : "Four more shops in trouble", "displayName" : "The whole street", "locale" : "en_US" },
         { "description" : "Zor durumda dört dükkân daha", "displayName" : "Bütün sokak", "locale" : "tr" }
       ],
-      "productID" : "com.leventceylan.turnaround.full",
+      "productID" : "dev.leventtcaan.turnaround.full",
       "referenceName" : "Full version",
       "type" : "NonConsumable"
     }

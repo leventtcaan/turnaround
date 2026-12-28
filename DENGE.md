@@ -35,6 +35,27 @@ Hedefi tutturmak için değil, bağımsız inceleme gerçekçi bulmadığı içi
 - Seçeneklerde yazan "müşteri eksilir" uyarısı yalnız insan oyuncu içindir; ölçüm oyuncuları etkileri zaten doğrudan okuyordu.
 - İkinci kaçak 6-7. haftada başlar; ilk kaçağı erken kapatana daha erken, en erken 5. haftada gelir. Bu, ölçüm değil oyun değişikliğidir (kör oyuncular 4-5. haftayı boş buldu).
 - Hiçbir oyuncu 9-10. haftadaki "kredinin tamamı" teklifini hesaplayarak almaz. Teklif geri çevrilince oyuna etkisi yoktur.
+- Teşhis koymadan onarım pahalandı (28 Aralık sabahı): sağlam şeyi onaran ek ücret öder, kanıtsız işten çıkarma ya da sözleşme bozma davası büyüdü. Bu oyun değişikliği yalnız körlemesine oynayanı etkiler; ölçüm oyuncularına dokunulmadı.
+
+### Teşhissiz kazanılır mı?
+En iyi sabit plan üç kaçağı da sırayla onarıp hiçbir şeye bakmayan plandır. Oranı her dükkânın tablosunun altında yazar. Önce ve sonra (%, normal, bütün nedenler):
+
+| Dükkân | Önce | Sonra | Nedeni bilen |
+|---|---|---|---|
+| Pizzacı | 50 | 34 | 79-85 |
+| Çamaşırhane | 57 | 43 | 85-88 |
+| Kitapçı | 41 | 41 | 84-87 |
+| Spor salonu | 21 | 21 | 84-89 |
+| Çiçekçi | 56 | 45 | 82-88 |
+
+Hâlâ sıfır değil. Bu plan kartları nedeni bilen oyuncu gibi, yani çok iyi oynar; onu düz bir "rastgele"yle karşılaştırmak doğru olmaz. Yine de çamaşırhane, kitapçı ve çiçekçide teşhissiz oyuncunun şansı temkinli oyuncununkinin üst sınırında.
+
+## Sayılar nerede?
+Bütün denge sayıları `Motor/Sources/TurnaroundEngine/Numbers/` altında, dükkân başına bir JSON dosyasında (yaklaşık 460-540 sayı); ortak kurallar `common.json` içinde. Metinler `Strings/` altında. Fiyat App Store'dan gelir, kodda yazmaz.
+- Taşıma bir dönüştürücüyle yapıldı ve öncesiyle sonrası arasında denge çıktısı birebir aynı kaldı.
+- Test, kodun istediği her sayının dosyada olduğunu, dosyada fazladan sayı bulunmadığını, olasılık ve hafta aralıklarının geçerli olduğunu denetler.
+- Son denge ayarı yalnız bu dosyalarla, kod derlenmeden yapıldı.
+- **Hâlâ kodda olan:** bir seçeneğin *ne yaptığı*, koşullar ve haftalık hesabın kendisi. Yani yeni bir dükkân hâlâ yaklaşık 340 satır Swift ister. Bunu da veriye çevirmek küçük bir kural dili yazmak demek; beş dükkânı baştan sınamak gerekir. Altıncı dükkân yazılmadan önce değmez.
 
 ## Sonuç
 <!-- tablo -->

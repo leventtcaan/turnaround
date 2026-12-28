@@ -135,3 +135,23 @@ Uzman zorluk üç farklı sonla bitti. Beşi de bir dükkân daha oynardı. Sık
 - Geçici kapasite düşüşü "makinelerin yetişebildiği" sayıya karışmıyor.
 - Boruları temizlemiş oyuncuya "temizlenirse" denmiyor.
 - Editörün düzelttiği on bir Türkçe cümle değişti.
+
+## 8. tur: üç yeni oyuncu ve ilk kez "şimdi ne yaparsın?" sorusu
+| Oyuncu | Dükkân | Sonuç | Emin olduğu haftalar | Bitince ne yaptı |
+|---|---|---|---|---|
+| muhasebeci, vapurda (tr) | pizzacı | kurtardı, A+ | 2 ve 7 | **kapattı** |
+| 24 yaşında, otobüste, sabırsız | spor salonu | iki kaçağı da kapattı, yine de 10. haftada battı, D | 2 ve 7 | **kapattı**, "kandırılmış hissettim" |
+| kafe işleten, dikkatli | kitapçı | kurtardı, A | 1 ve 6 | **kapattı** |
+
+**Olumsuz sonuç: üç oyuncunun hiçbiri kendiliğinden ikinci tur istemedi.** Üçünün gerekçesi aynı: "cevabı artık biliyorum". Üçü de başka bir gün başka bir dükkân açabileceğini söyledi. İkisi, sorulmadan, tek bir kararı değiştirip ne olacağını görmek istediğini söyledi ("Danny'yi kovmak yerine ne olurdu").
+Önceki turlardaki "bir dükkân daha oynardım" cevapları soru üzerine verilmişti; bu yüzden ikinci tur isteği sayılmamalı.
+
+En iyi video anı: tartı (fatura 105 kg, tartı 87 kg); faturada 16 makine, salonda 8; genç adamın sahte kartları çantasına geri koyması.
+
+**Değişenler**
+- Banka tahmini artık başlayacak ve bitecek maaşları, faturaları sayıyor. Pizzacı oyuncusu haftada 920 $ yanılmıştı; gerçek hataydı.
+- Geçici müşteri kaybı da düğmede yazıyor ("4 hafta boyunca yaklaşık 88 müşteri eksilir").
+- İkinci kaçak önceden küçük bir tuhaflık olarak görünüyorsa karne bunu söylüyor.
+- Bitişte tek karar değiştirilip aynı oyun yeniden çalıştırılabiliyor; oradan devam da edilebiliyor.
+- Açılış "Satış ↑ Kasa ↓" ve üç fişin faturasıyla eşleştirilmesi oldu.
+- Karar gerektirmeyen haftalar kendiliğinden geçiyor.

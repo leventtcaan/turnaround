@@ -30,7 +30,7 @@ proje = liste("proje", {"SDKROOT": "iphoneos", "IPHONEOS_DEPLOYMENT_TARGET": "17
     "MARKETING_VERSION": "1.0", "CURRENT_PROJECT_VERSION": "1", "ENABLE_USER_SCRIPT_SANDBOXING": "YES", "CLANG_ENABLE_MODULES": "YES"},
     {"ONLY_ACTIVE_ARCH": "YES", "SWIFT_OPTIMIZATION_LEVEL": "-Onone", "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG", "DEBUG_INFORMATION_FORMAT": "dwarf"},
     {"SWIFT_COMPILATION_MODE": "wholemodule", "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym", "VALIDATE_PRODUCT": "YES"})
-hedefL = liste("hedef", {"PRODUCT_NAME": "Turnaround", "PRODUCT_BUNDLE_IDENTIFIER": "com.leventceylan.turnaround", "GENERATE_INFOPLIST_FILE": "YES",
+hedefL = liste("hedef", {"PRODUCT_NAME": "Turnaround", "PRODUCT_BUNDLE_IDENTIFIER": "dev.leventtcaan.turnaround", "GENERATE_INFOPLIST_FILE": "YES",
     "INFOPLIST_FILE": "Info.plist", "INFOPLIST_KEY_CFBundleDisplayName": "Turnaround", "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
     "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES", "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
     "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.simulation-games", "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
