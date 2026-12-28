@@ -25,7 +25,7 @@ Açgözlü ve dedektif için hedef yok, karşılaştırma için gösteriliyor.
 - Temkinli ve nedeni bilen oyuncular, güvene bağlı bir cevabın nasıl çıkacağını bilir; insan bunu bilmez. Dedektif de gizli etkilerin yönünü bilir, yalnız büyüklüğünü şaşırır. Gerçek oyuncunun oranı bu tabloyla kanıtlanmış olmaz.
 - Körlemesine planların oranı, dükkânı iyi yöneten bir oyuncu varsayar. Bu yüzden rastgeleden çok yüksektir.
 - 2.000 tohumda bir oranın ölçüm hatası yaklaşık ±1-2 puandır. Hedef sınırına değen satırlar başka tohumlarla sınırı az farkla geçebilir.
-- Tablodaki 2.000 tohum ayar yaparken de kullanıldı; bu tabloda 30 satırın 30'u hedefte. Son ayardan sonra hiç kullanılmamış 1.000 tohumla (1.700.001-1.701.000) yeniden ölçüldü: 30 satırın 27'si hedefte. Taşan üçü spor salonunda nedeni bilen oyuncu (%90,6-91,4; sınırın en çok 1,4 puan üstünde, iki standart hata ±1,8). Tekrarı: `.build/release/balance --seeds 1000 --from 1700000`.
+- Tablodaki 2.000 tohum ayar yaparken de kullanıldı; bu tabloda 30 satırın 30'u hedefte. Son ayardan sonra hiç kullanılmamış 1.000 tohumla (1.700.001-1.701.000) yeniden ölçüldü: 30 satırın 27'si hedefte. Taşan üçü spor salonunda nedeni bilen oyuncu (%90,4-91,4; sınırın en çok 1,4 puan üstünde, iki standart hata ±1,8). Tekrarı: `.build/release/balance --seeds 1000 --from 1700000`.
 
 ### Oyuncularda sonradan değişenler
 Hedefi tutturmak için değil, bağımsız inceleme gerçekçi bulmadığı için:

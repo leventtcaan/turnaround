@@ -97,7 +97,7 @@ struct WeekView: View {
         } label: {
             Text(open > 0 ? words.say("ui.answerfirst") : words.say("ui.endweek", ["n": .n(game.state.week)]))
         }
-        .buttonStyle(PenButton(loud: open == 0)).disabled(open > 0).opacity(open > 0 ? 0.55 : 1)
+        .buttonStyle(PenButton(loud: open == 0)).disabled(open > 0).opacity(open > 0 ? 0.72 : 1)
     }
 }
 
@@ -437,6 +437,7 @@ struct PeoplePage: View {
 struct WeekTurn: View {
     @Environment(\.words) private var words
     @Environment(\.accessibilityReduceMotion) private var still
+    @Environment(\.accessibilityVoiceOverEnabled) private var spoken
     @State private var shown = 0
     let game: Game, week: Int, done: () -> Void
 
@@ -467,9 +468,9 @@ struct WeekTurn: View {
                 .foregroundStyle(Ink.ink).padding(.horizontal, 24).padding(.vertical, 60)
             }
         }
-        .contentShape(Rectangle()).onTapGesture { shown = 99 }
+        .contentShape(Rectangle()).onTapGesture { shown = 99 }.accessibilityAddTraits(.isModal)
         .task {
-            if still { shown = 99; return }
+            if still || spoken { shown = 99; return }
             for i in 1...(rows.count + 1) where shown < 99 { try? await Task.sleep(for: .milliseconds(150)); if shown < 99 { withAnimation(.easeOut(duration: 0.12)) { shown = i } } }
         }
         .sensoryFeedback(net < 0 ? .warning : .success, trigger: shown > rows.count)
