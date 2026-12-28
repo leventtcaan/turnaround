@@ -96,6 +96,11 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
     print("  = \(r.score)  grade \(r.grade)")
     if let d = g.deedText { print(b.say(d)) }
     if let o = r.odd { print("NOT A LEAK: \(b.say("odd.\(shop).\(o)"))") }
+    if let w = g.wayOut() {
+        print("\n\(b.say("ui.end.way")) \(b.say(w.isEmpty ? "ui.end.way.none" : w.count == 1 ? "ui.end.way.one" : "ui.end.way.some", ["n": .n(w.count)]))")
+        for c in w { print("  \(b.say("ui.week", ["n": .n(c.week)])) · \(b.say("\(shop).\(c.scene)")): \(c.option.isEmpty ? b.say("ui.redo.nothing") : b.say("\(shop).\(c.scene).\(c.option)"))") }
+        print("")
+    }
     print("BEFORE AND AFTER (a normal week)"); for x in g.beforeAndAfter() { print("  \(b.say("group.\(x.book)")): \(b.money(x.before)) -> \(b.money(x.after))") }
     for f in r.fates { print("  \(b.say(f))") }
     print("\nWHAT NOW (all optional)")

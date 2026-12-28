@@ -430,3 +430,9 @@ tr: {w} hafta boyunca haftada {n} {what} eksilir
 # tag.away.work.once
 en: {n} fewer {what} this week
 tr: bu hafta {n} {what} eksilir
+# story.took.until
+en: Until you closed it, it took {a} from you.
+tr: Sen kapatana kadar {a} kaybettirdi.
+# story.week
+en: Every week it stayed open cost the shop about {a}; since the repair, a good part of that has stayed in the shop.
+tr: Açık kaldığı her hafta dükkâna yaklaşık {a} zarardı; onarımdan sonra bunun iyi bir kısmı dükkânda kaldı.

@@ -23,16 +23,24 @@ public struct Report: Sendable {
 extension Game {
     /// The repair stopped most of it and left some running. A repair that worked costs nothing from its own week on.
     private func partly(_ cause: String) -> Bool { state.closed[cause].map { w in state.ledger.entries.contains { $0.book == "truth/" + cause && $0.week >= w } } ?? false }
+    /// What an open week of this leak cost, money that left and money that never came, on average. Nil if it never cost anything while open.
+    func weekly(_ cause: String) -> Cents? {
+        let open = state.ledger.entries.filter { ($0.book == "truth/" + cause || $0.book == "missed/" + cause) && $0.week > 0 && $0.week < (state.closed[cause] ?? .max) && $0.amount != 0 }
+        let weeks = Set(open.map(\.week)).count
+        return weeks == 0 ? nil : -open.reduce(0) { $0 + $1.amount } / weeks / 100 * 100
+    }
     /// When a leak began, what it took and when it stopped. One that was stopped before it cost anything says so.
     public func story(_ cause: String) -> [Phrase] {
         var p: [Phrase] = []
         let took = -state.ledger.entries.filter { $0.book == "truth/" + cause && $0.week > 0 }.reduce(0) { $0 + $1.amount }
         p.append(cause == state.second ? Phrase("story.began", ["n": .n(state.secondWeek)]) : Phrase("story.inherited"))
         if cause == state.second, cause == state.decoy { p.append(Phrase("story.odd")) }
-        if took > 0 { p.append(Phrase("story.took", ["a": .money(took)])) }
+        if took > 0 { p.append(Phrase(state.closed[cause] == nil ? "story.took" : "story.took.until", ["a": .money(took)])) }
         let lost = -state.ledger.entries.filter { $0.book == "missed/" + cause && $0.week > 0 }.reduce(0) { $0 + $1.amount }
         if lost > 0, took > 0 { p.append(Phrase("missed.\(shop.id).\(cause)", ["a": .money(lost)])) }
         if let w = state.closed[cause] {
+            // The two sums above stop with the repair. What the repair was worth is what one more week would have cost.
+            if let a = weekly(cause) { p.append(Phrase("story.week", ["a": .money(a)])) }
             p.append(Phrase(partly(cause) ? "story.mostly" : took > 0 ? "story.closed" : "story.early", ["n": .n(w)]))
         } else { p.append(Phrase("story.open")) }
         return p

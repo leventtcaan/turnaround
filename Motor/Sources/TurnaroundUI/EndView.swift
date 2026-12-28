@@ -10,6 +10,7 @@ struct EndView: View {
     @ScaledMetric(relativeTo: .footnote) private var column = 92
     let game: Game
     @State private var redo = false
+    @State private var way: [Change]?
 
     var body: some View {
         let r = game.report(), shop = game.shop.id
@@ -31,6 +32,7 @@ struct EndView: View {
                         Text(words.say("odd.\(shop).\(o)")).font(.prose)
                     }
                 }
+                if r.ending == .handedOver || r.ending == .bust { section("ui.end.way") { wayOut } }
                 section("ui.end.before") {
                     HStack { Spacer(); Text(words.say("ui.end.then")).frame(width: column, alignment: .trailing); Text(words.say("ui.end.now")).frame(width: column, alignment: .trailing) }
                         .font(.typed(13, .footnote)).foregroundStyle(Ink.faint)
@@ -60,10 +62,23 @@ struct EndView: View {
         }
         .foregroundStyle(Ink.ink).background(Desk())
         .sheet(isPresented: $redo) { RedoView(game: game) }
+        .task(id: game.state.seed) { let g = game; way = await Task.detached(priority: .userInitiated) { g.wayOut() }.value }
     }
 
     private func section(_ key: String, @ViewBuilder _ body: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 9) { Handwritten(text: words.say(key), size: 24); body() }
+    }
+    @ViewBuilder private var wayOut: some View {
+        if let way {
+            Text(words.say(way.isEmpty ? "ui.end.way.none" : way.count == 1 ? "ui.end.way.one" : "ui.end.way.some", ["n": .n(way.count)])).font(.prose)
+            ForEach(way, id: \.week) { c in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(words.say("ui.week", ["n": .n(c.week)]) + " · " + words.say("\(game.shop.id).\(c.scene)")).font(.small).foregroundStyle(Ink.faint)
+                    Text(words.say(c.option.isEmpty ? "ui.redo.nothing" : "\(game.shop.id).\(c.scene).\(c.option)")).font(.system(.body, design: .serif).weight(.semibold))
+                }
+                .accessibilityElement(children: .combine)
+            }
+        } else { Text(words.say("ui.end.way.wait")).font(.prose).foregroundStyle(Ink.faint) }
     }
     private func leak(_ r: Report, _ c: String, found: Int?, first: Bool) -> some View {
         let shop = game.shop.id

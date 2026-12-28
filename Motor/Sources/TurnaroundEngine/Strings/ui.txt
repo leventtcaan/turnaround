@@ -457,3 +457,18 @@ tr: Bu yolda, senin hiç görmediğin {n} soru geldi; onlara en ucuz cevaplar ve
 # ui.redo.turned
 en: This also went differently in week {n}: "{what}".
 tr: {n}. haftada şu da değişirdi: "{what}".
+# ui.end.way
+en: Could it be won?
+tr: Kazanılabilir miydi?
+# ui.end.way.wait
+en: Going back over your weeks ...
+tr: Haftalarına tek tek geri bakılıyor ...
+# ui.end.way.one
+en: Yes. With this one thing done differently you would have paid the bank:
+tr: Evet. Yalnız şunu başka yapsaydın bankayı öderdin:
+# ui.end.way.some
+en: Yes. With these {n} things done differently you would have paid the bank:
+tr: Evet. Şu {n} şeyi başka yapsaydın bankayı öderdin:
+# ui.end.way.none
+en: Not by changing three things. This one needed a different game from early on.
+tr: Üç şeyi değiştirmek yetmiyordu. Daha ilk haftalarda başka bir yol gerekiyordu.

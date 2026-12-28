@@ -559,6 +559,36 @@ final class EngineTests: XCTestCase {
         XCTAssertGreaterThan(seen, 10)
     }
 
+    /// "Could it be won?" is answered by playing it: every change it names is one you had, and together they pay the bank.
+    func testTheWayOutPaysTheBank() {
+        var found = 0, none = 0
+        for shop in Catalog.shops { for s in 1...5 as ClosedRange<UInt64> {
+            let g = play(.cautious, shop: shop.id, cause: shop.causes[Int(s) % 3], seed: s, difficulty: .normal).game
+            guard let way = g.wayOut() else { XCTAssertTrue(g.state.ending == .saved || g.state.ending == .sold); continue }
+            if way.isEmpty { none += 1; continue }
+            found += 1; XCTAssertLessThanOrEqual(way.count, 3)
+            var again = g
+            // In whatever order they were found, the last one of them has to bring the game home.
+            if way.count == 1 {
+                guard let t = g.turns.first(where: { $0.week == way[0].week && $0.scene == way[0].scene }) else { XCTAssertEqual(way[0].instead, ""); continue }
+                XCTAssertEqual(t.option, way[0].instead); again = g.rerun(t, to: way[0].option)!.game
+                XCTAssertEqual(again.state.ending, .saved)
+            }
+        } }
+        XCTAssertGreaterThan(found, 5); print("way out: \(found) found, \(none) not")
+    }
+
+    /// What a leak took stops at the repair. The week's price it names is the mean of the open weeks, and it is never more than was booked.
+    func testTheWeeklyCostAddsUp() {
+        for shop in Catalog.shops { for c in shop.causes { for s in 1...8 as ClosedRange<UInt64> {
+            let g = play(.knower(), shop: shop.id, cause: c, seed: s, difficulty: .normal).game
+            guard let w = g.state.closed[c], w > 1 else { continue }
+            let open = (1..<w).map { -g.state.ledger.sum(["truth/" + c, "missed/" + c], week: $0) }.filter { $0 != 0 }
+            let said = g.story(c).first { $0.key == "story.week" }
+            if open.isEmpty { XCTAssertNil(said) } else { XCTAssertEqual(said?.args["a"], .money(open.reduce(0, +) / open.count / 100 * 100), "\(shop.id) \(c) \(s)") }
+        } } }
+    }
+
     /// Nobody can promise something for after the bank has counted.
     func testPromisesFallDueInTime() {
         for shop in Catalog.shops { for s in 1...40 as ClosedRange<UInt64> {

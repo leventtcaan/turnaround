@@ -49,6 +49,18 @@ extension Game {
         return out
     }
 
+    /// Weeks in which you changed nothing in the shop, with everything you could have changed.
+    private var idle: [Turn] {
+        var g = fresh(), out: [Turn] = []
+        for (i, c) in state.log.enumerated() {
+            if c == .endWeek, !g.state.movedThisWeek {
+                for m in g.legalMoves { out.append(Turn(id: i, week: g.state.week, scene: m.id, option: "", isMove: true, others: g.legalOptions(move: m.id).map(\.id))) }
+            }
+            g.apply(c)
+        }
+        return out
+    }
+
     /// The game as it stood right after a different answer to one decision. Nil if that answer was not possible.
     public func changed(_ t: Turn, to option: String) -> Game? {
         guard t.others.contains(option) else { return nil }
@@ -90,4 +102,30 @@ extension Game {
         }
         return Rerun(week: t.week, before: till(t.week), after: g.till(t.week), sold: sold, endBefore: sold ? cash : till(Game.weeks), endAfter: sold ? g.cash : g.till(Game.weeks), strangers: strangers, outcome: told, turned: turned, game: g)
     }
+
+    /// After a loss: a few changes, three at most, with which the bank would have been paid: another answer, or something done in a week when you did nothing. Found by running the game again, not by guessing.
+    /// Empty if three were not enough. Nil if nothing was lost.
+    public func wayOut() -> [Change]? {
+        guard state.ending == .handedOver || state.ending == .bust else { return nil }
+        var g = self, out: [Change] = []
+        for _ in 1...3 {
+            var best: (change: Change, game: Game)?
+            for t in g.turns + g.idle where !out.contains(where: { $0.week == t.week && $0.scene == t.scene }) {
+                for o in t.others {
+                    guard let r = g.rerun(t, to: o)?.game, r.state.ending != .sold else { continue }
+                    if best.map({ rank(r) > rank($0.game) }) ?? true { best = (Change(week: t.week, scene: t.scene, instead: t.option, option: o), r) }
+                }
+            }
+            guard let best else { return [] }
+            out.append(best.change); g = best.game
+            if g.state.ending == .saved { return out.sorted { $0.week < $1.week } }
+        }
+        return []
+    }
+    private func rank(_ g: Game) -> Int { (g.state.ending == .saved ? 1_000_000_00 : 0) + g.state.lastClosedWeek * 100_000_00 + g.till(Game.weeks) }
+}
+
+/// One thing that had to go differently. `instead` is empty when you had done nothing.
+public struct Change: Sendable, Equatable {
+    public let week: Int, scene: String, instead: String, option: String
 }
