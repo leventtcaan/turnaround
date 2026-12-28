@@ -217,8 +217,8 @@ extension Catalog {
                 Option("stop", [.set("weddings", 0), .mod("customers", 17), .mod("wage.helper", -usd(60)), .trust("grace", -40), .fixes("weddings"), .unless({ $0.everProven("quote") }, [.later(1, "claim")])]),
             ]),
             Scene("cold", kind: .move, when: { !$0.did("cold", "repair") }, [
-                Option("repair", [.cash(-usd(1_580)), .set("waste", 98), .fixes("cold")]),
-                Option("seal", [.cash(-usd(430)), .when({ $0.value("waste") > 200 }, [.set("waste", 130), .fixes("cold")], [.cash(-usd(420)), .mod("customers", -12, weeks: 2)])], when: { !$0.did("cold", "daily") }),
+                Option("repair", [.cash(-usd(1_900)), .set("waste", 98), .fixes("cold")]),
+                Option("seal", [.cash(-usd(520)), .when({ $0.value("waste") > 200 }, [.set("waste", 142), .fixes("cold")], [.cash(-usd(420)), .mod("customers", -12, weeks: 2)])], when: { !$0.did("cold", "daily") }),
                 Option("daily", [.when({ $0.value("waste") > 200 }, [.set("waste", 95), .mod("stem", 2), .trust("pieter", 5), .fixes("cold")], [.set("waste", 85), .mod("stem", 8), .trust("pieter", 5)])], when: { !$0.did("cold", "seal") }),
             ]),
             Scene("jonah", "jonah", kind: .move, when: { !$0.did("jonah", "courier") && !$0.did("jonah", "keys") && !$0.has("vansettled") }, [

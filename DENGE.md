@@ -25,7 +25,7 @@ Açgözlü ve dedektif için hedef yok, karşılaştırma için gösteriliyor.
 - Temkinli ve nedeni bilen oyuncular, güvene bağlı bir cevabın nasıl çıkacağını bilir; insan bunu bilmez. Dedektif de gizli etkilerin yönünü bilir, yalnız büyüklüğünü şaşırır. Gerçek oyuncunun oranı bu tabloyla kanıtlanmış olmaz.
 - Körlemesine planların oranı, dükkânı iyi yöneten bir oyuncu varsayar. Bu yüzden rastgeleden çok yüksektir.
 - 2.000 tohumda bir oranın ölçüm hatası yaklaşık ±1-2 puandır. Hedef sınırına değen satırlar başka tohumlarla sınırı az farkla geçebilir.
-- Aynı 2.000 tohum hem ayar hem ölçüm için kullanıldı.
+- Tablodaki 2.000 tohum ayar yaparken de kullanıldı. Bu yüzden ayarda hiç kullanılmamış 1.000 tohumla (500.001-501.000) ayrıca ölçüldü: ilk denemede 6 satır sınırı 0,2-1,4 puan aşıyordu; pahalı onarımlar zorlaştırıldıktan sonra 30 satırın 30'u hedefte. Tekrarı: `.build/release/balance --seeds 1000 --from 500000`.
 
 ### Oyuncularda sonradan değişenler
 Hedefi tutturmak için değil, bağımsız inceleme gerçekçi bulmadığı için:
@@ -57,18 +57,18 @@ En iyi körlemesine plan: danny.fire, box.raise, vic.switch: 51.9 %
 
 | Zorluk | Neden | İlk hafta $ | Rastgele | Açgözlü | Temkinli | Nedeni bilen | Dedektif |
 |---|---|---|---|---|---|---|---|
-| normal | pipe | -594 | 1.9 | 0.0 | 25.6 | 89.4 | 71.8 |
-| normal | coins | -626 | 1.7 | 0.0 | 31.5 | 89.1 | 75.3 |
-| normal | hotel | -577 | 2.2 | 0.0 | 38.0 | 88.4 | 80.9 |
-| uzman | pipe | -632 | 2.0 | 0.0 | 27.1 | 89.7 | 73.0 |
-| uzman | coins | -670 | 1.9 | 0.0 | 31.9 | 87.7 | 75.2 |
-| uzman | hotel | -644 | 2.2 | 0.0 | 34.5 | 85.0 | 78.5 |
+| normal | pipe | -594 | 1.7 | 0.0 | 26.2 | 87.6 | 69.8 |
+| normal | coins | -626 | 1.6 | 0.0 | 31.7 | 88.0 | 74.3 |
+| normal | hotel | -577 | 1.9 | 0.0 | 38.2 | 87.5 | 79.9 |
+| uzman | pipe | -632 | 1.9 | 0.0 | 27.6 | 88.7 | 70.8 |
+| uzman | coins | -670 | 1.8 | 0.0 | 32.0 | 86.3 | 74.0 |
+| uzman | hotel | -644 | 2.0 | 0.0 | 34.9 | 83.9 | 77.2 |
 
-Onarım yolu (normal / uzman, %): pipe → floor.dig: 95.8 / 95.6 · pipe → floor.liner: 86.4 / 87.2 · coins → gus.settle: 92.0 / 90.8 · coins → gus.locks: 86.2 / 84.6 · hotel → hotel.weight: 98.2 / 97.0 · hotel → hotel.cap: 91.4 / 87.8 · hotel → hotel.end: 77.4 / 73.4
+Onarım yolu (normal / uzman, %): pipe → floor.dig: 93.2 / 93.0 · pipe → floor.liner: 87.2 / 87.6 · coins → gus.settle: 91.4 / 88.8 · coins → gus.locks: 86.8 / 84.8 · hotel → hotel.weight: 96.8 / 95.4 · hotel → hotel.cap: 91.6 / 87.8 · hotel → hotel.end: 75.0 / 71.8
 
-Oynama tarzı (normal / uzman, %): balanced: 89.2 / 88.1 · cutter: 80.3 / 79.4 · grower: 79.2 / 77.1 · people: 87.3 / 85.9
+Oynama tarzı (normal / uzman, %): balanced: 87.5 / 86.3 · cutter: 79.4 / 78.5 · grower: 77.4 / 75.5 · people: 86.0 / 83.9
 
-En iyi körlemesine plan: floor.liner, gus.locks, hotel.weight: 56.5 %
+En iyi körlemesine plan: floor.liner, gus.locks, hotel.weight: 56.7 %
 
 ### Kitapçı
 
@@ -91,16 +91,16 @@ En iyi körlemesine plan: post.charge, card.stop, janet.cancel: 44.0 %
 
 | Zorluk | Neden | İlk hafta $ | Rastgele | Açgözlü | Temkinli | Nedeni bilen | Dedektif |
 |---|---|---|---|---|---|---|---|
-| normal | declined | -751 | 1.6 | 0.0 | 25.4 | 89.1 | 61.9 |
-| normal | lease | -778 | 0.6 | 0.0 | 37.4 | 84.6 | 61.8 |
-| normal | trainers | -715 | 0.7 | 0.0 | 28.4 | 88.2 | 61.5 |
-| uzman | declined | -750 | 1.4 | 0.0 | 25.6 | 89.3 | 62.0 |
-| uzman | lease | -808 | 0.6 | 0.0 | 33.8 | 82.2 | 57.4 |
-| uzman | trainers | -746 | 0.8 | 0.0 | 25.6 | 86.2 | 58.1 |
+| normal | declined | -751 | 1.6 | 0.0 | 25.4 | 88.2 | 60.1 |
+| normal | lease | -778 | 0.5 | 0.0 | 37.4 | 83.8 | 61.0 |
+| normal | trainers | -715 | 0.7 | 0.0 | 28.4 | 88.1 | 60.8 |
+| uzman | declined | -750 | 1.5 | 0.0 | 25.6 | 88.2 | 60.3 |
+| uzman | lease | -808 | 0.6 | 0.0 | 33.8 | 81.5 | 56.5 |
+| uzman | trainers | -746 | 0.8 | 0.0 | 25.6 | 86.0 | 57.0 |
 
-Onarım yolu (normal / uzman, %): declined → payments.call: 95.0 / 94.2 · declined → payments.system: 81.6 / 80.2 · lease → sofia.return: 98.0 / 97.0 · lease → sofia.switch: 67.6 / 62.6 · trainers → trainers.fee: 95.4 / 94.4 · trainers → trainers.ban: 78.8 / 75.4
+Onarım yolu (normal / uzman, %): declined → payments.call: 95.0 / 94.2 · declined → payments.system: 78.6 / 78.0 · lease → sofia.return: 98.0 / 97.0 · lease → sofia.switch: 65.8 / 60.0 · trainers → trainers.fee: 95.4 / 94.4 · trainers → trainers.ban: 77.6 / 74.4
 
-Oynama tarzı (normal / uzman, %): balanced: 87.1 / 85.3 · cutter: 66.6 / 64.4 · grower: 72.5 / 69.5 · people: 86.7 / 84.3
+Oynama tarzı (normal / uzman, %): balanced: 86.7 / 84.6 · cutter: 65.5 / 63.2 · grower: 71.1 / 68.4 · people: 86.1 / 83.7
 
 En iyi körlemesine plan: payments.call: 23.1 %
 
@@ -108,16 +108,16 @@ En iyi körlemesine plan: payments.call: 23.1 %
 
 | Zorluk | Neden | İlk hafta $ | Rastgele | Açgözlü | Temkinli | Nedeni bilen | Dedektif |
 |---|---|---|---|---|---|---|---|
-| normal | weddings | -763 | 0.6 | 0.0 | 36.5 | 87.2 | 58.3 |
-| normal | cold | -653 | 1.1 | 0.0 | 31.6 | 89.2 | 60.9 |
-| normal | van | -764 | 0.3 | 0.0 | 28.1 | 83.0 | 51.4 |
-| uzman | weddings | -788 | 0.7 | 0.0 | 35.1 | 86.7 | 58.1 |
-| uzman | cold | -674 | 1.3 | 0.0 | 31.0 | 89.7 | 60.9 |
-| uzman | van | -791 | 0.3 | 0.0 | 27.7 | 82.0 | 50.9 |
+| normal | weddings | -763 | 0.4 | 0.0 | 36.5 | 86.2 | 57.2 |
+| normal | cold | -653 | 0.8 | 0.0 | 31.6 | 85.8 | 56.1 |
+| normal | van | -764 | 0.3 | 0.0 | 28.1 | 81.5 | 50.0 |
+| uzman | weddings | -788 | 0.6 | 0.0 | 35.1 | 85.8 | 56.4 |
+| uzman | cold | -674 | 1.2 | 0.0 | 31.0 | 85.5 | 56.1 |
+| uzman | van | -791 | 0.2 | 0.0 | 27.7 | 80.8 | 49.0 |
 
-Onarım yolu (normal / uzman, %): weddings → grace.quote: 99.4 / 98.8 · weddings → grace.smaller: 80.8 / 80.4 · weddings → grace.stop: 84.2 / 83.2 · cold → cold.repair: 97.2 / 97.0 · cold → cold.seal: 86.6 / 85.8 · cold → cold.daily: 91.4 / 90.4 · van → jonah.talk: 95.6 / 95.2 · van → jonah.keys: 82.0 / 80.2 · van → jonah.courier: 74.6 / 74.2
+Onarım yolu (normal / uzman, %): weddings → grace.quote: 98.8 / 98.2 · weddings → grace.smaller: 78.2 / 78.0 · weddings → grace.stop: 84.2 / 83.2 · cold → cold.repair: 96.4 / 95.4 · cold → cold.seal: 77.6 / 78.4 · cold → cold.daily: 91.4 / 90.4 · van → jonah.talk: 94.8 / 94.0 · van → jonah.keys: 79.4 / 78.6 · van → jonah.courier: 74.6 / 74.2
 
-Oynama tarzı (normal / uzman, %): balanced: 87.7 / 87.5 · cutter: 59.9 / 59.0 · grower: 81.2 / 81.3 · people: 91.3 / 90.4
+Oynama tarzı (normal / uzman, %): balanced: 85.9 / 85.1 · cutter: 57.7 / 56.3 · grower: 78.9 / 78.8 · people: 89.5 / 88.5
 
-En iyi körlemesine plan: cold.repair, grace.stop, jonah.talk: 56.7 %
+En iyi körlemesine plan: cold.repair, grace.stop, jonah.talk: 54.4 %
 <!-- /tablo -->

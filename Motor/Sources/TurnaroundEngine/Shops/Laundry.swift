@@ -200,8 +200,8 @@ extension Catalog {
                 Option("end", [.set("hotelbags", 0), .set("overtime", 0), .mod("customers", 82), .mod("service", 31), .trust("priya", -45), .fixes("hotel"), .unless({ $0.everProven("bags") }, [.later(1, "hotel_notice")])]),
             ]),
             Scene("floor", kind: .move, [
-                Option("dig", [.cash(-usd(1_450)), .set("pipe", 0), .mod("room", -150, weeks: 1), .fixes("pipe")]),
-                Option("liner", [.cash(-usd(820)), .when({ $0.value("pipe") > 0 }, [.set("pipe", 11), .fixes("pipe")], [])]),
+                Option("dig", [.cash(-usd(1_800)), .set("pipe", 0), .mod("room", -150, weeks: 1), .fixes("pipe")]),
+                Option("liner", [.cash(-usd(780)), .when({ $0.value("pipe") > 0 }, [.set("pipe", 11), .fixes("pipe")], [])]),
             ]),
             Scene("gus", "gus", kind: .move, when: { !$0.did("gus", "locks") && !$0.has("gussettled") }, [
                 Option("settle", [.known({ $0.proven("boxes") },

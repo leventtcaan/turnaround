@@ -200,7 +200,7 @@ extension Catalog {
         moves: [
             Scene("payments", "dana", kind: .move, when: { !$0.did("payments") }, [
                 Option("call", [.when({ $0.value("failed") > 80 }, [.set("failed", 20), .mod("customers", -8), .trust("dana", -4), .fixes("declined")], [.mod("customers", -24), .rep(-2), .trust("dana", -6)])]),
-                Option("system", [.cash(-usd(430)), .mod("bits", usd(30)), .when({ $0.value("failed") > 80 }, [.set("failed", 10), .mod("customers", -14), .fixes("declined")], [.set("failed", 10), .mod("customers", -26), .rep(-2)])]),
+                Option("system", [.cash(-usd(690)), .mod("bits", usd(30)), .when({ $0.value("failed") > 80 }, [.set("failed", 10), .mod("customers", -14), .fixes("declined")], [.set("failed", 10), .mod("customers", -26), .rep(-2)])]),
             ]),
             Scene("sofia", "sofia", kind: .move, when: { !$0.did("sofia", "switch") && !$0.has("leasesettled") }, [
                 Option("return", [.known({ $0.proven("serials") },
