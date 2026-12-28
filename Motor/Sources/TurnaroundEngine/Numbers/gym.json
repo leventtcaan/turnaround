@@ -62,7 +62,7 @@
   },
   "treadmill": {
     "from": 2,
-    "to": 11,
+    "to": 8,
     "fix.cash": -340,
     "sign.customers": -9,
     "sign.customers.weeks": 4,
@@ -104,7 +104,7 @@
   },
   "contest": {
     "from": 2,
-    "to": 11,
+    "to": 7,
     "sponsor.cash": -320,
     "sponsor.trust.marcus": 14,
     "sponsor.odds": 500,
@@ -201,7 +201,7 @@
   },
   "powder": {
     "from": 3,
-    "to": 11,
+    "to": 8,
     "when.cash": 7500,
     "take.cash": 1900,
     "take.loan": 310,

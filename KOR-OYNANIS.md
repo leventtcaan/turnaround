@@ -197,5 +197,5 @@ Bu dört dükkânın ilk taslağı dükkân başına 12-40 dakika sürdü (yapay
 - Banka tahmini tek haftaya değil son iki haftanın ortalamasına bakıyor. İki oyuncuyu iyi giden tek hafta yanıltmıştı.
 - Yer kaybı ("haftada 75 kişilik yer eksilir") ve "evet" cevabının haftalık bedeli düğmede yazıyor.
 - Bankanın teklifi, son ödemenin yine isteneceğini açıkça söylüyor.
-- 10-11. haftalara kart kalsın diye on üç kartın son haftası uzatıldı.
+- 10-11. haftalara kart kalsın diye on dört kartın son haftası uzatıldı.
 - 20'ye yakın cümle düzeltildi.
