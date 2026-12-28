@@ -217,7 +217,7 @@ Bu turda oyuncuya bitişten sonra ne yapabileceği **söylenmedi**; `redo` ve ö
 ### Sonuç, olumsuzuyla
 - **Altı oyuncunun altısı da bitiş ekranında bıraktı.** Ne ikinci tur ne `redo`. Son üç turda toplam: 15 oyuncu, 0 yeni oyun.
 - **9. turdaki "altıda beşi `redo`yu denedi" sonucu geçersiz sayılmalı.** O turda görev metni `redo`yu adıyla anıyordu. Anılmayınca kimse açmadı. Yani `redo` kendiliğinden çeken bir özellik değil.
-- **8-11. haftalar hâlâ zayıf.** Altı oyuncunun altısı da 10-11'i boş ya da sürükleyen buldu; üçü bunu 7-8'den başlattı. Neden aynı: iki kaçak da kapanınca bakılacak bir şey kalmıyor. 11. hafta yalnız bir oyunda kendiliğinden geçti. Gerilim yalnız paranın kıl payı yettiği ya da bankanın büyük teklifinin geldiği oyunlarda sürdü. Kart eklemek bunu çözmedi; gerçek çözüm oyunu kısaltmak (ör. 10 hafta) olur ve dengeyi baştan ölçmek ister. Bu turda yapılmadı.
+- **8-11. haftalar hâlâ zayıf.** Altı oyuncunun altısı da 10-11'i boş ya da sürükleyen buldu; ikisi bunu 7-8'den başlattı. Neden aynı: iki kaçak da kapanınca bakılacak bir şey kalmıyor. 11. hafta yalnız bir oyunda kendiliğinden geçti. Gerilim yalnız paranın kıl payı yettiği ya da bankanın büyük teklifinin geldiği oyunlarda sürdü. Kart eklemek bunu çözmedi; gerçek çözüm oyunu kısaltmak (ör. 10 hafta) olur ve dengeyi baştan ölçmek ister. Bu turda yapılmadı.
 - **İlk hafta düzeldi:** altı oyuncunun altısı da ne yapacağını anladı. Kalan yük 2. haftadaki yaklaşık 14 maddelik değişiklik listesi (bir oyuncu) ve ilk kontrol listesi (bir oyuncu). Önceki "metin duvarı" şikâyetinin bir kısmı deneme aracındandı: metin sürümü uygulamanın ayrı sayfalarını tek seferde döküyordu.
 - Banka tahmini son haftalarda sert oynuyor (kitapçıda 2.986 -> 1.277 -> 664 -> -132 $). Sayı, son iki haftaya göre doğru hesaplanıyor; müşteri düşerken fazla iyimser kalıyor.
 
@@ -226,4 +226,4 @@ Bu turda oyuncuya bitişten sonra ne yapabileceği **söylenmedi**; `redo` ve ö
 
 **Değişenler**
 - İlk hafta adım adım: zarar ve tek kart, sonra mesajlar ve "Neye bakacağını seç", sonra haftayı kapatma.
-- Birden çok oyuncunun takıldığı 18 cümle: kanıtsız sorguda ne olduğu ve hakkın yanmadığı, çelengin masrafı, Vic'in fiyatı indirmesi, kaçak ipuçlarının bitişteki anlatımı.
+- Oyuncuların takıldığı 19 cümle: kanıtsız sorguda ne olduğu ve hakkın yanmadığı, çelengin masrafı, Vic'in fiyatı indirmesi, kaçak ipuçlarının bitişteki anlatımı.
