@@ -11,7 +11,7 @@ extension Catalog {
         staff: ["nadia"],
         causes: ["pipe", "coins", "hotel"],
         demand: [.normal: usd(3_500), .expert: usd(3_000)],
-        opening: [.normal: usd(10_800), .expert: usd(10_750)],
+        opening: [.normal: usd(10_860), .expert: usd(10_750)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
@@ -59,7 +59,7 @@ extension Catalog {
             w.count("coins/found", due - short, "laundry.line.coins.found")
             w.money("sales/coins", due - short, "laundry.line.sales.coins")
             w.money("sales/service", service, x: w.value("price.service"), "laundry.line.sales.service")
-            for m in w.s.activeMods("discount") { w.s.post("cash/sales/service", -m.delta, m.why) }
+            for m in w.s.activeMods("kits") { w.s.post("cash/sales/service", -m.delta * max(0, w.value("price.service") - usd(12)), m.why) }
             w.money("sales/hotel", bags, x: w.value("price.hotel"), "laundry.line.sales.hotel")
 
             let washed = loads * w.value("litres") / 1000, water = washed + w.value("pipe")
@@ -162,7 +162,7 @@ extension Catalog {
                 Option("cutoff", [.cash(-usd(380)), .mod("customers", -90, weeks: 1)]),
             ]),
             Scene("kits", weeks: 2...8, [
-                Option("yes", [.mod("service", 13, weeks: 6), .mod("discount", usd(78), weeks: 6), .rep(1)]),
+                Option("yes", [.mod("service", 13, weeks: 6), .mod("kits", 13, weeks: 6), .rep(1)]),
                 Option("full", [.chance(420, [.mod("service", 13, weeks: 6), .rep(1)], [])]),
                 Option("no", []),
             ]),
@@ -208,7 +208,7 @@ extension Catalog {
                                          [.set("short", 10), .mod("gus", usd(65), weeks: 10), .trust("gus", 14), .trust("nadia", 3), .flag("gussettled"), .fixes("coins")],
                                          [.trust("gus", -22)])], when: { $0.checking != "boxes" }, again: { $0.proven("boxes") }),
                 Option("locks", [.cash(-usd(340)), .set("short", 10), .end("gus"), .mod("gus", -usd(240), weeks: 2), .mod("gus", usd(60)), .mod("room", -90, weeks: 3), .mod("customers", -25, weeks: 3), .trust("gus", -45), .fixes("coins"),
-                                 .unless({ $0.everProven("boxes") }, [.later(1, "gus_invoice")])]),
+                                 .unless({ $0.everProven("boxes") }, [.later(1, "gus_invoice")])], when: { $0.checking != "boxes" }),
             ]),
             Scene("prices", kind: .move, args: { ["p": .money($0.value("price.wash"))] }, [
                 Option("wash", [.mod("price.wash", usd(1)), .mod("customers", -124), .rep(-4), .trust("omar", -8)]),
@@ -300,7 +300,7 @@ extension Catalog {
             Note("n.odd.hotel", "nadia", weeks: 2...5, urgent: true) { $0.decoy == "hotel" },
             Note("n.after.gus", "gus", urgent: true) { $0.has("gussettled") },
             Note("n.after.gusgone", "nadia", urgent: true) { $0.did("gus", "locks") },
-            Note("n.after.hotel", "priya", urgent: true) { $0.did("hotel", "cap") || $0.did("hotel", "weight") },
+            Note("n.after.hotel", "priya", urgent: true) { $0.closed["hotel"] != nil && ($0.did("hotel", "cap") || $0.did("hotel", "weight")) },
             Note("n.after.floor", "teresa", urgent: true) { $0.did("floor") },
             Note("n.after.prices", "omar") { $0.did("prices", "wash") },
             Note("n.full", "nadia", weeks: 2...11) { s in s.ledger.sum(["turnedaway"], week: s.lastClosedWeek) > 25 },
@@ -328,6 +328,6 @@ extension Catalog {
             FigureDef("laundry.perbag", .tenths, ["hotelloads"], over: ["bags"], scale: 10, good: -1, needs: "counters"),
         ],
         worth: ["customers": 540, "room": 60, "price.wash": 780, "price.service": 90, "service": 1_530, "hotelbags": 1_400, "gasfix": -1, "gus": -1, "overtime": -1,
-                "wage.nadia": -1, "wage.saturday": -1, "wage.evening": -1, "rent": -1, "bits": -1, "discount": -1]
+                "wage.nadia": -1, "wage.saturday": -1, "wage.evening": -1, "rent": -1, "bits": -1, "kits": -600]
     )
 }

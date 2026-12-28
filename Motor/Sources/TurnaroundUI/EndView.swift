@@ -6,6 +6,8 @@ import TurnaroundEngine
 struct EndView: View {
     @Environment(Store.self) private var store
     @Environment(\.words) private var words
+    @Environment(\.dynamicTypeSize) private var type
+    @ScaledMetric(relativeTo: .footnote) private var column = 92
     let game: Game
 
     var body: some View {
@@ -29,7 +31,7 @@ struct EndView: View {
                     }
                 }
                 section("ui.end.before") {
-                    HStack { Spacer(); Text(words.say("ui.end.then")).frame(width: 92, alignment: .trailing); Text(words.say("ui.end.now")).frame(width: 92, alignment: .trailing) }
+                    HStack { Spacer(); Text(words.say("ui.end.then")).frame(width: column, alignment: .trailing); Text(words.say("ui.end.now")).frame(width: column, alignment: .trailing) }
                         .font(.typed(13, .footnote)).foregroundStyle(Ink.faint)
                     let rows = game.beforeAndAfter()
                     ForEach(rows, id: \.book) { x in compare(words.say("group.\(x.book)"), x.before, x.after) }
@@ -78,11 +80,16 @@ struct EndView: View {
         .frame(height: 130).accessibilityLabel(words.say("ui.end.where"))
     }
     private func compare(_ label: String, _ a: Cents, _ b: Cents, strong: Bool = false) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(label).font(strong ? .system(.body, design: .serif).weight(.bold) : .prose)
-            Spacer(minLength: 4)
-            Text(words.money(a, signed: true)).font(.typed(14, bold: strong)).frame(width: 92, alignment: .trailing)
-            Text(words.money(b, signed: true)).font(.typed(14, bold: strong)).frame(width: 92, alignment: .trailing).foregroundStyle(b > a ? Ink.green : b < a ? Ink.red : Ink.ink)
+        // With very large text the name gets its own line above the two amounts.
+        let layout = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+        return layout {
+            Text(label).font(strong ? .system(.body, design: .serif).weight(.bold) : .prose).frame(maxWidth: .infinity, alignment: .leading)
+            HStack(alignment: .firstTextBaseline) {
+            Spacer(minLength: 0)
+            Text(words.money(a, signed: true)).font(.typed(14, bold: strong)).frame(width: column, alignment: .trailing)
+            Text(words.money(b, signed: true)).font(.typed(14, bold: strong)).frame(width: column, alignment: .trailing).foregroundStyle(b > a ? Ink.green : b < a ? Ink.red : Ink.ink)
+            }
+            .fixedSize(horizontal: !type.isAccessibilitySize, vertical: false)
         }
         .lineLimit(1).minimumScaleFactor(0.7).padding(.vertical, 4).overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.7) }
         .accessibilityElement(children: .combine)

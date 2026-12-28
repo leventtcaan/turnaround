@@ -65,7 +65,11 @@ extension Catalog {
             w.money("sales/weddings", weddings, x: w.value("price.wedding"), "florist.line.sales.weddings")
             w.money("flowers/shop", -bought(loose) * w.value("stem") , "florist.line.stems")
             w.money("flowers/weddings", -bought(bride) * w.value("stem"), "florist.line.stems.weddings")
-            if courier { w.money("van", -deliveries, x: usd(11), "florist.line.courier") } else { w.money("van", -km * w.value("km"), "florist.line.van") }
+            if courier { w.money("van", -deliveries, x: usd(11), "florist.line.courier") } else {
+                let sister = w.s.has("vansettled") ? max(0, w.value("detour")) : 0 // before the talk nobody splits the bill for you
+                w.money("van", -(km - sister) * w.value("km"), "florist.line.van")
+                if sister > 0 { w.money("van", -sister * w.value("km"), "florist.line.van.sister") }
+            }
 
             w.bill("wages/mei", "wage.mei", "florist.line.wage.mei")
             w.bill("wages/jonah", "wage.jonah", "florist.line.wage.jonah")
@@ -226,7 +230,7 @@ extension Catalog {
                                        [.set("detour", 90), .mod("wage.jonah", -usd(40), weeks: 10), .trust("jonah", 18), .trust("mei", 4), .flag("vansettled"), .fixes("van")],
                                        [.trust("jonah", -20), .trust("mei", -4)])], when: { $0.checking != "odometer" }, again: { $0.proven("odometer") }),
                 Option("keys", [.set("detour", 0), .mod("deliveries", -7), .trust("jonah", -26), .trust("mei", -5), .fixes("van")]),
-                Option("courier", [.cash(-usd(650)), .set("detour", 0), .end("wage.jonah"), .mod("wage.jonah", -usd(860)), .mod("deliveries", -15), .mod("wage.helper", usd(420)), .trust("jonah", -45), .trust("mei", -9), .rep(-2), .fixes("van")]),
+                Option("courier", [.cash(-usd(650)), .set("detour", 0), .end("wage.jonah"), .mod("wage.jonah", -usd(860)), .mod("deliveries", -15), .mod("wage.helper", usd(420)), .trust("jonah", -45), .trust("mei", -9), .rep(-2), .fixes("van")], when: { $0.checking != "odometer" }),
             ]),
             Scene("prices", kind: .move, args: { ["p": .money($0.value("price.bouquet"))] }, [
                 Option("bouquet", [.mod("price.bouquet", usd(1)), .mod("customers", -23), .rep(-2), .trust("kaplan", -5)]),
@@ -284,7 +288,7 @@ extension Catalog {
             Look("odometer", proves: "van", when: { $0.stale("odometer") && !$0.did("jonah", "courier") }) { s in
                 let w = s.lastClosedWeek, x = s.value("detour"), bad = x > 200, n = s.ledger.sum(["deliveries"], week: w)
                 return .init([.init("florist.odometer.all", n * 6 + x, .count), .init("florist.odometer.list", n * 6, .count), .init("florist.odometer.night", bad ? x * 94 / 100 : 0, .count)],
-                             remark: s.remark("florist.odometer", bad ? "bad" : x > 0 ? "odd" : "fine"), proof: bad)
+                             remark: s.remark("florist.odometer", bad ? "bad" : s.has("vansettled") ? "settled" : x > 0 ? "odd" : "fine"), proof: bad)
             },
             Look("morning", when: { !$0.looked("morning") }) { s in
                 let w = s.lastClosedWeek, n = s.ledger.sum(["customers"], week: w)

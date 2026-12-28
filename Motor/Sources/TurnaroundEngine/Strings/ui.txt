@@ -355,3 +355,6 @@ tr: Yeniden dene
 # ui.pledged
 en: Whole loan: {a} more
 tr: Kredinin tamamı: {a} daha
+# ui.withbank
+en: The bank's {a} is already in that.
+tr: Bankaya giden {a} bunun içinde.

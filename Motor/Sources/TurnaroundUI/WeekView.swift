@@ -62,6 +62,7 @@ struct WeekView: View {
             }
             .buttonStyle(.plain).accessibilityHint(words.say("ui.tapwhy"))
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1) // it stays on screen, so it must leave room for the page
         .padding(.horizontal, 18).padding(.bottom, 12).background(Ink.paper)
         .overlay(alignment: .bottom) { Rectangle().fill(Ink.ink.opacity(0.5)).frame(height: 1) }
     }
@@ -82,6 +83,7 @@ struct WeekView: View {
                 }
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .padding(.horizontal, 18).padding(.top, 10).background(Ink.paper)
         .overlay(alignment: .top) { Rectangle().fill(Ink.ink.opacity(0.35)).frame(height: 0.8) }
     }
@@ -146,6 +148,8 @@ struct TodayPage: View {
                     .overlay { if w == 0 { PenLoop(seed: 5).stroke(Ink.red, lineWidth: 1.8).padding(-4) } }
             }
             .buttonStyle(.plain).padding(.leading, -8).accessibilityHint(words.say("ui.tapwhy"))
+            let bank = -game.state.ledger.sum(["cash/debt"], week: w)
+            if bank > 0 { Text(words.say("ui.withbank", ["a": .money(bank)])).font(.prose).foregroundStyle(Ink.ink).fixedSize(horizontal: false, vertical: true) }
             Text(words.say("ui.tapwhy")).font(.small).foregroundStyle(Ink.faint)
             Text(words.say("ui.outlook", ["a": .money(game.outlook), "n": .n(game.nextPayment.week)])).font(.prose)
                 .foregroundStyle(game.outlook < game.nextPayment.amount + (game.state.pledge ?? 0) ? Ink.red : Ink.ink).fixedSize(horizontal: false, vertical: true)

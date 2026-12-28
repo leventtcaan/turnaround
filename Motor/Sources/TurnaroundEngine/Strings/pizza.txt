@@ -612,8 +612,8 @@ tr: On bir dolar iste
 en: The headmistress sighs and says yes. The children do not notice the price.
 tr: Müdire iç çekip kabul ediyor. Çocuklar fiyatın farkında değil.
 # pizza.school.price.after.bad
-en: They order sandwiches.
-tr: Sandviç sipariş ediyorlar.
+en: Too much, they say. They order sandwiches.
+tr: Pahalı, diyorlar. Sandviç sipariş ediyorlar.
 # pizza.school.no
 en: Turn it down
 tr: Geri çevir
@@ -661,7 +661,7 @@ en: It fits. Rosa closes it with one finger, twice, to show you.
 tr: Parça yerine oturuyor. Rosa sana göstermek için kapağı tek parmağıyla iki kez kapatıyor.
 # pizza.ovendoor.wire
 en: Wire and a prayer
-tr: Tel ve dua
+tr: Telle bağla, dua et
 # pizza.ovendoor.wire.after.good
 en: It holds. Nobody wants to touch it.
 tr: Tutuyor. Kimse dokunmak istemiyor.
@@ -1037,7 +1037,7 @@ en: Raise it by $7
 tr: 7 $ artır
 # pizza.box.raise.after.no
 en: At this price it is just three pizzas in a big box. People do the sum in the queue and order something else.
-tr: Bu fiyata yalnız büyük kutuda üç pizza. İnsanlar kuyrukta hesabı yapıp başka şey söylüyor.
+tr: Bu fiyata, üç pizzayı ayrı ayrı almakla aynı şey. İnsanlar kuyrukta hesabı yapıp başka şey söylüyor.
 # pizza.box.raise.after.yes
 en: You change the number on the window with a wet thumb and a marker. Fewer people ask for it.
 tr: Camdaki rakamı ıslak parmağın ve bir kalemle değiştiriyorsun. İsteyen azalıyor.
@@ -1082,7 +1082,7 @@ en: Danny and the evening till
 tr: Danny ve akşam kasası
 # pizza.danny.body
 en: Danny has closed up alone every night for three years. Letting somebody go without proof is expensive, and being asked without proof is not something people forget.
-tr: Danny üç yıldır her gece dükkânı tek başına kapatıyor. Kanıtsız işten çıkarmak pahalıya patlar, kanıtsız sorulmayı da insan kolay unutmaz.
+tr: Danny üç yıldır her gece dükkânı tek başına kapatıyor. Kanıtsız işten çıkarmak pahalıya patlar, kanıtsız sorguya çekilmeyi de kimse kolay unutmaz.
 # pizza.danny.talk
 en: Personal codes on the till, and a talk
 tr: Kasaya kişisel kod ve bir konuşma
@@ -1181,7 +1181,7 @@ en: Part-time shifts
 tr: Yarı zamanlı vardiyalar
 # pizza.shift.body
 en: Four part-timers. One shift serves about ninety people a week, if ninety people are waiting.
-tr: Dört yarı zamanlı var. Bir vardiya haftada doksan kişiye bakar, bekleyen doksan kişi varsa.
+tr: Dört yarı zamanlı var. Bekleyen varsa bir vardiya haftada doksan müşteriye yetişir.
 # pizza.shift.cut
 en: Drop one shift
 tr: Bir vardiyayı kaldır
@@ -1400,8 +1400,8 @@ tr: Ines'ten kirayı beklemesini iste
 en: "Pay me when you can breathe," she says. Eleven hundred stays in the till this week.
 tr: "Nefes alınca ödersin," diyor. Bin yüz dolar bu hafta kasada kalıyor.
 # pizza.lastweek.ines.after.no
-en: "I also have a bank," she says.
-tr: "Benim de bankam var," diyor.
+en: "No," says Ines. "I also have a bank."
+tr: "Olmaz," diyor Ines. "Benim de bankam var."
 # pizza.lastweek.party
 en: A last big night, with Walt spreading the word
 tr: Walt'un duyuracağı büyük bir gece
@@ -1427,8 +1427,8 @@ tr: Kimseden bir şey isteme, işine bak
 en: Seven normal days. You did not know you would miss them.
 tr: Yedi sıradan gün. Özleyeceğini bilmiyordun.
 # pizza.n.second
-en: Good weeks, and now the drawer is thin again. Not the same thing as last time. I would know.
-tr: İyi gidiyorduk, kasa yine zayıfladı. Geçen seferki şey değil. Öyle olsa anlardım.
+en: Good weeks, and now the money is thin again. Not the same thing as last time. I would know.
+tr: İyi gidiyorduk, para yine azaldı. Geçen seferki şey değil. Öyle olsa anlardım.
 # pizza.n.tail
 en: The old owner's van lease has ended, so that's three hundred a week you keep. Also: your first big payment leaves the account at the end of this week.
 tr: Eski sahibin kamyonet kirası bitti, haftada üç yüz dolar sende kalacak. Bir de ilk büyük ödeme bu haftanın sonunda hesaptan çıkıyor.

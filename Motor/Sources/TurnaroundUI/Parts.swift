@@ -6,7 +6,7 @@ extension EnvironmentValues { @Entry var words = Phrasebook(language: "en") }
 
 extension Phrasebook {
     func person(_ id: String, in shop: String) -> String { id == "bank" ? say("person.bank") : say("person.\(shop).\(id)") }
-    func value(_ f: Figure) -> String { format(f.value, f.unit) }
+    func value(_ f: Figure) -> String { f.empty ? "–" : format(f.value, f.unit) }
 }
 
 struct Handwritten: View {

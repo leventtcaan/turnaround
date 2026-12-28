@@ -21,7 +21,7 @@ extension Catalog {
                 "customers": s.cause == "postage" ? d.int(461...472) : d.int(456...468), "drift": 125, "wordpower": 20,
                 "price.new": usd(18), "price.used": usd(7), "used": 300, "price.online": usd(19), "postcharge": usd(4),
                 "parcels": 95, "courier": odd("postage") ? (hard ? 690 : 640) : 560,
-                "extra": odd("order") ? (hard ? 24 : 16) : 0, "free": odd("card") ? (hard ? 85 : 78) : 60,
+                "extra": odd("order") ? (hard ? 12 : 8) : 0, "free": odd("card") ? (hard ? 85 : 78) : 60,
                 "wage.harriet": usd(1040), "wage.theo": usd(860), "wage.weekend": usd(560),
                 "rent": usd(2060), "energy": usd(260), "bits": usd(320),
                 "noise": hard ? 45 : 30,
@@ -51,6 +51,7 @@ extension Catalog {
             w.count("books/out", books - free, "books.line.out.shop"); w.count("books/out", free, "books.line.out.free"); w.count("books/out", parcels, "books.line.out.parcels")
             w.count("books/in", bought + extra, "books.line.in")
             w.count("freebooks", free, "books.line.out.free")
+            w.count("forged", books * max(0, w.value("free") - 60) / 1000, "books.line.out.free")
 
             w.money("sales/shop", books - free, x: w.value("price.new"), "books.line.sales.shop")
             w.money("sales/used", used, x: w.value("price.used"), "books.line.sales.used")
@@ -277,7 +278,7 @@ extension Catalog {
                 let w = s.lastClosedWeek, free = s.ledger.sum(["freebooks"], week: w), bad = s.value("free") > 110
                 // Cards are filled over the counter only; six books in a hundred are honestly free.
                 let counter = s.ledger.sum(["books/out"], week: w) - s.ledger.sum(["parcels"], week: w), honest = counter * 6 / 100
-                return .init([.init("books.stamps.full", free, .count), .init("books.stamps.possible", honest, .count), .init("books.stamps.same", bad ? free - honest : s.decoy == "card" ? 3 : 0, .count)],
+                return .init([.init("books.stamps.full", free, .count), .init("books.stamps.possible", honest, .count), .init("books.stamps.same", bad ? s.ledger.sum(["forged"], week: w) : s.decoy == "card" ? 3 : 0, .count)],
                              remark: s.remark("books.stamps", bad ? "bad" : s.decoy == "card" ? "odd" : "fine"), proof: bad)
             },
             Look("afternoon", when: { !$0.looked("afternoon") }) { s in

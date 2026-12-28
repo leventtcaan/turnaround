@@ -38,7 +38,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
     print("=== \(b.say("shop.\(shop).name")) · week \(g.state.week) of 12 · cash \(b.money(g.cash)) · the bank takes \(g.paymentsLeft.map { "\(b.money($0.amount)) at the end of week \($0.week)" }.joined(separator: ", ")) ===\n\(b.say("ui.outlook", ["a": .money(g.outlook), "n": .n(g.nextPayment.week)]))")
     print("\nTHE BOOKS, \(w == 0 ? "last week under the old owner" : "week \(w)")  (play FILE why ID)")
     for f in g.figures(week: w) {
-        print("  \(f.id.padding(toLength: 18, withPad: " ", startingAt: 0)) \(b.say("figure.\(f.id)")): \(b.format(f.value, f.unit))" + (f.before.map { "   (week before: \(b.format($0, f.unit)))" } ?? ""))
+        print("  \(f.id.padding(toLength: 18, withPad: " ", startingAt: 0)) \(b.say("figure.\(f.id)")): \(f.empty ? "–" : b.format(f.value, f.unit))" + (f.before.map { "   (week before: \(b.format($0, f.unit)))" } ?? ""))
     }
     for l in g.state.looks where l.week == w { print("\nYOU CHECKED: \(b.say("\(shop).\(l.id)"))"); found(l) }
     let m = g.state.messages.filter { $0.week == g.state.week }
@@ -67,14 +67,14 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
 }
 @MainActor func ending() {
     let r = g.report()
-    print("=== THE END: \(r.ending.rawValue) · \(b.money(g.cash)) left after everything was paid ===\n\(b.say(g.endingText))")
+    print("=== THE END: \(r.ending.rawValue) · \(b.money(g.cash)) \(r.ending == .bust ? "in the till" : "left after everything was paid") ===\n\(b.say(g.endingText))")
     print("\nWHERE THE MONEY WENT: \(b.say("cause.\(shop).\(r.cause)")). \(b.say("cause.\(shop).\(r.cause).how")) The leaks took \(b.money(r.leaked)) while you were here.")
     for l in r.lines { print("  \(l.points)  \(b.say(l.what))") }
     print("  = \(r.score)  grade \(r.grade)")
     print(g.story(r.cause).map { b.say($0) }.joined(separator: " "))
     if let d = g.deedText { print(b.say(d)) }
     if let c = r.second { print("THE SECOND LEAK: \(b.say("cause.\(shop).\(c)")). \(b.say("cause.\(shop).\(c).how"))") }
-    for (c, a) in r.leaks.sorted(by: { $0.key < $1.key }) { print("  \(b.say("cause.\(shop).\(c)")) took \(b.money(a))") }
+    for (c, a) in r.leaks.sorted(by: { $0.key < $1.key }) { print("  \(b.say("cause.\(shop).\(c)")): \(b.money(a))") }
     if let c = r.second { print("  " + g.story(c).map { b.say($0) }.joined(separator: " ")) }
     if let o = r.odd { print("NOT A LEAK: \(b.say("odd.\(shop).\(o)"))") }
     print("BEFORE AND AFTER (a normal week)"); for x in g.beforeAndAfter() { print("  \(b.say("group.\(x.book)")): \(b.money(x.before)) -> \(b.money(x.after))") }

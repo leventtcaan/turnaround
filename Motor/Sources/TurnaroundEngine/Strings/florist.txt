@@ -252,8 +252,8 @@ tr: Çiçek ve ek yardımın, çiftin ödediğine oranı. 100'ü geçerse düğ�
 en: Flowers
 tr: Çiçek
 # group.van
-en: Van
-tr: Kamyonet
+en: Van and courier
+tr: Kamyonet ve kurye
 
 # florist.bins
 en: Empty the bins and read the clock
@@ -1113,8 +1113,8 @@ tr: Anahtarları askıya asıyor. Her akşam otobüse gitmeden önce askıya bak
 en: Give up the van, use a courier
 tr: Kamyoneti bırak, kuryeyle çalış
 # florist.jonah.courier.after
-en: Jonah hands you the keys and a list of which doorbells do not work. The courier does not read it.
-tr: Jonah sana anahtarları ve hangi zillerin çalışmadığının listesini veriyor. Kurye listeyi okumuyor.
+en: Jonah hands you the keys and a list of which doorbells do not work. The courier does not read it. He is paid by the door, so that line grows and the wages shrink.
+tr: Jonah sana anahtarları ve hangi zillerin çalışmadığının listesini veriyor. Kurye listeyi okumuyor. Kapı başına para alıyor; o kalem büyüyecek, maaşlar küçülecek.
 # florist.prices
 en: Prices
 tr: Fiyatlar
@@ -1368,3 +1368,9 @@ tr: İki sayıyla Jonah'ya geri dön
 # florist.thermometer.small
 en: Still warm at three. But there is almost nothing left in there to ruin.
 tr: Gece üçte yine ılık. Ama içeride bozulacak pek bir şey kalmamış.
+# florist.line.van.sister
+en: Van, fetching Jonah's sister
+tr: Kamyonet, Jonah'nın kız kardeşi için
+# florist.odometer.settled
+en: Ninety more than the list, once, as you agreed. The crossword is finished.
+tr: Listeden doksan kilometre fazla, konuştuğunuz gibi. Bulmaca bitmiş.

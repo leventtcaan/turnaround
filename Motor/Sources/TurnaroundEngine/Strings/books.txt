@@ -44,8 +44,8 @@ tr: Kimsenin istemediği özel kurye
 en: Free books on false stamps
 tr: Sahte damgayla verilen bedava kitaplar
 # odd.books.order
-en: The extra boxes were calendars, ordered by mistake in a leap year. Annoying, and nearly free.
-tr: Fazladan gelen kutular takvimdi, artık yılda yanlışlıkla sipariş edilmiş. Can sıkıcı ama neredeyse bedava.
+en: Janet also sends last year's calendars, a box or two a week. It is a mistake, and a small one.
+tr: Janet haftada bir iki kutu da geçen yılın takviminden yolluyor. Bir hata, ama küçük bir hata.
 # odd.books.postage
 en: One reader in Norway buys atlases. The stamps are terrible and the margin is fine.
 tr: Norveç'te bir okur atlas alıyor. Posta ücreti korkunç, kârı yerinde.

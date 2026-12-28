@@ -101,8 +101,8 @@ tr: Yetmiş bir yaşında, salıları yerden ağırlık kaldırıyor
 en: Dana knows the names of all their children now, and which of them have paid.
 tr: Dana artık herkesin çocuklarının adını da biliyor, kimin ödediğini de.
 # fate.gym.dana.same
-en: Dana still says "looking strong" to everybody, including the man who fixes the drain.
-tr: Dana hâlâ herkese "formdasın" diyor, gideri açan ustaya bile.
+en: Dana still says "looking strong" to everybody, including the postman.
+tr: Dana hâlâ herkese "formdasın" diyor, postacıya bile.
 # fate.gym.dana.bad
 en: Dana has stopped saying "looking strong". People train a little worse.
 tr: Dana artık kimseye "formdasın" demiyor. İnsanlar biraz daha kötü çalışıyor.
@@ -222,8 +222,8 @@ tr: Kiralama şirketinin bu hafta kestiği fatura.
 en: Paid, of every 100 members
 tr: Her 100 üyeden ödeyen
 # figure.gym.paid.about
-en: Payments against members who came. Ninety-eight is normal; there is always somebody with a new card.
-tr: Gelen üyeye karşılık çekilen ödeme. Doksan sekiz normal; mutlaka kartını yenileyen biri olur.
+en: Payments against members who came. Ninety-seven is normal; there is always somebody with a new card.
+tr: Gelen üyeye karşılık çekilen ödeme. Doksan yedi normal; mutlaka kartını yenileyen biri olur.
 # figure.gym.permachine
 en: Rent per machine on the floor
 tr: Salondaki makine başına kira
@@ -281,7 +281,7 @@ en: Of those, card out of date
 tr: Bunlardan kartının süresi dolmuş olan
 # gym.declined.called
 en: Of those, called by anyone
-tr: Bunlardan birinin aradığı
+tr: Bunlardan telefonla aranan
 # gym.declined.bad
 en: The list goes on for four screens. Some of the names you know. You held the door for one this morning.
 tr: Liste dört ekran sürüyor. Bazı adları tanıyorsun. Birine bu sabah kapıyı tuttun.
@@ -307,11 +307,11 @@ tr: Salondaki kiralık makine
 en: Price of each, per week
 tr: Her birinin haftalık fiyatı
 # gym.serials.bad
-en: Eight numbers match. The other eight belong to machines you know only from a pale patch on the carpet.
-tr: Sekiz numara tutuyor. Öbür sekizinden geriye halıdaki açık renkli lekeler kalmış.
+en: The bill runs from number 201 to 216. On the floor the numbers stop at 208. The rest are pale patches on the carpet.
+tr: Fatura 201'den 216'ya kadar gidiyor. Salonda numaralar 208'de bitiyor. Gerisi halıda açık renkli lekeler.
 # gym.serials.odd
-en: Number nine is a rowing machine in a workshop, waiting for a part from Finland.
-tr: Dokuzuncusu bir kürek makinesi. Tamirhanede, Finlandiya'dan parça bekliyor.
+en: Number 209 is a rowing machine in a workshop, waiting for a part from Finland.
+tr: 209 numara bir kürek makinesi. Tamirhanede, Finlandiya'dan parça bekliyor.
 # gym.serials.fine
 en: All there. You need to wash your hands.
 tr: Hepsi yerinde. Ellerini yıkaman lazım.
@@ -549,7 +549,7 @@ en: There is plaster in the soup
 tr: Çorbaya sıva düşmüş
 # gym.ceiling.body
 en: Every time somebody drops a bar, Carl's floor jumps. Today it was the lentil. He has brought the bowl down to show you.
-tr: Biri barı her bıraktığında Carl'ın zemini zıplıyor. Bugün mercimeğe denk gelmiş. Göstermek için kâseyi getirmiş.
+tr: Biri halteri her bıraktığında Carl'ın zemini zıplıyor. Bugün mercimeğe denk gelmiş. Göstermek için kâseyi getirmiş.
 # gym.ceiling.mats
 en: Buy thick mats
 tr: Kalın mat al
@@ -732,7 +732,7 @@ en: Three mornings, the usual price
 tr: Üç sabah, her zamanki fiyat
 # gym.police.take.after
 en: Ten of them pass. The eleventh now trains on Tuesdays, next to Bernice, afraid of her.
-tr: Onu geçiyor. On birincisi artık salıları Bernice'in yanında, ondan korkarak çalışıyor.
+tr: Aralarından on kişi sınavı geçiyor. On birincisi artık salıları Bernice'in yanında, ondan korkarak çalışıyor.
 # gym.police.price
 en: Charge for the silence too
 tr: Sessizliğin de parasını iste
@@ -765,7 +765,7 @@ en: The sign is clear
 tr: Yazı açık
 # gym.lockers.sign.after
 en: It is. So is everybody's opinion of it.
-tr: Öyle. Herkesin bu konudaki fikri de açık.
+tr: Tabela kapıda. Herkes de ne düşündüğünü söylüyor.
 # gym.lockers.watch
 en: Let Dana ask around
 tr: Dana bir soruştursun
@@ -1053,8 +1053,8 @@ tr: Makineleri haftalık kiralıyorsun, tanesi seksen beş dolar. Fatura tek sat
 en: Read her the serial numbers
 tr: Ona seri numaralarını oku
 # gym.sofia.return.after.yes
-en: You read eight numbers, then you stop. "And?" says Sofia. "That's all of them," you say. The bill is halved by lunch, with an apology in capital letters.
-tr: Sekiz numara okuyup susuyorsun. "Sonra?" diyor Sofia. "Hepsi bu," diyorsun. Öğlene fatura yarıya iniyor, yanında büyük harflerle bir özür.
+en: You read from 201 to 208, then you stop. "And?" says Sofia. "That's all of them," you say. The bill is halved by lunch, with an apology in capital letters.
+tr: 201'den 208'e kadar okuyup susuyorsun. "Sonra?" diyor Sofia. "Hepsi bu," diyorsun. Öğlene fatura yarıya iniyor, yanında büyük harflerle bir özür.
 # gym.sofia.return.after.no
 en: "Which numbers don't match?" says Sofia. You have none. She adds a service visit to every week, to help.
 tr: "Hangi numaralar tutmuyor?" diyor Sofia. Elinde öyle bir numara yok. Yardımcı olmak için her haftaya bir servis ziyareti ekliyor.
@@ -1268,7 +1268,7 @@ en: My friend Ruth lost her bank card in March. She says you are very good about
 tr: Arkadaşım Ruth martta banka kartını kaybetti. Sizin çok anlayışlı olduğunuzu söylüyor. Neyi anlamışlar, dedim.
 # gym.n.lease.sofia
 en: Just checking in on the whole family of machines! Everyone comfortable? You have one of our larger families!
-tr: Makine ailenizi bir sorayım dedim! Herkes rahat mı? En kalabalık ailelerimizden birisiniz!
+tr: Makineleriniz nasıl, bir sorayım dedim! Herkes memnun mu? En çok makine kiralayan müşterilerimizdensiniz!
 # gym.n.lease.dust
 en: there are marks on the carpet where something used to be. i do my stretching there. i wonder about it sometimes
 tr: halıda eskiden bir şey duran yerlerin izi var. esnememi orada yapıyorum. bazen merak ediyorum

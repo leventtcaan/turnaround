@@ -130,6 +130,8 @@ public struct Figure: Sendable, Identifiable {
     public let id: String, kind: FigureDef.Kind, unit: Measure, value: Int, lines: [Entry], over: [Entry], scale: Int, good: Int
     /// The same figure one week earlier.
     public let before: Int?
+    /// Nothing to divide by this week, so there is no number to show.
+    public var empty: Bool { kind == .ratio && over.reduce(0) { $0 + $1.amount } == 0 }
 }
 
 public struct Shop: Sendable {
@@ -216,7 +218,7 @@ public enum Catalog {
     /// For a shop that is safe with weeks to spare: something to play the last month for. Turning it down costs nothing,
     /// and falling short of it only loses the fee; the bank's own demand stays what it was.
     /// Its words start with "any." because they are the same in every shop.
-    private static let deed = Scene("deed", "bank", weeks: 9...10, kind: .forced, when: { $0.leaks.isEmpty && $0.deedPrice != nil }, args: { ["a": .money($0.deedPrice ?? 0)] }, [
+    private static let deed = Scene("deed", "bank", weeks: 9...10, kind: .forced, when: { $0.leaks.isEmpty && $0.deedPrice != nil }, args: { ["a": .money($0.pledge ?? $0.deedPrice ?? 0)] }, [
         Option("take", [.pledge, .cash(-usd(400))]),
         Option("no", []),
     ])

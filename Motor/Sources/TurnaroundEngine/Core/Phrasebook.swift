@@ -94,6 +94,7 @@ extension Phrasebook {
         }
         if t.rest != 0 { p.append(say("tag.rest", ["a": .money(t.rest)])) }
         if t.favour != 0 { p.append(say("tag.favour", ["a": .money(t.favour)])) }
+        if t.leaving != 0 { p.append(say("tag.leaving", ["n": .n(t.leaving)])) }
         if t.later { p.append(say("tag.later")) }
         if t.uncertain { p.append(say("tag.uncertain")) }
         return p.joined(separator: " · ")

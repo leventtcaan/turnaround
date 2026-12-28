@@ -219,7 +219,7 @@ public struct Game: Sendable {
                 let owed = paymentsLeft.reduce(0) { $0 + $1.amount }
                 state.soldFor = price; state.post("cash/sold", price, label)
                 state.post("cash/debt", -owed, Phrase("line.payoff"))
-                for (s, a) in billsComing { state.post("cash/rest", -a, Phrase("line.rest", ["what": .word("\(shop.id).\(s.id)")])) }
+                for (s, a) in billsComing { state.post("cash/rest", -a, Phrase("line.owed", ["what": .word("\(shop.id).\(s.id)")])) }
                 settleDebts(); state.ending = .sold
             }
         }
@@ -245,7 +245,7 @@ public struct Game: Sendable {
 
     private mutating func closeWeek() {
         trade()
-        if state.bounced { state.post("cash/bank", -usd(60), Phrase("line.overdraft")) }
+        if state.bounced { state.post("cash/oneoff", -usd(60), Phrase("line.overdraft")) }
         state.lastClosedWeek = state.week
         if let id = state.checking, let l = shop.looks.first(where: { $0.id == id }) {
             let f = l.run(state)
@@ -293,7 +293,9 @@ public struct Game: Sendable {
         let w = state.week
         var table = state.agenda.filter { $0.week <= w }.sorted { ($0.week, $0.card) < ($1.week, $1.card) }.map(\.card)
         table = table.filter { stillStands(shop.scene($0)!) }
-        let fresh = shop.cards.filter { $0.kind != .agenda && !state.seen.contains($0.id) && $0.weeks.contains(w) && stillStands($0) }
+        // The bank's other offer comes on top of the week's cards, so that seeing it changes nothing else.
+        let offer = shop.cards.filter { $0.id == "deed" && !state.seen.contains($0.id) && $0.weeks.contains(w) && stillStands($0) }.map(\.id)
+        let fresh = shop.cards.filter { $0.id != "deed" && $0.kind != .agenda && !state.seen.contains($0.id) && $0.weeks.contains(w) && stillStands($0) }
         table += fresh.filter { $0.kind == .forced }.map(\.id).filter { !table.contains($0) }
         var d = Dice(seed: state.seed, week: w, stream: "deck")
         let want = w == 1 ? 1 : d.chance(600) ? 2 : 1
@@ -304,6 +306,7 @@ public struct Game: Sendable {
         state.agenda.removeAll { $0.week <= w && (state.table.contains($0.card) || !table.contains($0.card)) }
         state.seen.formUnion(state.table)
         state.cardsPerWeek[w] = state.table.count
+        state.table += offer; state.seen.formUnion(offer)
     }
 
     private mutating func sendMessages() {
@@ -331,6 +334,8 @@ public struct PriceTag: Sendable, Equatable {
     public var sells = false
     /// A favour: this much stays in the till if the answer is yes.
     public var favour: Cents = 0
+    /// Fewer customers a week, for good. Rounded, and never more than what every outcome has in common.
+    public var leaving = 0
 }
 
 extension Game {
@@ -341,8 +346,20 @@ extension Game {
         e.reduce(0) { s, x in if case let .mod(n, d, 1) = x, d < 0, n.hasPrefix("wage.") || bills.contains(n) { return s - d }; return s }
     }
 
+    /// Customers lost for good, whichever way it turns out.
+    private static func lost(_ e: [Effect]) -> Int {
+        e.reduce(0) { s, x in
+            switch x {
+            case .mod("customers", let d, nil): s - d
+            case let .when(_, a, b), let .known(_, a, b), let .chance(_, a, b): s + max(0, min(lost(a), lost(b)))
+            default: s
+            }
+        }
+    }
+
     public func priceTag(_ effects: [Effect]) -> PriceTag {
         var t = PriceTag()
+        let lost = Game.lost(effects); if lost >= 5 { t.leaving = lost < 10 ? 5 : (lost + 5) / 10 * 10 }
         for e in effects {
             switch e {
             case let .cash(a, _): t.now += a

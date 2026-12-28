@@ -65,8 +65,8 @@ tr: Az bir şey eksik kaldı. Banka anahtarları nehrin karşısında çamaşır
 en: They will put a gym-wear shop there. For a week you wash your clothes at home and listen to how quiet it is.
 tr: Yerine spor giyim dükkânı açacaklar. Bir hafta boyunca çamaşırını evde yıkayıp sessizliği dinliyorsun.
 # end.laundry.bust
-en: The water company closes the valve at nine in the morning. One machine is still full. Its owner comes in, wrings out a shirt and says it was a good laundry.
-tr: Su idaresi vanayı sabah dokuzda kapatıyor. Makinelerden biri hâlâ dolu. Sahibi gelip gömleğini sıkıyor, iyi çamaşırhaneydi diyor.
+en: The water company closes the valve at nine in the morning. One machine is still full. A customer comes in, wrings out a shirt and says it was a good laundry.
+tr: Su idaresi vanayı sabah dokuzda kapatıyor. Makinelerden biri hâlâ dolu. Bir müşteri gelip gömleğini elde sıkıyor, iyi çamaşırhaneydi diyor.
 # person.laundry.nadia
 en: Nadia Petrov
 tr: Nadia Petrov
@@ -588,7 +588,7 @@ en: Double, for the hurry
 tr: Acele işi iki katı
 # laundry.conference.double.after.good
 en: Silence on the line, then "fine". You can hear her writing it down.
-tr: Hatta sessizlik, sonra "peki". Not aldığını duyuyorsun.
+tr: Telefonda bir sessizlik, sonra "peki". Not aldığını duyuyorsun.
 # laundry.conference.double.after.bad
 en: She finds someone else in an hour. She tells you so.
 tr: Bir saatte başkasını buluyor. Bulduğunu da söylüyor.
@@ -780,7 +780,7 @@ en: People know what it is
 tr: Herkes ne olduğunu biliyor
 # laundry.paint.no.after
 en: "They know what it was," says Teresa.
-tr: "Ne olduğunu değil, neydi onu biliyorlar," diyor Teresa.
+tr: "Eskiden ne olduğunu biliyorlar ya," diyor Teresa.
 # laundry.arrears
 en: Two winters of water
 tr: İki kışın suyu
@@ -846,10 +846,10 @@ en: The parents put in a dollar each. The coach is relieved to stop pretending.
 tr: Veliler birer dolar ekliyor. Antrenör rol yapmaktan kurtulduğuna seviniyor.
 # laundry.kits.full.after.bad
 en: They will wash them at home, in thirteen different whites.
-tr: Evde yıkayacaklar, on üç ayrı beyazda.
+tr: Evde yıkayacaklar. On üç ayrı beyaz çıkacak ortaya.
 # laundry.kits.no
 en: Not that sock
-tr: O çorap olmaz
+tr: O çorabı makineme sokmam
 # laundry.kits.no.after
 en: The coach takes the sock back. It takes both of them a moment to leave.
 tr: Antrenör çorabı geri alıyor. İkisinin çıkması biraz sürüyor.
@@ -993,8 +993,8 @@ tr: Priya'dan kiloya göre ödemesini iste
 en: You put one bag on the scale between you. She looks at the number, then at the ceiling. "Purchasing changed the bags," she says. From Monday it is twenty-seven dollars a bag.
 tr: Aranızdaki tartıya bir torba koyuyorsun. Rakama bakıyor, sonra tavana. "Torbaları satın alma değiştirdi," diyor. Pazartesiden itibaren torbası yirmi yedi dolar.
 # laundry.hotel.weight.after.no
-en: "Heavier than what?" asks Priya. You have no number that says so. She has one: the one in the contract.
-tr: "Neye göre ağır?" diyor Priya. Bunu gösteren bir rakamın yok. Onda var: sözleşmedeki.
+en: "Heavier than what?" asks Priya. "The odd bathrobe, yes. The contract says a bag, and this is a bag."
+tr: "Neye göre ağır?" diyor Priya. "Arada bir bornoz çıkıyor, doğru. Sözleşmede torba yazıyor, bu da torba."
 # laundry.hotel.cap
 en: Send your own bags, one size
 tr: Kendi torbalarını yolla, tek boy
@@ -1026,8 +1026,8 @@ tr: Üç gün toz. Karoların altından daha eski karolar çıkıyor, daha da g�
 en: Push a plastic liner through
 tr: İçinden plastik kılıf geçir
 # laundry.floor.liner.after.yes
-en: The man listens to the floor with a stick. "Nearly," he says. The meter still turns at night, but slowly.
-tr: Usta bir çubukla zemini dinliyor. "Neredeyse," diyor. Sayaç gece yine dönüyor, ama ağır ağır.
+en: The man listens to the floor with a stick. "Nearly," he says. The meter still turns at night, slowly: about $130 a week that you have decided to live with.
+tr: Usta bir çubukla zemini dinliyor. "Neredeyse," diyor. Sayaç gece yine dönüyor, ama ağır ağır. Haftada 130 $ kadar akmaya devam edecek; bununla yaşamayı seçtin.
 # laundry.floor.liner.after.no
 en: The man listens to the floor with a stick. "Nothing wrong with this one," he says, and hands you the bill.
 tr: Usta bir çubukla zemini dinliyor. "Bunun bir şeyi yok," diyor ve faturayı uzatıyor.
@@ -1252,8 +1252,8 @@ tr: Bir dolar zam. Artık karar vermeden önce gömleklerimi kokluyorum.
 en: Four people left with full baskets today. There was no machine. I counted.
 tr: Bugün dört kişi dolu sepetle geri döndü. Makine yoktu. Saydım.
 # laundry.n.nadia.low
-en: I will do my hours.
-tr: Saatimi doldururum.
+en: I will do my hours. No more than that.
+tr: Mesaim bitince çıkarım. Fazlasını bekleme.
 # laundry.n.nadia.high
 en: I folded your coat. You left it on the chair. It looked sad.
 tr: Paltonu katladım. Sandalyede bırakmışsın. Üzgün duruyordu.
@@ -1265,7 +1265,7 @@ en: Chapter two is finished. It was finished yesterday too, but then I read it.
 tr: İkinci bölüm bitti. Dün de bitmişti ama sonra okudum.
 # laundry.n.omar.warm
 en: Heating's off in my building again. Consider dryer nine reserved.
-tr: Bizim binada kalorifer yine yok. Dokuz numarayı ayrılmış say.
+tr: Bizim binada kalorifer yine yok. Dokuz numaralı kurutucuyu bana ayır.
 # laundry.n.teresa.sign
 en: From my window I read your sign backwards every morning. Even backwards there is a letter missing.
 tr: Her sabah penceremden tabelanı tersten okuyorum. Tersten bile bir harfi eksik.

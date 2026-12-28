@@ -90,7 +90,7 @@ en: {n} kWh
 tr: {n} kWh
 # look.noremark
 en: You write the numbers down and say nothing.
-tr: Sayıları yazıyorsun, yorum yok.
+tr: Rakamları deftere yazıyorsun. Gerisi sana kalmış.
 # note.bounced
 en: Your account closed the week below zero. We covered it once. A second week in a row and the shutters come down.
 tr: Hesabın haftayı eksi kapattı. Bir kez idare ettik. Üst üste ikinci hafta olursa kepenk iner.
@@ -114,7 +114,7 @@ en: Everything that came in minus everything that went out.
 tr: Giren her şey eksi çıkan her şey.
 # figure.usual
 en: Without the one-offs
-tr: Tek seferlikler hariç
+tr: Bir defalık giderler hariç
 # figure.usual.about
 en: What a normal week earns or loses, leaving out surprises, one-time bills and the bank's large payments.
 tr: Sürprizler, bir kerelik faturalar ve bankanın büyük ödemeleri çıkınca normal bir haftanın kazandırdığı ya da kaybettirdiği.
@@ -170,8 +170,8 @@ tr: Hâlâ bir değeri varken sattın
 en: Handed over, doors still open
 tr: Devredildi, kapısı açık kaldı
 # score.bust
-en: Closed for good
-tr: Tamamen kapandı
+en: Closed for good in week {n}
+tr: {n}. haftada tamamen kapandı
 # score.cash
 en: {a} left against the last {b}
 tr: Son {b} ödemeye karşılık kasada {a}
@@ -297,7 +297,7 @@ en: Sign it. The shop will be mine.
 tr: İmzala. Dükkân benim olacak.
 # any.deed.take.after
 en: She stamps it. The stamp is the friendly one. "At this rate you will be a little short," she says. "I thought you would like to know."
-tr: Damgalıyor, hem de güler yüzlü damgayla. "Böyle giderse biraz eksik kalacak," diyor. "Bilmek istersiniz diye düşündüm."
+tr: Damgalıyor, gülen suratlı damgayla. "Böyle giderse biraz eksik kalacak," diyor. "Bilmek istersiniz diye düşündüm."
 # any.deed.no
 en: One payment at a time
 tr: Önce şu ödeme bitsin
@@ -317,8 +317,8 @@ tr: Kredinin tamamına bu sefer yetmedi. Dükkân açık kalıyor, kredi de sür
 en: Bought out the whole loan
 tr: Kredinin tamamını kapattın
 # score.nodeed
-en: Signed for the whole loan, fell short
-tr: Kredinin tamamı için imzaladın, yetmedi
+en: Signed for the whole loan, {a} short
+tr: Kredinin tamamı için imzaladın, {a} eksik kaldı
 # story.began
 en: It began in week {n}.
 tr: {n}. haftada başladı.
@@ -337,3 +337,9 @@ tr: {n}. haftada, sana hiçbir şeye mal olmadan kapattın.
 # story.open
 en: You never closed it.
 tr: Hiç kapatmadın.
+# tag.leaving
+en: about {n} fewer customers a week, for good
+tr: haftada yaklaşık {n} müşteri eksilir, kalıcı
+# line.owed
+en: {what}: settled before the sale
+tr: {what}: satıştan önce ödenen

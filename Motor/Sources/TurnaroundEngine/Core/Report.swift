@@ -41,12 +41,12 @@ extension Game {
         case .saved: l.append(.init(what: Phrase("score.saved"), points: 400))
         case .sold: l.append(.init(what: Phrase("score.sold"), points: 50))
         case .handedOver: l.append(.init(what: Phrase("score.handed"), points: 100))
-        case .bust: l.append(.init(what: Phrase("score.bust"), points: 0))
+        case .bust: l.append(.init(what: Phrase("score.bust", ["n": .n(s.week)]), points: 0))
         }
         let counted = s.cash + (ending == .saved ? bankDemand : 0) + (s.owned ? s.pledge ?? 0 : 0) // what the bank found before it took its last payment
         let share = max(0, min(1500, counted * 1000 / bankDemand))
-        l.append(.init(what: Phrase("score.cash", ["a": .money(counted), "b": .money(bankDemand)]), points: share / 5))
-        if s.pledge != nil, ending == .saved { l.append(.init(what: Phrase(s.owned ? "score.deed" : "score.nodeed"), points: s.owned ? 150 : 0)) }
+        if ending != .bust || s.week == Game.weeks { l.append(.init(what: Phrase("score.cash", ["a": .money(counted), "b": .money(bankDemand)]), points: share / 5)) }
+        if s.pledge != nil, ending == .saved { l.append(.init(what: Phrase(s.owned ? "score.deed" : "score.nodeed", ["a": .money(max(0, (s.pledge ?? 0) - s.cash))]), points: s.owned ? 150 : 0)) }
         if let f = s.fixedWeek { l.append(.init(what: Phrase("score.found", ["n": .n(f)]), points: (13 - f) * 12)) }
         else { l.append(.init(what: Phrase("score.notfound"), points: 0)) }
         if let c = s.second {

@@ -55,7 +55,7 @@ extension Catalog {
             w.count("coached", sessions, "gym.line.coached.booked"); w.count("coached", outside, "gym.line.coached.floor")
 
             w.money("sales/members", members - failed, x: w.value("price.member"), "gym.line.sales.members")
-            for m in w.s.activeMods("discount") { w.s.post("cash/sales/members", -m.delta, m.why) }
+            for m in w.s.activeMods("half") { w.s.post("cash/sales/members", -m.delta * w.value("price.member") / 2, m.why) }
             w.money("sales/sessions", sessions, x: w.value("share"), "gym.line.sales.sessions")
             w.money("sales/passes", passes, x: w.value("price.pass"), "gym.line.sales.passes")
             w.money("sales/shakes", shakes, x: usd(4), "gym.line.sales.shakes")
@@ -173,7 +173,7 @@ extension Catalog {
                 Option("no", [.trust("carl", -3)]),
             ]),
             Scene("seniors", "bernice", weeks: 1...8, [
-                Option("half", [.mod("customers", 15, weeks: 6), .mod("discount", usd(97), weeks: 6), .trust("bernice", 9)]),
+                Option("half", [.mod("customers", 16, weeks: 6), .mod("half", 16, weeks: 6), .trust("bernice", 9)]),
                 Option("full", [.trust("bernice", 1), .chance(480, [.mod("customers", 15, weeks: 6)], [])]),
                 Option("no", [.trust("bernice", -10)]),
             ]),
@@ -332,6 +332,6 @@ extension Catalog {
             FigureDef("gym.coached", .count, ["coached"], over: ["sessions"], scale: 100, good: -1, needs: "clipboard"),
         ],
         worth: ["customers": 1_410, "room": 120, "price.member": 550, "price.pass": 33, "passes": 540, "sessions": 900, "shakes": 112, "wage.dana": -1, "wage.marcus": -1, "wage.evening": -1,
-                "wage.cleaning": -1, "rent": -1, "energy": -1, "bits": -1, "discount": -1]
+                "wage.cleaning": -1, "rent": -1, "energy": -1, "bits": -1, "half": -650]
     )
 }

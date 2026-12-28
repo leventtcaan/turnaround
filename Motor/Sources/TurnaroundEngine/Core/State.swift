@@ -64,7 +64,7 @@ public struct GameState: Codable, Equatable, Sendable {
     /// What the bank asks for the whole loan: a fifth more than a week like the last one would leave. Nil while the shop is not safe.
     var deedPrice: Cents? {
         guard lastClosedWeek > 0 else { return nil }
-        let plain = ledger.sum(["cash/"], except: Shop.notUsual, week: lastClosedWeek)
+        let plain = ledger.sum(["cash/"], except: Shop.notUsual, week: lastClosedWeek) - ledger.sum(["cash/loan"], week: lastClosedWeek)
         let spare = cash + plain * (Game.weeks - lastClosedWeek) - debts.reduce(0) { $0 + $1.amount * $1.left } - Catalog.shop(shop).demand[difficulty]!
         return spare < usd(1_200) ? nil : max(usd(2_000), (spare * 6 / 5 + usd(99)) / usd(100) * usd(100))
     }

@@ -60,3 +60,22 @@ Teşhis beş dükkânda da adil bulundu, "fazla kolay" diyen üç kişi var. En 
 - Banka tahmininin ödemeden önceki kasa olduğu yazıyor.
 - 25'e yakın Türkçe cümle düzeltildi.
 
+## 4. tur: beş dükkân, beş yeni oyuncu
+| Oyuncu | Dükkân, zorluk | Sonuç | Emin olduğu haftalar | Not |
+|---|---|---|---|---|
+| O, on dakikası olan (tr) | pizzacı, normal | kurtardı, A+ | 3 ve 7 | "9. haftadaki teklif oyunu kurtardı" |
+| P, esnaf (tr) | çamaşırhane, uzman | 10. haftada battı | 3 ve 7 | yıkamaya zam yapınca müşterinin dörtte birini kaybetti |
+| R, kütüphaneci | kitapçı, uzman | battı | 2 ve 7 | takvim kutularını kaçak sanıp siparişi kesti |
+| S, öğretmen (tr) | spor salonu, normal | 10. haftada battı | 3 ve 7 | "seçimin kalıcı bedeli önceden sezilmiyor" |
+| T, metni atlayan öğrenci | çiçekçi, normal | 9. haftada battı | 2 ve hiç | ikinci kaçağın ipucunu okumadan geçti |
+
+Beşi de bir dükkân daha oynardı. Kaçakları bulanlar da battı, çünkü bazı seçimlerin müşteriyi kalıcı kaçırdığı ekranda yazmıyordu. Bu bir ayar değil, dürüstlük kusuruydu.
+
+**Değişenler**
+- Müşteriyi kalıcı azaltan her seçeneğin üstünde artık yazıyor: "haftada yaklaşık 120 müşteri eksilir, kalıcı". Sonucu belirsizse yalnız her iki ihtimalde de ortak olan kayıp yazılıyor.
+- Büyük banka ödemesinin düştüğü haftada "Bankaya giden 3.000 $ bunun içinde" yazıyor.
+- Takvim kutuları gerçekten küçük bir gider oldu, metin de öyle diyor.
+- Bölünecek bir şey olmayan haftada oran "0" değil "–".
+- Batan dükkânın karnesi hiç gelmeyen son ödemeyi anmıyor. Yetmeyen kredi hedefinde ne kadar eksik kaldığı yazıyor.
+- Ölçüsü tutmayan Priya konuşması ölçmüş oyuncuya "rakamın yok" demiyor.
+- 20'ye yakın Türkçe cümle düzeltildi.
