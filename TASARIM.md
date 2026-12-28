@@ -3,7 +3,7 @@
 Sahibi: ana oturum. Çalışma adı `Turnaround`; kesin ad App Store ve marka kontrolünden sonra.
 
 ## Tek cümle
-Batmakta olan bir dükkânı devraldın. Bankanın kapıya dayanmasına 12 hafta var. Para nereden kaçıyor, bul ve kurtar.
+Batmakta olan bir dükkânı devraldın. Bankanın kapıya dayanmasına 10 hafta var. Para nereden kaçıyor, bul ve kurtar.
 
 ## Neden bu tür
 Kanıtlı tür: ekranda karakter olmayan işletme yönetimi. 28 Aralık 2026'da ABD App Store: Coffee Inc 2 2,99 $, 2.520 puanlama (4,7) ve 0,99-1,99 $ ek paketler; Apple Arcade sürümü 2.987 puanlama (4,6). Gelir rakamı bulunamadı.
@@ -12,7 +12,7 @@ Yorumlarda tekrar eden kusurlar: öğretici yok, hesaplar anlaşılmıyor ("math
 ## Bizi ayıran
 1. **Kurtarma, büyütme değil.** Her dükkân ayrı bir teşhis bulmacasıdır: görünen dert ile gerçek neden farklıdır.
 2. **Her sayı kendini açıklar.** Bir rakama dokununca hangi olaylardan geldiği satır satır görünür; gizli formül yok. Toplamlar her zaman tutar.
-3. **Kısa tur:** 12 hafta, 20-30 dakika, kesin son (kurtuldu, devredildi, battı) ve karne. Tekrar oynanır.
+3. **Kısa tur:** 10 hafta (28 Aralık'ta 12'den indi: son haftalar boş kalıyordu), 20-30 dakika, kesin son (kurtuldu, devredildi, battı) ve karne. Tekrar oynanır.
 4. **Az ama ağır karar:** haftada 2-4 karar. Angarya yok.
 5. **İnsanlar:** çalışan, tedarikçi, ev sahibi, müdavim; her biri kısa mesajlarla konuşur ve sözünü hatırlar.
 Coffee Inc'in kahve teması, metni, ekran düzeni ve adı kullanılmaz.

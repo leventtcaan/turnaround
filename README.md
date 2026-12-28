@@ -1,6 +1,6 @@
 # Turnaround (çalışma adı)
 
-On iki haftada batan bir dükkânı kurtarma oyunu: paranın nereye kaçtığını bul, kanıtla, düzelt, bankaya öde. Beş dükkân, İngilizce ve Türkçe.
+On haftada batan bir dükkânı kurtarma oyunu: paranın nereye kaçtığını bul, kanıtla, düzelt, bankaya öde. Beş dükkân, İngilizce ve Türkçe.
 
 | Dosya | İçinde ne var |
 |---|---|

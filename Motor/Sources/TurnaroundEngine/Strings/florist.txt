@@ -47,8 +47,8 @@ tr: Gece ölen çiçekler
 en: Kilometres that were not deliveries
 tr: Teslimat olmayan kilometreler
 # odd.florist.weddings
-en: One bride wanted peonies in December. You paid for a small aeroplane of peonies and still came out ahead.
-tr: Bir gelin aralıkta şakayık istedi. Küçük bir uçak dolusu şakayık parası ödedin, yine de kârlı çıktın.
+en: Before you came, a bride wanted peonies in December. The shop paid for a small aeroplane of them and still came out ahead.
+tr: Sen gelmeden önce bir gelin aralıkta şakayık istemiş. Dükkân küçük bir uçak dolusu şakayık parası ödemiş, yine de kârlı çıkmış.
 # odd.florist.cold
 en: One bucket of tulips kept drooping. Tulips do that. It is their personality.
 tr: Bir kova lale hep boynunu büküyordu. Laleler böyledir, huyları bu.
@@ -575,8 +575,8 @@ tr: Gece işi daha pahalı
 en: The town hall agrees without a word. He played at everyone's wedding.
 tr: Belediye tek kelime etmeden kabul ediyor. Herkesin düğününde o çalmış.
 # florist.funeral.price.after.bad
-en: They bring garden flowers in jam jars, forty of them. It is the best thing anyone has ever seen.
-tr: Reçel kavanozlarında bahçe çiçeği getiriyorlar, kırk tane. Kimse bundan güzelini görmemiş.
+en: They say no and bring garden flowers in jam jars, forty of them. It is the best thing anyone has ever seen. You earn nothing.
+tr: Vazgeçip reçel kavanozlarında bahçe çiçeği getiriyorlar, kırk tane. Kimse bundan güzelini görmemiş. Sana bir şey kalmıyor.
 # florist.funeral.no
 en: It cannot be done in a night
 tr: Bir gecede olmaz

@@ -71,7 +71,7 @@ struct EndView: View {
     @ViewBuilder private var wayOut: some View {
         if let way {
             Text(words.say(way.isEmpty ? "ui.end.way.none" : way.count == 1 ? "ui.end.way.one" : "ui.end.way.some", ["n": .n(way.count)])).font(.prose)
-            ForEach(way, id: \.week) { c in
+            ForEach(Array(way.enumerated()), id: \.offset) { _, c in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(words.say("ui.week", ["n": .n(c.week)]) + " · " + words.say("\(game.shop.id).\(c.scene)")).font(.small).foregroundStyle(Ink.faint)
                     Text(words.say(c.option.isEmpty ? "ui.redo.nothing" : "\(game.shop.id).\(c.scene).\(c.option)")).font(.system(.body, design: .serif).weight(.semibold))

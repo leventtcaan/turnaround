@@ -926,8 +926,8 @@ tr: "Ne kadar ağır?" diye soruyorlar. Fazla ağır olduğunu gösteren bir öl
 en: The last week
 tr: Son hafta
 # laundry.lastweek.body
-en: On Monday the bank counts. You have one evening and one favour to ask. Whoever you ask will remember how the last three months went.
-tr: Pazartesi banka sayacak. Bir akşamın ve isteyeceğin tek bir iyilik var. Kimden istersen son üç ayı hatırlayacak.
+en: On Monday the bank counts. You have one evening and one favour to ask. Whoever you ask will remember how you treated them all these weeks.
+tr: Pazartesi banka sayacak. Bir akşamın ve isteyeceğin tek bir iyilik var. Kimden istersen, bunca haftadır ona nasıl davrandığını hatırlayacak.
 # laundry.lastweek.teresa
 en: Knock on Teresa's wall about the rent
 tr: Kira için Teresa'nın duvarına vur

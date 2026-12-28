@@ -296,8 +296,8 @@ tr: Claire hesabı iki kez yapmış. "Başaracak gibisiniz," diyor, tahlil sonuc
 en: Sign it. The shop will be mine.
 tr: İmzala. Dükkân benim olacak.
 # any.deed.take.after
-en: She stamps it. The stamp is the friendly one. "At this rate you will be a little short," she says. "I thought you would like to know."
-tr: Damgalıyor, gülen suratlı damgayla. "Böyle giderse biraz eksik kalacak," diyor. "Bilmek istersiniz diye düşündüm."
+en: She stamps it. The stamp is the friendly one. "It will be close," she says. "I thought you would like to know."
+tr: Damgalıyor, gülen suratlı damgayla. "Kıl payı olacak," diyor. "Bilmek istersiniz diye düşündüm."
 # any.deed.no
 en: One payment at a time
 tr: Önce şu ödeme bitsin
@@ -436,3 +436,9 @@ tr: Sen kapatana kadar {a} kaybettirdi.
 # story.week
 en: Every week it stayed open cost the shop about {a}; since the repair, a good part of that has stayed in the shop.
 tr: Açık kaldığı her hafta dükkâna yaklaşık {a} zarardı; onarımdan sonra bunun iyi bir kısmı dükkânda kaldı.
+# tag.unproven
+en: you have no proof in hand; this can backfire
+tr: elinde kanıt yok, ters tepebilir
+# story.week.only
+en: Every week it stayed open cost the shop about {a}.
+tr: Açık kaldığı her hafta dükkâna yaklaşık {a} zarardı.
