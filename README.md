@@ -22,7 +22,8 @@ On haftada batan bir dükkânı kurtarma oyunu: paranın nereye kaçtığını b
 Uygulama: `Uygulama/Turnaround.xcodeproj` dosyasını Xcode'da aç, `Turnaround` şemasını çalıştır. Projeyi yeniden üretmek için `python3 Uygulama/Araclar/proje_uret.py`.
 
 ## Yayından önce eksik
-- Gerçek cihazda ya da simülatörde hiç çalıştırılmadı.
+- Simülatörde (iPhone SE, iOS 18.1) bir dükkân baştan sona oynandı; gerçek telefonda hiç çalıştırılmadı. Beş dükkânın ekranı: `goruntuler/`.
+- Simülatör derlemesinde uygulama ikonu yoktu (bu Mac ikon kataloğunu derleyemedi). Satın alma ve sesli okuyucu (VoiceOver, kulakla) denenmedi.
 - Satın alma ve VoiceOver cihazda denenmedi.
 - Simge adımı bu Mac'te derlenemedi (iOS bileşeni yok); derleme simge olmadan sınandı.
 - Oyunun adı, App Store kaydı ve `dev.leventtcaan.turnaround` kimliği henüz alınmadı.

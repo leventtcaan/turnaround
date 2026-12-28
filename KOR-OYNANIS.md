@@ -252,3 +252,16 @@ Kişiler ve sorular 10. turla aynı tutuldu. Bitişten sonra ne yapabilecekleri 
 - Kanıtsız suçlama haftalık değişiklik hakkını sessizce yakıyordu (dört turdur şikâyet). Düğmenin altında artık "elinde kanıt yok, ters tepebilir" yazıyor.
 - "Onarımdan sonra iyi bir kısmı dükkânda kaldı" cümlesi, onarımın ardından batan oyuncuya artık söylenmiyor.
 - Sekiz cümle açıklaştı. Bu düzeltmeler yeni oyuncuyla denenmedi.
+
+## Simülatörde bakış (28 Aralık 2026, iPhone SE, iOS 18.1)
+Pizzacıyı Claude ekrandan baştan sona oynadı (yeni oyuncu değil, o yüzden eğlence ölçümü sayılmaz): iki kaçak kapandı, kredi bitti, A+. Oyun 2. haftada, 6. haftanın ortasında ve son fişten hemen önce zorla kapatıldı; üçünde de kaldığı yerden açıldı.
+
+**Bulunan ve düzeltilen**
+- Hafta fişi kapanınca ilk kaydırma yaklaşık 1,5 saniye yutuluyordu.
+- En büyük yazıda: son haftanın fişi ve bitiş sayfası iki yandan taşıyordu; İnsanlar sayfasında açıklamalar kayboluyordu; damga, pencere başlıkları ve "yerine şunu yapsaydın" rakamları kesiliyor ya da bölünüyordu.
+- Bitiş tablosunda uzun isimler "..." ile kesiliyordu; sayfa saatin altından okunuyordu; grafik rakamları dile uymuyordu.
+- Rapor okunmadan ana sayfada not görünüyordu.
+- Kapalı "önce kartı cevapla" düğmesi açık düğme gibi görünüyordu.
+- Bekleyen kontroller listeden sessizce kayboluyordu; artık soluk duruyor ve ne zaman açılacağını söylüyor.
+
+Koyu tema ve Türkçe de aynı turda gezildi. `goruntuler/` gerçek uygulamadan alındı; kilitli dört dükkân için kayda motorla oynanmış hazır oyun kondu, satın alma kilidi açılmadı.
