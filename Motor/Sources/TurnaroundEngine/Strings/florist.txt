@@ -1080,8 +1080,8 @@ tr: Eskisi ölü yılan balığı gibi elinde kalıyor. Geceler artık daha soğ
 en: The old one was fine. The room stood open for two days while you found that out, and four hundred dollars of flowers stood in it.
 tr: Eskisinin bir şeyi yokmuş. Bunu anlayana kadar oda iki gün açık kaldı, içinde de dört yüz dolarlık çiçek vardı.
 # florist.cold.daily
-en: Buy fresh every morning, store less
-tr: Her sabah taze al, az sakla
+en: Buy fresh every morning, store less: 2 to 8 cents more a stem
+tr: Her sabah taze al, az sakla: dal başına 2-8 sent fazla
 # florist.cold.daily.after.yes
 en: Pieter charges more for small boxes. The bins are light. The lids close.
 tr: Pieter'den az az, sık sık alıyorsun; küçük kutu biraz daha pahalı. Çöpler hafif. Kapakları kapanıyor.

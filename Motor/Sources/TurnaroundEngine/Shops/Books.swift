@@ -51,6 +51,7 @@ extension Catalog {
             w.count("books/out", books - free, "books.line.out.shop"); w.count("books/out", free, "books.line.out.free"); w.count("books/out", parcels, "books.line.out.parcels")
             w.count("books/in", bought + extra, "books.line.in")
             w.count("freebooks", free, "books.line.out.free")
+            w.count("counter", books - free, "books.line.out.shop"); w.count("counter", free, "books.line.out.free")
             w.count("forged", books * max(0, w.value("free") - 60) / 1000, "books.line.out.free")
 
             w.money("sales/shop", books - free, x: w.value("price.new"), "books.line.sales.shop")
@@ -336,7 +337,7 @@ extension Catalog {
             FigureDef("fixed", .money, ["cash/rent", "cash/energy", "cash/bits", "cash/loan", "cash/bank"], good: 1),
             FigureDef("books.arrive", .count, ["books/in"], over: ["books/out"], scale: 100, good: -1, needs: "inventory"),
             FigureDef("books.perparcel", .money, ["cash/post"], over: ["parcels"], good: -1, needs: "inventory"),
-            FigureDef("books.free", .count, ["freebooks"], over: ["books/out"], scale: 100, good: -1, needs: "inventory"),
+            FigureDef("books.free", .count, ["freebooks"], over: ["counter"], scale: 100, good: -1, needs: "inventory"),
         ],
         worth: ["customers": 1_060, "parcels": 850, "price.new": 480, "price.used": 145, "used": 235, "postcharge": 90, "wage.harriet": -1, "wage.theo": -1, "wage.weekend": -1,
                 "rent": -1, "energy": -1, "bits": -1]

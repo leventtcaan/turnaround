@@ -21,6 +21,8 @@ public struct Report: Sendable {
 }
 
 extension Game {
+    /// The repair stopped most of it and left some running. A repair that worked costs nothing from its own week on.
+    private func partly(_ cause: String) -> Bool { state.closed[cause].map { w in state.ledger.entries.contains { $0.book == "truth/" + cause && $0.week >= w } } ?? false }
     /// When a leak began, what it took and when it stopped. One that was stopped before it cost anything says so.
     public func story(_ cause: String) -> [Phrase] {
         var p: [Phrase] = []
@@ -30,8 +32,7 @@ extension Game {
         let lost = -state.ledger.entries.filter { $0.book == "missed/" + cause && $0.week > 0 }.reduce(0) { $0 + $1.amount }
         if lost > 0, took > 0 { p.append(Phrase("missed.\(shop.id).\(cause)", ["a": .money(lost)])) }
         if let w = state.closed[cause] {
-            let left = state.ledger.entries.contains { $0.book == "truth/" + cause && $0.week > w }
-            p.append(Phrase(left ? "story.mostly" : took > 0 ? "story.closed" : "story.early", ["n": .n(w)]))
+            p.append(Phrase(partly(cause) ? "story.mostly" : took > 0 ? "story.closed" : "story.early", ["n": .n(w)]))
         } else { p.append(Phrase("story.open")) }
         return p
     }
@@ -51,10 +52,10 @@ extension Game {
         if ending == .sold { l.append(.init(what: Phrase("score.walked", ["a": .money(counted)]), points: share / 5)) }
         else if ending != .bust || s.week == Game.weeks { l.append(.init(what: Phrase("score.cash", ["a": .money(counted), "b": .money(bankDemand)]), points: share / 5)) }
         if s.pledge != nil, ending == .saved { l.append(.init(what: Phrase(s.owned ? "score.deed" : "score.nodeed", ["a": .money(max(0, (s.pledge ?? 0) - s.cash))]), points: s.owned ? 150 : 0)) }
-        if let f = s.fixedWeek { l.append(.init(what: Phrase("score.found", ["n": .n(f)]), points: (13 - f) * 12)) }
+        if let f = s.fixedWeek { l.append(.init(what: Phrase(partly(s.cause) ? "score.found.mostly" : "score.found", ["n": .n(f)]), points: (13 - f) * 12)) }
         else { l.append(.init(what: Phrase("score.notfound"), points: 0)) }
         if let c = s.second {
-            if let f = s.closed[c] { l.append(.init(what: Phrase("score.second", ["n": .n(f)]), points: (13 - f) * 15)) }
+            if let f = s.closed[c] { l.append(.init(what: Phrase(partly(c) ? "score.second.mostly" : "score.second", ["n": .n(f)]), points: (13 - f) * 15)) }
             else { l.append(.init(what: Phrase("score.notsecond"), points: 0)) }
         } else if s.week >= s.secondWeek { l.append(.init(what: Phrase("score.nosecond"), points: 90)) }
         let t = shop.people.map(trust).reduce(0, +) / shop.people.count

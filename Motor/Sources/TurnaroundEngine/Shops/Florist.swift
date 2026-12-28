@@ -11,7 +11,7 @@ extension Catalog {
         staff: ["mei", "jonah"],
         causes: ["weddings", "cold", "van"],
         demand: [.normal: usd(3_500), .expert: usd(3_050)],
-        opening: [.normal: usd(9_600), .expert: usd(9_500)],
+        opening: [.normal: usd(9_820), .expert: usd(9_700)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in

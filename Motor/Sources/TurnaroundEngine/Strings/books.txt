@@ -234,8 +234,8 @@ tr: Bir kargonun maliyeti
 en: The postage bill divided by the parcels.
 tr: Posta faturası bölü kargo sayısı.
 # figure.books.free
-en: Free books, of every 100
-tr: Her 100 kitaptan bedava giden
+en: Free books, of every 100 over the counter
+tr: Tezgâhtan çıkan her 100 kitabın bedavası
 # figure.books.free.about
 en: Books given away on the Reader's Card. The tenth is free, but most cards get lost, so about six is normal.
 tr: Okur Kartı'yla verilen kitaplar. Onuncusu bedava ama kartların çoğu kayboluyor, altı kadarı normal.

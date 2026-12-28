@@ -11,7 +11,7 @@ extension Catalog {
         staff: ["dana", "marcus"],
         causes: ["declined", "lease", "trainers"],
         demand: [.normal: usd(3_500), .expert: usd(3_050)],
-        opening: [.normal: usd(10_680), .expert: usd(10_320)],
+        opening: [.normal: usd(10_770), .expert: usd(10_320)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in

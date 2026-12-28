@@ -117,4 +117,5 @@ Uzman zorluk üç farklı sonla bitti. Beşi de bir dükkân daha oynardı. Sık
 - Dükkânını satanın karnesi, gelmemiş bankadan söz etmiyor.
 - Bozuk para dökümü kuruş değil dolar gösteriyor.
 - "Hayır" diyen kişilerin cevabı artık açıkça hayır.
+- İlk kaçağı erken kapatan oyuncuya ikinci kaçak daha erken geliyor, en erken 5. haftada.
 - 25'e yakın cümle düzeltildi.

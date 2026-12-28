@@ -984,8 +984,8 @@ tr: Sıkma yapan bir makinenin üstünde imzalıyorsun. İmzan korkmuş gibi gö
 en: The hotel contract
 tr: Otel sözleşmesi
 # laundry.hotel.body
-en: Hotel Corso, sixty bags a week at {p} a bag. Ending it is easy if you can show a reason and expensive if you cannot.
-tr: Hotel Corso, haftada altmış torba, torbası {p}. Neden gösterebilirsen bitirmesi kolay, gösteremezsen pahalı.
+en: Hotel Corso, {n} bags a week at {p} a bag. Ending it is easy if you can show a reason and expensive if you cannot.
+tr: Hotel Corso, haftada {n} torba, torbası {p}. Neden gösterebilirsen bitirmesi kolay, gösteremezsen pahalı.
 # laundry.hotel.weight
 en: Ask Priya to pay by weight
 tr: Priya'dan kiloya göre ödemesini iste

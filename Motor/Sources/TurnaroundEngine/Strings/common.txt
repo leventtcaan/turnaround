@@ -388,3 +388,9 @@ tr: {n}. haftada çoğunu kapattın. Kalanı akmaya devam etti.
 # score.walked
 en: You walk away with {a}
 tr: Cebinde {a} ile ayrılıyorsun
+# score.found.mostly
+en: Closed most of the first leak in week {n}
+tr: İlk kaçağın çoğunu {n}. haftada kapattın
+# score.second.mostly
+en: Closed most of the second leak in week {n}
+tr: İkinci kaçağın çoğunu {n}. haftada kapattın

@@ -215,7 +215,12 @@ public struct Game: Sendable {
                 let yes = t(state)
                 suffix = (yes ? ".yes" : ".no") + perform(yes ? a : b, scene: scene, option: option, label: label)
             case let .unless(t, a): if !t(state) { _ = perform(a, scene: scene, option: option, label: label) }
-            case let .fixes(c): if state.leaks.removeValue(forKey: c) != nil { state.closed[c] = state.week }
+            case let .fixes(c):
+                if state.leaks.removeValue(forKey: c) != nil {
+                    state.closed[c] = state.week
+                    // Whoever is quick gets the second one sooner, so that the middle weeks are not empty.
+                    if c == state.cause, state.week < state.secondWeek { state.secondWeek = min(state.secondWeek, max(5, state.week + 2)) }
+                }
             case let .owe(a, weeks): state.debts.append(.init(amount: a, left: weeks, why: label, from: state.week))
             case let .loan(a, weeks, clear, card):
                 state.debts.append(.init(amount: a, left: weeks, why: label, from: state.week + 1, card: card, clear: clear))
@@ -379,7 +384,11 @@ extension Game {
     public func priceTag(_ effects: [Effect]) -> PriceTag {
         var t = PriceTag()
         let lost = Game.lost(effects); if lost.upperBound >= 5 { t.leaving = max(0, lost.lowerBound); t.leavingMost = lost.upperBound }
-        for w in PriceTag.work { let l = Game.lost(effects, w); if l.upperBound > 0, l.lowerBound >= 0 { t.fewer.append(.init(what: w, least: l.lowerBound, most: l.upperBound)) } }
+        for w in PriceTag.work {
+            var l = Game.lost(effects, w)
+            if w == "passes" { let n = state.vars["customers"] ?? 0; l = l.lowerBound * n / 1000...l.upperBound * n / 1000 } // kept per thousand members
+            if l.upperBound > 0, l.lowerBound >= 0 { t.fewer.append(.init(what: w, least: l.lowerBound, most: l.upperBound)) }
+        }
         for e in effects {
             switch e {
             case let .cash(a, _): t.now += a
@@ -395,7 +404,8 @@ extension Game {
             case let .unless(q, a) where !q(state): for case let .cash(c, _) in a { t.now += c }
             case let .when(_, a, b), let .chance(_, a, b):
                 func bill(_ e: [Effect]) -> Cents { e.reduce(0) { s, x in if case let .cash(c, _) = x { return s - c }; return s } }
-                t.uncertain = true; t.perhaps += max(0, bill(a), bill(b))
+                t.uncertain = true
+                let sure = max(0, min(bill(a), bill(b))); t.now -= sure; t.perhaps += max(0, bill(a), bill(b)) - sure
             case .known(_, let a, _) where Game.favour(a) > 0: t.favour += Game.favour(a)
             case .known(let q, let a, let b): t.uncertain = t.uncertain || priceTag(q(state) ? a : b).uncertain
             case .sell(let p): t.now += p - paymentsLeft.reduce(0) { $0 + $1.amount } - state.debts.reduce(0) { $0 + ($1.left > 0 ? $1.clear ?? $1.amount * $1.left : 0) } - billsComing.reduce(0) { $0 + $1.1 }; t.sells = true

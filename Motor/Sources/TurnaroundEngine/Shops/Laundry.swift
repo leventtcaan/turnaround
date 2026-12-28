@@ -11,7 +11,7 @@ extension Catalog {
         staff: ["nadia"],
         causes: ["pipe", "coins", "hotel"],
         demand: [.normal: usd(3_500), .expert: usd(3_000)],
-        opening: [.normal: usd(10_960), .expert: usd(10_750)],
+        opening: [.normal: usd(10_960), .expert: usd(10_850)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
@@ -191,7 +191,7 @@ extension Catalog {
             ]),
         ],
         moves: [
-            Scene("hotel", "priya", kind: .move, when: { !$0.did("hotel", "end") }, args: { ["p": .money($0.value("price.hotel"))] }, [
+            Scene("hotel", "priya", kind: .move, when: { !$0.did("hotel", "end") }, args: { ["p": .money($0.value("price.hotel")), "n": .n($0.value("hotelbags"))] }, [
                 Option("weight", [.known({ $0.proven("bags") },
                                          [.set("price.hotel", usd(27)), .set("overtime", usd(110)), .mod("hotelbags", -6), .trust("priya", -5), .fixes("hotel")],
                                          [.trust("priya", -16)])], when: { $0.checking != "bags" && !$0.did("hotel", "cap") }, again: { $0.proven("bags") && $0.value("hotelload") >= 20 && $0.value("price.hotel") < usd(27) }),
