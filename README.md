@@ -34,8 +34,8 @@ Uygulama: `Uygulama/Turnaround.xcodeproj` dosyasını Xcode'da aç, `Turnaround`
 `gallery.yml`: `resim/<ad>` dalı gönderilince bütün ekranları simülatörsüz çizer (1-2 dakika). `screens.yml`: `ekran/<dükkân>-<en|tr|large>` dalı gönderilince dükkânları simülatörde baştan sona oynar.
 
 ## Yayından önce eksik
-- Yeni görünümle GitHub'da baştan sona oynandı (iPhone 17 Pro Max): spor salonu ve çiçekçi İngilizce, kitapçı Türkçe. Çamaşırhane İngilizce ve Türkçe oynandı ama eski görünümle. Pizzacı eski görünümle, iPhone SE'de oynandı.
-- En büyük yazı boyunda baştan sona oynanış henüz bitmedi; bulunan kusurlar düzeltildi, düzeltme derlenip görülmedi.
+- Beş dükkânın hepsi yeni görünümle GitHub'daki iPhone 17 Pro Max simülatöründe İngilizce ve Türkçe baştan sona oynandı, ekranlarına bakıldı (28 Aralık 2026).
+- En büyük yazı boyu beş dükkânda iPhone 17 simülatöründe yalnız Türkçe oynandı; İngilizcesi denenmedi. Küçük telefonda (iPhone SE) yeni görünüm denenmedi.
 - Gerçek telefonda hiç çalıştırılmadı.
 - Mağaza için ham ekranlar (1320x2868) depoda durmaz: `ekran/pizza_storeen-pizza_storetr` dalı çeker, `raw-pizza-storeen` ve `raw-pizza-storetr` olarak saklanır.
 - Satın alma ve sesli okuyucu (VoiceOver, kulakla) cihazda denenmedi.
