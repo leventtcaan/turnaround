@@ -101,6 +101,8 @@ struct Desk: View {
 }
 
 extension View {
+    /// The page runs under the clock without being read through it.
+    func underTheClock() -> some View { overlay(alignment: .top) { Color.clear.frame(height: 0).background(Ink.paper.opacity(0.96), ignoresSafeAreaEdges: .top) } }
     /// A loose sheet on the desk.
     func sheetOfPaper(seed: Int = 1, padding: CGFloat = 16) -> some View {
         self.padding(padding).frame(maxWidth: .infinity, alignment: .leading)
@@ -116,7 +118,7 @@ extension View {
 struct PenButton: ButtonStyle {
     var loud = false
     func makeBody(configuration c: Configuration) -> some View {
-        c.label.font(.system(.body, design: .serif).weight(.semibold))
+        c.label.font(.system(.body, design: .serif).weight(.semibold)).multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: 50).padding(.horizontal, 14).padding(.vertical, 4)
             .foregroundStyle(loud ? Ink.paper : Ink.ink)
             .background(loud ? Ink.ink : Ink.sheet)
@@ -129,7 +131,7 @@ struct PenButton: ButtonStyle {
 struct Stamp: View {
     let text: String, good: Bool
     var body: some View {
-        Text(text).font(.typed(24, bold: true, .title)).tracking(2).textCase(.uppercase).multilineTextAlignment(.center)
+        Text(text).font(.typed(24, bold: true, .title)).tracking(2).textCase(.uppercase).lineLimit(1).minimumScaleFactor(0.4)
             .padding(.horizontal, 16).padding(.vertical, 8)
             .foregroundStyle(good ? Ink.green : Ink.red)
             .overlay(RoundedRectangle(cornerRadius: 4).stroke(good ? Ink.green : Ink.red, lineWidth: 3))

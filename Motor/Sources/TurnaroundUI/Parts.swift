@@ -73,8 +73,9 @@ struct WhySheet: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(words.say("figure.\(id)")).font(.system(.title2, design: .serif).weight(.bold))
                     Spacer()
-                    Button(words.say("ui.close")) { dismiss() }.font(.prose).foregroundStyle(Ink.ink).frame(minHeight: 44)
+                    TextButton(words.say("ui.close")) { dismiss() }
                 }
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1) // a longer word would break beside the button
                 Text(words.value(f)).font(.typed(34, bold: true, .largeTitle)).foregroundStyle(f.unit == .money && f.value < 0 ? Ink.red : Ink.ink)
                 Text(words.say("figure.\(id).about")).font(.prose).foregroundStyle(Ink.faint)
                 VStack(spacing: 0) {
@@ -110,12 +111,22 @@ struct WhySheet: View {
                 LineMark(x: .value("w", p.w), y: .value("v", unit == .money ? p.v / 100 : p.v)).foregroundStyle(Ink.ink).lineStyle(.init(lineWidth: 1.6))
                 PointMark(x: .value("w", p.w), y: .value("v", unit == .money ? p.v / 100 : p.v)).foregroundStyle(p.w == week ? Ink.red : Ink.ink).symbolSize(p.w == week ? 60 : 26)
             }
-            .chartXScale(domain: 0...12).chartXAxis { AxisMarks(values: [0, 3, 6, 9, 12]) { AxisValueLabel().font(.typed(11, .caption2)) } }
-            .chartYAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisGridLine().foregroundStyle(Ink.rule); AxisValueLabel().font(.typed(11, .caption2)) } }
-            .chartYScale(domain: .automatic(includesZero: false)).frame(height: 150)
+            .chartXScale(domain: 0...Game.weeks).chartXAxis { AxisMarks(values: Array(stride(from: 0, through: Game.weeks, by: 2))) { AxisValueLabel(anchor: .top).font(.typed(11, .caption2)) } }
+            .chartYAxis { AxisMarks(values: .automatic(desiredCount: 4)) { v in AxisGridLine().foregroundStyle(Ink.rule); AxisValueLabel(words.number(v.as(Int.self) ?? 0)).font(.typed(11, .caption2)) } }
+            .chartYScale(domain: .automatic(includesZero: false)).frame(height: 150).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .accessibilityLabel(words.say("ui.weekbyweek"))
             .accessibilityValue(points.map { words.format($0.v, unit) }.joined(separator: ", "))
         }
+    }
+}
+
+/// A button that is only words. The whole 44 points answer a tap, not just the letters.
+struct TextButton: View {
+    let title: String, wide: Bool, act: () -> Void
+    init(_ title: String, wide: Bool = false, act: @escaping () -> Void) { self.title = title; self.wide = wide; self.act = act }
+    var body: some View {
+        Button(action: act) { Text(title).font(.prose).multilineTextAlignment(.center).frame(maxWidth: wide ? .infinity : nil, minHeight: 44).padding(.horizontal, wide ? 0 : 8).contentShape(Rectangle()) }
+            .buttonStyle(.plain).foregroundStyle(Ink.ink).padding(.trailing, wide ? 0 : -8)
     }
 }
 
@@ -131,7 +142,7 @@ struct Calendar12: View {
                     if n < week { Text("✓").font(.hand(15)).foregroundStyle(Ink.ink) }
                     if n == week { Text("\(n)").font(.typed(12, bold: true)).foregroundStyle(Ink.red) }
                 }
-                .frame(maxWidth: 26).aspectRatio(1, contentMode: .fit)
+                .frame(maxWidth: 26).frame(height: 26)
                     Text(due.contains(n) ? "$" : " ").font(.typed(12, bold: true)).foregroundStyle(n < week ? Ink.faint : Ink.red)
                 }
             }

@@ -34,7 +34,7 @@ struct EndView: View {
                 }
                 if r.ending == .handedOver || r.ending == .bust { section("ui.end.way") { wayOut } }
                 section("ui.end.before") {
-                    HStack { Spacer(); Text(words.say("ui.end.then")).frame(width: column, alignment: .trailing); Text(words.say("ui.end.now")).frame(width: column, alignment: .trailing) }
+                    HStack { Spacer(); cell(words.say("ui.end.then")); cell(words.say("ui.end.now")) }.lineLimit(1).minimumScaleFactor(0.5)
                         .font(.typed(13, .footnote)).foregroundStyle(Ink.faint)
                     let rows = game.beforeAndAfter()
                     ForEach(rows, id: \.book) { x in compare(words.say("group.\(x.book)"), x.before, x.after) }
@@ -60,7 +60,7 @@ struct EndView: View {
             }
             .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.vertical, 30)
         }
-        .foregroundStyle(Ink.ink).background(Desk())
+        .foregroundStyle(Ink.ink).underTheClock().background(Desk())
         .sheet(isPresented: $redo) { RedoView(game: game) }
         .task(id: game.state.seed) { let g = game; way = await Task.detached(priority: .userInitiated) { g.wayOut() }.value }
     }
@@ -93,24 +93,29 @@ struct EndView: View {
         let d = game.state.ledger.entries.filter { $0.book.hasPrefix("truth/") }
         return Chart(Array(d.enumerated()), id: \.offset) { _, e in
             BarMark(x: .value("w", e.week), y: .value("a", -e.amount / 100), width: 13).foregroundStyle(e.book == "truth/\(game.state.cause)" ? Ink.red : Ink.ink.opacity(0.75))
+                .accessibilityLabel(words.say(e.week == 0 ? "ui.oldownerweek" : "ui.week", ["n": .n(e.week)])).accessibilityValue(words.money(-e.amount))
         }
-        .chartXScale(domain: -1...(Game.weeks + 1)).chartXAxis { AxisMarks(values: [0] + game.shop.payments.keys.sorted() + [Game.weeks]) { AxisValueLabel().font(.typed(11, .caption2)) } }
-        .chartYAxis { AxisMarks(values: .automatic(desiredCount: 3)) { AxisGridLine().foregroundStyle(Ink.rule); AxisValueLabel().font(.typed(11, .caption2)) } }
-        .frame(height: 130).accessibilityLabel(words.say("ui.end.where"))
+        .chartXScale(domain: -1...(Game.weeks + 1)).chartXAxis { AxisMarks(values: [0] + game.shop.payments.keys.sorted() + [Game.weeks]) { AxisValueLabel(anchor: .top).font(.typed(11, .caption2)) } }
+        .chartYAxis { AxisMarks(values: .automatic(desiredCount: 3)) { v in AxisGridLine().foregroundStyle(Ink.rule); AxisValueLabel(words.number(v.as(Int.self) ?? 0)).font(.typed(11, .caption2)) } }
+        .frame(height: 130).dynamicTypeSize(...DynamicTypeSize.xxxLarge).accessibilityLabel(words.say("ui.end.where"))
+    }
+    /// With very large text the two columns share the page; fixed ones grew wider than the phone.
+    private func cell(_ s: String) -> some View {
+        Text(s).frame(width: type.isAccessibilitySize ? nil : column, alignment: .trailing).frame(maxWidth: type.isAccessibilitySize ? .infinity : nil, alignment: .trailing)
     }
     private func compare(_ label: String, _ a: Cents, _ b: Cents, strong: Bool = false) -> some View {
         // With very large text the name gets its own line above the two amounts.
         let layout = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
         return layout {
-            Text(label).font(strong ? .system(.body, design: .serif).weight(.bold) : .prose).frame(maxWidth: .infinity, alignment: .leading)
+            Text(label).font(strong ? .system(.body, design: .serif).weight(.bold) : .prose).lineLimit(3).minimumScaleFactor(1).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
             HStack(alignment: .firstTextBaseline) {
             Spacer(minLength: 0)
-            Text(words.money(a, signed: true)).font(.typed(14, bold: strong)).frame(width: column, alignment: .trailing)
-            Text(words.money(b, signed: true)).font(.typed(14, bold: strong)).frame(width: column, alignment: .trailing).foregroundStyle(b > a ? Ink.green : b < a ? Ink.red : Ink.ink)
+            cell(words.money(a, signed: true)).font(.typed(14, bold: strong))
+            cell(words.money(b, signed: true)).font(.typed(14, bold: strong)).foregroundStyle(b > a ? Ink.green : b < a ? Ink.red : Ink.ink)
             }
             .fixedSize(horizontal: !type.isAccessibilitySize, vertical: false)
         }
-        .lineLimit(1).minimumScaleFactor(0.7).padding(.vertical, 4).overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.7) }
+        .lineLimit(1).minimumScaleFactor(type.isAccessibilitySize ? 0.5 : 0.7).padding(.vertical, 4).overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.7) }
         .accessibilityElement(children: .combine)
     }
 

@@ -35,7 +35,7 @@ struct EndingGate: View {
     var body: some View {
         ZStack {
             EndView(game: game)
-            if receipt { WeekTurn(game: game, weeks: game.state.ending == .sold ? game.state.week...game.state.week : game.state.lastClosedWeek...game.state.lastClosedWeek) { withAnimation { receipt = false } } }
+            if receipt { WeekTurn(game: game, weeks: game.state.ending == .sold ? game.state.week...game.state.week : game.state.lastClosedWeek...game.state.lastClosedWeek) { receipt = false } }
         }
     }
 }
@@ -68,7 +68,7 @@ struct HomeView: View {
             }
             .padding(.horizontal, 22).padding(.vertical, 18)
         }
-        .foregroundStyle(Ink.ink).background(Desk())
+        .foregroundStyle(Ink.ink).underTheClock().background(Desk())
         .sheet(item: $letter) { LetterView(shop: Catalog.shop($0.id)) }
         .sheet(isPresented: $buying) { BuyView() }
         .sheet(isPresented: $settings) { SettingsView() }
@@ -105,7 +105,7 @@ struct HomeView: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text(words.say("shop.\(s.id).name")).font(.system(.title3, design: .serif).weight(.bold))
                         Spacer(minLength: 6)
-                        if let best { Text(best.grade).font(.typed(19, bold: true)).foregroundStyle(best.ending == .saved ? Ink.green : Ink.red) }
+                        if let best, !unread { Text(best.grade).font(.typed(19, bold: true)).foregroundStyle(best.ending == .saved ? Ink.green : Ink.red) }
                     }
                     Text(words.say("shop.\(s.id).problem")).font(.prose).foregroundStyle(Ink.faint)
                     if let running, owned { Handwritten(text: words.say("ui.continue", ["n": .n(running.week)]), size: 17) }
@@ -180,7 +180,7 @@ struct LetterView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                HStack { Spacer(); Button(words.say("ui.close")) { dismiss() }.font(.prose).frame(minHeight: 44) }
+                HStack { Spacer(); TextButton(words.say("ui.close")) { dismiss() } }
                 HStack(spacing: 14) {
                     ShopMark(id: shop.id).frame(width: 58, height: 58).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
@@ -197,7 +197,7 @@ struct LetterView: View {
                 }
                 .foregroundStyle(Ink.ink).sticky()
                 Handwritten(text: words.say("shop.\(shop.id).ask"), size: 23)
-                HStack(spacing: 10) { choice(.normal); choice(.expert) }
+                HStack(spacing: 10) { choice(.normal); choice(.expert) }.dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 Text(words.say("ui.\(difficulty.rawValue).about")).font(.small).foregroundStyle(Ink.faint)
                 Button(words.say("ui.takekeys")) { let id = shop.id, d = difficulty; dismiss(); store.start(id, d) }.buttonStyle(PenButton(loud: true))
             }
@@ -242,8 +242,7 @@ struct BuyView: View {
                     Text(till.busy ? words.say("ui.wait") : till.price.map { words.say("ui.buy.button", ["p": .word($0)]) } ?? words.say("ui.buy.noprice"))
                 }
                 .buttonStyle(PenButton(loud: true)).disabled(till.busy)
-                Button(words.say("ui.restore")) { Task { await till.restore(); if till.full { dismiss() } } }
-                    .font(.prose).frame(maxWidth: .infinity, minHeight: 44).disabled(till.busy)
+                TextButton(words.say("ui.restore"), wide: true) { Task { await till.restore(); if till.full { dismiss() } } }.disabled(till.busy)
                 if let p = till.problem { Text(words.say("ui.buy.\(p)")).font(.prose).foregroundStyle(Ink.red) }
             }
             .padding(22)

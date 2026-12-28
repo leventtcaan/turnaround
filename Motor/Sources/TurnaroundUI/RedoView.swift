@@ -24,8 +24,9 @@ struct RedoView: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text(words.say("ui.redo")).font(.system(.title2, design: .serif).weight(.bold))
                         Spacer(minLength: 8)
-                        Button(words.say("ui.close")) { dismiss() }.font(.prose).frame(minHeight: 44)
+                        TextButton(words.say("ui.close")) { dismiss() }
                     }
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1) // a longer word would break beside the button
                     .id("top")
                     Text(words.say("ui.redo.about")).font(.prose).foregroundStyle(Ink.faint)
                     if let tried { result(tried) }
@@ -89,7 +90,7 @@ struct RedoView: View {
                 Text("→").font(.hand(22)).accessibilityHidden(true)
                 Text(b).foregroundStyle(better > 0 ? Ink.green : better < 0 ? Ink.red : Ink.ink).frame(maxWidth: .infinity, alignment: .trailing)
             }
-            .font(.typed(20, bold: true, .title3)).lineLimit(1).minimumScaleFactor(0.5)
+            .font(.typed(20, bold: true, .title3)).lineLimit(1).minimumScaleFactor(0.5).dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
         .accessibilityElement(children: .combine)
     }

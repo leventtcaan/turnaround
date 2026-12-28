@@ -590,6 +590,21 @@ final class EngineTests: XCTestCase {
         } } }
     }
 
+    /// A check that cannot be repeated yet says when it can, and by then it can.
+    func testARestingCheckComesBackWhenItSays() {
+        var g = Game(shop: "pizza", seed: 5, difficulty: .normal, cause: "deal")
+        func week(_ look: String?) {
+            while let c = g.openCards.first { g.apply(.card(c.id, g.legalOptions(card: c.id)[0].id)) }
+            if let look { XCTAssertTrue(g.apply(.look(look))) }
+            XCTAssertTrue(g.apply(.endWeek))
+        }
+        week("weigh")
+        let r = g.restingLooks.first { $0.id == "weigh" }
+        XCTAssertEqual(r?.seen, 1); XCTAssertEqual(r?.again, 4)
+        while g.state.week < 4, !g.isOver { XCTAssertFalse(g.legalLooks.contains("weigh")); week(nil) }
+        XCTAssertTrue(g.legalLooks.contains("weigh")); XCTAssertFalse(g.restingLooks.contains { $0.id == "weigh" })
+    }
+
     /// The length of the game is said in one way only, from the data, never written out in a sentence.
     func testNoSentenceWritesOutTheLengthOfTheGame() {
         for language in ["en", "tr"] {

@@ -83,6 +83,16 @@ public struct Game: Sendable {
     public var canLook: Bool { !isOver && !state.lookedThisWeek }
     public var canMove: Bool { !isOver && !state.movedThisWeek }
     public var legalLooks: [String] { canLook && state.week < Game.weeks ? shop.looks.filter { $0.when(state) }.map(\.id) : [] }
+    /// Checks you have made that cannot be repeated yet, so that they do not vanish without a word.
+    public var restingLooks: [(id: String, seen: Int, again: Int)] {
+        guard canLook && state.week < Game.weeks else { return [] }
+        return shop.looks.filter { !$0.when(state) }.compactMap { l in
+            guard let seen = state.looks.last(where: { $0.id == l.id })?.week else { return nil }
+            var later = state
+            for w in state.week + 1..<max(Game.weeks, state.week + 1) { later.week = w; if l.when(later) { return (l.id, seen, w) } }
+            return nil
+        }
+    }
     /// Also those that can only be made once the check is back, so that they do not vanish without a word.
     public var visibleMoves: [Scene] { canMove ? shop.moves.filter { m in m.weeks.contains(state.week) && stillStands(m) && (!options(m.id).isEmpty || waitsForCheck(m.id)) } : [] }
     public var legalMoves: [Scene] {

@@ -70,6 +70,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
 @MainActor func lookList() {
     if g.legalLooks.isEmpty { print(b.say("ui.nothingtocheck")) }
     for l in g.legalLooks { print("   - \(l): \(b.say("\(shop).\(l)")). \(b.say("\(shop).\(l).body"))") }
+    for r in g.restingLooks { print("     (\(b.say("\(shop).\(r.id)")): \(b.say("ui.check.again", ["n": .n(r.seen), "m": .n(r.again)])))") }
 }
 @MainActor func moveList() {
     guard g.state.week > 1 else { fail(b.say("ui.change.notyet")) }
@@ -115,7 +116,7 @@ switch a.count > 1 ? a[1] : "" {
 case "": table()
 case "intro":
     let old = g.figure("profit", week: 0)!.value
-    print("\(b.say("ui.open.sales")) ↑ \(b.money(g.figure("sales", week: 0)!.value))   \(b.say("ui.open.cash")) ↓ \(b.money(old, signed: true))\n\(b.say("ui.open.why"))\n")
+    print("\(b.say("ui.open.sales")) ↑ \(b.money(g.figure("sales", week: 0)!.value))   \(b.say("ui.net")) ↓ \(b.money(old, signed: true))\n\(b.say("ui.open.why"))\n")
     let n = g.shop.slips
     print(b.say("ui.open.slips"))
     for x in n { print("  receipt \(x.id): \(b.say("slip.\(shop).\(x.id)")). \(b.say("ui.open.each", ["n": .n(x.quantity), "a": .money(x.price)]))") }

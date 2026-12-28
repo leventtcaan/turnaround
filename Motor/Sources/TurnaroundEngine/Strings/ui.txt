@@ -364,9 +364,6 @@ tr: Bu haftaki kontrolün cevabı gelince burada bir şey daha yapabilirsin.
 # ui.open.sales
 en: Sales
 tr: Satış
-# ui.open.cash
-en: Cash
-tr: Kasa
 # ui.open.why
 en: More people every week. Less money every week.
 tr: Her hafta daha çok müşteri. Her hafta daha az para.
@@ -472,3 +469,6 @@ tr: Evet. Şu {n} şeyi başka yapsaydın bankayı öderdin:
 # ui.end.way.none
 en: Not by changing three things. This one needed a different game from early on.
 tr: Üç şeyi değiştirmek yetmiyordu. Daha ilk haftalarda başka bir yol gerekiyordu.
+# ui.check.again
+en: You checked this in week {n}. You can check it again in week {m}.
+tr: Buna {n}. haftada baktın. {m}. haftada yeniden bakabilirsin.

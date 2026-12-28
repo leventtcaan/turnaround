@@ -350,8 +350,8 @@ tr: haftada {n}-{m} müşteri eksilir, kalıcı
 en: may cost you up to {m} customers a week, for good
 tr: haftada {m} müşteriye kadar eksiltebilir, kalıcı
 # tag.perhaps
-en: up to {a} more if it turns out worse
-tr: işler ters giderse {a} daha
+en: can cost up to {a} more
+tr: ters giderse {a} daha gider
 # group.owed
 en: Old bills, settled at the sale
 tr: Satışta ödenen eski faturalar

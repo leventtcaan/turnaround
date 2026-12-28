@@ -16,7 +16,7 @@ struct OpeningView: View {
         ScrollView {
             if slips { SlipMatch(game: game, done: done).transition(.opacity) } else { arrows }
         }
-        .foregroundStyle(Ink.ink).background(Desk())
+        .foregroundStyle(Ink.ink).underTheClock().background(Desk())
         .onAppear { if still { drawn = 1 } else { withAnimation(.easeInOut(duration: 1.7)) { drawn = 1 } } }
     }
 
@@ -24,10 +24,10 @@ struct OpeningView: View {
         VStack(alignment: .leading, spacing: 26) {
             Text(words.say("shop.\(game.shop.id).name")).font(.system(.title2, design: .serif).weight(.bold))
             line("ui.open.sales", words.money(game.figure("sales", week: 0)!.value), up: true)
-            line("ui.open.cash", words.money(game.figure("profit", week: 0)!.value, signed: true), up: false)
+            line("ui.net", words.money(game.figure("profit", week: 0)!.value, signed: true), up: false)
             Handwritten(text: words.say("ui.open.why"), size: 25)
             Button(words.say(lesson ? "ui.open.look" : "ui.openshop")) { if lesson { withAnimation { slips = true } } else { done() } }.buttonStyle(PenButton(loud: true))
-            if lesson { Button(words.say("ui.open.skip"), action: done).font(.prose).frame(maxWidth: .infinity, minHeight: 44) }
+            if lesson { TextButton(words.say("ui.open.skip"), wide: true, act: done) }
         }
         .padding(.horizontal, 24).padding(.vertical, 40)
     }
@@ -66,6 +66,7 @@ struct SlipMatch: View {
     @State private var picked: String?
     @State private var matched: Set<String> = []
     @State private var wrong = 0
+    @State private var missed: String?
 
     init(game: Game, matched: Set<String> = [], done: @escaping () -> Void) { self.game = game; self.done = done; _matched = State(initialValue: matched) }
 
@@ -75,18 +76,19 @@ struct SlipMatch: View {
             Handwritten(text: words.say("ui.open.slips"), size: 21)
             ForEach(s) { x in
                 let is_ = matched.contains(x.id)
-                Button { picked = x.id; wrong = 0 } label: {
+                Button { picked = x.id; missed = nil } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(words.say("slip.\(shop).\(x.id)")).font(.typed(17, bold: true))
                         Text(words.say("ui.open.each", ["n": .n(x.quantity), "a": .money(x.price)])).font(.typed(14, .footnote))
                         if is_ {
                             Text("− " + words.say("slip.\(shop).\(x.id).bill") + ", " + words.money(x.cost)).font(.typed(14, .footnote)).foregroundStyle(Ink.faint)
                             Handwritten(text: words.say(x.left < 0 ? "ui.open.gone" : "ui.open.left", ["a": .money(abs(x.left))]), size: 20, color: x.left < 0 ? Ink.red : Ink.green)
+                                .padding(.horizontal, x.left < 0 ? 10 : 0).padding(.vertical, x.left < 0 ? 4 : 0).overlay { if x.left < 0 { PenLoop(seed: 4).stroke(Ink.red, lineWidth: 2) } }
                         }
                     }
                     .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading).padding(14).padding(.bottom, 6)
                     .background(Torn().fill(Ink.sheet).shadow(color: .black.opacity(0.13), radius: 3, y: 2))
-                    .overlay { if picked == x.id && !is_ { PenBox(seed: 5).stroke(Ink.red, lineWidth: 2) } else if is_ && x.left < 0 { PenLoop(seed: 4).stroke(Ink.red, lineWidth: 2) } }
+                    .overlay { if picked == x.id && !is_ { PenBox(seed: 5).stroke(Ink.red, lineWidth: 2) } }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain).allowsHitTesting(!is_).accessibilityAddTraits(picked == x.id ? .isSelected : [])
@@ -94,18 +96,18 @@ struct SlipMatch: View {
             if matched.count < 3 {
                 VStack(spacing: 10) {
                     ForEach(bills.filter { !matched.contains($0.id) }) { x in
-                        Button { guard let picked else { return }; if picked == x.id { withAnimation { _ = matched.insert(x.id) }; self.picked = nil; wrong = 0 } else { wrong += 1 } } label: {
+                        Button { guard let picked else { return }; if picked == x.id { withAnimation { _ = matched.insert(x.id) }; self.picked = nil; missed = nil } else { wrong += 1; missed = x.id; AccessibilityNotification.Announcement(words.say("ui.open.wrong")).post() } } label: {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(words.say("slip.\(shop).\(x.id).bill")).font(.prose)
                                 Text(words.say("ui.open.costs", ["n": .n(x.quantity), "a": .money(x.cost)])).font(.typed(14, .footnote)).foregroundStyle(Ink.red)
+                                if missed == x.id { Text(words.say("ui.open.wrong")).font(.prose.bold()).foregroundStyle(Ink.red) } // on the bill itself: a line below it is off a small screen
                             }
                             .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading).foregroundStyle(Ink.ink).sticky(tilt: 0.4)
                         }
                         .buttonStyle(.plain).opacity(picked == nil ? 0.75 : 1)
                     }
                 }
-                if wrong > 0 { Text(words.say("ui.open.wrong")).font(.prose).foregroundStyle(Ink.red) }
-                Button(words.say("ui.open.skip"), action: done).font(.prose).frame(maxWidth: .infinity, minHeight: 44)
+                TextButton(words.say("ui.open.skip"), wide: true, act: done)
             } else {
                 Text(words.say("ui.open.loser")).font(.system(.title3, design: .serif))
                 Button(words.say("ui.openshop"), action: done).buttonStyle(PenButton(loud: true))

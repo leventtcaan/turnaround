@@ -34,10 +34,11 @@ struct WeekView: View {
         }
         .background(Desk())
         .sheet(item: $why) { WhySheet(game: game, id: $0.id, week: $0.week).presentationDetents([.medium, .large]) }
-        .overlay { if let turned { WeekTurn(game: game, weeks: turned...max(turned, game.state.lastClosedWeek)) { withAnimation { self.turned = nil }; page = .today } } }
+        .overlay { if let turned { WeekTurn(game: game, weeks: turned...max(turned, game.state.lastClosedWeek)) { page = .today; self.turned = nil } } }
         .sensoryFeedback(.impact(weight: .light), trigger: game.state.history.count)
     }
 
+    private var wants: String { words.say("ui.bankwants", ["a": .money(game.nextPayment.amount), "n": .n(game.nextPayment.week)]) }
     private var header: some View {
         VStack(spacing: 9) {
             HStack {
@@ -54,7 +55,7 @@ struct WeekView: View {
                     Text(words.money(game.cash)).font(.typed(26, bold: true, .title)).lineLimit(1).minimumScaleFactor(0.55).layoutPriority(1).foregroundStyle(game.cash < 0 ? Ink.red : Ink.ink)
                     Spacer(minLength: 6)
                     VStack(alignment: .trailing, spacing: 1) {
-                        Text(words.say("ui.bankwants", ["a": .money(game.nextPayment.amount), "n": .n(game.nextPayment.week)])).foregroundStyle(Ink.faint)
+                        Text(wants).foregroundStyle(Ink.faint)
                         if let p = game.state.pledge { Text(words.say("ui.pledged", ["a": .money(p)])).foregroundStyle(Ink.red) }
                     }
                     .font(.small).multilineTextAlignment(.trailing)
@@ -62,6 +63,7 @@ struct WeekView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain).accessibilityHint(words.say("ui.tapwhy"))
+            .accessibilityLabel([words.say("figure.cash"), words.money(game.cash), wants.replacingOccurrences(of: "\n", with: " "), game.state.pledge.map { words.say("ui.pledged", ["a": .money($0)]) }].compactMap { $0 }.joined(separator: ", "))
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1) // it stays on screen, so it must leave room for the page
         .padding(.horizontal, 18).padding(.bottom, 12).background(Ink.paper)
@@ -99,7 +101,8 @@ struct WeekView: View {
         } label: {
             Text(open > 0 ? words.say("ui.answerfirst") : lookFirst ? words.say("ui.check.choose") : words.say("ui.endweek", ["n": .n(game.state.week)]))
         }
-        .buttonStyle(PenButton(loud: open == 0)).disabled(open > 0).opacity(open > 0 ? 0.72 : 1)
+        // quiet while something can still be checked
+        .buttonStyle(PenButton(loud: open == 0 && (lookFirst || game.legalLooks.isEmpty))).disabled(open > 0).opacity(open > 0 ? 0.72 : 1)
         .sheet(isPresented: $checking) { CheckSheet(game: game) }
     }
 }
@@ -119,9 +122,11 @@ struct TodayPage: View {
             if store.learning { Lesson(game: game) }
             // The very first week opens one thing at a time: the loss, the card, then the people and what to check.
             let first = store.learning && s.week == 1, waiting = first && !game.openCards.isEmpty
-            summary(w, short: first)
             ForEach(s.looks.filter { $0.week == w && w > 0 }, id: \.id) { FindingNote(shop: s.shop, result: $0) }
+            summary(w, short: first)
             let mail = s.messages.filter { $0.week == s.week }
+            // Later the post is on the table before the card; here it arrives after the answer and must not push the answer away.
+            if first { cards(s) }
             if !mail.isEmpty && !waiting {
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(Array(mail.enumerated()), id: \.offset) { _, m in
@@ -134,13 +139,15 @@ struct TodayPage: View {
                 }
                 .foregroundStyle(Ink.ink).padding(.leading, 14).overlay(alignment: .leading) { Rectangle().fill(Ink.red.opacity(0.55)).frame(width: 1.5) }
             }
-            ForEach(s.table, id: \.self) { CardView(game: game, id: $0) }
+            if !first { cards(s) }
             if !first || s.checking != nil { checkRow }
             if !first { changeRow }
         }
         .sheet(isPresented: $checking) { CheckSheet(game: game) }
         .sheet(isPresented: $changing) { ChangeSheet(game: game) }
     }
+
+    private func cards(_ s: GameState) -> some View { ForEach(s.table, id: \.self) { CardView(game: game, id: $0) } }
 
     /// The last week in three lines. The first one you see is the old owner's.
     private func summary(_ w: Int, short: Bool) -> some View {
@@ -152,7 +159,7 @@ struct TodayPage: View {
                     .padding(.horizontal, 12).padding(.vertical, 4)
                     .overlay { if w == 0 { PenLoop(seed: 5).stroke(Ink.red, lineWidth: 1.8).padding(-4) } }
             }
-            .buttonStyle(.plain).padding(.leading, -8).accessibilityHint(words.say("ui.tapwhy"))
+            .buttonStyle(.plain).padding(.leading, -8).accessibilityLabel(words.say("ui.net") + ", " + words.money(f.value, signed: true)).accessibilityHint(words.say("ui.tapwhy"))
             let bank = -game.state.ledger.sum(["cash/debt"], week: w)
             if bank > 0 { Text(words.say("ui.withbank", ["a": .money(bank)])).font(.prose).foregroundStyle(Ink.ink).fixedSize(horizontal: false, vertical: true) }
             Text(words.say("ui.tapwhy")).font(.small).foregroundStyle(Ink.faint)
@@ -255,6 +262,14 @@ struct CheckSheet: View {
                     }
                     .buttonStyle(.plain)
                 }
+                ForEach(game.restingLooks, id: \.id) { r in
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(words.say("\(game.shop.id).\(r.id)")).font(.system(.body, design: .serif).weight(.semibold))
+                        Text(words.say("ui.check.again", ["n": .n(r.seen), "m": .n(r.again)])).font(.small)
+                    }
+                    .foregroundStyle(Ink.faint).frame(maxWidth: .infinity, minHeight: 52, alignment: .leading).padding(.vertical, 8).accessibilityElement(children: .combine)
+                    .overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.8) }
+                }
             }
             .padding(20)
         }
@@ -271,8 +286,9 @@ struct SheetTitle: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(title).font(.system(.title2, design: .serif).weight(.bold))
                 Spacer()
-                Button(words.say("ui.close")) { dismiss() }.font(.prose).foregroundStyle(Ink.ink).frame(minHeight: 44)
+                TextButton(words.say("ui.close")) { dismiss() }
             }
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1) // a longer word would break beside the button
             Text(note).font(.prose).foregroundStyle(Ink.faint).padding(.bottom, 8)
         }
     }
@@ -286,7 +302,7 @@ struct ChangeSheet: View {
     let game: Game
     var body: some View {
         let shop = game.shop.id
-        ScrollView {
+        ScrollViewReader { page in ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 SheetTitle(title: words.say("ui.change"), note: words.say("ui.change.about"))
                 ForEach(game.visibleMoves, id: \.id) { m in
@@ -299,7 +315,7 @@ struct ChangeSheet: View {
                             }
                             .frame(minHeight: 48).contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.plain).accessibilityAddTraits(open == m.id ? .isSelected : [])
                         if open == m.id {
                             Text(words.say("\(shop).\(m.id).body", m.args(game.state))).font(.prose).fixedSize(horizontal: false, vertical: true)
                             ForEach(Array(game.legalOptions(move: m.id).enumerated()), id: \.element.id) { i, o in
@@ -309,11 +325,15 @@ struct ChangeSheet: View {
                             Color.clear.frame(height: 6)
                         }
                     }
-                    .overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.8) }
+                    .overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.8) }.id(m.id)
                 }
             }
             .padding(20)
         }
+        .task(id: open) { // what opened may be below the edge of a small screen
+            guard let open else { return }
+            try? await Task.sleep(for: .milliseconds(200)); withAnimation(.easeOut(duration: 0.2)) { page.scrollTo(open) }
+        } }
         .foregroundStyle(Ink.ink).background(Ink.sheet)
     }
 }
@@ -373,7 +393,9 @@ struct BooksPage: View {
                         VStack(alignment: .trailing, spacing: 0) {
                             Text(words.value(x)).font(.typed(17, bold: true)).foregroundStyle(x.unit == .money && x.value < 0 && x.good == 1 && (x.id == "profit" || x.id == "usual" || x.id == "cash") ? Ink.red : Ink.ink)
                             if let b = x.before, b != x.value {
-                                Text((x.value > b ? "↑ " : "↓ ") + words.format(abs(x.value - b), x.unit)).font(.typed(12, .caption))
+                                // A bill is kept as a minus; when it grows, the arrow must go up.
+                                let bill = x.unit == .money && !["profit", "usual", "cash"].contains(x.id) && x.value <= 0 && b <= 0
+                                Text(((x.value > b) != bill ? "↑ " : "↓ ") + words.format(abs(x.value - b), x.unit)).font(.typed(12, .caption))
                                     .foregroundStyle(x.good == 0 ? Ink.faint : (x.value > b) == (x.good > 0) ? Ink.green : Ink.red)
                             }
                         }
@@ -392,6 +414,7 @@ struct BooksPage: View {
 
 struct PeoplePage: View {
     @Environment(\.words) private var words
+    @Environment(\.dynamicTypeSize) private var type
     @State private var open: String?
     let game: Game
     var body: some View {
@@ -409,9 +432,10 @@ struct PeoplePage: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Button { withAnimation(.easeOut(duration: 0.18)) { open = open == p ? nil : p } } label: {
                         VStack(alignment: .leading, spacing: 4) {
-                            HStack(alignment: .firstTextBaseline) {
+                            // With very large text the mood goes under the name; beside it, it had no room left and grew down the whole page.
+                            (type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))) {
                                 Handwritten(text: words.person(p, in: s.shop), size: 22, color: Ink.ink).lineLimit(1).minimumScaleFactor(0.55).layoutPriority(1)
-                                Spacer()
+                                if !type.isAccessibilitySize { Spacer() }
                                 Text(words.say(game.isGone(p) ? "mood.gone" : mood(game.trust(p)))).font(.small).foregroundStyle(game.trust(p) < 40 ? Ink.red : Ink.faint)
                             }
                             Text(words.say("person.\(s.shop).\(p).role")).font(.small).foregroundStyle(Ink.faint)
@@ -443,7 +467,9 @@ struct WeekTurn: View {
     @Environment(\.words) private var words
     @Environment(\.accessibilityReduceMotion) private var still
     @Environment(\.accessibilityVoiceOverEnabled) private var spoken
+    @Environment(\.dynamicTypeSize) private var type
     @State private var shown = 0
+    @State private var leaving = false
     let game: Game, weeks: ClosedRange<Int>, done: () -> Void
 
     var body: some View {
@@ -459,18 +485,18 @@ struct WeekTurn: View {
                         Text(words.say("shop.\(game.shop.id).name")).font(.typed(19, bold: true)).lineLimit(2).minimumScaleFactor(0.55).multilineTextAlignment(.center).padding(.bottom, 2)
                         Text(weeks.count == 1 ? words.say("ui.week", ["n": .n(week)]) : words.say("ui.weeks", ["n": .n(weeks.lowerBound), "m": .n(week)])).font(.typed(14)).foregroundStyle(Ink.faint).padding(.bottom, 12)
                         ForEach(Array(rows.enumerated()), id: \.element.key) { i, r in
-                            HStack { Text(words.say(r.key)).lineLimit(2).minimumScaleFactor(0.55); Spacer(minLength: 6); Text(words.money(r.sum, signed: true)).lineLimit(1).fixedSize() }
+                            line(words.say(r.key), words.money(r.sum, signed: true))
                                 .font(.typed(16)).padding(.vertical, 5).opacity(i < shown ? 1 : 0).accessibilityElement(children: .combine)
                         }
                         Rectangle().fill(Ink.ink).frame(height: 1).padding(.vertical, 8)
-                        HStack { Text(words.say("ui.net")); Spacer(); Text(words.money(net, signed: true)).foregroundStyle(net < 0 ? Ink.red : Ink.green) }.lineLimit(1).minimumScaleFactor(0.5)
+                        line(words.say("ui.net"), words.money(net, signed: true), net < 0 ? Ink.red : Ink.green)
                             .font(.typed(21, bold: true)).opacity(shown > rows.count ? 1 : 0)
-                        HStack { Text(words.say("figure.cash")); Spacer(); Text(words.money(game.figure("cash", week: week)!.value)) }
+                        line(words.say("figure.cash"), words.money(game.figure("cash", week: week)!.value))
                             .font(.typed(16)).padding(.top, 8).opacity(shown > rows.count ? 1 : 0)
                     }
                     .padding(22).padding(.bottom, 14).background(Torn().fill(Ink.sheet).shadow(color: .black.opacity(0.14), radius: 5, y: 3))
                     ForEach(game.state.calm.filter(weeks.contains), id: \.self) { Handwritten(text: words.say("ui.calm", ["n": .n($0)]), size: 21) }
-                    Button(words.say(game.isOver ? "ui.toending" : "ui.openshop")) { done() }.buttonStyle(PenButton(loud: true)).opacity(shown > rows.count ? 1 : 0)
+                    Button(words.say(game.isOver ? "ui.toending" : "ui.openshop")) { leave() }.buttonStyle(PenButton(loud: true)).opacity(shown > rows.count ? 1 : 0)
                 }
                 .foregroundStyle(Ink.ink).padding(.horizontal, 24).padding(.vertical, 60)
             }
@@ -481,6 +507,23 @@ struct WeekTurn: View {
             for i in 1...(rows.count + 1) where shown < 99 { try? await Task.sleep(for: .milliseconds(150)); if shown < 99 { withAnimation(.easeOut(duration: 0.12)) { shown = i } } }
         }
         .sensoryFeedback(net < 0 ? .warning : .success, trigger: shown > rows.count)
-        .transition(.opacity)
+        .opacity(leaving ? 0 : 1).allowsHitTesting(!leaving).transition(.opacity)
+    }
+
+    /// With very large text the amount goes under its name; side by side they ran off both edges.
+    private func line(_ name: String, _ amount: String, _ color: Color = Ink.ink) -> some View {
+        let big = type.isAccessibilitySize
+        let layout = big ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: 6))
+        return layout {
+            Text(name).lineLimit(big ? nil : 2).minimumScaleFactor(0.55).frame(maxWidth: .infinity, alignment: .leading)
+            Text(amount).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.5).layoutPriority(1).frame(maxWidth: big ? .infinity : nil, alignment: .trailing)
+        }
+    }
+
+    /// Lets go of the finger first and goes away after: a view that fades out on its own swallows the first scroll on the page below.
+    private func leave() {
+        guard !leaving else { return }
+        withAnimation(.easeOut(duration: 0.15)) { leaving = true }
+        Task { try? await Task.sleep(for: .milliseconds(160)); done() }
     }
 }
