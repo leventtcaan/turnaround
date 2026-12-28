@@ -73,7 +73,7 @@ struct WhySheet: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(words.say("figure.\(id)")).font(.system(.title2, design: .serif).weight(.bold))
                     Spacer()
-                    TextButton(words.say("ui.close")) { dismiss() }
+                    TextButton(words.say("ui.close")) { dismiss() }.accessibilityIdentifier("close")
                 }
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1) // a longer word would break beside the button
                 Text(words.value(f)).font(.typed(34, bold: true, .largeTitle)).foregroundStyle(f.unit == .money && f.value < 0 ? Ink.red : Ink.ink)

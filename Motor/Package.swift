@@ -8,6 +8,7 @@ let package = Package(
     products: [
         .library(name: "TurnaroundEngine", targets: ["TurnaroundEngine"]),
         .library(name: "TurnaroundUI", targets: ["TurnaroundUI"]),
+        .library(name: "Players", targets: ["Players"]), // the on-screen test plays with these
     ],
     targets: [
         .target(name: "TurnaroundEngine", resources: [.copy("Strings"), .copy("Numbers")]),

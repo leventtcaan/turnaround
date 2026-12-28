@@ -117,7 +117,7 @@ struct HomeView: View {
             .multilineTextAlignment(.leading).padding(.vertical, 16).contentShape(Rectangle())
             .overlay(alignment: .bottom) { Rectangle().fill(Ink.ink.opacity(0.3)).frame(height: 0.8) }
         }
-        .buttonStyle(.plain).accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
+        .buttonStyle(.plain).accessibilityElement(children: .combine).accessibilityAddTraits(.isButton).accessibilityIdentifier("shop.\(s.id)")
     }
 
     private var offer: some View {
@@ -199,7 +199,7 @@ struct LetterView: View {
                 Handwritten(text: words.say("shop.\(shop.id).ask"), size: 23)
                 HStack(spacing: 10) { choice(.normal); choice(.expert) }.dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 Text(words.say("ui.\(difficulty.rawValue).about")).font(.small).foregroundStyle(Ink.faint)
-                Button(words.say("ui.takekeys")) { let id = shop.id, d = difficulty; dismiss(); store.start(id, d) }.buttonStyle(PenButton(loud: true))
+                Button(words.say("ui.takekeys")) { let id = shop.id, d = difficulty; dismiss(); store.start(id, d) }.buttonStyle(PenButton(loud: true)).accessibilityIdentifier("takekeys")
             }
             .padding(22)
         }

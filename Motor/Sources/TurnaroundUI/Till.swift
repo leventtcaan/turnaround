@@ -16,8 +16,17 @@ public final class Till {
 
     public init(full: Bool = false) { self.full = full }
 
+    #if DEBUG
+    /// For the on-screen test: every shop is open and the App Store is never asked. Not in a release build.
+    public private(set) var pinned = false
+    public static func everythingOpen() -> Till { let t = Till(full: true); t.pinned = true; return t }
+    #endif
+
     /// Call once at launch: hears about purchases made elsewhere, refunds, and approvals that arrive late.
     public func open() async {
+        #if DEBUG
+        if pinned { return }
+        #endif
         if watcher == nil {
             watcher = Task { [weak self] in
                 for await u in Transaction.updates {

@@ -48,14 +48,14 @@ struct EndView: View {
                         .accessibilityElement(children: .combine).accessibilityLabel(words.say("ui.grade", ["g": .word(r.grade)]))
                 }
                 VStack(spacing: 11) {
-                    Button(words.say("ui.redo")) { redo = true }.buttonStyle(PenButton(loud: true))
+                    Button(words.say("ui.redo")) { redo = true }.buttonStyle(PenButton(loud: true)).accessibilityIdentifier("redo")
                     Text(words.say(game.state.rewritten ? "ui.redo.go.about" : "ui.redo.about")).font(.small).foregroundStyle(Ink.faint).multilineTextAlignment(.center)
                     if !game.state.rewritten { share(r) }
                     if store.open != "challenge" {
                         Button(words.say("ui.again")) { store.leave(); store.start(shop, game.state.difficulty) }.buttonStyle(PenButton())
                         Text(words.say("ui.again.about")).font(.small).foregroundStyle(Ink.faint)
                     }
-                    Button(words.say("ui.street")) { store.leave() }.buttonStyle(PenButton())
+                    Button(words.say("ui.street")) { store.leave() }.buttonStyle(PenButton()).accessibilityIdentifier("street")
                 }
             }
             .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.vertical, 30)

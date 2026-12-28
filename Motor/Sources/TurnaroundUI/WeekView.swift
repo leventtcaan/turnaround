@@ -62,7 +62,7 @@ struct WeekView: View {
                 }
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain).accessibilityHint(words.say("ui.tapwhy"))
+            .buttonStyle(.plain).accessibilityIdentifier("cash").accessibilityHint(words.say("ui.tapwhy"))
             .accessibilityLabel([words.say("figure.cash"), words.money(game.cash), wants.replacingOccurrences(of: "\n", with: " "), game.state.pledge.map { words.say("ui.pledged", ["a": .money($0)]) }].compactMap { $0 }.joined(separator: ", "))
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1) // it stays on screen, so it must leave room for the page
@@ -82,7 +82,7 @@ struct WeekView: View {
                         }
                         .frame(maxWidth: .infinity, minHeight: 44).foregroundStyle(p == page ? Ink.ink : Ink.faint).contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain).accessibilityAddTraits(p == page ? .isSelected : [])
+                    .buttonStyle(.plain).accessibilityAddTraits(p == page ? .isSelected : []).accessibilityIdentifier("page.\(p.rawValue)")
                 }
             }
         }
@@ -102,7 +102,7 @@ struct WeekView: View {
             Text(open > 0 ? words.say("ui.answerfirst") : lookFirst ? words.say("ui.check.choose") : words.say("ui.endweek", ["n": .n(game.state.week)]))
         }
         // quiet while something can still be checked
-        .buttonStyle(PenButton(loud: open == 0 && (lookFirst || game.legalLooks.isEmpty))).disabled(open > 0).opacity(open > 0 ? 0.72 : 1)
+        .buttonStyle(PenButton(loud: open == 0 && (lookFirst || game.legalLooks.isEmpty))).disabled(open > 0).opacity(open > 0 ? 0.72 : 1).accessibilityIdentifier("endweek")
         .sheet(isPresented: $checking) { CheckSheet(game: game) }
     }
 }
@@ -187,7 +187,7 @@ struct TodayPage: View {
                 Text(words.say("ui.nothingtocheck")).font(.prose).foregroundStyle(Ink.faint)
             } else {
                 Text(words.say("ui.check.about")).font(.prose).foregroundStyle(Ink.faint)
-                Button(words.say("ui.check.choose")) { checking = true }.buttonStyle(PenButton())
+                Button(words.say("ui.check.choose")) { checking = true }.buttonStyle(PenButton()).accessibilityIdentifier("check")
             }
         }
         .foregroundStyle(Ink.ink)
@@ -204,7 +204,7 @@ struct TodayPage: View {
                 Text(words.say(s.week == 1 ? "ui.change.notyet" : "ui.nothingtochange")).font(.prose).foregroundStyle(Ink.faint)
             } else {
                 Text(words.say("ui.change.about")).font(.prose).foregroundStyle(Ink.faint)
-                Button(words.say("ui.change.choose")) { changing = true }.buttonStyle(PenButton())
+                Button(words.say("ui.change.choose")) { changing = true }.buttonStyle(PenButton()).accessibilityIdentifier("change")
             }
         }
         .foregroundStyle(Ink.ink)
@@ -235,6 +235,7 @@ struct CardView: View {
                         OptionRow(label: words.say("\(base).\(o.id)"), tag: game.priceTag(o.effects), seed: i + 2) {
                             withAnimation(.easeOut(duration: 0.2)) { store.play(.card(id, o.id)) }
                         }
+                        .accessibilityIdentifier("card.\(id).\(o.id)")
                     }
                 }
                 .padding(.top, 2)
@@ -262,7 +263,7 @@ struct CheckSheet: View {
                         .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 52, alignment: .leading).padding(.vertical, 8).contentShape(Rectangle())
                         .overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.8) }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.plain).accessibilityIdentifier("look.\(l)")
                 }
                 ForEach(game.restingLooks, id: \.id) { r in
                     VStack(alignment: .leading, spacing: 3) {
@@ -288,7 +289,7 @@ struct SheetTitle: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(title).font(.system(.title2, design: .serif).weight(.bold))
                 Spacer()
-                TextButton(words.say("ui.close")) { dismiss() }
+                TextButton(words.say("ui.close")) { dismiss() }.accessibilityIdentifier("close")
             }
             .dynamicTypeSize(...DynamicTypeSize.accessibility1) // a longer word would break beside the button
             Text(note).font(.prose).foregroundStyle(Ink.faint).padding(.bottom, 8)
@@ -317,11 +318,11 @@ struct ChangeSheet: View {
                             }
                             .frame(minHeight: 48).contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain).accessibilityAddTraits(open == m.id ? .isSelected : [])
+                        .buttonStyle(.plain).accessibilityAddTraits(open == m.id ? .isSelected : []).accessibilityIdentifier("move.\(m.id)")
                         if open == m.id {
                             Text(words.say("\(shop).\(m.id).body", m.args(game.state))).font(.prose).fixedSize(horizontal: false, vertical: true)
                             ForEach(Array(game.legalOptions(move: m.id).enumerated()), id: \.element.id) { i, o in
-                                OptionRow(label: words.say(game.label(m.id, o.id)), tag: game.priceTag(o.effects), seed: i + 5) { store.play(.move(m.id, o.id)); dismiss() }
+                                OptionRow(label: words.say(game.label(m.id, o.id)), tag: game.priceTag(o.effects), seed: i + 5) { store.play(.move(m.id, o.id)); dismiss() }.accessibilityIdentifier("move.\(m.id).\(o.id)")
                             }
                             if game.waitsForCheck(m.id) { Text(words.say("ui.waitcheck")).font(.small).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true) }
                             Color.clear.frame(height: 6)
@@ -405,7 +406,7 @@ struct BooksPage: View {
                     .frame(minHeight: 46).contentShape(Rectangle())
                     .overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.8) }
                 }
-                .buttonStyle(.plain).accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
+                .buttonStyle(.plain).accessibilityElement(children: .combine).accessibilityAddTraits(.isButton).accessibilityIdentifier("figure.\(x.id)")
             }
         }
         .padding(.leading, 16).overlay(alignment: .leading) { Rectangle().fill(Ink.red.opacity(0.4)).frame(width: 1) }
@@ -444,7 +445,7 @@ struct PeoplePage: View {
                         }
                         .frame(minHeight: 44).contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.plain).accessibilityIdentifier("person.\(p)")
                     if open == p {
                         ForEach(Array(s.ledger.lines(["trust/\(p)"], weeks: -1...Game.weeks).enumerated()), id: \.offset) { _, e in
                             LedgerRow(label: words.say(e.why), value: e.amount, unit: .points, detail: e.week > 0 ? words.say("ui.week", ["n": .n(e.week)]) : nil)
@@ -498,7 +499,7 @@ struct WeekTurn: View {
                     }
                     .padding(22).padding(.bottom, 14).background(Torn().fill(Ink.sheet).shadow(color: .black.opacity(0.14), radius: 5, y: 3))
                     ForEach(game.state.calm.filter(weeks.contains), id: \.self) { Handwritten(text: words.say("ui.calm", ["n": .n($0)]), size: 21) }
-                    Button(words.say(game.isOver ? "ui.toending" : "ui.openshop")) { leave() }.buttonStyle(PenButton(loud: true)).opacity(shown > rows.count ? 1 : 0)
+                    Button(words.say(game.isOver ? "ui.toending" : "ui.openshop")) { leave() }.buttonStyle(PenButton(loud: true)).opacity(shown > rows.count ? 1 : 0).accessibilityIdentifier("receipt.done")
                 }
                 .foregroundStyle(Ink.ink).padding(.horizontal, 24).padding(.vertical, 60)
             }

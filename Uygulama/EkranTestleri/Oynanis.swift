@@ -1,0 +1,156 @@
+import Players
+import TurnaroundEngine
+import XCTest
+
+/// Plays one shop from the street to the final report by tapping, with the same game running beside it in the engine.
+/// Which shop, language and text size: environment (screens.yml). Every screen on the way is written to EKRAN.
+@MainActor final class Oynanis: XCTestCase {
+    private let env = ProcessInfo.processInfo.environment
+    private var app: XCUIApplication!
+    private var words: Phrasebook!
+    private var folder: URL!
+    private var count = 0
+    private var large = false
+
+    func testOneShopFromStartToEnd() throws {
+        continueAfterFailure = false
+        let shop = env["SHOP"] ?? "laundry", mode = env["MODE"] ?? "en"
+        large = mode == "large"
+        let language = mode == "en" ? "en" : "tr"
+        words = Phrasebook(language: language)
+        folder = URL(fileURLWithPath: env["EKRAN"] ?? NSTemporaryDirectory()).appendingPathComponent("\(shop)-\(mode)")
+        let save = folder.appendingPathComponent("save"); try? FileManager.default.removeItem(at: folder)
+        try FileManager.default.createDirectory(at: save, withIntermediateDirectories: true)
+
+        // Each run gets another leak; the one with large text is a game that is lost.
+        let cause = Catalog.shop(shop).causes[mode == "en" ? 0 : mode == "tr" ? 1 : 2]
+        let wanted: Ending = large ? .handedOver : .saved, player: Player = large ? .greedy : .knower()
+        let found = (1...400 as ClosedRange<UInt64>).lazy.map { ($0, screenplay(player, shop: shop, cause: cause, seed: $0)) }.first { $0.1.end.state.ending == wanted && $0.1.end.state.lastClosedWeek == Game.weeks }
+        let (seed, play) = try XCTUnwrap(found, "no game of ten weeks that ends \(wanted)")
+
+        app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language == "en" ? "en_US" : "tr_TR"]
+        if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
+        app.launchEnvironment = ["TRY_DIR": save.path, "TRY_SEED": "\(seed)", "TRY_CAUSE": cause]
+        app.launch()
+
+        shot("street", store: true)
+        press("shop.\(shop)"); wait("takekeys"); shot("letter", store: true); press("takekeys")
+        wait("open.next"); Thread.sleep(forTimeInterval: 1.8); shot("opening", store: true); press("open.next")
+        for x in ["b", "a", "c"] {
+            press("slip.\(x)")
+            if x == "b" { press("bill.a"); shot("receipts-wrong") }
+            press("bill.\(x)")
+        }
+        reach("open.done"); shot("receipts-done"); press("open.done")
+
+        var g = Game(shop: shop, seed: seed, difficulty: .normal, cause: cause)
+        wait("endweek"); shot("week1", store: true); audit("week1")
+        for (i, c) in play.moves.enumerated() {
+            let w = g.state.week
+            switch c {
+            case let .card(id, o):
+                if reach("card.\(id).\(o)") || w == 1 { shot("week\(w)-card-\(id)", store: w < 4) }
+                tap("card.\(id).\(o)")
+            case let .look(l):
+                press(w == 1 ? "endweek" : "check"); wait("look.\(l)")
+                if [1, 5].contains(w) { shot("week\(w)-checks", store: w == 1) }
+                press("look.\(l)")
+            case let .move(m, o):
+                press("change"); wait("move.\(m)"); if w == 2 || w == 6 { shot("week\(w)-changes") }
+                press("move.\(m)"); wait("move.\(m).\(o)"); reach("move.\(m).\(o)")
+                if w < 5 { shot("week\(w)-change-\(m)", store: w == 3) }
+                press("move.\(m).\(o)")
+            case .endWeek:
+                if [3, 6].contains(w) { look(at: w, g) }
+                if w == 6, !large { // the app is killed in the middle of a week
+                    app.terminate(); app.launch(); press("shop.\(shop)"); wait("endweek"); shot("week6-back")
+                }
+                press("endweek"); wait("receipt.done")
+            }
+            XCTAssertTrue(g.apply(c), "\(c)")
+            if c == .endWeek {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap() // prints the rest at once
+                Thread.sleep(forTimeInterval: 0.4)
+                if [1, 4, 7].contains(w) || g.isOver { shot("week\(w)-receipt", store: true) }
+                press("receipt.done"); Thread.sleep(forTimeInterval: 0.5)
+                if !g.isOver { shot("week\(w + 1)", store: true); if large { page("week\(w + 1)", most: w == 1 || w == 4 ? 4 : 1) } }
+            }
+            if !g.isOver { XCTAssertTrue(app.buttons["cash"].label.contains(words.money(g.cash)), "till after move \(i) \(c): \(app.buttons["cash"].label), engine \(words.money(g.cash))") }
+        }
+        XCTAssertEqual(g.state.ending, wanted)
+
+        shot("end", store: true); audit("end"); page("end", most: large ? 14 : 6, until: "street")
+        press("redo"); wait("close"); shot("redo"); press("close"); Thread.sleep(forTimeInterval: 0.6)
+        press("street"); wait("shop.\(shop)"); shot("street-after", store: true)
+    }
+
+    /// The other two pages, and where a number comes from.
+    private func look(at w: Int, _ g: Game) {
+        app.buttons["page.books"].tap(); shot("week\(w)-books", store: true)
+        if large { page("week\(w)-books", most: 2) }
+        press("figure.profit"); wait("close"); shot("week\(w)-why"); app.buttons["close"].tap(); Thread.sleep(forTimeInterval: 0.6)
+        app.buttons["page.people"].tap()
+        if w == 6 { press("person.\(g.shop.people[0])") }
+        Thread.sleep(forTimeInterval: 0.3); shot("week\(w)-people", store: true)
+        app.buttons["page.today"].tap()
+    }
+
+    // MARK: hands
+
+    private func wait(_ id: String) { XCTAssertTrue(app.buttons[id].firstMatch.waitForExistence(timeout: 12), "\(id) never came") }
+    private func tap(_ id: String) {
+        let b = app.buttons[id].firstMatch
+        XCTAssertTrue(b.isHittable, "\(id) cannot be tapped at \(b.frame)")
+        b.tap()
+    }
+    private func press(_ id: String) { wait(id); reach(id); tap(id) }
+
+    /// The part of the screen where the page is not under the header or the buttons below.
+    private var band: (CGFloat, CGFloat) {
+        let all = app.frame.height, end = app.buttons["endweek"].firstMatch, cash = app.buttons["cash"].firstMatch
+        let sheet = app.buttons["close"].exists || app.buttons["receipt.done"].exists
+        return (!sheet && cash.exists ? cash.frame.maxY + 14 : 70, !sheet && end.exists ? end.frame.minY - 12 : !sheet && cash.exists ? all - 100 : all - 40)
+    }
+    /// Scrolls until it can be tapped. True if it had to.
+    @discardableResult private func reach(_ id: String) -> Bool {
+        wait(id)
+        if ["endweek", "cash", "close"].contains(id) || id.hasPrefix("page.") { return false }
+        let b = app.buttons[id].firstMatch, (top, bottom) = band
+        for n in 0..<25 {
+            let f = b.frame, room = bottom - top
+            if f.minY >= top && f.maxY <= bottom || f.height > room && f.minY < top + room / 2 && f.maxY > top + room / 2 { return n > 0 }
+            drag(max(-room * 0.8, min(room * 0.8, f.midY - (top + bottom) / 2)), top, bottom)
+        }
+        XCTFail("\(id) stays out of reach at \(b.frame), page \(top)-\(bottom)"); return true
+    }
+    private func drag(_ d: CGFloat, _ top: CGFloat, _ bottom: CGFloat) {
+        let x = app.frame.width - 9, mid = (top + bottom) / 2, step = abs(d) < 24 ? (d < 0 ? -24 : 24) : d, o = app.coordinate(withNormalizedOffset: .zero)
+        o.withOffset(CGVector(dx: x, dy: mid + step / 2)).press(forDuration: 0.03, thenDragTo: o.withOffset(CGVector(dx: x, dy: mid - step / 2)), withVelocity: 900, thenHoldForDuration: 0.12)
+    }
+
+    // MARK: eyes
+
+    private func shot(_ name: String, store: Bool = false) {
+        count += 1
+        let f = folder.appendingPathComponent(String(format: "%03d-%@%@.png", count, name, store ? "+" : ""))
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: f)
+    }
+    /// The rest of a long page, one screen after the other.
+    private func page(_ name: String, most: Int, until id: String? = nil) {
+        for n in 1...most {
+            let (top, bottom) = band
+            if let id, app.buttons[id].firstMatch.frame.maxY < bottom { return }
+            drag((bottom - top) * 0.8, top, bottom); shot("\(name)-\(n + 1)", store: id != nil)
+        }
+    }
+    /// What Xcode's own check finds is written down, not failed on: it also dislikes things that are on purpose.
+    private func audit(_ name: String) {
+        var out = ""
+        try? app.performAccessibilityAudit(for: [.textClipped, .hitRegion, .sufficientElementDescription, .contrast]) { i in
+            out += "\(name): \(i.compactDescription) | \(i.element?.label.prefix(80) ?? "") | \(i.element?.frame ?? .zero)\n"; return true
+        }
+        let f = folder.appendingPathComponent("audit.txt"), old = (try? String(contentsOf: f, encoding: .utf8)) ?? ""
+        try? (old + out).write(to: f, atomically: true, encoding: .utf8)
+    }
+}

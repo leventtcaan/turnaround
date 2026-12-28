@@ -7,8 +7,8 @@
 		2E53D287BB2F8499D7FF21D4 = { isa = PBXFileSystemSynchronizedRootGroup; path = "App"; sourceTree = "<group>"; };
 		47B450A6B0342F35F35C5E23 = { isa = PBXFileReference; explicitFileType = "wrapper.application"; includeInIndex = "0"; path = "Turnaround.app"; sourceTree = "BUILT_PRODUCTS_DIR"; };
 		C1E7C5CFD3D06EE8EF28B5C8 = { isa = PBXFileReference; lastKnownFileType = "text"; path = "Turnaround.storekit"; sourceTree = "<group>"; };
-		B05369C57DF4682ED8C79340 = { isa = PBXGroup; name = "Products"; children = ( "47B450A6B0342F35F35C5E23", ); sourceTree = "<group>"; };
-		245F5F86628ABB7B2E0AE9AC = { isa = PBXGroup; children = ( "2E53D287BB2F8499D7FF21D4", "C1E7C5CFD3D06EE8EF28B5C8", "B05369C57DF4682ED8C79340", ); sourceTree = "<group>"; };
+		B05369C57DF4682ED8C79340 = { isa = PBXGroup; name = "Products"; children = ( "47B450A6B0342F35F35C5E23", "505974859EAF16A76A93B466", ); sourceTree = "<group>"; };
+		245F5F86628ABB7B2E0AE9AC = { isa = PBXGroup; children = ( "2E53D287BB2F8499D7FF21D4", "26F6DF15FC1B5FA8E6C1DF48", "C1E7C5CFD3D06EE8EF28B5C8", "B05369C57DF4682ED8C79340", ); sourceTree = "<group>"; };
 		B17B35A93697012F1D9F5767 = { isa = XCLocalSwiftPackageReference; relativePath = "../Motor"; };
 		5C8E3247BCF2EF362BF0CF76 = { isa = XCSwiftPackageProductDependency; package = "B17B35A93697012F1D9F5767"; productName = "TurnaroundUI"; };
 		25FDA458B516448407C187D1 = { isa = PBXBuildFile; productRef = "5C8E3247BCF2EF362BF0CF76"; };
@@ -22,7 +22,22 @@
 		C8DDC91FDFAD9AD1CFF29324 = { isa = PBXFrameworksBuildPhase; buildActionMask = "2147483647"; files = ( "25FDA458B516448407C187D1", ); runOnlyForDeploymentPostprocessing = "0"; };
 		AC256C5794BA146801D4D29D = { isa = PBXResourcesBuildPhase; buildActionMask = "2147483647"; files = (  ); runOnlyForDeploymentPostprocessing = "0"; };
 		3C1CDDC2C1B14ECBA1F9D176 = { isa = PBXNativeTarget; name = "Turnaround"; productName = "Turnaround"; buildConfigurationList = "F266C77DB7732F9D9860D753"; buildRules = (  ); dependencies = (  ); buildPhases = ( "F8BE0E8FF587500A3482BBBE", "C8DDC91FDFAD9AD1CFF29324", "AC256C5794BA146801D4D29D", ); fileSystemSynchronizedGroups = ( "2E53D287BB2F8499D7FF21D4", ); packageProductDependencies = ( "5C8E3247BCF2EF362BF0CF76", ); productReference = "47B450A6B0342F35F35C5E23"; productType = "com.apple.product-type.application"; };
-		B261972C1C1F1DC32F4089FF = { isa = PBXProject; attributes = { "BuildIndependentTargetsInParallel" = "1"; "LastUpgradeCheck" = "2660"; }; buildConfigurationList = "B88DD6D437E8AA659CFAB4E2"; developmentRegion = "en"; hasScannedForEncodings = "0"; knownRegions = ( "en", "tr", "Base", ); mainGroup = "245F5F86628ABB7B2E0AE9AC"; minimizedProjectReferenceProxies = "1"; packageReferences = ( "B17B35A93697012F1D9F5767", ); preferredProjectObjectVersion = "77"; productRefGroup = "B05369C57DF4682ED8C79340"; projectDirPath = ""; projectRoot = ""; targets = ( "3C1CDDC2C1B14ECBA1F9D176", ); };
+		26F6DF15FC1B5FA8E6C1DF48 = { isa = PBXFileSystemSynchronizedRootGroup; path = "EkranTestleri"; sourceTree = "<group>"; };
+		505974859EAF16A76A93B466 = { isa = PBXFileReference; explicitFileType = "wrapper.cfbundle"; includeInIndex = "0"; path = "EkranTestleri.xctest"; sourceTree = "BUILT_PRODUCTS_DIR"; };
+		DEBC5E76D2D54700D0473CB0 = { isa = XCSwiftPackageProductDependency; package = "B17B35A93697012F1D9F5767"; productName = "Players"; };
+		817E8A2D46AFFC755EBE4870 = { isa = XCSwiftPackageProductDependency; package = "B17B35A93697012F1D9F5767"; productName = "TurnaroundEngine"; };
+		63B91F53367B60B195226331 = { isa = PBXBuildFile; productRef = "DEBC5E76D2D54700D0473CB0"; };
+		2B5F4AD8BF600CFD4AC3E224 = { isa = PBXBuildFile; productRef = "817E8A2D46AFFC755EBE4870"; };
+		1849C658352A312C0CF053E9 = { isa = PBXContainerItemProxy; containerPortal = "B261972C1C1F1DC32F4089FF"; proxyType = "1"; remoteGlobalIDString = "3C1CDDC2C1B14ECBA1F9D176"; remoteInfo = "Turnaround"; };
+		33C400910C228A7F73AD8E8F = { isa = PBXTargetDependency; target = "3C1CDDC2C1B14ECBA1F9D176"; targetProxy = "1849C658352A312C0CF053E9"; };
+		D73A70BBAB30E8D0EA3802ED = { isa = XCBuildConfiguration; name = "Debug"; buildSettings = { "PRODUCT_NAME" = "EkranTestleri"; "PRODUCT_BUNDLE_IDENTIFIER" = "dev.leventtcaan.turnaround.ekran"; "GENERATE_INFOPLIST_FILE" = "YES"; "TEST_TARGET_NAME" = "Turnaround"; "CODE_SIGN_STYLE" = "Automatic"; "LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"; }; };
+		6564A11A56A30485C5FC2739 = { isa = XCBuildConfiguration; name = "Release"; buildSettings = { "PRODUCT_NAME" = "EkranTestleri"; "PRODUCT_BUNDLE_IDENTIFIER" = "dev.leventtcaan.turnaround.ekran"; "GENERATE_INFOPLIST_FILE" = "YES"; "TEST_TARGET_NAME" = "Turnaround"; "CODE_SIGN_STYLE" = "Automatic"; "LD_RUNPATH_SEARCH_PATHS" = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"; }; };
+		EF0D189387676982003C4039 = { isa = XCConfigurationList; buildConfigurations = ( "D73A70BBAB30E8D0EA3802ED", "6564A11A56A30485C5FC2739", ); defaultConfigurationIsVisible = "0"; defaultConfigurationName = "Release"; };
+		19C5BFEFD7757A278FA5B331 = { isa = PBXSourcesBuildPhase; buildActionMask = "2147483647"; files = (  ); runOnlyForDeploymentPostprocessing = "0"; };
+		57B1CDB270CABDD7BC7D5918 = { isa = PBXFrameworksBuildPhase; buildActionMask = "2147483647"; files = ( "63B91F53367B60B195226331", "2B5F4AD8BF600CFD4AC3E224", ); runOnlyForDeploymentPostprocessing = "0"; };
+		143C6EFA7E7ECE98512B9817 = { isa = PBXResourcesBuildPhase; buildActionMask = "2147483647"; files = (  ); runOnlyForDeploymentPostprocessing = "0"; };
+		E88A254CE4248CCA0A7A84EB = { isa = PBXNativeTarget; name = "EkranTestleri"; productName = "EkranTestleri"; buildConfigurationList = "EF0D189387676982003C4039"; buildRules = (  ); dependencies = ( "33C400910C228A7F73AD8E8F", ); buildPhases = ( "19C5BFEFD7757A278FA5B331", "57B1CDB270CABDD7BC7D5918", "143C6EFA7E7ECE98512B9817", ); fileSystemSynchronizedGroups = ( "26F6DF15FC1B5FA8E6C1DF48", ); packageProductDependencies = ( "DEBC5E76D2D54700D0473CB0", "817E8A2D46AFFC755EBE4870", ); productReference = "505974859EAF16A76A93B466"; productType = "com.apple.product-type.bundle.ui-testing"; };
+		B261972C1C1F1DC32F4089FF = { isa = PBXProject; attributes = { "BuildIndependentTargetsInParallel" = "1"; "LastUpgradeCheck" = "2660"; }; buildConfigurationList = "B88DD6D437E8AA659CFAB4E2"; developmentRegion = "en"; hasScannedForEncodings = "0"; knownRegions = ( "en", "tr", "Base", ); mainGroup = "245F5F86628ABB7B2E0AE9AC"; minimizedProjectReferenceProxies = "1"; packageReferences = ( "B17B35A93697012F1D9F5767", ); preferredProjectObjectVersion = "77"; productRefGroup = "B05369C57DF4682ED8C79340"; projectDirPath = ""; projectRoot = ""; targets = ( "3C1CDDC2C1B14ECBA1F9D176", "E88A254CE4248CCA0A7A84EB", ); };
 	};
 	rootObject = B261972C1C1F1DC32F4089FF;
 }

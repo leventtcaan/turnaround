@@ -24,7 +24,7 @@ struct RedoView: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text(words.say("ui.redo")).font(.system(.title2, design: .serif).weight(.bold))
                         Spacer(minLength: 8)
-                        TextButton(words.say("ui.close")) { dismiss() }
+                        TextButton(words.say("ui.close")) { dismiss() }.accessibilityIdentifier("close")
                     }
                     .dynamicTypeSize(...DynamicTypeSize.accessibility1) // a longer word would break beside the button
                     .id("top")

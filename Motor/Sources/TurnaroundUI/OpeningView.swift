@@ -26,7 +26,7 @@ struct OpeningView: View {
             line("ui.open.sales", words.money(game.figure("sales", week: 0)!.value), up: true)
             line("ui.net", words.money(game.figure("profit", week: 0)!.value, signed: true), up: false)
             Handwritten(text: words.say("ui.open.why"), size: 25)
-            Button(words.say(lesson ? "ui.open.look" : "ui.openshop")) { if lesson { withAnimation { slips = true } } else { done() } }.buttonStyle(PenButton(loud: true))
+            Button(words.say(lesson ? "ui.open.look" : "ui.openshop")) { if lesson { withAnimation { slips = true } } else { done() } }.buttonStyle(PenButton(loud: true)).accessibilityIdentifier("open.next")
             if lesson { TextButton(words.say("ui.open.skip"), wide: true, act: done) }
         }
         .padding(.horizontal, 24).padding(.vertical, 40)
@@ -91,7 +91,7 @@ struct SlipMatch: View {
                     .overlay { if picked == x.id && !is_ { PenBox(seed: 5).stroke(Ink.red, lineWidth: 2) } }
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).allowsHitTesting(!is_).accessibilityAddTraits(picked == x.id ? .isSelected : [])
+                .buttonStyle(.plain).allowsHitTesting(!is_).accessibilityAddTraits(picked == x.id ? .isSelected : []).accessibilityIdentifier("slip.\(x.id)")
             }
             if matched.count < 3 {
                 VStack(spacing: 10) {
@@ -104,13 +104,13 @@ struct SlipMatch: View {
                             }
                             .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading).foregroundStyle(Ink.ink).sticky(tilt: 0.4)
                         }
-                        .buttonStyle(.plain).opacity(picked == nil ? 0.75 : 1)
+                        .buttonStyle(.plain).opacity(picked == nil ? 0.75 : 1).accessibilityIdentifier("bill.\(x.id)")
                     }
                 }
                 TextButton(words.say("ui.open.skip"), wide: true, act: done)
             } else {
                 Text(words.say("ui.open.loser")).font(.system(.title3, design: .serif))
-                Button(words.say("ui.openshop"), action: done).buttonStyle(PenButton(loud: true))
+                Button(words.say("ui.openshop"), action: done).buttonStyle(PenButton(loud: true)).accessibilityIdentifier("open.done")
             }
         }
         .foregroundStyle(Ink.ink).padding(.horizontal, 22).padding(.vertical, 26)
