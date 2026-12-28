@@ -1,7 +1,7 @@
 name: Screens
 
 # Plays shops from start to end on the simulator. It costs macOS minutes, so it runs only when asked:
-# push ekran/<name>. Shops and modes in the name choose what is played (ekran/laundry-en, ekran/books-gym); without any, four shops in all three modes.
+# push ekran/<name>. Shops and modes in the name choose what is played (ekran/laundry-en, ekran/books-gym, or single games: ekran/books_tr-gym_large); without any, four shops in all three modes.
 on:
   push:
     branches: ["ekran/**"]
@@ -22,17 +22,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     outputs:
-      shops: ${{ steps.p.outputs.shops }}
-      modes: ${{ steps.p.outputs.modes }}
+      games: ${{ steps.p.outputs.games }}
     steps:
       - id: p
         run: |
-          SHOPS=""; MODES=""
-          for t in $(echo "${GITHUB_REF_NAME#ekran/}" | tr -c 'a-z\n' ' '); do
-            case "$t" in pizza|laundry|books|gym|florist) SHOPS="$SHOPS,\"$t\"";; en|tr|large) MODES="$MODES,\"$t\"";; esac
-          done
-          SHOPS="[${SHOPS#,}]"; [ "$SHOPS" != "[]" ] || SHOPS='["laundry","books","gym","florist"]'; MODES="[${MODES#,}]"; [ "$MODES" != "[]" ] || MODES='["en","tr","large"]'
-          { echo "shops=$SHOPS"; echo "modes=$MODES"; } | tee -a "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import json, os
+          SHOPS, MODES = ["pizza", "laundry", "books", "gym", "florist"], ["en", "tr", "large"]
+          t = os.environ["GITHUB_REF_NAME"].removeprefix("ekran/").split("-")
+          games = [x.split("_") for x in t if "_" in x]  # books_tr: just that one
+          games = games or [[a, b] for a in ([x for x in t if x in SHOPS] or SHOPS[1:]) for b in ([x for x in t if x in MODES] or MODES)]
+          assert all(a in SHOPS and b in MODES for a, b in games), games
+          out = "games=" + json.dumps({"include": [{"shop": a, "mode": b} for a, b in games]})
+          print(out); open(os.environ["GITHUB_OUTPUT"], "a").write(out + "\n")
+          PY
 
   build:
     name: Build once
@@ -65,9 +68,7 @@ jobs:
     timeout-minutes: 18
     strategy:
       fail-fast: false
-      matrix:
-        shop: ${{ fromJSON(needs.plan.outputs.shops) }}
-        mode: ${{ fromJSON(needs.plan.outputs.modes) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.games) }}
     env:
       GH_TOKEN: ${{ github.token }}
       MODES: ${{ matrix.mode }}

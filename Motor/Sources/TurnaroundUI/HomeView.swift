@@ -23,7 +23,7 @@ public struct RootView: View {
             }
         }
         .environment(store).environment(store.till).environment(\.words, store.words)
-        .tint(Ink.ink).preferredColorScheme(.light)
+        .tint(Ink.ink).environment(\.colorScheme, .light)
         .task { await store.till.open() }
     }
 }

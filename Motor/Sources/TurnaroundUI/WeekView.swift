@@ -34,9 +34,10 @@ struct WeekView: View {
             footer
         }
         .background(Desk(shop: game.shop.id))
-        .sheet(item: $why) { WhySheet(game: game, id: $0.id, week: $0.week).presentationDetents([.medium, .large]) }
+        .sheet(item: $why) { WhySheet(game: game, id: $0.id, week: $0.week).presentationDetents([.medium, .large]).environment(\.colorScheme, .light) }
         .overlay { if let turned { WeekTurn(game: game, weeks: turned...max(turned, game.state.lastClosedWeek)) { page = .today; self.turned = nil } } }
         .sensoryFeedback(.impact(weight: .light), trigger: game.state.history.count)
+        .preferredColorScheme(turned == nil ? .dark : .light) // only for the clock: white on the coloured bar; nothing in the game follows it
     }
 
     private var wants: String { words.say("ui.bankwants", ["a": .money(game.nextPayment.amount), "n": .n(game.nextPayment.week)]) }
