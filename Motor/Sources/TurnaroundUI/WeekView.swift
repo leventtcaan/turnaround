@@ -487,7 +487,7 @@ struct PeoplePage: View {
     private func heart(_ p: String) -> some View {
         HStack(spacing: 7) {
             Image(systemName: "heart.fill").font(.caption).foregroundStyle(Ink.red).accessibilityHidden(true)
-            Meter(share: Double(game.trust(p)) / 100, color: game.trust(p) < 40 ? Ink.red : Ink.green).frame(width: 90)
+            Meter(share: Double(game.trust(p)) / 100, color: game.trust(p) < 40 ? Ink.red : Ink.green).frame(minWidth: 40, maxWidth: 90)
         }
     }
     private func mood(_ p: String) -> some View {
