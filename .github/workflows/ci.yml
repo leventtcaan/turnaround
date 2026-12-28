@@ -77,6 +77,10 @@ jobs:
           assert icons, "no AppIcon in Assets.car"
           assert info["CFBundleIcons"]["CFBundlePrimaryIcon"]["CFBundleIconName"] == "AppIcon", "Info.plist does not name the icon"
           assert sorted(info["CFBundleLocalizations"]) == ["en", "tr"], info["CFBundleLocalizations"]
+          for lang, name in (("en", "Busy and Broke"), ("tr", "Boş Kasa")):
+              found = plistlib.load(open(sys.argv[2].replace("Info.plist", f"{lang}.lproj/InfoPlist.strings"), "rb"))["CFBundleDisplayName"]
+              print("home screen name:", lang, found)
+              assert found == name, found
           PY
           EXTRA="$(find "$A" -name '*.lproj' ! -name en.lproj ! -name tr.lproj ! -name Base.lproj)"
           test -z "$EXTRA" || { echo "::error::unexpected language: $EXTRA"; exit 1; }

@@ -1,6 +1,6 @@
 # İkinci oyun: dükkân kurtarma simülatörü (28 Aralık 2026)
 
-Sahibi: ana oturum. Çalışma adı `Turnaround`; kesin ad App Store ve marka kontrolünden sonra.
+Sahibi: ana oturum. Ad: Busy and Broke / Dolu Dükkân Boş Kasa (Levent, 28 Aralık 2026); koddaki çalışma adı `Turnaround`.
 
 ## Tek cümle
 Batmakta olan bir dükkânı devraldın. Bankanın kapıya dayanmasına 10 hafta var. Para nereden kaçıyor, bul ve kurtar.

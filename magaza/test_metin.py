@@ -29,6 +29,8 @@ class Metin(unittest.TestCase):
     def test_anahtar_kelimeler(self):
         for d in DILLER:
             with self.subTest(dil=d): self.assertEqual(anahtar_sorunlari(oku(d, "name"), oku(d, "subtitle"), oku(d, "keywords")), [])
+    def test_ad_oyundakiyle_ayni(self):
+        for d, dil in DILLER.items(): self.assertEqual(oku(d, "name").split(":")[0], oyun("ui", "ui.title", dil))
     def test_ad_ve_alt_baslikta_fiyat_yok(self):
         for d in DILLER:
             for a in ("name", "subtitle", "keywords"): self.assertIsNone(FIYAT.search(oku(d, a)), (d, a))

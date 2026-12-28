@@ -1,4 +1,6 @@
-# Ad önerisi (28 Aralık 2026)
+# Ad (28 Aralık 2026)
+
+**Karar (Levent): Busy and Broke / Dolu Dükkân Boş Kasa.** Aşağısı seçimden önceki kıyas.
 
 "Turnaround" bırakılmalı: ABD App Store'da adı birebir bu olan ya da bununla başlayan uygulamalar var ("Turnaround: Call Sheets", "Turnaround Adventure", "Turnaround Simulator").
 
@@ -19,5 +21,5 @@
 ## Elenenler
 Where the Money Goes, The Money Leak (bütçe uygulamalarıyla karışır) · Ten Weeks Left, Ten Weeks to Save It (hafta sayacı ve birikim uygulamaları) · Out of the Red, Take the Keys (oyunu anlatmıyor) · The Till Is Short, Kasa Açığı (dar anlamlı).
 
-## Ad seçilince değişecek yerler
-`ui.title` (`Motor/.../Strings/ui.txt`), `INFOPLIST_KEY_CFBundleDisplayName` (`Uygulama/Araclar/proje_uret.py`; Türkçe ad için `InfoPlist.strings`), `metin/*/name.txt`, `app-review-notu.md`.
+## Adın geçtiği yerler
+Oyun içi başlık `ui.title` (`Motor/.../Strings/ui.txt`) · ana ekrandaki ad `Uygulama/App/*.lproj/InfoPlist.strings`: "Busy and Broke" ve "Boş Kasa" (uzun Türkçe ad ikonun altında kesilir) · `metin/*/name.txt` · `app-review-notu.md`. Paket kimliği `dev.leventtcaan.turnaround` değişmedi, oyuncu görmez.

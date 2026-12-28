@@ -1,4 +1,6 @@
-# Turnaround (çalışma adı)
+# Busy and Broke / Dolu Dükkân Boş Kasa
+
+Kod, depo ve uygulama kimliği eski çalışma adını taşır: `Turnaround`.
 
 On haftada batan bir dükkânı kurtarma oyunu: paranın nereye kaçtığını bul, kanıtla, düzelt, bankaya öde. Beş dükkân, İngilizce ve Türkçe.
 
@@ -30,4 +32,4 @@ Uygulama: `Uygulama/Turnaround.xcodeproj` dosyasını Xcode'da aç, `Turnaround`
 - `goruntuler/` dükkân çizimleri eklenmeden önce çekildi, yenilenecek.
 - Satın alma ve sesli okuyucu (VoiceOver, kulakla) cihazda denenmedi.
 - Simge bu Mac'te derlenemiyor (iOS bileşeni yok), GitHub'da derlendiği görüldü (28 Aralık 2026).
-- Oyunun adı, App Store kaydı ve `dev.leventtcaan.turnaround` kimliği henüz alınmadı.
+- Ad seçildi (28 Aralık 2026) ama App Store Connect'te henüz alınmadı; App Store kaydı ve `dev.leventtcaan.turnaround` kimliği henüz alınmadı.

@@ -1,6 +1,6 @@
 # ui.title
-en: Turnaround
-tr: Turnaround
+en: Busy and Broke
+tr: Dolu Dükkân Boş Kasa
 # ui.tagline
 en: {weeks} weeks. One shop. Find out where the money goes.
 tr: {weeks} hafta. Bir dükkân. Para nereye gidiyor, bul.
