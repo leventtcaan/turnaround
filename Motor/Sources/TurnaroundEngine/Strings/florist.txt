@@ -968,8 +968,8 @@ tr: Her düğün zarar ettiriyordu de
 en: They ask for figures. You promise figures. By then all three are married and happy, and it goes away.
 tr: Rakam istiyorlar. Rakam sözü veriyorsun. O arada üçü de evlenip mutlu oluyor, konu kapanıyor.
 # florist.claim.refuse.after.bad
-en: They ask for figures. You never worked one out. Love is patient. Lawyers are not.
-tr: Rakam istiyorlar. Hiç hesaplamamışsın. Aşk sabırlıdır. Avukatlar değil.
+en: They ask for figures that show a loss. You have none. Love is patient. Lawyers are not.
+tr: Zararı gösteren rakam istiyorlar. Sende öyle bir rakam yok. Aşk sabırlıdır, avukatlar değil.
 # florist.lastweek
 en: The last flowers of the season
 tr: Mevsimin son çiçekleri
@@ -1044,8 +1044,8 @@ tr: Kâğıdını iki kez okuyor. "Kemer dahil mi?" diyor. "Kemeri kim dahil etm
 en: "Costs more than what?" asks Grace. You say it feels like a lot of flowers. She says that is the idea.
 tr: "Neye göre pahalı?" diyor Grace. Çok çiçek gibi geliyor diyorsun. Amaç da o zaten diyor.
 # florist.grace.smaller
-en: One arch, eight tables, no exceptions
-tr: Bir kemer, sekiz masa, istisna yok
+en: One arch, eight tables; the price may drop to $400
+tr: Bir kemer, sekiz masa; fiyat 400 dolara inebilir
 # florist.grace.smaller.after.yes
 en: One bride asks for the second arch. You draw a line through it. She looks at the line and says it is quite elegant.
 tr: Bir gelin ikinci kemeri istiyor. Üstünü çiziyorsun. Çizgiye bakıyor, epey zarif diyor.
@@ -1377,3 +1377,6 @@ tr: Listeden doksan kilometre fazla, konuştuğunuz gibi. Bulmaca bitmiş.
 # florist.papers.below
 en: Your rent is already below the street. Fold the paper and say nothing.
 tr: Kiran zaten sokaktan ucuz. Kâğıdı katla, bir şey söyleme.
+# florist.thermometer.seal
+en: The door holds now, but the motor still gives up before morning. Some of the roses do too.
+tr: Kapı artık tutuyor ama motor yine sabaha varmadan pes ediyor. Güllerin bir kısmı da.

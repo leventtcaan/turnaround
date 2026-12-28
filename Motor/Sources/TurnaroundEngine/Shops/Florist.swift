@@ -174,7 +174,7 @@ extension Catalog {
                 Option("no", [.trust("kaplan", -3)]),
             ]),
             Scene("sink", "kaplan", needs: ["mei"], weeks: 2...11, [
-                Option("fix", [.cash(-usd(400)), .chance(650, [.mod("rent", -usd(200), weeks: 2), .trust("kaplan", 6)], [.trust("kaplan", -3)])]),
+                Option("fix", [.cash(-usd(400)), .chance(650, [.mod("rent", -usd(200), weeks: 1), .trust("kaplan", 6)], [.trust("kaplan", -3)])]),
                 Option("bucket", [.cash(-usd(50)), .trust("mei", -5), .trust("kaplan", 3)]),
                 Option("withhold", [.mod("rent", -usd(400), weeks: 1), .trust("kaplan", -28)]),
             ]),
@@ -281,9 +281,9 @@ extension Catalog {
                              remark: s.remark("florist.quote", bad ? "bad" : s.decoy == "weddings" ? "odd" : "fine"), proof: bad)
             },
             Look("thermometer", proves: "cold", when: { $0.stale("thermometer") }) { s in
-                let bad = s.value("waste") > 200, small = !bad && s.did("cold", "daily") && s.closed["cold"] != nil && !s.did("cold", "repair")
-                return .init([.init("florist.thermometer.evening", 4, .count), .init("florist.thermometer.night", bad || small ? 15 : s.decoy == "cold" ? 6 : 4, .count), .init("florist.thermometer.want", 4, .count)],
-                             remark: s.remark("florist.thermometer", bad ? "bad" : small ? "small" : s.decoy == "cold" ? "odd" : "fine"), proof: bad)
+                let bad = s.value("waste") > 200, small = !bad && s.did("cold", "daily") && s.closed["cold"] != nil && !s.did("cold", "repair"), seal = !bad && s.did("cold", "seal") && s.closed["cold"] != nil && !s.did("cold", "repair")
+                return .init([.init("florist.thermometer.evening", 4, .count), .init("florist.thermometer.night", bad || small ? 15 : seal ? 9 : s.decoy == "cold" ? 6 : 4, .count), .init("florist.thermometer.want", 4, .count)],
+                             remark: s.remark("florist.thermometer", bad ? "bad" : small ? "small" : seal ? "seal" : s.decoy == "cold" ? "odd" : "fine"), proof: bad)
             },
             Look("odometer", proves: "van", when: { $0.stale("odometer") && !$0.did("jonah", "courier") }) { s in
                 let w = s.lastClosedWeek, x = s.value("detour"), bad = x > 200, n = s.ledger.sum(["deliveries"], week: w)
@@ -321,7 +321,7 @@ extension Catalog {
             Note("n.odd.van", "jonah", weeks: 1...5, urgent: true) { $0.decoy == "van" },
             Note("n.after.grace", "grace", urgent: true) { $0.has("listsettled") },
             Note("n.after.gracegone", "grace", urgent: true) { $0.did("grace", "stop") },
-            Note("n.after.cold", "mei", urgent: true) { $0.did("cold") },
+            Note("n.after.cold", "mei", urgent: true) { $0.closed["cold"] != nil && $0.did("cold") },
             Note("n.after.jonah", "jonah", urgent: true) { $0.has("vansettled") },
             Note("n.after.keys", "mei", urgent: true) { $0.did("jonah", "keys") },
             Note("n.after.courier", "jonah", urgent: true) { $0.did("jonah", "courier") },

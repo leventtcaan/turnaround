@@ -113,7 +113,7 @@ extension Catalog {
             ]),
             Scene("conference", "priya", needs: ["nadia"], weeks: 2...11, when: { !$0.did("hotel", "end") }, [
                 Option("take", [.cash(usd(510), "cash/catering"), .cash(-usd(270), "cash/catering"), .trust("priya", 10), .trust("nadia", -5)]),
-                Option("double", [.chance(450, [.cash(usd(900), "cash/catering"), .cash(-usd(270), "cash/catering"), .trust("nadia", -5)], [.trust("priya", -8)])]),
+                Option("double", [.chance(450, [.cash(usd(1_020), "cash/catering"), .cash(-usd(270), "cash/catering"), .trust("nadia", -5)], [.trust("priya", -8)])]),
                 Option("no", [.trust("priya", -8)]),
             ]),
             Scene("lint", needs: ["nadia"], weeks: 3...11, [
@@ -270,7 +270,7 @@ extension Catalog {
             Look("saturday", when: { !$0.looked("saturday") }) { s in
                 let w = s.lastClosedWeek, n = s.ledger.sum(["customers"], week: w)
                 return .init([.init("laundry.saturday.served", n, .count), .init("laundry.saturday.away", s.ledger.sum(["turnedaway"], week: w), .count),
-                              .init("laundry.saturday.room", s.lasting("room"), .count)],
+                              .init("laundry.saturday.room", s.lasting("room") - max(0, s.ledger.sum(["hotelloads"], week: w) - 60) * 6 / 10, .count)],
                              remark: s.remark("laundry.saturday", s.ledger.sum(["turnedaway"], week: w) > 0 ? "full" : "slack"), proof: false)
             },
             Look("vents", when: { !$0.looked("vents") && !$0.did("dryers", "new") }) { s in
@@ -301,7 +301,7 @@ extension Catalog {
             Note("n.after.gus", "gus", urgent: true) { $0.has("gussettled") },
             Note("n.after.gusgone", "nadia", urgent: true) { $0.did("gus", "locks") },
             Note("n.after.hotel", "priya", urgent: true) { $0.closed["hotel"] != nil && ($0.did("hotel", "cap") || $0.did("hotel", "weight")) },
-            Note("n.after.floor", "teresa", urgent: true) { $0.did("floor") },
+            Note("n.after.floor", "teresa", urgent: true) { $0.closed["pipe"] != nil && $0.did("floor") },
             Note("n.after.prices", "omar") { $0.did("prices", "wash") },
             Note("n.full", "nadia", weeks: 2...11) { s in s.ledger.sum(["turnedaway"], week: s.lastClosedWeek) > 25 },
             Note("n.nadia.low", "nadia") { $0.trust("nadia") < 42 },

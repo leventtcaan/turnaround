@@ -86,4 +86,19 @@ import XCTest
         let a = open(); a.start("pizza", .normal); playToTheEnd(a)
         XCTAssertTrue(a.causesFound("pizza").isEmpty)
     }
+
+    /// A challenge left half played on Sunday is still there on Monday, and so is the new one afterwards.
+    func testMondayDoesNotThrowAwayAHalfPlayedChallenge() {
+        let a = open(); a.today = Date(timeIntervalSince1970: 1_800_000_000); a.startChallenge()
+        let old = a.challenge.number, seed = a.game!.state.seed
+        while let c = a.game!.openCards.first { a.play(.card(c.id, a.game!.legalOptions(card: c.id).first { $0.id != "sell" }!.id)) }
+        a.play(.endWeek); a.leave()
+        a.today = a.today.addingTimeInterval(8 * 86_400); XCTAssertNotEqual(a.challenge.number, old)
+        a.startChallenge(); XCTAssertEqual(a.game!.state.seed, seed); XCTAssertEqual(a.game!.state.week, 2); XCTAssertEqual(a.openChallenge, old)
+        while let g = a.game, !g.isOver {
+            if let c = g.openCards.first { a.play(.card(c.id, g.legalOptions(card: c.id).first { $0.id != "sell" }!.id)) } else { a.play(.endWeek) }
+        }
+        a.leave(); XCTAssertNil(a.challengeResult)
+        a.startChallenge(); XCTAssertNotEqual(a.game!.state.seed, seed); XCTAssertNotEqual(a.openChallenge, old)
+    }
 }

@@ -920,8 +920,8 @@ tr: Torbalar ağırdı diye cevap yaz
 en: "How heavy?" they ask, and then settle quickly, as if they knew.
 tr: "Ne kadar ağır?" diye soruyorlar, sonra biliyorlarmış gibi hemen anlaşıyorlar.
 # laundry.hotel_notice.refuse.after.bad
-en: "How heavy?" they ask. You never weighed one. You pay, with costs.
-tr: "Ne kadar ağır?" diye soruyorlar. Gösterecek bir ölçümün yok. Masraflarıyla ödüyorsun.
+en: "How heavy?" they ask. You have no number that says "too heavy". You pay, with costs.
+tr: "Ne kadar ağır?" diye soruyorlar. Fazla ağır olduğunu gösteren bir ölçümün yok. Masraflarıyla ödüyorsun.
 # laundry.lastweek
 en: The last week
 tr: Son hafta

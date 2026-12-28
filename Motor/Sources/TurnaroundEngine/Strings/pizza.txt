@@ -1072,8 +1072,8 @@ tr: Faturasını tartının yanına koyuyorsun. Vic ikisine uzun uzun bakıyor. 
 en: "What exactly is short?" You have nothing to show him. He leaves insulted, and the next invoices are dearer.
 tr: "Eksik olan ne, söyle." Gösterecek bir şeyin yok. Kırılıp gidiyor, sonraki faturalar daha pahalı geliyor.
 # pizza.vic.switch
-en: Move to Northfield Dairy
-tr: Northfield Süt'e geç
+en: Move to Northfield Dairy, $10 a kilo
+tr: Northfield Süt'e geç, kilosu 10 $
 # pizza.vic.switch.after
 en: Northfield wants a deposit, charges ten dollars a kilo and is late the first week. After that they are never late.
 tr: Northfield depozito istiyor, kilosu on dolar, ilk hafta gecikiyor. Ondan sonra bir daha gecikmiyor.

@@ -105,7 +105,7 @@ extension Catalog {
             ]),
             Scene("schoolorder", weeks: 2...11, [
                 Option("take", [.cash(usd(720), "cash/catering"), .cash(-usd(480), "cash/catering"), .trust("theo", -4), .rep(1)]),
-                Option("price", [.chance(450, [.cash(usd(910), "cash/catering"), .cash(-usd(480), "cash/catering"), .trust("theo", -4)], [])]),
+                Option("price", [.chance(450, [.cash(usd(1_080), "cash/catering"), .cash(-usd(480), "cash/catering"), .trust("theo", -4)], [])]),
                 Option("no", []),
             ]),
             Scene("thief", "harriet", weeks: 2...11, [
@@ -150,7 +150,7 @@ extension Catalog {
                 Option("no", [.trust("adeyemi", -3)]),
             ]),
             Scene("stairs", "adeyemi", weeks: 2...11, [
-                Option("fix", [.cash(-usd(390)), .chance(650, [.mod("rent", -usd(200), weeks: 2), .trust("adeyemi", 6)], [.trust("adeyemi", -3)])]),
+                Option("fix", [.cash(-usd(390)), .chance(650, [.mod("rent", -usd(195), weeks: 1), .trust("adeyemi", 6)], [.trust("adeyemi", -3)])]),
                 Option("rope", [.cash(-usd(30)), .mod("customers", -10, weeks: 4), .trust("adeyemi", 3)]),
                 Option("withhold", [.mod("rent", -usd(480), weeks: 1), .trust("adeyemi", -28)]),
             ]),
@@ -313,7 +313,7 @@ extension Catalog {
             Note("n.odd.card", "harriet", weeks: 2...5, urgent: true) { $0.decoy == "card" },
             Note("n.after.janet", "janet", urgent: true) { $0.has("ordersettled") },
             Note("n.after.janetgone", "janet", urgent: true) { $0.did("janet", "switch") },
-            Note("n.after.post", "theo", urgent: true) { $0.did("post") },
+            Note("n.after.post", "theo", urgent: true) { $0.closed["postage"] != nil && $0.did("post") },
             Note("n.after.card", "lund", urgent: true) { $0.did("card") },
             Note("n.after.case", "lund", urgent: true) { $0.did("glasscase") },
             Note("n.after.prices", "lund") { $0.did("prices") },

@@ -122,13 +122,16 @@ public final class Store {
     /// One try a week; the first result is the one that counts.
     var challengeResult: Finished? { file.finished.first { $0.challenge == challenge.number } }
     func startChallenge() {
-        let c = challenge
-        if unfinished("challenge")?.seed != c.seed { file.games["challenge"] = Game(shop: c.shop, seed: c.seed, difficulty: .normal).state }
-        file.challenge = c.number
+        // One that is half played is finished first; it keeps its own week's number.
+        if unfinished("challenge") == nil {
+            let c = challenge
+            file.games["challenge"] = Game(shop: c.shop, seed: c.seed, difficulty: .normal).state; file.challenge = c.number
+        }
         open = "challenge"; save()
     }
 
     /// The number of the challenge that is on the table, not of the week it happens to be read in.
+    var runningChallenge: Int? { file.challenge }
     var openChallenge: Int? { open == "challenge" ? file.challenge ?? challenge.number : nil }
 
     // MARK: what is on the shelf

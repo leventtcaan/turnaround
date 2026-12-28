@@ -75,20 +75,21 @@ struct HomeView: View {
     }
 
     private var challenge: some View {
-        let c = store.challenge
-        return Button { if store.unread("challenge") { store.open = "challenge" } else { store.today = Date(); if store.challengeResult == nil { store.startChallenge() } } } label: {
+        let running = store.unfinished("challenge"), c = store.challenge
+        let number = running == nil ? c.number : store.runningChallenge ?? c.number, shop = running?.shop ?? c.shop, done = running == nil ? store.challengeResult : nil
+        return Button { if store.unread("challenge") { store.open = "challenge" } else { store.today = Date(); if store.unfinished("challenge") != nil || store.challengeResult == nil { store.startChallenge() } } } label: {
             VStack(alignment: .leading, spacing: 5) {
-                Handwritten(text: words.say("ui.challenge", ["n": .n(c.number)]), size: 22, color: Ink.ink)
-                Text(words.say("ui.challenge.about", ["shop": .word("shop.\(c.shop).name")])).font(.prose)
-                if let r = store.challengeResult {
+                Handwritten(text: words.say("ui.challenge", ["n": .n(number)]), size: 22, color: Ink.ink)
+                Text(words.say("ui.challenge.about", ["shop": .word("shop.\(shop).name")])).font(.prose)
+                if let r = done {
                     Text(words.say("ui.challenge.done", ["n": .n(r.score), "g": .word(r.grade)])).font(.typed(15, bold: true))
-                } else if let g = store.unfinished("challenge"), g.seed == c.seed {
+                } else if let g = running {
                     Text(words.say("ui.continue", ["n": .n(g.week)])).font(.typed(15, bold: true))
                 }
             }
             .multilineTextAlignment(.leading).foregroundStyle(Ink.ink).sticky(tilt: -0.8)
         }
-        .buttonStyle(.plain).disabled(store.challengeResult != nil && !store.unread("challenge"))
+        .buttonStyle(.plain).disabled(done != nil && !store.unread("challenge"))
     }
 
     private func door(_ s: Shop, _ i: Int) -> some View {

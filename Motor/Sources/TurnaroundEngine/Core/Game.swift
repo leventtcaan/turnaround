@@ -359,7 +359,7 @@ public struct PriceTag: Sendable, Equatable {
     /// The same for other kinds of work: deliveries, sessions, parcels and so on.
     public struct Fewer: Sendable, Equatable { public let what: String, least: Int, most: Int }
     public var fewer: [Fewer] = []
-    static let work = ["deliveries", "sessions", "passes", "parcels", "service", "hotelbags"]
+    static let work = ["deliveries", "sessions", "passes", "parcels", "service", "hotelbags", "weddings"]
     /// What it can cost on top of `now`, depending on something the player cannot see from here.
     public var perhaps: Cents = 0
 }
@@ -397,6 +397,9 @@ extension Game {
             switch e {
             case let .cash(a, _): t.now += a
             case let .mod(n, d, weeks) where n.hasPrefix("wage.") || Game.bills.contains(n): t.weekly.append(.init(amount: -d, weeks: weeks.map { min($0, Game.weeks - state.week + 1) }))
+            // A running saving or extra cost that this puts an end to.
+            case let .end(n) where n.hasPrefix("wage.") || Game.bills.contains(n):
+                for m in state.activeMods(n) { t.weekly.append(.init(amount: m.delta, weeks: m.until.map { min($0, Game.weeks) - state.week + 1 })) }
             case let .owe(a, weeks):
                 let left = Game.weeks - state.week + 1
                 t.weekly.append(.init(amount: -a, weeks: min(weeks, left))); t.rest += a * max(0, weeks - left)

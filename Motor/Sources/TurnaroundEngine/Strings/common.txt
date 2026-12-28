@@ -394,3 +394,6 @@ tr: İlk kaçağın çoğunu {n}. haftada kapattın
 # score.second.mostly
 en: Closed most of the second leak in week {n}
 tr: İkinci kaçağın çoğunu {n}. haftada kapattın
+# work.weddings
+en: weddings
+tr: düğün
