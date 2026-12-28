@@ -325,7 +325,7 @@ extension Catalog {
             Look("tillroll", proves: "voids", when: { $0.stale("tillroll") }) { s in
                 let all = s.ledger.sum(["voided"], week: s.lastClosedWeek), paid = s.ledger.sum(["voided/paid"], week: s.lastClosedWeek), bad = s.value("voids") > 0
                 return .init([.init("pizza.tillroll.all", all, .count), .init("pizza.tillroll.paid", paid, .count),
-                              .init("pizza.tillroll.danny", bad ? paid * 95 / 100 : paid / 2, .count), .init("pizza.tillroll.spring", 8, .count)],
+                              .init("pizza.tillroll.late", bad ? paid * 95 / 100 : paid / 2, .count), .init("pizza.tillroll.spring", 8, .count)],
                              remark: s.remark("pizza.tillroll", bad ? "bad" : all > 13 ? "odd" : "fine"), proof: bad)
             },
             Look("costbox", proves: "deal", when: { $0.stale("costbox") && $0.value("boxshare") > 0 }) { s in

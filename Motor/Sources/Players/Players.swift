@@ -237,6 +237,12 @@ public let guides: [String: Guide] = [
         func f(_ id: String) -> Int { abs(g.figure(id, week: w)!.value) }
         return rank(["pipe": f("laundry.litres") * 100 / 70, "coins": 90 + (100 - f("laundry.found")) * 2, "hotel": f("laundry.perbag") * 8])
     },
+    "books": Guide(proof: ["order": "backroom", "postage": "parcel", "card": "stamps"],
+                   fixes: ["order": ["janet.returns", "janet.cancel", "janet.switch"], "postage": ["post.slow", "post.charge", "post.collect"], "card": ["card.new", "card.stop"]], first: "inventory") { g in
+        let w = g.state.lastClosedWeek
+        func f(_ id: String) -> Int { abs(g.figure(id, week: w)!.value) }
+        return rank(["order": 100 + (f("books.arrive") - 100) * 3, "postage": f("books.perparcel") / 7, "card": 50 + f("books.free") * 6])
+    },
 ]
 
 private func rank(_ d: [String: Int]) -> [(String, Bool)] { d.sorted { ($0.value, $0.key) > ($1.value, $1.key) }.map { ($0.key, $0.value >= 112) } }

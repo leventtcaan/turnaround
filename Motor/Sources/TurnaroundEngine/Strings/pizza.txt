@@ -245,8 +245,8 @@ tr: Tutuyor. Şoför hep böyle misin diye soruyor.
 en: Read the till roll
 tr: Kasa rulosunu oku
 # pizza.tillroll.body
-en: Last week's roll, all eleven metres of it. Look at what was cancelled, when, and by whom.
-tr: Geçen haftanın rulosu, on bir metre. Neyin, ne zaman, kim tarafından iptal edildiğine bak.
+en: Last week's roll, all eleven metres of it. Look at what was cancelled, and when.
+tr: Geçen haftanın rulosu, on bir metre. Neyin, ne zaman iptal edildiğine bak.
 # pizza.tillroll.all
 en: Orders cancelled last week
 tr: Geçen hafta iptal edilen sipariş
@@ -257,8 +257,8 @@ tr: Bunlardan müşteri ödedikten sonra iptal edilen
 en: A normal week last spring
 tr: Geçen bahar normal bir hafta
 # pizza.tillroll.bad
-en: The paid ones were all cash, all after nine, and cancelled within a minute or two.
-tr: Ödenmiş olanların hepsi nakit, hepsi akşam dokuzdan sonra, bir iki dakika içinde iptal edilmiş.
+en: The paid ones were all cash, and all cancelled within a minute or two.
+tr: Ödenmiş olanların hepsi nakit, hepsi bir iki dakika içinde iptal edilmiş.
 # pizza.tillroll.odd
 en: A bit more than usual. Most are app orders that printed twice, spread over the whole day.
 tr: Her zamankinden biraz fazla. Çoğu iki kez basılan uygulama siparişi, bütün güne yayılmış.
@@ -1318,9 +1318,9 @@ tr: İkisi gitti, biri kaldı. Sonra kalanı sayacağım.
 # pizza.n.bank.last
 en: I'll be at my desk on Monday from nine.
 tr: Pazartesi dokuzdan itibaren masamdayım.
-# pizza.tillroll.danny
-en: Paid, then cancelled under Danny's code
-tr: Ödenmiş, sonra Danny'nin koduyla iptal edilmiş
+# pizza.tillroll.late
+en: And of those, after nine at night
+tr: Onların da akşam dokuzdan sonrakileri
 # pizza.count
 en: Count the kitchen
 tr: Mutfağı say

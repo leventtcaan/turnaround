@@ -194,6 +194,6 @@ public struct Shop: Sendable {
 }
 
 public enum Catalog {
-    public static let shops: [Shop] = [pizza, laundry]
+    public static let shops: [Shop] = [pizza, laundry, books]
     public static func shop(_ id: String) -> Shop { shops.first { $0.id == id }! }
 }

@@ -1,0 +1,1370 @@
+# shop.books.name
+en: The Second Chapter
+tr: İkinci Bölüm
+# shop.books.sign
+en: Books, new and forgiven
+tr: Yeni ve affedilmiş kitaplar
+# shop.books.problem
+en: Everybody loves it. It loses money every single week.
+tr: Herkes seviyor. Her hafta istisnasız zarar ediyor.
+# shop.books.intro
+en: Two floors, one ladder, a smell people pay to stand in. The last owner knew every book by its first sentence and no bill by its last line.
+tr: İki kat, bir merdiven, insanların sırf koklamak için girdiği bir koku. Eski sahibi her kitabı ilk cümlesinden tanırmış, hiçbir faturanın son satırına bakmamış.
+# shop.books.ask
+en: The books leave the shop. Where does the money go?
+tr: Kitaplar dükkândan çıkıyor. Peki para nereye gidiyor?
+# shop.books.tail
+en: Old owner's poetry prize, ends after week 3
+tr: Eski sahibin şiir ödülü, 3. haftadan sonra bitiyor
+# cause.books.order
+en: The standing order
+tr: Kimsenin durdurmadığı sipariş
+# cause.books.order.how
+en: Two years ago somebody ticked "every week until further notice". Boxes came, nobody opened them, and you paid for each one. The clue was in the count: more books in than out.
+tr: İki yıl önce biri "aksi bildirilene kadar her hafta" kutusunu işaretlemiş. Kutular geldi, kimse açmadı, sen hepsinin parasını ödedin. İpucu sayımdaydı: giren kitap çıkandan fazlaydı.
+# cause.books.postage
+en: The next-day parcels
+tr: Ertesi gün giden kargolar
+# cause.books.postage.how
+en: The old owner once promised "tomorrow, wherever you are". Theo kept the promise with a courier while customers paid four dollars. The clue was the cost of one parcel.
+tr: Eski sahibi bir gün "nerede olursanız olun yarın kapınızda" diye söz vermiş. Theo sözü özel kuryeyle tuttu, müşteri dört dolar ödedi. İpucu tek bir kargonun maliyetiydi.
+# cause.books.card
+en: The Reader's Card
+tr: Okur Kartı
+# cause.books.card.how
+en: The tenth book is free. Somebody on campus was selling cards with nine stamps already on them, for five dollars. The clue was the free books: more than your sales could ever earn.
+tr: Onuncu kitap bedava. Kampüste biri, dokuz damgası hazır kartları beş dolara satıyordu. İpucu bedava kitaplardı: satışların hak ettirebileceğinden fazlaydı.
+# truth.books.order
+en: Books nobody ordered
+tr: Kimsenin istemediği kitaplar
+# truth.books.postage
+en: Next-day courier nobody asked for
+tr: Kimsenin istemediği özel kurye
+# truth.books.card
+en: Free books on false stamps
+tr: Sahte damgayla verilen bedava kitaplar
+# odd.books.order
+en: The extra boxes were calendars, ordered by mistake in a leap year. Annoying, and nearly free.
+tr: Fazladan gelen kutular takvimdi, artık yılda yanlışlıkla sipariş edilmiş. Can sıkıcı ama neredeyse bedava.
+# odd.books.postage
+en: One reader in Norway buys atlases. The stamps are terrible and the margin is fine.
+tr: Norveç'te bir okur atlas alıyor. Posta ücreti korkunç, kârı yerinde.
+# odd.books.card
+en: Harriet stamps twice when somebody is having a bad day. You could live with that.
+tr: Harriet, kötü bir gün geçirenlere iki damga basıyor. Bununla yaşanır.
+# end.books.saved
+en: Claire counts the money on the poetry shelf, the only clear surface in the shop. On the way out she buys a crime novel. She pays full price and asks for a card.
+tr: Claire parayı şiir rafının üstünde sayıyor, dükkândaki tek boş yer orası. Çıkarken bir polisiye alıyor. Tam fiyatını ödüyor, bir de kart istiyor.
+# end.books.savedblind
+en: You paid. Somewhere between the back room and the front door the money still thins out, and you never found the page it happens on.
+tr: Ödedin. Para, arka odayla ön kapı arasında bir yerde hâlâ inceliyor. Hangi sayfada olduğunu bulamadın.
+# end.books.handedOver
+en: It falls short by about a shelf and a half. The bank gives the keys to a couple who want to add wine. They keep the ladder and Harriet, in that order.
+tr: Bir buçuk raf kadar eksik kalıyor. Banka anahtarları şarap da satmak isteyen bir çifte veriyor. Merdiveni ve Harriet'i tutuyorlar, bu sırayla.
+# end.books.sold
+en: It will be a phone shop. You take one book with you and do not tell anyone which.
+tr: Telefoncu olacak. Yanına tek bir kitap alıyorsun, hangisi olduğunu kimseye söylemiyorsun.
+# end.books.bust
+en: On the last day people buy everything, kindly, at half price. By four there is only a manual about bees and a smell.
+tr: Son gün insanlar her şeyi yarı fiyatına, nazikçe alıyor. Dörtte geriye arılar hakkında bir el kitabı ve o koku kalıyor.
+# person.books.harriet
+en: Harriet Cole
+tr: Harriet Cole
+# person.books.harriet.role
+en: Has run the shop floor for twenty-two years
+tr: Yirmi iki yıldır dükkânı o çekip çeviriyor
+# person.books.theo
+en: Theo Marsh
+tr: Theo Marsh
+# person.books.theo.role
+en: Packs the online orders, writes a novel
+tr: İnternet siparişlerini paketliyor, roman yazıyor
+# person.books.janet
+en: Janet Orr
+tr: Janet Orr
+# person.books.janet.role
+en: Sales rep, Bexley Distribution
+tr: Bexley Dağıtım'ın satış temsilcisi
+# person.books.adeyemi
+en: Samuel Adeyemi
+tr: Samuel Adeyemi
+# person.books.adeyemi.role
+en: Landlord, retired judge
+tr: Mülk sahibi, emekli yargıç
+# person.books.lund
+en: Professor Lund
+tr: Profesör Lund
+# person.books.lund.role
+en: Comes at three, leaves at six, buys on Fridays
+tr: Üçte geliyor, altıda gidiyor, cumaları alıyor
+# fate.books.harriet.good
+en: Harriet has cut herself a key. She opens at nine now, though the sign says ten.
+tr: Harriet kendine bir anahtar yaptırmış. Tabelada on yazıyor ama artık dokuzda açıyor.
+# fate.books.harriet.same
+en: Harriet has started the crime shelf again from the letter A.
+tr: Harriet polisiye rafına A harfinden yeniden başladı.
+# fate.books.harriet.bad
+en: Harriet recommends other bookshops, with directions.
+tr: Harriet müşterilere başka kitapçılar öneriyor, yolunu da tarif ediyor.
+# fate.books.harriet.gone
+en: Harriet works at the library. She says it is the same job without the lying about money.
+tr: Harriet kütüphanede çalışıyor. Aynı iş, yalnız para konusunda yalan yok diyor.
+# fate.books.theo.good
+en: Theo's novel is finished. There is a landlord in it, a sales rep, and somebody quite like you who turns out all right.
+tr: Theo'nun romanı bitti. İçinde bir mülk sahibi, bir satış temsilcisi, bir de sana epey benzeyen ve sonunda iyi çıkan biri var.
+# fate.books.theo.same
+en: Theo is on chapter nineteen. He has been on chapter nineteen since the summer.
+tr: Theo on dokuzuncu bölümde. Yazdan beri on dokuzuncu bölümde.
+# fate.books.theo.bad
+en: Theo has changed the villain's name. It is now very nearly yours.
+tr: Theo kötü adamın adını değiştirmiş. Artık neredeyse seninki.
+# fate.books.janet.good
+en: Janet calls before she sends anything. You can tell that it pains her.
+tr: Janet bir şey yollamadan önce arıyor. Zoruna gittiği belli.
+# fate.books.janet.same
+en: Janet still opens every call with "you'll love this one".
+tr: Janet her aramaya hâlâ "buna bayılacaksınız" diye başlıyor.
+# fate.books.janet.bad
+en: Janet has passed your account to a colleague, who has passed it to a machine.
+tr: Janet hesabını bir iş arkadaşına devretmiş, o da bir makineye.
+# fate.books.janet.gone
+en: Janet sends a card at New Year. It arrives in a box of twelve.
+tr: Janet yılbaşında kart yolluyor. On ikilik kutuyla geliyor.
+# fate.books.adeyemi.good
+en: Mr. Adeyemi reads law reports in the armchair and has started forgetting to mention the rent.
+tr: Bay Adeyemi koltukta içtihat dergisi okuyor, kirayı hatırlatmayı unutmaya başladı.
+# fate.books.adeyemi.same
+en: Mr. Adeyemi collects the rent in person and corrects the spelling on your shelf labels.
+tr: Bay Adeyemi kirayı kendi gelip alıyor, giderken raf etiketlerindeki yazım hatalarını düzeltiyor.
+# fate.books.adeyemi.bad
+en: Mr. Adeyemi now writes to you with numbered paragraphs.
+tr: Bay Adeyemi sana artık maddeleri numaralı mektuplar yazıyor.
+# fate.books.lund.good
+en: Professor Lund has left you his library in his will. He mentions it at the till, cheerfully.
+tr: Profesör Lund kütüphanesini vasiyetinde sana bırakmış. Bunu kasada, keyifle söylüyor.
+# fate.books.lund.same
+en: Professor Lund buys the same book twice a year. You have both decided not to notice.
+tr: Profesör Lund aynı kitabı yılda iki kez alıyor. İkiniz de fark etmemeye karar verdiniz.
+# fate.books.lund.bad
+en: The armchair is empty from three to six.
+tr: Koltuk üçle altı arasında boş.
+
+# books.line.out.shop
+en: Sold over the counter
+tr: Tezgâhta satılan
+# books.line.out.free
+en: Given free on a full Reader's Card
+tr: Dolu Okur Kartı'yla bedava verilen
+# books.line.out.parcels
+en: Sent by post
+tr: Postayla giden
+# books.line.in
+en: Delivered by Bexley
+tr: Bexley'den gelen
+# books.line.sales.shop
+en: New books, over the counter
+tr: Yeni kitap, tezgâhtan
+# books.line.sales.used
+en: Second-hand books
+tr: İkinci el kitap
+# books.line.sales.online
+en: Online orders
+tr: İnternet siparişleri
+# books.line.sales.postage
+en: Postage paid by customers
+tr: Müşterinin ödediği posta ücreti
+# books.line.stock
+en: Bexley Distribution, books
+tr: Bexley Dağıtım, kitap
+# books.line.stock.used
+en: Second-hand books bought in
+tr: Alınan ikinci el kitaplar
+# books.line.post
+en: Parcels sent out
+tr: Yollanan kargolar
+# books.line.wage.harriet
+en: Harriet
+tr: Harriet
+# books.line.wage.theo
+en: Theo
+tr: Theo
+# books.line.wage.weekend
+en: Weekend help
+tr: Hafta sonu yardımcısı
+# books.line.energy
+en: Heating and forty-one lamps
+tr: Isıtma ve kırk bir lamba
+# books.line.bits
+en: Insurance, bags, the website
+tr: Sigorta, torba, internet sitesi
+# figure.books.parcels
+en: Parcels sent
+tr: Yollanan kargo
+# figure.books.parcels.about
+en: Online orders this week, and why there were that many.
+tr: Bu haftanın internet siparişleri ve nedeni.
+# figure.books.stock
+en: Books bought
+tr: Alınan kitap
+# figure.books.stock.about
+en: What you paid for books this week, new and second-hand.
+tr: Bu hafta yeni ve ikinci el kitaba ödediğin para.
+# figure.books.post
+en: Postage bill
+tr: Posta faturası
+# figure.books.post.about
+en: What it cost to send the online orders.
+tr: İnternet siparişlerini yollamanın bedeli.
+# figure.books.takings
+en: Earned per book that left
+tr: Çıkan kitap başına gelir
+# figure.books.takings.about
+en: All sales divided by the books that left the shop, paid for or not.
+tr: Bütün satışlar bölü dükkândan çıkan kitaplar, parası ödensin ödenmesin.
+# figure.books.arrive
+en: Books in, for every 100 out
+tr: Çıkan her 100 kitaba karşılık giren
+# figure.books.arrive.about
+en: If you reorder what you sell, this is 100. Above that, books are piling up somewhere.
+tr: Sattığını yerine koyuyorsan 100 olur. Fazlaysa kitaplar bir yerde birikiyordur.
+# figure.books.perparcel
+en: Cost of one parcel
+tr: Bir kargonun maliyeti
+# figure.books.perparcel.about
+en: The postage bill divided by the parcels.
+tr: Posta faturası bölü kargo sayısı.
+# figure.books.free
+en: Free books, of every 100
+tr: Her 100 kitaptan bedava giden
+# figure.books.free.about
+en: Books given away on the Reader's Card. The tenth is free, but most cards get lost, so about six is normal.
+tr: Okur Kartı'yla verilen kitaplar. Onuncusu bedava ama kartların çoğu kayboluyor, altı kadarı normal.
+# group.stock
+en: Stock bought
+tr: Alınan mal
+# group.post
+en: Postage
+tr: Posta
+
+# books.inventory
+en: Count the books
+tr: Kitapları say
+# books.inventory.body
+en: What came in, what went out, and how. It takes a whole evening. From now on Harriet keeps the count.
+tr: Ne girdi, ne çıktı, nasıl çıktı. Bütün akşamı alıyor. Bundan sonra sayımı Harriet tutacak.
+# books.inventory.in
+en: Books delivered last week
+tr: Geçen hafta gelen kitap
+# books.inventory.out
+en: Books that left
+tr: Çıkan kitap
+# books.inventory.free
+en: Of those, free on a Reader's Card
+tr: Bunların Okur Kartı'yla bedava gideni
+# books.inventory.post
+en: Cost of sending one parcel
+tr: Bir kargoyu yollamanın maliyeti
+# books.inventory.parcels
+en: Parcels sent
+tr: Yollanan kargo
+# books.inventory.any
+en: You also find three dictionaries propping up a shelf, and leave them there.
+tr: Bir rafı ayakta tutan üç sözlük de buluyorsun. Yerlerinde bırakıyorsun.
+# books.backroom
+en: Open the back room
+tr: Arka odayı aç
+# books.backroom.body
+en: The door only opens halfway. Something is leaning on it from the inside.
+tr: Kapı ancak yarıya kadar açılıyor. İçeriden bir şey yaslanmış.
+# books.backroom.boxes
+en: Boxes from last week, unopened
+tr: Geçen haftadan açılmamış kutu
+# books.backroom.books
+en: Books in them
+tr: İçlerindeki kitap
+# books.backroom.asked
+en: Of those, asked for by anyone here
+tr: Bunlardan buradan birinin istediği
+# books.backroom.bad
+en: Behind them are the boxes from the week before. Behind those you stop looking.
+tr: Arkalarında önceki haftanın kutuları var. Onların arkasına bakmıyorsun.
+# books.backroom.odd
+en: Calendars. For last year. With cats.
+tr: Takvim. Geçen yılın. Kedili.
+# books.backroom.fine
+en: A mop, a kettle and one chair nobody admits to.
+tr: Bir paspas, bir su ısıtıcısı ve kimsenin sahiplenmediği bir sandalye.
+# books.parcel
+en: Follow one parcel
+tr: Bir kargoyu takip et
+# books.parcel.body
+en: Pick any order, stand next to Theo and watch what it costs to send.
+tr: Rastgele bir sipariş seç, Theo'nun yanında dur, yollamak kaça geliyor izle.
+# books.parcel.charge
+en: Customer pays for postage
+tr: Müşterinin posta için ödediği
+# books.parcel.cost
+en: You pay to send it
+tr: Senin yollamak için ödediğin
+# books.parcel.stamp
+en: The same parcel by ordinary post
+tr: Aynı paket normal postayla
+# books.parcel.bad
+en: A man on a motorcycle takes it. "Tomorrow, wherever you are," he says. It is a cookbook, going four streets away.
+tr: Paketi motosikletli bir adam alıyor. "Nerede olursanız olun yarın kapınızda," diyor. Bir yemek kitabı, dört sokak öteye gidiyor.
+# books.parcel.odd
+en: Ordinary post, except for an atlas on its way to Norway.
+tr: Normal posta. Yalnız bir atlas Norveç'e gidiyor.
+# books.parcel.fine
+en: Brown paper, string, a stamp. Theo ties a good knot.
+tr: Kahverengi kâğıt, ip, pul. Theo iyi düğüm atıyor.
+# books.stamps
+en: Spread out the used cards
+tr: Kullanılmış kartları masaya yay
+# books.stamps.body
+en: Every full Reader's Card from last week is in the biscuit tin. Look at the stamps.
+tr: Geçen haftanın bütün dolu Okur Kartları bisküvi kutusunda. Damgalara bak.
+# books.stamps.full
+en: Full cards last week
+tr: Geçen haftaki dolu kart
+# books.stamps.possible
+en: What last week's sales usually fill
+tr: Bu kadar satışın genelde doldurduğu
+# books.stamps.same
+en: Cards with nine identical stamps
+tr: Dokuz damgası da aynı olan kart
+# books.stamps.bad
+en: Same ink, same angle, same smudge on every one. Harriet's stamp has never been straight in its life.
+tr: Hepsinde aynı mürekkep, aynı açı, aynı leke. Harriet'in damgası hayatında hiç düz basmamış.
+# books.stamps.odd
+en: A few have two stamps on the same date. Harriet looks at the ceiling.
+tr: Birkaçında aynı tarihte iki damga var. Harriet tavana bakıyor.
+# books.stamps.fine
+en: Crooked, blurred, one upside down. Honest work.
+tr: Yamuk, bulanık, biri ters. Dürüst iş.
+# books.afternoon
+en: Sit in the armchair for an afternoon
+tr: Bir öğleden sonra koltukta otur
+# books.afternoon.body
+en: Professor Lund lends it to you, with conditions.
+tr: Profesör Lund koltuğu sana ödünç veriyor, şartları var.
+# books.afternoon.in
+en: People who came in last week
+tr: Geçen hafta içeri giren
+# books.afternoon.buy
+en: People who bought something
+tr: Bir şey satın alan
+# books.afternoon.sit
+en: People who sat down and stayed
+tr: Oturup kalan
+# books.afternoon.any
+en: The ones who sit come back. There is one chair.
+tr: Oturanlar yine geliyor. Bir tane koltuk var.
+# books.papers
+en: Read the lease
+tr: Kira sözleşmesini oku
+# books.papers.body
+en: Mr. Adeyemi wrote it himself. It is beautifully written, which is a bad sign.
+tr: Bay Adeyemi kendisi yazmış. Çok güzel yazılmış, bu kötüye işaret.
+# books.papers.rent
+en: Your rent
+tr: Senin kiran
+# books.papers.street
+en: The same space three doors down
+tr: Üç kapı ötede aynı büyüklükte yer
+# books.papers.any
+en: Clause nine says the rent "shall be reasonable". You read it again, slowly.
+tr: Dokuzuncu maddede kira "makul olacaktır" yazıyor. Bir daha, yavaşça okuyorsun.
+# books.meter
+en: Turn the lamps off one by one
+tr: Lambaları tek tek kapat
+# books.meter.body
+en: Watch the meter while Harriet complains.
+tr: Harriet söylenirken sen sayaca bak.
+# books.meter.bill
+en: Heating and light, a week
+tr: Haftalık ısıtma ve ışık
+# books.meter.lamps
+en: Lamps, all of them hot
+tr: Lamba sayısı, hepsi sıcak
+# books.meter.new
+en: Saved each week with new bulbs
+tr: Yeni ampullerle haftada kazanılan
+# books.meter.any
+en: The one over the philosophy shelf has been flickering since before you were born.
+tr: Felsefe rafının üstündeki, sen doğmadan önce titremeye başlamış.
+
+# books.drip
+en: It is raining on the poets
+tr: Şairlerin üstüne yağmur yağıyor
+# books.drip.body
+en: A drip, exactly above the letter R. Harriet has put Rilke in a salad bowl.
+tr: Tam R harfinin üstüne damlıyor. Harriet, Rilke'yi bir salata kâsesine koymuş.
+# books.drip.roofer
+en: Call the roofer
+tr: Çatıcıyı çağır
+# books.drip.roofer.after
+en: One tile. He charges for the ladder, the silence and the tile.
+tr: Tek kiremitmiş. Merdiveni, sessizliği ve kiremidi ayrı ayrı yazıyor.
+# books.drip.bucket
+en: A bucket, and a rope around the shelf
+tr: Kova koy, rafın önüne ip ger
+# books.drip.bucket.after
+en: Plink. Plink. People start speaking in time with it.
+tr: Şıp. Şıp. İnsanlar o ritimle konuşmaya başlıyor.
+# books.drip.move
+en: Move the poets tonight, hope for sun
+tr: Şairleri bu gece taşı, güneş için dua et
+# books.drip.move.after.good
+en: It stops raining. The poets are next to the cookbooks now, and both sell better.
+tr: Yağmur diniyor. Şairler artık yemek kitaplarının yanında, ikisi de daha çok satıyor.
+# books.drip.move.after.bad
+en: It rains on the cookbooks. Three hundred and forty dollars of wet pasta.
+tr: Bu sefer yemek kitaplarına yağıyor. Üç yüz kırk dolarlık ıslak makarna.
+# books.glasses
+en: Harriet cannot read the spines
+tr: Harriet kitap sırtlarını okuyamıyor
+# books.glasses.body
+en: "Twenty-two years on this floor, and I guess the titles by colour now. I have not had a raise since the ladder was new. I would like one."
+tr: "Yirmi iki yıldır bu katta çalışıyorum, artık kitapları renginden tanıyorum. Merdiven yeniyken aldığım zamdan sonra bir daha zam almadım. İstiyorum."
+# books.glasses.yes
+en: Give her the raise
+tr: Zammı ver
+# books.glasses.yes.after
+en: On Thursday she arrives in enormous green glasses and rearranges history.
+tr: Perşembe günü kocaman yeşil bir gözlükle geliyor ve tarih bölümünü baştan diziyor.
+# books.glasses.later
+en: Promise it for next month
+tr: Gelecek ay için söz ver
+# books.glasses.later.after
+en: She writes it in the diary, in ink, holding the page very close.
+tr: Sayfayı burnuna kadar yaklaştırıp ajandaya tükenmezle yazıyor.
+# books.glasses.no
+en: There is no money for it
+tr: Bunun için para yok
+# books.glasses.no.after
+en: "I see," says Harriet. It is not a joke, but it hangs there.
+tr: "Görüyorum," diyor Harriet. Şaka değil ama havada asılı kalıyor.
+# books.glasses_due
+en: Page forty-one of the diary
+tr: Ajandanın kırk birinci sayfası
+# books.glasses_due.body
+en: Harriet has left the diary open on the counter. The entry is underlined. Beside it is a magnifying glass, which is a bit much.
+tr: Harriet ajandayı tezgâhta açık bırakmış. Yazdığının altı çizili. Yanında bir büyüteç duruyor, o kadarı biraz fazla.
+# books.glasses_due.promise
+en: a raise
+tr: zam
+# books.glasses_due.pay
+en: Keep your word
+tr: Sözünü tut
+# books.glasses_due.pay.after
+en: She crosses it out with a ruler. That is how you know she is happy.
+tr: Cetvelle üstünü çiziyor. Mutlu olduğunu böyle anlıyorsun.
+# books.glasses_due.once
+en: Buy her the glasses instead
+tr: Zam yerine gözlüğü al
+# books.glasses_due.once.after
+en: "Thank you," she says. "Now I can read my payslip."
+tr: "Teşekkür ederim," diyor. "Artık maaş bordromu okuyabilirim."
+# books.glasses_due.break
+en: Not this month either
+tr: Bu ay da olmaz
+# books.glasses_due.break.after
+en: She closes the diary. It is a heavy diary.
+tr: Ajandayı kapatıyor. Ağır bir ajanda.
+# books.harriet_leaves
+en: Harriet has packed a box
+tr: Harriet bir kutu toplamış
+# books.harriet_leaves.body
+en: Her mug, her cushion, the stamp. "The library asked me in spring," she says. "I said no. I have been wondering why."
+tr: Kupası, minderi, damgası. "Kütüphane baharda teklif etmişti," diyor. "Hayır dedim. Nedenini düşünüp duruyorum."
+# books.harriet_leaves.stay
+en: Ask her to unpack it
+tr: Kutuyu boşaltmasını iste
+# books.harriet_leaves.stay.after
+en: She unpacks the mug. The cushion stays in the box for another week, to be safe.
+tr: Kupayı çıkarıyor. Minder ne olur ne olmaz diye bir hafta daha kutuda kalıyor.
+# books.harriet_leaves.go
+en: Carry the box to the door for her
+tr: Kutuyu kapıya kadar taşı
+# books.harriet_leaves.go.after
+en: The new assistant is kind and looks everything up. People had been coming for the not looking up.
+tr: Yeni çalışan nazik, her şeye bilgisayardan bakıyor. İnsanlar bakmadan bilinsin diye geliyormuş.
+# books.novel
+en: Theo needs a week
+tr: Theo'ya bir hafta lazım
+# books.novel.body
+en: "An agent wants the whole book by Monday. I have the beginning, the end, and a very strong feeling about the middle."
+tr: "Bir ajans pazartesiye kadar kitabın tamamını istiyor. Başı var, sonu var, ortası için de çok güçlü bir hissim."
+# books.novel.week
+en: Give him the week, pay for cover
+tr: Bir hafta izin ver, yerine birini bul
+# books.novel.week.after
+en: He comes back with a beard and four hundred pages. Both need trimming.
+tr: Sakal ve dört yüz sayfayla dönüyor. İkisinin de kısaltılması lazım.
+# books.novel.evenings
+en: He can have the shop at night
+tr: Geceleri dükkânda yazabilir
+# books.novel.evenings.after
+en: In the mornings there are crumbs in Travel and new sentences on the packing slips.
+tr: Sabahları Gezi rafında kırıntılar, kargo fişlerinde yeni cümleler oluyor.
+# books.novel.no
+en: The parcels need him
+tr: Kargoların ona ihtiyacı var
+# books.novel.no.after
+en: "Sure," says Theo. He packs a dictionary with unnecessary force.
+tr: "Tabii," diyor Theo. Bir sözlüğü gereğinden sert paketliyor.
+# books.author
+en: A famous author is in town
+tr: Ünlü bir yazar şehirde
+# books.author.body
+en: She is on a train to somewhere better and has one free evening. Her last three readings ended in a fight, a proposal and a fire alarm.
+tr: Daha iyi bir yere giden trende, bir akşamı boş. Son üç söyleşisi kavga, evlenme teklifi ve yangın alarmıyla bitmiş.
+# books.author.big
+en: Rent chairs, print posters
+tr: Sandalye kirala, afiş bastır
+# books.author.big.after.good
+en: People sit on the stairs and between the historical novels. She reads for an hour and signs a plaster cast.
+tr: İnsanlar merdivenlere, tarihî romanların arasına oturuyor. Bir saat okuyor, bir de kol alçısı imzalıyor.
+# books.author.big.after.bad
+en: She misses the train. You have forty chairs and eleven people, who are lovely.
+tr: Treni kaçırıyor. Kırk sandalyen ve on bir dinleyicin var. On biri de çok tatlı.
+# books.author.small
+en: Tea, ten chairs, no posters
+tr: Çay, on sandalye, afiş yok
+# books.author.small.after
+en: Fourteen come. She tells them how the book really ends.
+tr: On dört kişi geliyor. Kitabın aslında nasıl bittiğini anlatıyor.
+# books.author.no
+en: Wish her a good journey
+tr: İyi yolculuklar dile
+# books.author.no.after
+en: She reads at the pub instead. There is a fire alarm.
+tr: Söyleşiyi barda yapıyor. Yangın alarmı çalıyor.
+# books.schoolorder
+en: Sixty copies by Thursday
+tr: Perşembeye altmış tane
+# books.schoolorder.body
+en: A teacher needs sixty copies of the same novel for twelve dollars each. "They will hate it," she says. "Then in twenty years they won't."
+tr: Bir öğretmene aynı romandan, tanesi on iki dolara altmış tane lazım. "Nefret edecekler," diyor. "Yirmi yıl sonra etmeyecekler."
+# books.schoolorder.take
+en: Sixty copies, twelve dollars
+tr: Altmış tane, on iki dolardan
+# books.schoolorder.take.after
+en: Theo carries them over himself. A boy asks if there is a film.
+tr: Theo kendisi götürüyor. Bir çocuk filmi var mı diye soruyor.
+# books.schoolorder.price
+en: Ask for full price
+tr: Tam fiyat iste
+# books.schoolorder.price.after.good
+en: The school finds the money in the budget for chairs.
+tr: Okul parayı sandalye bütçesinden buluyor.
+# books.schoolorder.price.after.bad
+en: They will read the first chapter from a photocopy. It is the chapter they would have read anyway.
+tr: İlk bölümü fotokopiden okuyacaklar. Zaten okuyacakları tek bölüm oydu.
+# books.schoolorder.no
+en: Too much work for too little
+tr: Uğraştığına değmez
+# books.schoolorder.no.after
+en: She buys one copy, for herself, and does not say anything.
+tr: Kendisi için bir tane alıyor, bir şey demiyor.
+# books.thief
+en: Volume three
+tr: Üçüncü cilt
+# books.thief.body
+en: Harriet has a girl of about eleven by the sleeve. In her coat is the third book of a dragon series. The first two were stolen here as well, she explains, so it seemed fair.
+tr: Harriet on bir yaşlarında bir kızı kolundan tutmuş. Paltosunda ejderha serisinin üçüncü kitabı var. İlk ikisini de buradan çaldığını, yarım bırakmanın olmayacağını anlatıyor.
+# books.thief.let
+en: Let her borrow it
+tr: Ödünç al de
+# books.thief.let.after.good
+en: She brings back all three on Saturday, with a coin for each dragon.
+tr: Cumartesi üçünü de geri getiriyor, her ejderha için bir bozuk parayla.
+# books.thief.let.after.bad
+en: Volumes four to six go the same way. Harriet says nothing, at length.
+tr: Dördüncü, beşinci, altıncı cilt de aynı yoldan gidiyor. Harriet uzun uzun hiçbir şey söylemiyor.
+# books.thief.job
+en: She can work it off on Saturdays
+tr: Cumartesileri çalışıp ödesin
+# books.thief.job.after
+en: She shelves faster than Theo and has views about the children's section. The views are correct.
+tr: Theo'dan hızlı diziyor. Çocuk rafı hakkında görüşleri var. Görüşleri doğru.
+# books.thief.parents
+en: Call her parents
+tr: Ailesini ara
+# books.thief.parents.after
+en: Her father pays for all three and walks two steps ahead of her all the way down the street.
+tr: Babası üçünün de parasını ödüyor, sokak boyunca kızın iki adım önünde yürüyor.
+# books.cat
+en: Somebody has moved in
+tr: Biri taşınmış
+# books.cat.body
+en: A grey cat is asleep on Military History. Nobody let it in. It has already learned which customers buy.
+tr: Askerî Tarih'in üstünde gri bir kedi uyuyor. Kimse içeri almamış. Hangi müşterinin kitap aldığını çoktan öğrenmiş.
+# books.cat.keep
+en: It works here now
+tr: Artık burada çalışıyor
+# books.cat.keep.after
+en: Theo names it Appendix. It sleeps on the bills.
+tr: Theo adını Dipnot koyuyor. Faturaların üstünde uyuyor.
+# books.cat.home
+en: Professor Lund lives alone
+tr: Profesör Lund yalnız yaşıyor
+# books.cat.home.after
+en: He carries it home inside his coat and is late the next day, for the first time.
+tr: Paltosunun içinde eve götürüyor, ertesi gün ilk kez geç kalıyor.
+# books.cat.out
+en: Put it back outside
+tr: Dışarı bırak
+# books.cat.out.after
+en: It sits on the other side of the window and looks at everyone who comes in.
+tr: Vitrinin öbür yanına oturup içeri giren herkese bakıyor.
+# books.boiler
+en: The boiler has an opinion
+tr: Kazanın bir diyeceği var
+# books.boiler.body
+en: It knocks twice, waits, and knocks once. Theo thinks it is Morse code. Harriet thinks it is the boiler.
+tr: İki kere vuruyor, bekliyor, bir kere daha vuruyor. Theo mors alfabesi olduğunu düşünüyor. Harriet kazan olduğunu düşünüyor.
+# books.boiler.fix
+en: Get it serviced
+tr: Bakım yaptır
+# books.boiler.fix.after
+en: It was a spoon. There is no story about how the spoon got there.
+tr: Kaşıkmış. Kaşığın oraya nasıl girdiğini bilen yok.
+# books.boiler.heaters
+en: Turn it off, plug in heaters
+tr: Kapat, elektrikli ısıtıcı tak
+# books.boiler.heaters.after
+en: Fiction is warm. Philosophy is not. Nobody is surprised.
+tr: Roman bölümü sıcak. Felsefe değil. Kimse şaşırmıyor.
+# books.boiler.kick
+en: Let Theo kick it
+tr: Theo bir tekme atsın
+# books.boiler.kick.after.good
+en: It stops at once. He is quietly unbearable about it for days.
+tr: Hemen susuyor. Theo günlerce sessizce çekilmez oluyor.
+# books.boiler.kick.after.bad
+en: It stops knocking. It has begun to hum.
+tr: Vurmayı bırakıyor. Mırıldanmaya başlıyor.
+# books.boiler_dies
+en: The boiler has said it
+tr: Kazan diyeceğini dedi
+# books.boiler_dies.body
+en: Water on the cellar floor, steam on the windows, and one very clean spoon.
+tr: Bodrumda su, camlarda buhar, bir de tertemiz bir kaşık.
+# books.boiler_dies.new
+en: Buy a new boiler
+tr: Yeni kazan al
+# books.boiler_dies.new.after
+en: It makes no sound at all. Everybody finds this suspicious.
+tr: Hiç ses çıkarmıyor. Herkes bundan şüpheleniyor.
+# books.boiler_dies.close
+en: Patch it, close until it is dry
+tr: Yama yap, kuruyana kadar kapat
+# books.boiler_dies.close.after
+en: The note on the door says "back when warm". People leave their own notes under it.
+tr: Kapıdaki notta "ısınınca açacağız" yazıyor. İnsanlar altına kendi notlarını bırakıyor.
+# books.chain
+en: Paige & Co. opens across the square
+tr: Meydanın karşısına Paige & Co. açılıyor
+# books.chain.body
+en: Three floors, soft light, two books for the price of one. The window is shaped like a page. It is a good window, which is the worst part.
+tr: Üç kat, yumuşak ışık, iki kitap bir fiyatına. Vitrini sayfa biçiminde. İşin kötüsü, güzel vitrin.
+# books.chain.match
+en: Match their offer
+tr: Aynı indirimi yap
+# books.chain.match.after
+en: People come for the second book and forget the first one.
+tr: İnsanlar ikinci kitap için geliyor, birincisini unutuyor.
+# books.chain.hold
+en: Do nothing and be yourself
+tr: Bir şey yapma, kendin ol
+# books.chain.hold.after
+en: Being yourself is quiet for a few weeks.
+tr: Kendin olmak birkaç hafta sessiz geçiyor.
+# books.chain.notes
+en: Handwritten notes on every shelf
+tr: Her rafa el yazısı notlar
+# books.chain.notes.after
+en: "Sad, but in a useful way. H." People come in to read the notes and leave with the books.
+tr: "Hüzünlü ama işe yarar cinsten. H." İnsanlar notları okumaya geliyor, kitapla çıkıyor.
+# books.window
+en: Janet has a present for you
+tr: Janet'in sana bir hediyesi var
+# books.window.body
+en: "Eighteen hundred dollars, today, and all you do is put our celebrity cookbook in the window. There's a small weekly target. You'll love it."
+tr: "Bugün bin sekiz yüz dolar; karşılığında yalnız ünlü yemek kitabımızı vitrine koyuyorsunuz. Küçük bir haftalık hedef var. Bayılacaksınız."
+# books.window.take
+en: Take the money, fill the window
+tr: Parayı al, vitrini doldur
+# books.window.take.after
+en: Forty identical faces smile at the street. One of them seems to follow you.
+tr: Kırk tane aynı yüz sokağa gülümsüyor. Biri gözleriyle seni takip ediyor gibi.
+# books.window.no
+en: The window is taken
+tr: Vitrin dolu
+# books.window.no.after
+en: "By what?" asks Janet. By a chair, a lamp and one good book.
+tr: "Neyle?" diyor Janet. Bir sandalye, bir lamba ve bir iyi kitapla.
+# books.window_bill
+en: The small weekly target
+tr: Küçük haftalık hedef
+# books.window_bill.body
+en: You sold two. The target was sixty. "Two hundred and ninety a week for nine weeks," says the letter, "or 2,150 now."
+tr: İki tane sattın. Hedef altmışmış. "Dokuz hafta boyunca haftada iki yüz doksan," diyor mektup, "ya da şimdi 2.150."
+# books.window_bill.weekly
+en: Pay by the week
+tr: Haftalık öde
+# books.window_bill.weekly.after
+en: You try the pancake recipe from the book. It is not even good.
+tr: Kitaptaki krep tarifini deniyorsun. İyi bile değil.
+# books.window_bill.clear
+en: Pay it all and empty the window
+tr: Hepsini öde, vitrini boşalt
+# books.window_bill.clear.after
+en: The chair, the lamp and the one good book go back. The street looks relieved.
+tr: Sandalye, lamba ve o iyi kitap yerine dönüyor. Sokak rahatlamış gibi.
+# books.tab
+en: Professor Lund has no wallet
+tr: Profesör Lund'un cüzdanı yok
+# books.tab.body
+en: He has had no wallet since March. It comes to a hundred and thirty dollars, mostly Danes.
+tr: Marttan beri cüzdanı yok. Yüz otuz dolar etmiş, çoğu Danimarkalı.
+# books.tab.forget
+en: Lose the piece of paper
+tr: Kâğıdı kaybet
+# books.tab.forget.after
+en: He finds the paper on the floor, reads it, and puts it in his mouth.
+tr: Kâğıdı yerde buluyor, okuyor ve ağzına atıyor.
+# books.tab.ask
+en: Ask him for the money
+tr: Parasını iste
+# books.tab.ask.after
+en: He pays in full from an envelope marked "coal". He does not sit down that day.
+tr: Üstünde "kömür" yazan bir zarftan hepsini ödüyor. O gün oturmuyor.
+# books.tab.talk
+en: A lecture on Fridays, and we are even
+tr: Cumaları bir konuşma yapsın, ödeşelim
+# books.tab.talk.after
+en: "Why Nobody Finishes Anything". It is supposed to last an hour. Twenty people stay for three.
+tr: "Neden Kimse Hiçbir Şeyi Bitiremez". Bir saat sürecekti. Yirmi kişi üç saat kalıyor.
+# books.lease
+en: Mr. Adeyemi offers terms
+tr: Bay Adeyemi şart öneriyor
+# books.lease.body
+en: Two years, signed today, nine hundred dollars down, and the rent drops by a hundred and fifty a week. He has brought his own pen.
+tr: İki yıllık, bugün imzalanacak, dokuz yüz dolar peşin, kira haftada yüz elli düşüyor. Kendi kalemini getirmiş.
+# books.lease.sign
+en: Sign with his pen
+tr: Onun kalemiyle imzala
+# books.lease.sign.after
+en: "Court is adjourned," he says, and laughs for the first time since you met him.
+tr: "Duruşma bitmiştir," diyor, tanıştığınızdan beri ilk kez gülüyor.
+# books.lease.no
+en: Two years is a long time
+tr: İki yıl uzun süre
+# books.lease.no.after
+en: "It is," he agrees, and puts the cap back on the pen.
+tr: "Öyle," diyor ve kalemin kapağını takıyor.
+# books.stairs
+en: The fourth step
+tr: Dördüncü basamak
+# books.stairs.body
+en: It moves. Everyone who works here knows to skip it. Yesterday a customer did not know. She is fine, her soup is not.
+tr: Oynuyor. Burada çalışan herkes atlamayı biliyor. Dün bir müşteri bilmiyordu. Kendisi iyi, çorbası değil.
+# books.stairs.fix
+en: Fix it now, send him the bill
+tr: Şimdi yaptır, faturayı ona yolla
+# books.stairs.fix.after.good
+en: Mr. Adeyemi pays half, and climbs up and down twice to check.
+tr: Bay Adeyemi yarısını ödüyor, denemek için iki kez çıkıp iniyor.
+# books.stairs.fix.after.bad
+en: He sends the bill back with one word underlined: "interior".
+tr: Faturayı tek kelimenin altını çizip geri yolluyor: "iç mekân".
+# books.stairs.rope
+en: A rope and a polite sign
+tr: Bir ip, kibar bir yazı
+# books.stairs.rope.after
+en: Upstairs is quiet. The people who go up now are the ones who like ropes.
+tr: Üst kat sessiz. Artık yalnız ipleri seven insanlar çıkıyor.
+# books.stairs.withhold
+en: No rent until he fixes it
+tr: Yaptırana kadar kira yok
+# books.stairs.withhold.after
+en: He spent thirty years listening to people who did that.
+tr: Otuz yıl boyunca bunu yapan insanları dinlemiş.
+# books.evict
+en: Six numbered paragraphs
+tr: Numaralı altı madde
+# books.evict.body
+en: Paragraph one is about the weather. Paragraph six gives you until Friday.
+tr: Birinci madde havalar hakkında. Altıncı madde cumaya kadar süre veriyor.
+# books.evict.pay
+en: Pay what he says you owe
+tr: Borçlusun dediğini öde
+# books.evict.pay.after
+en: He sends a receipt with a seventh paragraph. It says thank you.
+tr: Makbuzla birlikte yedinci bir madde yolluyor. Teşekkür ediyor.
+# books.evict.raise
+en: Offer him a higher rent
+tr: Daha yüksek kira öner
+# books.evict.raise.after
+en: "A settlement," he says. He sounds almost disappointed.
+tr: "Uzlaşma," diyor. Neredeyse hayal kırıklığına uğramış gibi.
+# books.levy
+en: A tax on umbrellas
+tr: Şemsiye vergisi
+# books.levy.body
+en: The last owner sold umbrellas on rainy days and told nobody. Six hundred and twenty dollars of tax. Claire's yellow note says: "I am sorry. It is a real one."
+tr: Eski sahibi yağmurlu günlerde şemsiye satmış, kimseye söylememiş. Altı yüz yirmi dolar vergi. Claire'in sarı notunda "Üzgünüm. Bu gerçek," yazıyor.
+# books.levy.pay
+en: Pay it
+tr: Öde
+# books.levy.pay.after
+en: You look for a leftover umbrella. There is none. It rains.
+tr: Kalan bir şemsiye arıyorsun. Yok. Yağmur yağıyor.
+# books.levy.split
+en: Eight weekly payments
+tr: Sekiz haftalık taksit
+# books.levy.split.after
+en: A bit more in all. The clerk stamps all eight at once, for fun.
+tr: Toplamda biraz fazla. Memur sekizini birden damgalıyor, zevkine.
+# books.levy.ignore
+en: File it under Fiction
+tr: Kurmaca rafına kaldır
+# books.levy.ignore.after.good
+en: Nobody writes again. Somewhere, somebody else has lost the piece of paper too.
+tr: Bir daha yazan olmuyor. Demek bir yerde kâğıdı kaybeden başkası da var.
+# books.levy.ignore.after.bad
+en: A customer nearly buys it.
+tr: Bir müşteri az kalsın satın alıyordu.
+# books.levy_back
+en: The sequel
+tr: Devam kitabı
+# books.levy_back.body
+en: Same story, larger number, worse prose.
+tr: Hikâye aynı, rakam daha büyük, üslup daha kötü.
+# books.levy_back.pay
+en: Pay the larger number
+tr: Büyük rakamı öde
+# books.levy_back.pay.after
+en: The End, it says at the bottom, or you imagine that it does.
+tr: En altta "Son" yazıyor, ya da sana öyle geliyor.
+# books.levy_back.fight
+en: Take it to the tribunal
+tr: Mahkemeye taşı
+# books.levy_back.fight.after.good
+en: The judge asks to see an umbrella. Nobody has one. Most of it is dropped.
+tr: Hâkim bir şemsiye görmek istiyor. Kimsede yok. Büyük kısmı siliniyor.
+# books.levy_back.fight.after.bad
+en: They bring photographs of the umbrellas.
+tr: Şemsiyelerin fotoğraflarını getiriyorlar.
+# books.firstedition
+en: In the bottom of a donated box
+tr: Bağış kutusunun dibinde
+# books.firstedition.body
+en: Under eleven diet books, a first edition, signed. The woman who brought the box said she was clearing her mother's flat.
+tr: On bir diyet kitabının altında imzalı bir ilk baskı. Kutuyu getiren kadın annesinin evini boşalttığını söylemişti.
+# books.firstedition.tell
+en: Find her and tell her
+tr: Kadını bul, söyle
+# books.firstedition.tell.after.good
+en: She holds it for a while and asks you to sell it for her. You keep a share.
+tr: Bir süre elinde tutuyor, sonra onun adına satmanı istiyor. Payını alıyorsun.
+# books.firstedition.tell.after.bad
+en: She takes it home. She tells everyone about you.
+tr: Eve götürüyor. Seni herkese anlatıyor.
+# books.firstedition.sell
+en: A box is a box. Sell it.
+tr: Kutu kutudur. Sat.
+# books.firstedition.sell.after.good
+en: Four hundred and twenty dollars. You put a diet book in the window, for balance.
+tr: Dört yüz yirmi dolar. Denge olsun diye vitrine bir diyet kitabı koyuyorsun.
+# books.firstedition.sell.after.bad
+en: The collector knew her mother. The whole reading public of the town knows by Sunday.
+tr: Koleksiyoncu annesini tanıyormuş. Pazara kadar şehirde kitap okuyan herkes biliyor.
+# books.bookclub
+en: Nine women and a man called Keith
+tr: Dokuz kadın ve Keith adında bir adam
+# books.bookclub.body
+en: Harriet's book club has been banned from the café for shouting about Tolstoy. They need a room on Tuesdays.
+tr: Harriet'in kitap kulübü, Tolstoy yüzünden bağrıştığı için kafeden kovulmuş. Salı günleri bir yer arıyorlar.
+# books.bookclub.wine
+en: Here, with wine
+tr: Burada, şarapla
+# books.bookclub.wine.after
+en: They shout, they buy, they shout again. Keith turns out to be right about everything.
+tr: Bağırıyorlar, kitap alıyorlar, yine bağırıyorlar. Meğer Keith her konuda haklıymış.
+# books.bookclub.tea
+en: Here, with tea
+tr: Burada, çayla
+# books.bookclub.tea.after.good
+en: They bring their own wine in the teapot.
+tr: Çaydanlıkta kendi şaraplarını getiriyorlar.
+# books.bookclub.tea.after.bad
+en: They read the book from the library.
+tr: Kitabı kütüphaneden alıp okuyorlar.
+# books.bookclub.no
+en: Not in the shop
+tr: Dükkânda olmaz
+# books.bookclub.no.after
+en: "Keith will be crushed," says Harriet. She means herself.
+tr: "Keith yıkılacak," diyor Harriet. Kendisini kastediyor.
+# books.review
+en: One star
+tr: Bir yıldız
+# books.review.body
+en: "Book arrived. It was sad." Theo has written four replies and is holding the best one very close to the button.
+tr: "Kitap geldi. Hüzünlüydü." Theo dört cevap yazmış, en iyisini göndermesine bir tık kalmış.
+# books.review.refund
+en: Refund, and suggest a funny one
+tr: Parasını iade et, komik bir kitap öner
+# books.review.refund.after
+en: The star becomes four. "Dog dies in this one too," the update says.
+tr: Yıldız dört oluyor. Güncellemede "Bunda da köpek ölüyor," yazıyor.
+# books.review.argue
+en: Press the button
+tr: Tuşa bas
+# books.review.argue.after
+en: It is a very good reply. That is the trouble with it.
+tr: Çok iyi bir cevap. Sorun da bu.
+# books.review.funny
+en: Print it and hang it in the window
+tr: Yazdırıp vitrine as
+# books.review.funny.after.good
+en: Somebody photographs it. For two weeks people order "the sad one".
+tr: Biri fotoğrafını çekiyor. İki hafta boyunca insanlar "o hüzünlü olanı" sipariş ediyor.
+# books.review.funny.after.bad
+en: He walks past the window. He had meant it as a compliment.
+tr: Adam vitrinin önünden geçiyor. Meğer iltifat etmiş.
+# books.bride
+en: A wedding on the ladder
+tr: Merdivende düğün
+# books.bride.body
+en: A couple want their photographs taken in the shop on Saturday, all day, with the lamps on. They met in Gardening.
+tr: Bir çift cumartesi bütün gün dükkânda, lambalar açıkken fotoğraf çektirmek istiyor. Bahçecilik rafında tanışmışlar.
+# books.bride.rent
+en: Two hundred and sixty for the day
+tr: Günü iki yüz altmış dolar
+# books.bride.rent.after
+en: In every photograph there is a customer in the background trying to get past.
+tr: Her fotoğrafın arkasında geçmeye çalışan bir müşteri var.
+# books.bride.free
+en: Take the photos, bring your guests
+tr: Çekin, misafirlerinizi de getirin
+# books.bride.free.after
+en: The guests buy presents for the couple here, all of them books, four of them the same.
+tr: Misafirler hediyeyi buradan alıyor. Hepsi kitap, dördü aynı kitap.
+# books.bride.no
+en: Saturdays are for readers
+tr: Cumartesi okurların
+# books.bride.no.after
+en: They take one picture through the window. You are in it.
+tr: Camdan tek bir fotoğraf çekiyorlar. İçinde sen de varsın.
+# books.claim
+en: Bexley's legal department
+tr: Bexley'in hukuk servisi
+# books.claim.body
+en: You left without a reason and with a contract. They would like to know how you feel about eight hundred and fifty dollars.
+tr: Gerekçesiz ayrıldın, ortada sözleşme var. Sekiz yüz elli dolar hakkında ne hissettiğini soruyorlar.
+# books.claim.pay
+en: Pay and be done
+tr: Öde, kurtul
+# books.claim.pay.after
+en: They confirm by courier. It costs them more than the stamp would have.
+tr: Onayı özel kuryeyle yolluyorlar. Pul daha ucuza gelirdi.
+# books.claim.refuse
+en: Tell them you never wanted the boxes
+tr: O kutuları hiç istemediğini yaz
+# books.claim.refuse.after.good
+en: They look for the original order. It has been eaten by a mouse. They settle.
+tr: İlk siparişi arıyorlar. Fare yemiş. Anlaşıyorlar.
+# books.claim.refuse.after.bad
+en: "How many boxes?" they ask. You did not count them. They did.
+tr: "Kaç kutu?" diye soruyorlar. Sen saymadın. Onlar saymış.
+# books.lastweek
+en: The last chapter
+tr: Son bölüm
+# books.lastweek.body
+en: The bank counts on Monday. You can ask one person for one thing, and by now they have all made up their minds about you.
+tr: Pazartesi banka sayacak. Bir kişiden bir şey isteyebilirsin. Artık hepsinin senin hakkında bir fikri var.
+# books.lastweek.adeyemi
+en: Ask Mr. Adeyemi to wait for the rent
+tr: Bay Adeyemi'den kirayı beklemesini iste
+# books.lastweek.adeyemi.after.yes
+en: "Adjourned until spring," he says, and writes it down so that it is true.
+tr: "Bahara ertelenmiştir," diyor, gerçek olsun diye de yazıyor.
+# books.lastweek.adeyemi.after.no
+en: "Denied," he says. He seems sorry. He pays attention to that kind of thing.
+tr: "Reddedildi," diyor. Üzgün görünüyor. Böyle şeylere dikkat eder.
+# books.lastweek.lund
+en: A night of reading aloud, if the Professor will host
+tr: Profesör sunarsa bir sesli okuma gecesi
+# books.lastweek.lund.after.yes
+en: He calls in forty years of students. They queue around the square and every one of them owes him an essay.
+tr: Kırk yıllık öğrencilerini çağırıyor. Meydanı dolanan bir kuyruk oluyor. Hepsinin ona bir ödev borcu var.
+# books.lastweek.lund.after.no
+en: He reads for an hour to the people who were there anyway.
+tr: Zaten orada olanlara bir saat okuyor.
+# books.lastweek.harriet
+en: Ask Harriet to wait for her wages
+tr: Harriet'ten maaşını beklemesini iste
+# books.lastweek.harriet.after.yes
+en: "I have waited longer for paperbacks," she says.
+tr: "Karton kapağının çıkmasını daha uzun beklediğim kitaplar oldu," diyor.
+# books.lastweek.harriet.after.no
+en: "I would," says Harriet, "if I were a character in something."
+tr: "Beklerdim," diyor Harriet, "bir romanda karakter olsaydım."
+# books.lastweek.plain
+en: Ask nobody. Sell books.
+tr: Kimseden bir şey isteme. Kitap sat.
+# books.lastweek.plain.after
+en: It is a good week to sell books. You notice you have read more of them than you thought.
+tr: Kitap satmak için güzel bir hafta. Sandığından daha çoğunu okuduğunu fark ediyorsun.
+# books.buyer
+en: A man who loves the ceiling
+tr: Tavanı çok seven bir adam
+# books.buyer.body
+en: He sells telephones. He offers eight thousand eight hundred, the bank goes quiet, and the shelves go in a skip. "The books don't come with it, do they?" he asks.
+tr: Telefon satıyor. Sekiz bin sekiz yüz veriyor; banka susar, raflar çöpe gider. "Kitaplar dahil değil, değil mi?" diye soruyor.
+# books.buyer.no
+en: The ceiling is not for sale
+tr: Tavan satılık değil
+# books.buyer.no.after
+en: He photographs it. On the way out he buys a novel, thinking it comes with a charger.
+tr: Fotoğrafını çekiyor. Çıkarken bir roman alıyor, şarj aleti de var sanmış.
+# books.buyer.sell
+en: Sell him the shop
+tr: Dükkânı ona sat
+# books.buyer.sell.after
+en: You sign. Harriet turns the sign on the door, the way she has eight thousand times, and it says Closed.
+tr: İmzalıyorsun. Harriet kapıdaki levhayı sekiz bininci kez çeviriyor, bu sefer "Kapalı" yazıyor.
+
+# books.janet
+en: Bexley and Janet
+tr: Bexley ve Janet
+# books.janet.body
+en: All your new books come from Bexley. Janet decides nothing and phones about everything.
+tr: Yeni kitapların hepsi Bexley'den geliyor. Janet hiçbir şeye karar vermiyor, her şey için arıyor.
+# books.janet.returns
+en: Send the unopened boxes back
+tr: Açılmamış kutuları geri yolla
+# books.janet.returns.after.yes
+en: You read her the box count. A long pause. "Oh, that tick," says Janet. They take back what they can and the van stops coming on Wednesdays.
+tr: Kutu sayısını okuyorsun. Uzun bir sessizlik. "Ha, o işaret," diyor Janet. Alabildiklerini geri alıyorlar, çarşamba kamyoneti artık gelmiyor.
+# books.janet.returns.after.no
+en: "Which boxes?" asks Janet. You had expected to know by now.
+tr: "Hangi kutuları?" diyor Janet. O sorunun cevabını sen de bilmiyorsun.
+# books.janet.cancel
+en: Cancel every automatic order
+tr: Bütün otomatik siparişleri iptal et
+# books.janet.cancel.after.yes
+en: The Wednesday van does not come. For a few weeks you order everything by hand and miss a few things.
+tr: Çarşamba kamyoneti gelmiyor. Birkaç hafta her şeyi elle sipariş ediyorsun, bazılarını kaçırıyorsun.
+# books.janet.cancel.after.no
+en: The only automatic order was the new titles. By Friday people are asking for books you have not heard of.
+tr: Tek otomatik sipariş yeni çıkanlarmış. Cumaya insanlar adını duymadığın kitapları soruyor.
+# books.janet.switch
+en: Change distributor
+tr: Dağıtımcı değiştir
+# books.janet.switch.after
+en: The new people are called Marlow & Sons. There are no sons. The first delivery is late and correct.
+tr: Yenilerin adı Marlow ve Oğulları. Oğul falan yok. İlk teslimat geç ama doğru.
+# books.post
+en: How parcels are sent
+tr: Kargolar nasıl gidiyor
+# books.post.body
+en: Theo packs them, somebody carries them, and the customer pays four dollars whatever it costs.
+tr: Theo paketliyor, biri taşıyor, müşteri ne tutarsa tutsun dört dolar ödüyor.
+# books.post.slow
+en: Ordinary post for everything
+tr: Hepsi normal postayla gitsin
+# books.post.slow.after.yes
+en: The motorcycle goes away. Three days instead of one. Two people write to ask, and one of them is Norwegian.
+tr: Motosiklet gidiyor. Bir gün yerine üç gün. Yalnız iki kişi yazıp soruyor, biri Norveçli.
+# books.post.slow.after.no
+en: It already was ordinary post. Theo finds a slower one. People notice.
+tr: Zaten normal postaymış. Theo daha yavaşını buluyor. İnsanlar fark ediyor.
+# books.post.charge
+en: Six dollars, and two days
+tr: Altı dolar, iki gün
+# books.post.charge.after.yes
+en: Theo changes one word on the website: "tomorrow" becomes "soon".
+tr: Theo sitede tek kelimeyi değiştiriyor: "yarın", "yakında" oluyor.
+# books.post.charge.after.no
+en: Two dollars more for the same brown paper. Some people do the sum.
+tr: Aynı kahverengi kâğıt iki dolar daha pahalı. Bazıları hesabı yapıyor.
+# books.post.collect
+en: Stop sending, let people collect
+tr: Kargoyu bırak, gelip alsınlar
+# books.post.collect.after
+en: Some of them come. They stand in the shop with their one book and then they look around.
+tr: Bir kısmı geliyor. Ellerinde tek kitapla dükkânda duruyor, sonra etrafa bakıyorlar.
+# books.card
+en: The Reader's Card
+tr: Okur Kartı
+# books.card.body
+en: Ten squares, one stamp, a drawing of an owl. The tenth book is free and has been since 1994.
+tr: On kare, bir damga, bir baykuş çizimi. Onuncu kitap 1994'ten beri bedava.
+# books.card.new
+en: New cards, numbered, with a new stamp
+tr: Yeni kartlar, numaralı, yeni damgalı
+# books.card.new.after.yes
+en: A young man reads the notice twice, puts a whole stack of owls back in his bag and leaves.
+tr: Genç bir adam duyuruyu iki kez okuyor, bir deste baykuşu çantasına geri koyup çıkıyor.
+# books.card.new.after.no
+en: Honest people hand in cards with eight stamps and get empty ones. They are polite about it. That is worse.
+tr: Dürüst insanlar sekiz damgalı kartlarını verip boş kart alıyor. Kibar davranıyorlar. Bu daha kötü.
+# books.card.stop
+en: End the card
+tr: Kartı kaldır
+# books.card.stop.after.yes
+en: The owl comes down. The false ones stop, and some of the true ones do as well.
+tr: Baykuş iniyor. Sahte okurlar kesiliyor, gerçeklerin de bir kısmı.
+# books.card.stop.after.no
+en: Thirty years of owls. People keep the last card in their wallets and shop somewhere else.
+tr: Otuz yıllık baykuş. İnsanlar son kartı cüzdanlarında saklıyor, alışverişi başka yerden yapıyor.
+# books.prices
+en: Prices
+tr: Fiyatlar
+# books.prices.body
+en: A second-hand book is {p}. New ones have the price printed on the back, but you own a pencil.
+tr: İkinci el kitap {p}. Yenilerin fiyatı arkasında basılı ama senin de kurşun kalemin var.
+# books.prices.used
+en: A dollar more on second-hand
+tr: İkinci el bir dolar artsın
+# books.prices.used.after
+en: Harriet writes the new prices so small that nobody feels them.
+tr: Harriet yeni fiyatları kimse hissetmesin diye minicik yazıyor.
+# books.prices.new
+en: A dollar more on new books
+tr: Yeni kitaplar bir dolar artsın
+# books.prices.new.after
+en: Professor Lund compares the two prices on the cover and raises one eyebrow, slowly.
+tr: Profesör Lund kapaktaki iki fiyatı karşılaştırıyor, tek kaşını yavaşça kaldırıyor.
+# books.corner
+en: The corner under the stairs
+tr: Merdiven altındaki köşe
+# books.corner.body
+en: At present it holds a broken globe and a lot of potential.
+tr: Şu an içinde kırık bir küre ve epey potansiyel var.
+# books.corner.chairs
+en: Two more armchairs
+tr: İki koltuk daha
+# books.corner.chairs.after
+en: Within a day both have regulars. Within a week the regulars have rules.
+tr: Bir günde ikisinin de müdavimi oluyor. Bir haftada müdavimlerin kuralları oluyor.
+# books.corner.cards
+en: Postcards and pencils
+tr: Kartpostal ve kurşun kalem
+# books.corner.cards.after
+en: They sell to people who feel bad about leaving with nothing.
+tr: Eli boş çıkmaya utananlar alıyor.
+# books.hours
+en: Opening hours
+tr: Çalışma saatleri
+# books.hours.body
+en: Ten to seven. After six it is the Professor and the clock.
+tr: Ondan yediye. Altıdan sonra bir Profesör var, bir de saat.
+# books.hours.late
+en: Open until ten, three nights a week
+tr: Haftada üç gece ona kadar aç
+# books.hours.late.after
+en: People come after dinner, slightly drunk, and buy long novels.
+tr: İnsanlar yemekten sonra, hafif çakırkeyif gelip kalın romanlar alıyor.
+# books.hours.early
+en: Close at five on weekdays
+tr: Hafta içi beşte kapat
+# books.hours.early.after
+en: At one minute past five somebody always tries the door.
+tr: Beşi bir geçe mutlaka biri kapıyı yokluyor.
+# books.usedtable
+en: Second-hand books
+tr: İkinci el kitaplar
+# books.usedtable.body
+en: They cost two dollars and they were loved once already.
+tr: İki dolara geliyorlar, üstelik bir kere sevilmişler.
+# books.usedtable.buy
+en: Buy a dead dentist's library
+tr: Ölen bir diş hekiminin kütüphanesini al
+# books.usedtable.buy.after
+en: Eleven hundred books, no teeth, and a pressed flower in every tenth one.
+tr: Bin yüz kitap, hiç diş yok, her onuncusunda kurutulmuş bir çiçek.
+# books.usedtable.street
+en: Put a table on the pavement
+tr: Kaldırıma bir masa koy
+# books.usedtable.street.after
+en: People pick up a book while waiting for the bus and miss the bus.
+tr: İnsanlar otobüs beklerken bir kitap alıyor, sonra otobüsü kaçırıyor.
+# books.online
+en: The website
+tr: İnternet sitesi
+# books.online.body
+en: Theo built it in a weekend. It looks like a weekend.
+tr: Theo bir hafta sonunda yapmış. Hafta sonu gibi görünüyor.
+# books.online.list
+en: List the second floor as well
+tr: Üst kattakileri de siteye koy
+# books.online.list.after
+en: Somebody in Lisbon buys a book about canals that has not moved in eleven years.
+tr: Lizbon'dan biri, on bir yıldır yerinden kıpırdamamış bir kanal kitabını alıyor.
+# books.online.photos
+en: Real photographs of real copies
+tr: Her kitabın gerçek fotoğrafı
+# books.online.photos.after
+en: A note has to be added: "The hand in the picture is not for sale."
+tr: "Fotoğraftaki el satılık değildir," diye bir not eklemek gerekiyor.
+# books.lamps
+en: The lamps
+tr: Lambalar
+# books.lamps.body
+en: Forty-one, each with its own idea of yellow.
+tr: Kırk bir tane, her birinin sarısı ayrı.
+# books.lamps.led
+en: New bulbs in all of them
+tr: Hepsine yeni ampul
+# books.lamps.led.after
+en: They found the warm ones. Harriet cannot tell the difference, and has said so with regret.
+tr: Sıcak ışıklısı bulunuyor. Harriet farkı anlayamıyor, bunu üzülerek itiraf ediyor.
+# books.lamps.half
+en: Switch every second one off
+tr: Birini yak, birini söndür
+# books.lamps.half.after
+en: The horror section benefits. Nobody else does.
+tr: Korku bölümüne yarıyor. Başka kimseye değil.
+# books.rentask
+en: The rent
+tr: Kira
+# books.rentask.body
+en: Mr. Adeyemi respects evidence. It is a habit.
+tr: Bay Adeyemi kanıta saygı duyar. Alışkanlık.
+# books.rentask.ask
+en: Present the evidence
+tr: Kanıtı sun
+# books.rentask.ask.after
+en: He reads clause nine aloud, his own clause, and finds against himself. Eighty a week.
+tr: Dokuzuncu maddeyi, kendi maddesini, yüksek sesle okuyor ve kendi aleyhine karar veriyor. Haftada seksen dolar.
+# books.flyers
+en: Spread the word
+tr: Dükkânı duyur
+# books.flyers.body
+en: People who read are easy to find. They are the ones not looking up.
+tr: Okuyan insanları bulmak kolay. Başını kaldırmayanlar.
+# books.flyers.campus
+en: Bookmarks for every first-year student
+tr: Birinci sınıflara kitap ayracı
+# books.flyers.campus.after
+en: Some of them buy a book to put the bookmark in.
+tr: Bazıları ayracı koymak için kitap alıyor.
+# books.flyers.stations
+en: First pages, left on the train
+tr: Trende bırakılan ilk sayfalar
+# books.flyers.stations.after
+en: One page each, no ending. A man comes in furious and leaves with the whole thing.
+tr: Birer sayfa, sonu yok. Bir adam öfkeyle geliyor, kitabın tamamıyla çıkıyor.
+# books.glasscase
+en: The glass case
+tr: Camlı dolap
+# books.glasscase.body
+en: Eleven rare books and the key. A dealer from the city has offered seven hundred for the lot.
+tr: On bir nadir kitap ve anahtarı. Büyük şehirden bir sahaf hepsine yedi yüz veriyor.
+# books.glasscase.sell
+en: Sell what is in it
+tr: İçindekileri sat
+# books.glasscase.sell.after
+en: He wears gloves. The empty case still gets looked at, out of habit.
+tr: Eldivenle tutuyor. Boş dolaba hâlâ bakıyorlar, alışkanlıktan.
+
+# books.n.harriet.hello
+en: Good morning. Crime is on the left, the till sticks, and we do not say "content" here.
+tr: Günaydın. Polisiyeler solda, kasa takılıyor, burada kitaba "içerik" denmez.
+# books.n.theo.hello
+en: Hi, I'm Theo, I do the parcels. If you find a page with no numbers on it, that's mine.
+tr: Selam, ben Theo, kargolara bakıyorum. Numarasız bir sayfa bulursan o benim.
+# books.n.tail
+en: The poetry prize has been awarded for the last time. That is three hundred a week back in your pocket, and the first large payment leaves at the end of this one.
+tr: Şiir ödülü son kez verildi. Haftada üç yüz dolar cebinde kalıyor. İlk büyük ödeme de bu haftanın sonunda çıkıyor.
+# books.n.bank.three
+en: The first large payment is due at the end of week 4. I am told people like you prefer things in writing.
+tr: İlk büyük ödeme 4. haftanın sonunda. Sizin gibilerin yazılı bilgiyi sevdiğini söylediler.
+# books.n.bank.nine
+en: Two payments received. My manager asked whether the shop is real. I said I had smelled it.
+tr: İki ödemeyi de aldık. Müdürüm dükkân gerçek mi diye sordu. Kokladım dedim.
+# books.n.bank.last
+en: Monday at nine. Please have the money somewhere I can find it. Last time I was handed a bookmark.
+tr: Pazartesi dokuzda. Parayı lütfen bulabileceğim bir yere koyun. Geçen sefer elime kitap ayracı verdiler.
+# books.n.second
+en: We were getting better, I had a feeling about it. Now the feeling is gone and so is some money.
+tr: Düzeliyorduk, içime öyle doğmuştu. Şimdi o his gitti, bir miktar para da onunla gitti.
+# books.n.order.boxes
+en: Van came again on Wednesday. I put the boxes with the other boxes. Do we have a plan for the boxes?
+tr: Çarşamba yine kamyonet geldi. Kutuları öbür kutuların yanına koydum. Kutular için bir planımız var mı?
+# books.n.order.janet
+en: Just calling to say you are one of my most reliable accounts! Every single week, like clockwork!
+tr: En güvenilir müşterilerimden biri olduğunuzu söylemek için arıyorum! Her hafta, saat gibi!
+# books.n.postage.driver
+en: There is a young man in leathers here every afternoon. I thought he was courting Theo. He is collecting parcels.
+tr: Her öğleden sonra deri ceketli bir genç geliyor. Theo'ya kur yapıyor sandım. Kargo alıyormuş.
+# books.n.postage.fast
+en: Someone in the next street got their book in four hours and wrote to say thank you. We're really fast.
+tr: Yan sokaktan biri kitabını dört saatte almış, teşekkür yazmış. Gerçekten çok hızlıyız.
+# books.n.card.campus
+en: A student offered me one of your owls in the library today. Five dollars. It was a good likeness.
+tr: Bugün kütüphanede bir öğrenci bana sizin baykuşlardan birini teklif etti. Beş dolar. Tıpkısının aynısı.
+# books.n.card.ink
+en: I have given away a great many tenth books lately. I do not remember the first nine.
+tr: Son zamanlarda çok fazla onuncu kitap verdim. İlk dokuzunu hatırlamıyorum.
+# books.n.odd.order
+en: Two boxes of calendars turned up. Wrong year. I've hidden them, don't look.
+tr: İki kutu takvim geldi. Yanlış yıl. Sakladım, bakma.
+# books.n.odd.postage
+en: The Norwegian has bought another atlas. The postage is more than my shoes.
+tr: Norveçli bir atlas daha aldı. Posta ücreti ayakkabılarımdan pahalı.
+# books.n.odd.card
+en: I may have stamped a card twice. She was crying. I would do it again.
+tr: Bir karta iki kez damga basmış olabilirim. Ağlıyordu. Yine olsa yine basarım.
+# books.n.after.janet
+en: No more automatic orders, I promise. I'll have to actually think about you now.
+tr: Otomatik sipariş bitti, söz. Artık sizi gerçekten düşünmem gerekecek.
+# books.n.after.janetgone
+en: Sorry it ended like this. I've left you a sample of our spring list. It's the last box, I swear.
+tr: Böyle bittiği için üzgünüm. Bahar listemizden bir örnek bıraktım. Son kutu, yemin ederim.
+# books.n.after.post
+en: Changed the parcels like you said. The guy on the motorcycle shook my hand. It was weirdly emotional.
+tr: Kargoları dediğin gibi değiştirdim. Motosikletli çocuk elimi sıktı. Garip biçimde duygulandım.
+# books.n.after.card
+en: I see that the owl has been reformed. I had seven stamps. I shall say no more about it.
+tr: Baykuşta reforma gidilmiş. Yedi damgam vardı. Bu konuda başka bir şey söylemeyeceğim.
+# books.n.after.case
+en: The glass case is empty. I used to nod to it.
+tr: Camlı dolap boş. Eskiden ona selam verirdim.
+# books.n.after.prices
+en: A dollar more. I have read enough economics to understand it and enough poetry to mind.
+tr: Bir dolar daha pahalı. Anlayacak kadar iktisat, dert edecek kadar şiir okudum.
+# books.n.harriet.low
+en: The shop is open. I believe that is what I am paid for.
+tr: Dükkân açık. Sanırım bunun için para alıyorum.
+# books.n.harriet.high
+en: I have put a book aside for you. No reason. Page 112.
+tr: Sana bir kitap ayırdım. Sebebi yok. Sayfa 112.
+# books.n.harriet.crime
+en: A man asked for something with no murder in it. I showed him the door to Paige & Co.
+tr: Bir adam içinde cinayet olmayan bir şey istedi. Ona karşı kaldırımı gösterdim.
+# books.n.theo.chapter
+en: I killed off a character today. I feel terrible. Also it's much shorter now.
+tr: Bugün bir karakteri öldürdüm. Çok kötüyüm. Kitap da epey kısaldı.
+# books.n.theo.cat
+en: Appendix has learned to open the biscuit tin. We've lost control of the building.
+tr: Dipnot bisküvi kutusunu açmayı öğrendi. Binanın kontrolünü kaybettik.
+# books.n.lund.margins
+en: Someone has written "NO" in the margin of my favourite book, on page 200. I should like to meet them.
+tr: Biri en sevdiğim kitabın 200. sayfasının kenarına "HAYIR" yazmış. Kendisiyle tanışmak isterim.
+# books.n.lund.chair
+en: The armchair has developed a spring. We are getting to know each other.
+tr: Koltuktan bir yay çıktı. Birbirimize alışıyoruz.
+# books.n.adeyemi.rent
+en: Rent received. Your cheque was undated, which is either trust or carelessness.
+tr: Kirayı aldım. Çekte tarih yoktu. Bu ya güvendir ya dikkatsizlik.
+# books.n.janet.lunch
+en: I'm in town Thursday! Lunch? I'll bring the catalogue! It's nine hundred pages!
+tr: Perşembe oradayım! Öğle yemeği? Kataloğu getiririm! Dokuz yüz sayfa!
