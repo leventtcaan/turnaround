@@ -79,3 +79,22 @@ Beşi de bir dükkân daha oynardı. Kaçakları bulanlar da battı, çünkü ba
 - Batan dükkânın karnesi hiç gelmeyen son ödemeyi anmıyor. Yetmeyen kredi hedefinde ne kadar eksik kaldığı yazıyor.
 - Ölçüsü tutmayan Priya konuşması ölçmüş oyuncuya "rakamın yok" demiyor.
 - 20'ye yakın Türkçe cümle düzeltildi.
+
+## 5. tur: beş dükkân, beş yeni oyuncu
+| Oyuncu | Dükkân, zorluk | Sonuç | Emin olduğu haftalar | Sıkıldığı yer |
+|---|---|---|---|---|
+| U, emekli şoför | çamaşırhane, normal | kurtardı, A | 2-3 ve 8-9 | 5-6 ve 10-11 |
+| V, muhasebe çalışanı (tr) | kitapçı, normal | kurtardı, A (325 $ farkla) | 2 ve 7 | 5 ve 10-11 |
+| Y, antrenör | spor salonu, normal | kurtardı, A | 2 ve 7 | 10-11 |
+| Z, sayılardan çekinen anneanne (tr) | çiçekçi, normal | kurtardı, A+ | 3 ve 7 | 5 ve 10-11 |
+| Q, restoran müdürü | pizzacı, uzman | kurtardı, A+, krediyi de kapattı | 1 ve 8 | 5-6 ve 11-12 |
+
+4\. turda beş oyuncunun dördü batmıştı; kayıplar düğmede yazınca beşi de kurtardı. Beşi de bir dükkân daha oynardı. Q altı dolar öderdi, "ilk kaçak tek dokunuş ve tek bölmeden fazlasını isterse". Ortak şikâyet: 10-11. haftada kart gelmiyor.
+
+**Değişenler**
+- Sona yakın da anlamlı olan 48 kart artık 11. haftaya kadar gelebiliyor.
+- Kalıcı kaybın en azı ve en çoğu birlikte yazıyor, hangisi olacağı yazmıyor. Gizli ek masraf da "iş büyürse 420 $ daha" diye söyleniyor.
+- Bir haftalık erteleme ve jestler "normal hafta" tahminini artık bozmuyor.
+- Kontrolün cevabını bekleyen hamle, ekranda sebebiyle yazıyor.
+- "Kredinin tamamı" teklifinin haftalık taksiti ne zaman bitirdiği açık yazıyor.
+- 20'ye yakın cümle düzeltildi.

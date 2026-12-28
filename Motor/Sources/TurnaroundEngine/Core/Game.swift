@@ -73,6 +73,13 @@ public struct Game: Sendable {
         return s.options.filter { ($0.when?(state) ?? true) && !(s.kind == .move && state.did(id, $0.id) && !($0.again?(state) ?? false)) }
     }
 
+    /// Something here can only be done once this week's check has given its answer.
+    public func waitsForCheck(_ move: String) -> Bool {
+        guard state.checking != nil else { return false }
+        var g = self; g.state.checking = nil
+        return g.options(move).count > options(move).count
+    }
+
     public var canLook: Bool { !isOver && !state.lookedThisWeek }
     public var canMove: Bool { !isOver && !state.movedThisWeek }
     public var legalLooks: [String] { canLook && state.week < Game.weeks ? shop.looks.filter { $0.when(state) }.map(\.id) : [] }
@@ -219,7 +226,7 @@ public struct Game: Sendable {
                 let owed = paymentsLeft.reduce(0) { $0 + $1.amount }
                 state.soldFor = price; state.post("cash/sold", price, label)
                 state.post("cash/debt", -owed, Phrase("line.payoff"))
-                for (s, a) in billsComing { state.post("cash/rest", -a, Phrase("line.owed", ["what": .word("\(shop.id).\(s.id)")])) }
+                for (s, a) in billsComing { state.post("cash/owed", -a, Phrase("line.owed", ["what": .word("\(shop.id).\(s.id)")])) }
                 settleDebts(); state.ending = .sold
             }
         }
@@ -334,8 +341,11 @@ public struct PriceTag: Sendable, Equatable {
     public var sells = false
     /// A favour: this much stays in the till if the answer is yes.
     public var favour: Cents = 0
-    /// Fewer customers a week, for good. Rounded, and never more than what every outcome has in common.
+    /// Fewer customers a week, for good. Rounded: the least and the most, over every way it can turn out.
     public var leaving = 0
+    public var leavingMost = 0
+    /// What it can cost on top of `now`, depending on something the player cannot see from here.
+    public var perhaps: Cents = 0
 }
 
 extension Game {
@@ -346,20 +356,23 @@ extension Game {
         e.reduce(0) { s, x in if case let .mod(n, d, 1) = x, d < 0, n.hasPrefix("wage.") || bills.contains(n) { return s - d }; return s }
     }
 
-    /// Customers lost for good, whichever way it turns out.
-    private static func lost(_ e: [Effect]) -> Int {
-        e.reduce(0) { s, x in
+    /// Customers lost for good: the least and the most, over every way it can turn out. Which way it is, the button does not say.
+    private static func lost(_ e: [Effect]) -> ClosedRange<Int> {
+        var low = 0, high = 0
+        for x in e {
             switch x {
-            case .mod("customers", let d, nil): s - d
-            case let .when(_, a, b), let .known(_, a, b), let .chance(_, a, b): s + max(0, min(lost(a), lost(b)))
-            default: s
+            case .mod("customers", let d, nil): low -= d; high -= d
+            case let .when(_, a, b), let .known(_, a, b), let .chance(_, a, b): let p = lost(a), q = lost(b); low += min(p.lowerBound, q.lowerBound); high += max(p.upperBound, q.upperBound)
+            default: break
             }
         }
+        return low...max(low, high)
     }
+    private static func rough(_ n: Int) -> Int { n < 5 ? 0 : n < 10 ? 5 : (n + 5) / 10 * 10 }
 
     public func priceTag(_ effects: [Effect]) -> PriceTag {
         var t = PriceTag()
-        let lost = Game.lost(effects); if lost >= 5 { t.leaving = lost < 10 ? 5 : (lost + 5) / 10 * 10 }
+        let lost = Game.lost(effects); t.leaving = Game.rough(lost.lowerBound); t.leavingMost = Game.rough(lost.upperBound)
         for e in effects {
             switch e {
             case let .cash(a, _): t.now += a
@@ -373,7 +386,10 @@ extension Game {
             case .loan: t.later = true
             // Consequences that come later stay unsaid; money that leaves on the spot does not.
             case let .unless(q, a) where !q(state): for case let .cash(c, _) in a { t.now += c }
-            case .chance, .when: t.uncertain = true
+            case let .when(_, a, b):
+                func bill(_ e: [Effect]) -> Cents { e.reduce(0) { s, x in if case let .cash(c, _) = x { return s - c }; return s } }
+                t.uncertain = true; t.perhaps += max(0, bill(a), bill(b))
+            case .chance: t.uncertain = true
             case .known(_, let a, _) where Game.favour(a) > 0: t.favour += Game.favour(a)
             case .known(let q, let a, let b): t.uncertain = t.uncertain || priceTag(q(state) ? a : b).uncertain
             case .sell(let p): t.now += p - paymentsLeft.reduce(0) { $0 + $1.amount } - state.debts.reduce(0) { $0 + ($1.left > 0 ? $1.clear ?? $1.amount * $1.left : 0) } - billsComing.reduce(0) { $0 + $1.1 }; t.sells = true

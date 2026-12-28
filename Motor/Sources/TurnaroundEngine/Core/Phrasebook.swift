@@ -94,7 +94,9 @@ extension Phrasebook {
         }
         if t.rest != 0 { p.append(say("tag.rest", ["a": .money(t.rest)])) }
         if t.favour != 0 { p.append(say("tag.favour", ["a": .money(t.favour)])) }
-        if t.leaving != 0 { p.append(say("tag.leaving", ["n": .n(t.leaving)])) }
+        if t.perhaps != 0 { p.append(say("tag.perhaps", ["a": .money(t.perhaps)])) }
+        if t.leavingMost > max(0, t.leaving) { p.append(say(t.leaving > 0 ? "tag.leaving.range" : "tag.leaving.upto", ["n": .n(t.leaving), "m": .n(t.leavingMost)])) }
+        else if t.leaving > 0 { p.append(say("tag.leaving", ["n": .n(t.leaving)])) }
         if t.later { p.append(say("tag.later")) }
         if t.uncertain { p.append(say("tag.uncertain")) }
         return p.joined(separator: " · ")

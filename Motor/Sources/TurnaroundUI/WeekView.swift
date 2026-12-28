@@ -300,6 +300,7 @@ struct ChangeSheet: View {
                             ForEach(Array(game.legalOptions(move: m.id).enumerated()), id: \.element.id) { i, o in
                                 OptionRow(label: words.say(game.label(m.id, o.id)), tag: game.priceTag(o.effects), seed: i + 5) { store.play(.move(m.id, o.id)); dismiss() }
                             }
+                            if game.waitsForCheck(m.id) { Text(words.say("ui.waitcheck")).font(.small).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true) }
                             Color.clear.frame(height: 6)
                         }
                     }

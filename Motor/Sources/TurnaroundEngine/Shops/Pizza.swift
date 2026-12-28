@@ -138,7 +138,7 @@ extension Catalog {
                 Option("ask", [.trust("danny", -3)]),
                 Option("no", [.trust("danny", -12)]),
             ]),
-            Scene("inspector", weeks: 3...10, [
+            Scene("inspector", weeks: 3...11, [
                 Option("crew", [.cash(-usd(350)), .rep(1)]),
                 Option("selves", [.trust("rosa", -5), .trust("danny", -5), .chance(700, [], [.cash(-usd(450)), .rep(-4)])]),
             ]),
@@ -151,7 +151,7 @@ extension Catalog {
                 Option("prepay", [.cash(-usd(600)), .mod("flour", -usd(90), weeks: 9), .flag("prepaid"), .trust("vic", 8)]),
                 Option("no", []),
             ]),
-            Scene("roof", "ines", needs: ["rosa"], weeks: 2...9, [
+            Scene("roof", "ines", needs: ["rosa"], weeks: 2...11, [
                 Option("fix", [.cash(-usd(420)), .chance(650, [.mod("rent", -usd(210), weeks: 2), .trust("ines", 6)], [.trust("ines", -4)])]),
                 Option("wait", [.cash(-usd(170)), .trust("ines", 6), .trust("rosa", -4)]),
                 Option("withhold", [.mod("rent", -usd(500), weeks: 1), .trust("ines", -28)]),
@@ -160,12 +160,12 @@ extension Catalog {
                 Option("pay", [.cash(-usd(650)), .trust("ines", 22)]),
                 Option("raise", [.mod("rent", usd(130)), .trust("ines", 8)]),
             ]),
-            Scene("school", needs: ["rosa"], weeks: 2...10, [
+            Scene("school", needs: ["rosa"], weeks: 2...11, [
                 Option("take", [.cash(usd(480), "cash/catering"), .cash(-usd(240), "cash/catering"), .trust("rosa", -4), .rep(1)]),
                 Option("price", [.chance(450, [.cash(usd(660), "cash/catering"), .cash(-usd(240), "cash/catering"), .trust("rosa", -4)], [])]),
                 Option("no", []),
             ]),
-            Scene("critic", needs: ["rosa"], weeks: 3...10, [
+            Scene("critic", needs: ["rosa"], weeks: 3...11, [
                 Option("yes", [.known({ $0.reputation >= 60 }, [.rep(4), .mod("customers", 24, weeks: 3)], [.rep(-4)])]),
                 Option("feed", [.cash(-usd(120)), .rep(2), .mod("customers", 10, weeks: 3)]),
                 Option("no", []),
@@ -178,7 +178,7 @@ extension Catalog {
                 Option("night", [.cash(-usd(850)), .trust("rosa", 3)]),
                 Option("cheap", [.cash(-usd(480)), .mod("room", -120, weeks: 1), .rep(-1)]),
             ]),
-            Scene("rival", weeks: 3...9, [
+            Scene("rival", weeks: 3...11, [
                 Option("match", [.mod("customers", -8, weeks: 5), .mod("bits", usd(210), weeks: 5)]),
                 Option("hold", [.mod("customers", -34, weeks: 5)]),
                 Option("oven", [.cash(-usd(220)), .mod("customers", -14, weeks: 5), .rep(2)]),
@@ -187,7 +187,7 @@ extension Catalog {
                 Option("refund", [.cash(-usd(190)), .rep(2)]),
                 Option("app", [.rep(-3)]),
             ]),
-            Scene("tab", "walt", weeks: 2...9, [
+            Scene("tab", "walt", weeks: 2...11, [
                 Option("forget", [.trust("walt", 12)]),
                 Option("ask", [.cash(usd(95)), .trust("walt", -12)]),
                 Option("work", [.trust("walt", 6), .mod("customers", 7, weeks: 4)]),
@@ -196,7 +196,7 @@ extension Catalog {
                 Option("sign", [.cash(-usd(900)), .mod("rent", -usd(150)), .trust("ines", 12)]),
                 Option("no", [.trust("ines", -3)]),
             ]),
-            Scene("quickcash", weeks: 4...9, when: { $0.cash < usd(7_000) }, [
+            Scene("quickcash", weeks: 4...11, when: { $0.cash < usd(7_000) }, [
                 Option("take", [.cash(usd(2_500)), .loan(usd(430), weeks: 8, clear: usd(2_950), card: "quickbill")]),
                 Option("no", []),
             ]),
@@ -251,7 +251,7 @@ extension Catalog {
                 Option("rosa", [.known({ $0.trust("rosa") >= 68 }, [.mod("wage.rosa", -usd(900), weeks: 1), .trust("rosa", -4)], [.trust("rosa", -6)])], when: { !$0.did("rosa_leaves", "go") }),
                 Option("plain", [.rep(1)]),
             ]),
-            Scene("buyer", weeks: 8...10, kind: .forced, [
+            Scene("buyer", weeks: 8...11, kind: .forced, [
                 Option("no", [.rep(1)]),
                 Option("sell", [.sell(usd(9_000))]),
             ]),

@@ -114,7 +114,7 @@ en: Everything that came in minus everything that went out.
 tr: Giren her şey eksi çıkan her şey.
 # figure.usual
 en: Without the one-offs
-tr: Bir defalık giderler hariç
+tr: Bir defalık kalemler hariç
 # figure.usual.about
 en: What a normal week earns or loses, leaving out surprises, one-time bills and the bank's large payments.
 tr: Sürprizler, bir kerelik faturalar ve bankanın büyük ödemeleri çıkınca normal bir haftanın kazandırdığı ya da kaybettirdiği.
@@ -134,8 +134,8 @@ tr: 100 üzerinden. 50'nin üstündeyse her hafta fazladan müşteri gelir, alt�
 en: Customers
 tr: Müşteri
 # figure.customers.about
-en: People served this week, and why there were that many.
-tr: Bu hafta gelen kişi sayısı ve nedeni.
+en: People who bought something this week, and why there were that many.
+tr: Bu hafta alışveriş eden kişi sayısı ve nedeni.
 # figure.food
 en: Ingredients
 tr: Malzeme
@@ -173,8 +173,8 @@ tr: Devredildi, kapısı açık kaldı
 en: Closed for good in week {n}
 tr: {n}. haftada tamamen kapandı
 # score.cash
-en: {a} left against the last {b}
-tr: Son {b} ödemeye karşılık kasada {a}
+en: In the till when the bank came: {a} (it wanted {b})
+tr: Banka geldiğinde kasada: {a} (istediği {b})
 # score.found
 en: Closed the first leak in week {n}
 tr: İlk kaçağı {n}. haftada kapattın
@@ -290,8 +290,8 @@ tr: kabul ederse {a} kasada kalır
 en: The bank's other offer
 tr: Bankanın öbür teklifi
 # any.deed.body
-en: Claire has done the sum twice. "You are going to make it," she says, as if it were a medical result. "So here is the other form. {a} on top of the last payment in week 12, and there is no loan any more. Nobody from the bank ever comes here again. Except me, as a customer."
-tr: Claire hesabı iki kez yapmış. "Başaracaksınız," diyor, tahlil sonucu açıklar gibi. "O zaman öbür formu da göstereyim. 12. haftadaki son ödemenin üstüne {a} verirseniz kredi biter. Bankadan bir daha kimse gelmez. Ben hariç, o da müşteri olarak."
+en: Claire has done the sum twice. "You are going to make it," she says, as if it were a medical result. "So here is the other form. Pay {a} on top of the last payment in week 12, and from that day there is no loan. Until then the weekly instalment stays. Nobody from the bank ever comes here again. Except me, as a customer."
+tr: Claire hesabı iki kez yapmış. "Başaracaksınız," diyor, tahlil sonucu açıklar gibi. "O zaman öbür formu da göstereyim. 12. haftada son ödemenin üstüne {a} verirseniz kredi o gün biter. O güne kadar haftalık taksit sürer. Sonra bankadan kimse gelmez. Ben hariç, o da müşteri olarak."
 # any.deed.take
 en: Sign it. The shop will be mine.
 tr: İmzala. Dükkân benim olacak.
@@ -343,3 +343,15 @@ tr: haftada yaklaşık {n} müşteri eksilir, kalıcı
 # line.owed
 en: {what}: settled before the sale
 tr: {what}: satıştan önce ödenen
+# tag.leaving.range
+en: {n} to {m} fewer customers a week, for good
+tr: haftada {n}-{m} müşteri eksilir, kalıcı
+# tag.leaving.upto
+en: may cost you up to {m} customers a week, for good
+tr: haftada {m} müşteriye kadar eksiltebilir, kalıcı
+# tag.perhaps
+en: up to {a} more if it turns out worse
+tr: iş büyürse {a} daha
+# group.owed
+en: Old bills, settled at the sale
+tr: Satışta ödenen eski faturalar

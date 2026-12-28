@@ -97,17 +97,17 @@ extension Catalog {
                 Option("evenings", [.trust("theo", 5), .mod("energy", usd(20), weeks: 4)]),
                 Option("no", [.trust("theo", -12)]),
             ]),
-            Scene("author", weeks: 2...9, [
+            Scene("author", weeks: 2...11, [
                 Option("big", [.cash(-usd(260)), .chance(550, [.mod("customers", 46, weeks: 2), .rep(3)], [.mod("customers", 6, weeks: 1)])]),
                 Option("small", [.cash(-usd(60)), .mod("customers", 13, weeks: 1), .rep(1)]),
                 Option("no", []),
             ]),
-            Scene("schoolorder", weeks: 2...10, [
+            Scene("schoolorder", weeks: 2...11, [
                 Option("take", [.cash(usd(720), "cash/catering"), .cash(-usd(480), "cash/catering"), .trust("theo", -4), .rep(1)]),
                 Option("price", [.chance(450, [.cash(usd(910), "cash/catering"), .cash(-usd(480), "cash/catering"), .trust("theo", -4)], [])]),
                 Option("no", []),
             ]),
-            Scene("thief", "harriet", weeks: 2...9, [
+            Scene("thief", "harriet", weeks: 2...11, [
                 Option("let", [.trust("harriet", -4), .chance(600, [.rep(2), .cash(usd(24))], [.cash(-usd(70))])]),
                 Option("job", [.mod("wage.weekend", usd(45), weeks: 6), .trust("harriet", 8), .rep(1)]),
                 Option("parents", [.rep(-1), .trust("harriet", -2), .cash(usd(24))]),
@@ -117,7 +117,7 @@ extension Catalog {
                 Option("home", [.trust("lund", 7), .trust("theo", -4)]),
                 Option("out", [.trust("harriet", -8), .trust("theo", -8), .rep(-1)]),
             ]),
-            Scene("boiler", needs: ["harriet"], weeks: 3...9, [
+            Scene("boiler", needs: ["harriet"], weeks: 3...11, [
                 Option("fix", [.cash(-usd(330))]),
                 Option("heaters", [.cash(-usd(90)), .mod("energy", usd(55), weeks: 5), .trust("harriet", -4)]),
                 Option("kick", [.chance(500, [.trust("theo", 3)], [.later(3, "boiler_dies")])]),
@@ -126,7 +126,7 @@ extension Catalog {
                 Option("new", [.cash(-usd(860)), .mod("energy", -usd(25))]),
                 Option("close", [.cash(-usd(430)), .mod("customers", -95, weeks: 1)]),
             ]),
-            Scene("chain", weeks: 3...9, [
+            Scene("chain", weeks: 3...11, [
                 Option("match", [.mod("customers", -8, weeks: 5), .mod("bits", usd(215), weeks: 5)]),
                 Option("hold", [.mod("customers", -34, weeks: 5)]),
                 Option("notes", [.cash(-usd(110)), .mod("customers", -19, weeks: 5), .trust("harriet", 5), .rep(1)]),
@@ -139,7 +139,7 @@ extension Catalog {
                 Option("weekly", [.loanWeekly("window_bill")]),
                 Option("clear", [.loanClear("window_bill")]),
             ]),
-            Scene("tab", "lund", weeks: 2...9, [
+            Scene("tab", "lund", weeks: 2...11, [
                 Option("forget", [.trust("lund", 12)]),
                 Option("ask", [.cash(usd(130)), .trust("lund", -12)]),
                 Option("talk", [.trust("lund", 6), .mod("customers", 9, weeks: 3)]),
@@ -148,7 +148,7 @@ extension Catalog {
                 Option("sign", [.cash(-usd(900)), .mod("rent", -usd(150)), .trust("adeyemi", 12)]),
                 Option("no", [.trust("adeyemi", -3)]),
             ]),
-            Scene("stairs", "adeyemi", weeks: 2...9, [
+            Scene("stairs", "adeyemi", weeks: 2...11, [
                 Option("fix", [.cash(-usd(390)), .chance(650, [.mod("rent", -usd(200), weeks: 2), .trust("adeyemi", 6)], [.trust("adeyemi", -3)])]),
                 Option("rope", [.cash(-usd(30)), .mod("customers", -10, weeks: 4), .trust("adeyemi", 3)]),
                 Option("withhold", [.mod("rent", -usd(480), weeks: 1), .trust("adeyemi", -28)]),
@@ -166,7 +166,7 @@ extension Catalog {
                 Option("pay", [.cash(-usd(880))]),
                 Option("fight", [.chance(250, [.cash(-usd(540))], [.cash(-usd(1_120))])]),
             ]),
-            Scene("firstedition", weeks: 2...10, [
+            Scene("firstedition", weeks: 2...11, [
                 Option("tell", [.rep(2), .chance(500, [.cash(usd(180)), .rep(1)], [])]),
                 Option("sell", [.cash(usd(420)), .chance(600, [], [.rep(-7)])]),
             ]),
@@ -175,12 +175,12 @@ extension Catalog {
                 Option("tea", [.trust("harriet", 2), .chance(550, [.mod("customers", 14, weeks: 6)], [])]),
                 Option("no", [.trust("harriet", -9)]),
             ]),
-            Scene("review", "theo", weeks: 2...10, when: { !$0.did("post", "collect") }, [
+            Scene("review", "theo", weeks: 2...11, when: { !$0.did("post", "collect") }, [
                 Option("refund", [.cash(-usd(85)), .rep(1), .mod("parcels", 4, weeks: 4)]),
                 Option("argue", [.trust("theo", 5), .rep(-2), .mod("parcels", -8, weeks: 4)]),
                 Option("funny", [.chance(500, [.rep(2), .mod("parcels", 12, weeks: 3)], [.rep(-2), .mod("parcels", -9, weeks: 3)])]),
             ]),
-            Scene("bride", weeks: 2...10, [
+            Scene("bride", weeks: 2...11, [
                 Option("rent", [.cash(usd(260)), .mod("customers", -9, weeks: 1), .trust("harriet", -3)]),
                 Option("free", [.rep(2), .mod("customers", 8, weeks: 2)]),
                 Option("no", []),
@@ -195,7 +195,7 @@ extension Catalog {
                 Option("harriet", [.known({ $0.trust("harriet") >= 68 }, [.mod("wage.harriet", -usd(950), weeks: 1), .trust("harriet", -4)], [.trust("harriet", -6)])], when: { !$0.did("harriet_leaves", "go") }),
                 Option("plain", [.rep(1)]),
             ]),
-            Scene("buyer", weeks: 8...10, kind: .forced, [
+            Scene("buyer", weeks: 8...11, kind: .forced, [
                 Option("no", [.rep(1)]),
                 Option("sell", [.sell(usd(8_800))]),
             ]),
@@ -217,8 +217,8 @@ extension Catalog {
                 Option("collect", [.set("courier", 560), .set("parcels", 0), .mod("customers", 55), .trust("theo", -16), .rep(-1), .fixes("postage")]),
             ]),
             Scene("card", "harriet", kind: .move, when: { !$0.did("card") }, [
-                Option("new", [.cash(-usd(340)), .when({ $0.value("free") > 110 }, [.set("free", 62), .mod("customers", -12), .fixes("card")], [.mod("customers", -24), .rep(-2)])]),
-                Option("stop", [.when({ $0.value("free") > 110 }, [.set("free", 0), .mod("customers", -44), .rep(-4), .trust("lund", -10), .fixes("card")], [.set("free", 0), .mod("customers", -66), .rep(-6), .trust("lund", -16)])]),
+                Option("new", [.cash(-usd(430)), .when({ $0.value("free") > 110 }, [.set("free", 62), .mod("customers", -12), .fixes("card")], [.mod("customers", -24), .rep(-2)])]),
+                Option("stop", [.when({ $0.value("free") > 110 }, [.set("free", 0), .mod("customers", -48), .rep(-4), .trust("lund", -10), .fixes("card")], [.set("free", 0), .mod("customers", -66), .rep(-6), .trust("lund", -16)])]),
             ]),
             Scene("prices", kind: .move, args: { ["p": .money($0.value("price.used"))] }, [
                 Option("used", [.mod("price.used", usd(1)), .mod("used", -30), .rep(-1)]),
@@ -266,7 +266,7 @@ extension Catalog {
             Look("backroom", proves: "order", when: { $0.stale("backroom") }) { s in
                 let e = s.value("extra"), bad = e > 40
                 return .init([.init("books.backroom.boxes", e / 6, .count), .init("books.backroom.books", e, .count), .init("books.backroom.asked", 0, .count)],
-                             remark: s.remark("books.backroom", bad ? "bad" : e > 0 ? "odd" : "fine"), proof: bad)
+                             remark: s.remark("books.backroom", bad ? "bad" : e > 0 ? "odd" : s.has("ordersettled") ? "closed" : "fine"), proof: bad)
             },
             Look("parcel", proves: "postage", when: { $0.stale("parcel") && $0.value("parcels") > 0 }) { s in
                 let c = s.value("courier"), bad = c > 900
@@ -278,7 +278,7 @@ extension Catalog {
                 let w = s.lastClosedWeek, free = s.ledger.sum(["freebooks"], week: w), bad = s.value("free") > 110
                 // Cards are filled over the counter only; six books in a hundred are honestly free.
                 let counter = s.ledger.sum(["books/out"], week: w) - s.ledger.sum(["parcels"], week: w), honest = counter * 6 / 100
-                return .init([.init("books.stamps.full", free, .count), .init("books.stamps.possible", honest, .count), .init("books.stamps.same", bad ? s.ledger.sum(["forged"], week: w) : s.decoy == "card" ? 3 : 0, .count)],
+                return .init([.init("books.stamps.full", free, .count), .init("books.stamps.possible", honest, .count), .init("books.stamps.same", bad ? s.ledger.sum(["forged"], week: w) : 0, .count)],
                              remark: s.remark("books.stamps", bad ? "bad" : s.decoy == "card" ? "odd" : "fine"), proof: bad)
             },
             Look("afternoon", when: { !$0.looked("afternoon") }) { s in

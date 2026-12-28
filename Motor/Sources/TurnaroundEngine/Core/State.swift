@@ -144,7 +144,8 @@ public struct Week: Sendable {
         // After the shop's right hand has left, the same line pays somebody new.
         let lead = shop.people[0], left = book == "wages/" + lead && (shop.gone[lead]?(s) ?? false)
         s.post("cash/" + book, -(s.vars[name] ?? 0), Phrase(left ? "line.wage.new" : why))
-        for m in s.activeMods(name) { s.post("cash/" + book, -m.delta, m.why) }
+        // A favour or a delay for one week is not part of an ordinary week.
+        for m in s.activeMods(name) { s.post(m.until == m.from ? "cash/oneoff" : "cash/" + book, -m.delta, m.why) }
     }
 
     public mutating func count(_ book: String, _ amount: Int, _ why: String, _ args: [String: Arg] = [:]) {
@@ -181,8 +182,9 @@ public struct Week: Sendable {
     }
 
     /// What an open leak really cost this week. Never shown until the game is over.
-    public mutating func truth(_ cause: String, _ amount: Cents) {
-        guard s.leaks[cause] != nil else { return }
+    /// `left`: a cheap repair can leave a little of it running, and that still counts.
+    public mutating func truth(_ cause: String, _ amount: Cents, left: Bool = false) {
+        guard s.leaks[cause] != nil || (left && s.closed[cause] != nil && amount != 0) else { return }
         s.post("truth/" + cause, -abs(amount), Phrase("truth.\(s.shop).\(cause)"), shown: false)
     }
     /// Money it should have earned and did not. Kept apart from money that really left.

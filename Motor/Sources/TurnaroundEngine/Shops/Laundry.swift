@@ -11,7 +11,7 @@ extension Catalog {
         staff: ["nadia"],
         causes: ["pipe", "coins", "hotel"],
         demand: [.normal: usd(3_500), .expert: usd(3_000)],
-        opening: [.normal: usd(10_860), .expert: usd(10_750)],
+        opening: [.normal: usd(10_960), .expert: usd(10_750)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
@@ -77,12 +77,12 @@ extension Catalog {
             w.bill("repairs", "gus", "laundry.line.gus")
             w.bill("bits", "bits", "laundry.line.bits")
 
-            w.truth("pipe", w.value("pipe") * usd(12))
+            w.truth("pipe", w.value("pipe") * usd(12), left: true)
             w.truth("coins", short)
             w.truth("hotel", max(0, hotel - bags) * (usd(2) + w.value("litres") * 12 / 10) / 100 * 100 + w.value("overtime"))
         },
         cards: [
-            Scene("flood", weeks: 2...9, [
+            Scene("flood", weeks: 2...11, [
                 Option("plumber", [.cash(-usd(330))]),
                 Option("sign", [.mod("room", -70, weeks: 3), .mod("customers", -12, weeks: 3)]),
                 Option("gus", [.cash(-usd(90)), .chance(650, [.trust("gus", 4)], [.mod("customers", -22, weeks: 2), .trust("gus", -3)])], when: { !$0.did("gus", "locks") }),
@@ -101,7 +101,7 @@ extension Catalog {
                 Option("stay", [.cash(-usd(450)), .mod("wage.nadia", usd(80)), .trust("nadia", 25)]),
                 Option("go", [.mod("service", -48, weeks: 4), .end("wage.nadia"), .mod("wage.nadia", -usd(980), weeks: 2), .rep(-4), .trust("nadia", -10)]),
             ]),
-            Scene("pink", "nadia", weeks: 2...10, when: { !$0.did("nadia_leaves", "go") }, [
+            Scene("pink", "nadia", weeks: 2...11, when: { !$0.did("nadia_leaves", "go") }, [
                 Option("pay", [.cash(-usd(240)), .rep(2)]),
                 Option("rules", [.rep(-3), .trust("nadia", 3)]),
                 Option("salts", [.chance(550, [.trust("nadia", 6), .rep(1)], [.cash(-usd(240)), .trust("nadia", -3)])]),
@@ -111,12 +111,12 @@ extension Catalog {
                 Option("one", [.mod("customers", 18, weeks: 1), .trust("omar", 6)]),
                 Option("no", [.trust("omar", -12)]),
             ]),
-            Scene("conference", "priya", needs: ["nadia"], weeks: 2...10, when: { !$0.did("hotel", "end") }, [
+            Scene("conference", "priya", needs: ["nadia"], weeks: 2...11, when: { !$0.did("hotel", "end") }, [
                 Option("take", [.cash(usd(510), "cash/catering"), .cash(-usd(270), "cash/catering"), .trust("priya", 10), .trust("nadia", -5)]),
                 Option("double", [.chance(450, [.cash(usd(900), "cash/catering"), .cash(-usd(270), "cash/catering"), .trust("nadia", -5)], [.trust("priya", -8)])]),
                 Option("no", [.trust("priya", -8)]),
             ]),
-            Scene("lint", needs: ["nadia"], weeks: 3...9, [
+            Scene("lint", needs: ["nadia"], weeks: 3...11, [
                 Option("crew", [.cash(-usd(310)), .mod("gasfix", -usd(20))]),
                 Option("selves", [.trust("nadia", -6), .chance(700, [], [.cash(-usd(420)), .rep(-2)])]),
                 Option("ignore", [.chance(450, [], [.later(3, "smoke")])]),
@@ -125,12 +125,12 @@ extension Catalog {
                 Option("dryer", [.cash(-usd(820))]),
                 Option("close", [.cash(-usd(380)), .mod("customers", -130, weeks: 1), .rep(-2)]),
             ]),
-            Scene("washo", needs: ["nadia"], weeks: 3...9, [
+            Scene("washo", needs: ["nadia"], weeks: 3...11, [
                 Option("match", [.mod("bits", usd(190), weeks: 5), .mod("customers", -10, weeks: 5)]),
                 Option("hold", [.mod("customers", -44, weeks: 5)]),
                 Option("fold", [.cash(-usd(180)), .mod("customers", -26, weeks: 5), .mod("service", 7, weeks: 5), .rep(1)]),
             ]),
-            Scene("ring", weeks: 2...10, [
+            Scene("ring", weeks: 2...11, [
                 Option("note", [.rep(2), .chance(500, [.cash(usd(150)), .rep(1)], [])]),
                 Option("sell", [.cash(usd(340)), .chance(600, [], [.rep(-6)])]),
             ]),
@@ -147,7 +147,7 @@ extension Catalog {
                 Option("bench", [.cash(-usd(60)), .trust("nadia", 9), .rep(1)]),
                 Option("out", [.trust("nadia", -9), .rep(-1)]),
             ]),
-            Scene("paint", "teresa", weeks: 2...9, [
+            Scene("paint", "teresa", weeks: 2...11, [
                 Option("half", [.cash(-usd(360)), .trust("teresa", 10), .mod("customers", 9)]),
                 Option("self", [.cash(-usd(130)), .trust("teresa", 2), .trust("nadia", -3), .mod("customers", 5)]),
                 Option("no", [.trust("teresa", -11)]),
@@ -166,7 +166,7 @@ extension Catalog {
                 Option("full", [.chance(420, [.mod("service", 13, weeks: 6), .rep(1)], [])]),
                 Option("no", []),
             ]),
-            Scene("change", "omar", weeks: 2...10, [
+            Scene("change", "omar", weeks: 2...11, [
                 Option("fix", [.cash(-usd(190))]),
                 Option("clip", [.chance(600, [.trust("omar", 8)], [.cash(-usd(260)), .trust("omar", 2)])]),
                 Option("leave", [.mod("customers", -19, weeks: 4)]),
@@ -185,7 +185,7 @@ extension Catalog {
                 Option("nadia", [.known({ $0.trust("nadia") >= 68 }, [.mod("wage.nadia", -usd(800), weeks: 1), .trust("nadia", -4)], [.trust("nadia", -6)])], when: { !$0.did("nadia_leaves", "go") }),
                 Option("plain", [.rep(1)]),
             ]),
-            Scene("buyer", weeks: 8...10, kind: .forced, [
+            Scene("buyer", weeks: 8...11, kind: .forced, [
                 Option("no", [.rep(1)]),
                 Option("sell", [.sell(usd(8_500))]),
             ]),
@@ -201,7 +201,7 @@ extension Catalog {
             ]),
             Scene("floor", kind: .move, [
                 Option("dig", [.cash(-usd(1_800)), .set("pipe", 0), .mod("room", -150, weeks: 1), .fixes("pipe")]),
-                Option("liner", [.cash(-usd(780)), .when({ $0.value("pipe") > 0 }, [.set("pipe", 11), .fixes("pipe")], [])]),
+                Option("liner", [.cash(-usd(690)), .when({ $0.value("pipe") > 0 }, [.set("pipe", 11), .fixes("pipe")], [])]),
             ]),
             Scene("gus", "gus", kind: .move, when: { !$0.did("gus", "locks") && !$0.has("gussettled") }, [
                 Option("settle", [.known({ $0.proven("boxes") },

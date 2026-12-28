@@ -11,7 +11,7 @@ extension Catalog {
         staff: ["dana", "marcus"],
         causes: ["declined", "lease", "trainers"],
         demand: [.normal: usd(3_500), .expert: usd(3_050)],
-        opening: [.normal: usd(10_560), .expert: usd(10_200)],
+        opening: [.normal: usd(10_680), .expert: usd(10_320)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
@@ -55,7 +55,7 @@ extension Catalog {
             w.count("coached", sessions, "gym.line.coached.booked"); w.count("coached", outside, "gym.line.coached.floor")
 
             w.money("sales/members", members - failed, x: w.value("price.member"), "gym.line.sales.members")
-            for m in w.s.activeMods("half") { w.s.post("cash/sales/members", -m.delta * w.value("price.member") / 2, m.why) }
+            for m in w.s.activeMods("half") { w.s.post("cash/sales/members", -m.delta * (1000 - max(0, w.value("failed"))) / 1000 * w.value("price.member") / 200 * 100, m.why) }
             w.money("sales/sessions", sessions, x: w.value("share"), "gym.line.sales.sessions")
             w.money("sales/passes", passes, x: w.value("price.pass"), "gym.line.sales.passes")
             w.money("sales/shakes", shakes, x: usd(4), "gym.line.sales.shakes")
@@ -99,7 +99,7 @@ extension Catalog {
                 Option("days", [.mod("sessions", -26, weeks: 1), .trust("marcus", 6)]),
                 Option("no", [.trust("marcus", -13)]),
             ]),
-            Scene("record", "bernice", weeks: 2...9, [
+            Scene("record", "bernice", weeks: 2...11, [
                 Option("night", [.cash(-usd(120)), .trust("bernice", 13), .chance(700, [.rep(4), .mod("customers", 13, weeks: 4)], [.rep(1)])]),
                 Option("quiet", [.trust("bernice", 5)]),
                 Option("no", [.trust("bernice", -14), .rep(-1)]),
@@ -113,17 +113,17 @@ extension Catalog {
                 Option("pay", [.cash(-usd(690)), .trust("carl", 22)]),
                 Option("raise", [.mod("rent", usd(140)), .trust("carl", 8)]),
             ]),
-            Scene("influencer", weeks: 2...9, [
+            Scene("influencer", weeks: 2...11, [
                 Option("yes", [.trust("bernice", -4), .chance(500, [.mod("customers", 24, weeks: 3), .rep(1)], [.mod("customers", -13, weeks: 3), .rep(-2)])]),
                 Option("fee", [.chance(450, [.cash(usd(250)), .trust("bernice", -3)], [])]),
                 Option("no", [.trust("bernice", 5)]),
             ]),
-            Scene("pulse", weeks: 3...9, [
+            Scene("pulse", weeks: 3...11, [
                 Option("match", [.mod("customers", -5, weeks: 5), .mod("bits", usd(240), weeks: 5)]),
                 Option("hold", [.mod("customers", -29, weeks: 5)]),
                 Option("guest", [.cash(-usd(130)), .mod("customers", -16, weeks: 5), .rep(1), .trust("dana", 3)]),
             ]),
-            Scene("drain", weeks: 3...10, [
+            Scene("drain", weeks: 3...11, [
                 Option("plumber", [.cash(-usd(370))]),
                 Option("cleaner", [.mod("wage.cleaning", usd(60), weeks: 6), .trust("dana", -3)]),
                 Option("bleach", [.chance(550, [], [.later(3, "flood")])]),
@@ -140,17 +140,17 @@ extension Catalog {
                 Option("weekly", [.loanWeekly("powder_bill")]),
                 Option("clear", [.loanClear("powder_bill")]),
             ]),
-            Scene("police", weeks: 2...10, [
+            Scene("police", weeks: 2...11, [
                 Option("take", [.cash(usd(560), "cash/catering"), .cash(-usd(180), "cash/catering"), .mod("customers", -9, weeks: 1), .trust("dana", -3)]),
                 Option("price", [.chance(450, [.cash(usd(800), "cash/catering"), .cash(-usd(180), "cash/catering"), .trust("dana", -3)], [])]),
                 Option("no", []),
             ]),
-            Scene("lockers", "dana", weeks: 2...10, [
+            Scene("lockers", "dana", weeks: 2...11, [
                 Option("pay", [.cash(-usd(210)), .rep(2)]),
                 Option("sign", [.rep(-3)]),
                 Option("watch", [.trust("dana", 4), .chance(550, [.rep(3)], [.cash(-usd(210)), .rep(-1)])]),
             ]),
-            Scene("sauna", "dana", weeks: 2...9, [
+            Scene("sauna", "dana", weeks: 2...11, [
                 Option("let", [.trust("dana", 3), .chance(650, [.rep(1), .mod("wage.cleaning", -usd(40), weeks: 5)], [.rep(-2)])]),
                 Option("job", [.mod("wage.cleaning", usd(35), weeks: 6), .trust("dana", 8), .rep(2)]),
                 Option("out", [.trust("dana", -8), .trust("bernice", -5)]),
@@ -164,7 +164,7 @@ extension Catalog {
                 Option("pay", [.cash(-usd(910))]),
                 Option("fight", [.chance(250, [.cash(-usd(560))], [.cash(-usd(1_160))])]),
             ]),
-            Scene("inspector", needs: ["dana"], weeks: 3...10, [
+            Scene("inspector", needs: ["dana"], weeks: 3...11, [
                 Option("fix", [.cash(-usd(360)), .rep(1)]),
                 Option("selves", [.trust("dana", -4), .trust("marcus", -4), .chance(700, [], [.cash(-usd(470)), .rep(-2)])]),
             ]),
@@ -177,7 +177,7 @@ extension Catalog {
                 Option("full", [.trust("bernice", 1), .chance(480, [.mod("customers", 15, weeks: 6)], [])]),
                 Option("no", [.trust("bernice", -10)]),
             ]),
-            Scene("tab", "bernice", weeks: 3...10, [
+            Scene("tab", "bernice", weeks: 3...11, [
                 Option("forget", [.trust("bernice", 9), .cash(-usd(50))]),
                 Option("coach", [.trust("bernice", 6), .mod("sessions", 7, weeks: 4), .trust("marcus", -3)]),
                 Option("ask", [.cash(usd(110)), .trust("bernice", -13)]),
@@ -192,7 +192,7 @@ extension Catalog {
                 Option("dana", [.known({ $0.trust("dana") >= 68 }, [.mod("wage.dana", -usd(950), weeks: 1), .trust("dana", -4)], [.trust("dana", -6)])], when: { !$0.did("dana_leaves", "go") }),
                 Option("plain", [.rep(1)]),
             ]),
-            Scene("buyer", weeks: 8...10, kind: .forced, [
+            Scene("buyer", weeks: 8...11, kind: .forced, [
                 Option("no", [.rep(1)]),
                 Option("sell", [.sell(usd(9_200))]),
             ]),
@@ -200,7 +200,7 @@ extension Catalog {
         moves: [
             Scene("payments", "dana", kind: .move, when: { !$0.did("payments") }, [
                 Option("call", [.when({ $0.value("failed") > 80 }, [.set("failed", 20), .mod("customers", -8), .trust("dana", -4), .fixes("declined")], [.mod("customers", -24), .rep(-2), .trust("dana", -6)])]),
-                Option("system", [.cash(-usd(690)), .mod("bits", usd(30)), .when({ $0.value("failed") > 80 }, [.set("failed", 10), .mod("customers", -14), .fixes("declined")], [.set("failed", 10), .mod("customers", -26), .rep(-2)])]),
+                Option("system", [.cash(-usd(780)), .mod("bits", usd(30)), .when({ $0.value("failed") > 80 }, [.set("failed", 10), .mod("customers", -14), .fixes("declined")], [.set("failed", 10), .mod("customers", -26), .rep(-2)])]),
             ]),
             Scene("sofia", "sofia", kind: .move, when: { !$0.did("sofia", "switch") && !$0.has("leasesettled") }, [
                 Option("return", [.known({ $0.proven("serials") },
@@ -266,7 +266,7 @@ extension Catalog {
             },
             Look("serials", proves: "lease", when: { $0.stale("serials") }) { s in
                 let m = s.value("machines"), bad = m > 10
-                return .init([.init("gym.serials.bill", m, .count), .init("gym.serials.here", s.value("onfloor"), .count), .init("gym.serials.extra", max(0, m - s.value("onfloor")), .count), .init("gym.serials.each", s.value("price.machine"), .money)],
+                return .init([.init("gym.serials.bill", m, .count), .init("gym.serials.here", s.value("onfloor"), .count), .init("gym.serials.lastbill", 200 + m, .count), .init("gym.serials.lasthere", 200 + s.value("onfloor"), .count), .init("gym.serials.each", s.value("price.machine"), .money)],
                              remark: s.remark("gym.serials", bad ? "bad" : m > 8 ? "odd" : "fine"), proof: bad)
             },
             Look("diary", proves: "trainers", when: { $0.stale("diary") }) { s in

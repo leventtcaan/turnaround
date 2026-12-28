@@ -606,7 +606,7 @@ en: It works here now
 tr: Artık burada çalışıyor
 # books.cat.keep.after
 en: Theo names it Appendix. It sleeps on the bills.
-tr: Theo adını Dipnot koyuyor. Faturaların üstünde uyuyor.
+tr: Theo kediye Dipnot adını veriyor. Kedi faturaların üstünde uyuyor.
 # books.cat.home
 en: Professor Lund lives alone
 tr: Profesör Lund yalnız yaşıyor
@@ -729,7 +729,7 @@ en: Professor Lund has no wallet
 tr: Profesör Lund'un cüzdanı yok
 # books.tab.body
 en: He has had no wallet since March. It comes to a hundred and thirty dollars, mostly Danes.
-tr: Marttan beri cüzdanı yok. Yüz otuz dolar etmiş, çoğu Danimarkalı.
+tr: Marttan beri cüzdanı yok. Hesabı yüz otuz dolar olmuş, çoğu Danimarkalı.
 # books.tab.forget
 en: Lose the piece of paper
 tr: Kâğıdı kaybet
@@ -999,7 +999,7 @@ en: "Denied," he says. He seems sorry. He pays attention to that kind of thing.
 tr: "Reddedildi," diyor. Üzgün görünüyor. Böyle şeylere dikkat eder.
 # books.lastweek.lund
 en: A night of reading aloud, if the Professor will host
-tr: Profesör sunarsa bir sesli okuma gecesi
+tr: Bir sesli okuma gecesi, Profesör sunarsa
 # books.lastweek.lund.after.yes
 en: He calls in forty years of students. They queue around the square and every one of them owes him an essay.
 tr: Kırk yıllık öğrencilerini çağırıyor. Meydanı dolanan bir kuyruk oluyor. Hepsinin ona bir ödev borcu var.
@@ -1289,7 +1289,7 @@ en: The first large payment is due at the end of week 4. I am told people like y
 tr: İlk büyük ödeme 4. haftanın sonunda. Sizin meslekte her şeyin yazılısı makbulmüş, öyle söylediler.
 # books.n.bank.nine
 en: Two payments received. My manager asked whether the shop is real. I said I had smelled it.
-tr: İki ödemeyi de aldık. Müdürüm dükkân gerçek mi diye sordu. Kokladım dedim.
+tr: İki ödemeyi de aldık. Müdürüm dükkân gerçek mi diye sordu. Kokusunu bile aldım, dedim.
 # books.n.bank.last
 en: Monday at nine. Please have the money somewhere I can find it. Last time I was handed a bookmark.
 tr: Pazartesi dokuzda. Parayı lütfen bulabileceğim bir yere koyun. Geçen sefer elime kitap ayracı verdiler.
@@ -1374,3 +1374,6 @@ tr: Kutu sayısıyla Janet'i yeniden ara
 # end.books.handedOver.gone
 en: It falls short by about a shelf and a half. The bank gives the keys to a couple who want to add wine. They keep the ladder.
 tr: Bir buçuk raf kadar eksik kalıyor. Banka anahtarları şarap da satmak isteyen bir çifte veriyor. Merdiveni tutuyorlar.
+# books.backroom.closed
+en: The old boxes are still here, with a note from Theo: "Do not feed". Nothing new has joined them.
+tr: Eski kutular hâlâ burada, üstlerinde Theo'nun notu: "Beslemeyiniz." Yanlarına yenisi gelmemiş.

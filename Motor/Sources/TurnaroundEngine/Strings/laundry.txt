@@ -53,7 +53,7 @@ tr: Dört numara bazen parayı yutup bedava çalışıyor. Omar söylemişti.
 en: The hotel had started sending bathrobes. A little heavier, still worth it.
 tr: Otel bornoz da yollamaya başlamıştı. Biraz daha ağır ama yine de kârlı.
 # end.laundry.saved
-en: Claire counts the money. Some of it is in coins, in paper rolls, because you wanted her to see it. "You could have changed this," she says. You could have.
+en: Claire counts the money. Some of it is in coins, in paper rolls, because you wanted her to see it. "You could have brought notes," she says. You could have.
 tr: Claire parayı sayıyor. Bir kısmı bozuk, kâğıt rulolarda, çünkü görmesini istedin. "Bunu bütünletebilirdiniz," diyor. Bütünletebilirdin.
 # end.laundry.savedblind
 en: You paid. Something in that building is still costing you money every night, and you still do not know what. The machines cover the sound of it.
@@ -122,8 +122,8 @@ tr: Gus alet çantasını açmadan faturayı yolluyor.
 en: The new repairman is young and exact. Machine four has stopped working altogether.
 tr: Yeni tamirci genç ve titiz. Dört numara tamamen durdu.
 # fate.laundry.priya.good
-en: Priya sends the hotel's washing with a note on the first bag. The note says the weight.
-tr: Priya otelin çamaşırını ilk torbaya bir not iliştirip yolluyor. Notta ağırlığı yazıyor.
+en: Priya sends the hotel's washing with a note on the first bag. The note says thank you, in five languages.
+tr: Priya otelin çamaşırını ilk torbaya bir not iliştirip yolluyor. Notta beş dilde teşekkür yazıyor.
 # fate.laundry.priya.same
 en: The hotel van comes at six. The driver has started bringing coffee.
 tr: Otelin aracı altıda geliyor. Şoför kahve de getirmeye başladı.
@@ -255,8 +255,8 @@ tr: Sayaçtan geçen bütün su bölü yıkanan makine. Makinelerin etiketinde 6
 en: Coins found, of coins due
 tr: Çıkan paranın olması gerekene oranı
 # figure.laundry.found.about
-en: Boxes against counters. A coin or two always gets stuck, so 98 or 99 is normal.
-tr: Kutularla sayaçların karşılaştırması. Bir iki para hep sıkışır; 98-99 normaldir.
+en: Boxes against counters. A coin or two always gets stuck, so anything from 97 up is normal.
+tr: Kutularla sayaçların karşılaştırması. Bir iki para hep sıkışır; 97 ve üstü normaldir.
 # figure.laundry.perbag
 en: Loads per hotel bag
 tr: Otel torbası başına makine
@@ -575,8 +575,8 @@ tr: "Tabii," diyor Omar. Kitaplarını kurutucunun üstünden tek tek alıyor.
 en: Two hundred dentists
 tr: İki yüz diş hekimi
 # laundry.conference.body
-en: The hotel has a conference. Priya needs thirty extra bags by Friday at the usual price. "I know it's short notice. I'm asking nicely because I'm desperate."
-tr: Otelde kongre var. Priya'nın cumaya kadar her zamanki fiyattan otuz torba daha yıkatması gerekiyor. "Geç haber verdiğimi biliyorum. Çaresiz olduğum için kibar soruyorum."
+en: The hotel has a conference. Priya needs thirty extra bags by Friday at the usual price. After gas, water and Nadia's evening that leaves you $240. "I know it's short notice. I'm asking nicely because I'm desperate."
+tr: Otelde kongre var. Priya'nın cumaya kadar her zamanki fiyattan otuz torba daha yıkatması gerekiyor. Gaz, su ve Nadia'nın akşamı çıkınca sana 240 $ kalıyor. "Geç haber verdiğimi biliyorum. Çaresiz olduğum için kibar soruyorum."
 # laundry.conference.take
 en: Take them at the usual price
 tr: Her zamanki fiyattan al
@@ -1213,8 +1213,8 @@ tr: Giderin yanındaki karolar sabahları ılık ve ıslak. Açmadan paspas atı
 en: I hear water in the wall at three in the morning. Do you wash at night? If yes, stop. If no, worry.
 tr: Gece üçte duvarda su sesi duyuyorum. Gece mi yıkıyorsun? Öyleyse yapma. Değilse endişelen.
 # laundry.n.coins.heavy
-en: Machines were packed on Saturday. Gus left on Sunday with one bag. There used to be two.
-tr: Cumartesi makineler tıklım tıklımdı. Gus pazar günü tek torbayla çıktı. Eskiden iki torba olurdu.
+en: Machines were packed on Saturday. Gus brought you one bag of coins on Sunday. There used to be two.
+tr: Cumartesi makineler tıklım tıklımdı. Gus pazar günü sana tek torba bozuk para getirdi. Eskiden iki torba olurdu.
 # laundry.n.coins.owed
 en: The last guy never paid me a cent for the bearings, you know. Not your problem. Just saying it once.
 tr: Senden önceki, rulmanların parasını hiç vermedi, bilesin. Senin derdin değil. Bir kere söyleyeyim dedim.

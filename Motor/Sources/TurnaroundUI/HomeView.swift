@@ -71,11 +71,12 @@ struct HomeView: View {
         .sheet(isPresented: $buying) { BuyView() }
         .sheet(isPresented: $settings) { SettingsView() }
         .onChange(of: phase) { _, p in if p == .active { store.today = Date() } }
+        .onAppear { store.today = Date() }
     }
 
     private var challenge: some View {
         let c = store.challenge
-        return Button { if store.unread("challenge") { store.open = "challenge" } else if store.challengeResult == nil { store.startChallenge() } } label: {
+        return Button { if store.unread("challenge") { store.open = "challenge" } else { store.today = Date(); if store.challengeResult == nil { store.startChallenge() } } } label: {
             VStack(alignment: .leading, spacing: 5) {
                 Handwritten(text: words.say("ui.challenge", ["n": .n(c.number)]), size: 22, color: Ink.ink)
                 Text(words.say("ui.challenge.about", ["shop": .word("shop.\(c.shop).name")])).font(.prose)

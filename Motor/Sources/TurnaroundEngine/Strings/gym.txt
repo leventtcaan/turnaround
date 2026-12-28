@@ -26,8 +26,8 @@ tr: Kartların süresi doluyor. Ödeme çekilemeyince sistem kırmızı bir sat�
 en: The machines that are not here
 tr: Burada olmayan makineler
 # cause.gym.lease.how
-en: Eight old machines had long gone back to FitLease. Then their computer found them again, and you were billed for the eight you have and the eight you don't. The clue was the cost per machine: twice the price in the contract.
-tr: Sekiz eski makine çoktan FitLease'e geri gitmişti. Sonra bilgisayarları onları yeniden buldu; elindeki sekizin de, olmayan sekizin de parası kesildi. İpucu makine başına kiraydı: sözleşmedeki fiyatın iki katı.
+en: Eight old machines had long gone back to FitLease. Then their computer found them again, and you were billed for the eight you have and the eight you don't. The clue was the rent per machine: twice the eighty-five dollars it should be.
+tr: Sekiz eski makine çoktan FitLease'e geri gitmişti. Sonra bilgisayarları onları yeniden buldu; elindeki sekizin de, olmayan sekizin de parası kesildi. İpucu makine başına kiraydı: olması gereken 85 doların iki katı.
 # cause.gym.trainers
 en: Other people's trainers
 tr: Başkalarının antrenörleri
@@ -893,8 +893,8 @@ tr: "Yine de ye," diyor Carl.
 en: Bernice has friends
 tr: Bernice'in arkadaşları var
 # gym.seniors.body
-en: Fifteen women between sixty-eight and eighty-four want to train at ten in the morning, when it is empty. "Half price," says Bernice. "We will not be here as long."
-tr: Yaşları altmış sekizle seksen dört arasında on beş kadın, salonun boş olduğu sabah onda çalışmak istiyor. "Yarı fiyatına," diyor Bernice. "Zaten daha az vaktimiz var."
+en: Sixteen women between sixty-eight and eighty-four want to train at ten in the morning, when it is empty. "Half price," says Bernice. "We will not be here as long."
+tr: Yaşları altmış sekizle seksen dört arasında on altı kadın, salonun boş olduğu sabah onda çalışmak istiyor. "Yarı fiyatına," diyor Bernice. "Zaten daha az vaktimiz var."
 # gym.seniors.half
 en: Half price at ten
 tr: Saat onda yarı fiyat
@@ -1341,6 +1341,9 @@ tr: Numaralarla Sofia'yı yeniden ara
 # gym.trainers.fee.again
 en: Go back to Marcus with the count
 tr: Sayımla Marcus'a geri dön
-# gym.serials.extra
-en: Numbers on the bill that no machine has
-tr: Faturada olup hiçbir makinede olmayan numara
+# gym.serials.lastbill
+en: Highest number on the bill (they start at 201)
+tr: Faturadaki son numara (201'den başlıyor)
+# gym.serials.lasthere
+en: Highest number on the floor
+tr: Salondaki son numara

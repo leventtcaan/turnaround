@@ -358,3 +358,6 @@ tr: Kredinin tamamı: {a} daha
 # ui.withbank
 en: The bank's {a} is already in that.
 tr: Bankaya giden {a} bunun içinde.
+# ui.waitcheck
+en: One more thing can be done here once this week's check has an answer.
+tr: Bu haftaki kontrolün cevabı gelince burada bir şey daha yapabilirsin.

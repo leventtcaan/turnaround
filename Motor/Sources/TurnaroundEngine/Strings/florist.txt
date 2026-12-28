@@ -20,8 +20,8 @@ tr: Eski sahibin pazar tezgâhı, 3. haftadan sonra bitiyor
 en: The Full Garden
 tr: Bahçe Paketi
 # cause.florist.weddings.how
-en: A brochure from years ago offers "The Full Garden": two arches, sixteen tables, four hundred stems, one small price. The brides found it again and showed each other. Each wedding cost more than it paid. The clue was the cost against the price.
-tr: Yıllar önceki bir broşürde "Bahçe Paketi" var: iki kemer, on altı masa, dört yüz dal, küçücük bir fiyat. Gelinler onu yeniden bulup birbirine gösterdi. Her düğün kazandırdığından fazlasını götürdü. İpucu maliyetin fiyata oranıydı.
+en: A brochure from years ago offers "The Full Garden": two arches, sixteen tables, a van full of stems, one small price. The brides found it again and showed each other. Each wedding cost more than it paid. The clue was the cost against the price.
+tr: Yıllar önceki bir broşürde "Bahçe Paketi" var: iki kemer, on altı masa, bir kamyonet dolusu dal, küçücük bir fiyat. Gelinler onu yeniden bulup birbirine gösterdi. Her düğün kazandırdığından fazlasını götürdü. İpucu maliyetin fiyata oranıydı.
 # cause.florist.cold
 en: The cold room at night
 tr: Gece ısınan soğuk oda
@@ -374,7 +374,7 @@ en: Bouquets that were an apology
 tr: Özür için alınan buket
 # florist.morning.any
 en: The sorry ones never ask the price. They get the good ribbon, and nobody charges for it. It is the custom here.
-tr: Özür dileyecek olan fiyat sormuyor. Onlara iyi kurdeleden takılıyor, parası da alınmıyor. Buranın âdeti bu.
+tr: Özür dilemeye gelen fiyat sormuyor. Ona iyi kurdele bağlanıyor, parası da alınmıyor. Buranın âdeti bu.
 # florist.papers
 en: Ask to see the lease
 tr: Kira sözleşmesini iste
@@ -723,7 +723,7 @@ en: He is sixteen and wearing his father's jacket. He wants "whatever this gets"
 tr: On altı yaşında, üstünde babasının ceketi var. "Buna ne olursa" istiyor. Dışarıda bir kız bekliyor, gözünü eczaneden ayırmıyor.
 # florist.prom.give
 en: It gets a lot, today
-tr: Bugün buna çok şey oluyor
+tr: Bugün epey çiçek eder
 # florist.prom.give.after
 en: He counts the four dollars out as if they were forty. She looks away from the pharmacy.
 tr: Dört doları kırk dolarmış gibi sayıyor. Kız gözünü eczaneden alıyor.
@@ -818,8 +818,8 @@ tr: Harita getiriyorlar. Harika bir harita.
 en: Mrs. Kaplan would like to know
 tr: Bayan Kaplan bilmek istiyor
 # florist.lease.body
-en: "I am eighty-one. I want to know who will be here when I am not." Two years, nine hundred now, a hundred and thirty less each week.
-tr: "Seksen bir yaşındayım. Ben olmadığımda burada kim olacak bilmek istiyorum." İki yıl; şimdi dokuz yüz, sonra her hafta yüz otuz eksik.
+en: "I am eighty-one. I want to know who will be here when I am not." Two years: nine hundred now, and the rent drops by a hundred and thirty a week.
+tr: "Seksen bir yaşındayım. Ben olmadığımda burada kim olacak bilmek istiyorum." İki yıl: şimdi dokuz yüz veriyorsun, kira haftada yüz otuz azalıyor.
 # florist.lease.sign
 en: Sign it with her
 tr: Onunla birlikte imzala
@@ -1271,7 +1271,7 @@ en: The last owner had also signed for a Sunday market stall, three hundred a we
 tr: Eski sahibi haftada üç yüz dolara bir pazar tezgâhı da kiralamıştı. O sözleşme bitti, para artık sende kalıyor. İlk büyük ödeme bu haftanın sonunda çıkıyor.
 # florist.n.bank.three
 en: The first large payment is due at the end of week 4. I had this printed on a card, but it looked like condolences.
-tr: İlk büyük ödeme 4. haftanın sonunda. Bunu karta bastırmıştım ama taziye gibi durdu.
+tr: İlk büyük ödeme 4. haftanın sonunda. Bunu kart olarak bastırdım ama başsağlığı kartına benzedi.
 # florist.n.bank.nine
 en: Two payments received. The cactus is doing well too, thank you for asking. You did not ask.
 tr: İki ödemeyi de aldık. Kaktüs de iyi, sorduğunuz için teşekkürler. Sormadınız.

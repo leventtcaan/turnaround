@@ -190,8 +190,8 @@ tr: Kasaya girilip parası alınan her pizza.
 en: Dough used
 tr: Kullanılan hamur
 # figure.pizza.dough.about
-en: One ball, one pizza. A dozen or so get burnt or dropped in a normal week.
-tr: Bir top, bir pizza. Normal bir haftada on on beşi yanar ya da düşer.
+en: One ball, one pizza. In a normal week three or four dozen get burnt, dropped or eaten by the staff.
+tr: Bir top hamur, bir pizza. Normal bir haftada otuz kırk tanesi yanar, düşer ya da personelin midesine gider.
 # figure.pizza.foodshare
 en: Ingredients out of sales
 tr: Malzemenin satıştaki payı
@@ -275,8 +275,8 @@ tr: Tezgâhta bir kutu aç, içindeki her şeyin fiyatını yaz.
 en: What the customer pays
 tr: Müşterinin ödediği
 # pizza.costbox.pizzas
-en: Three pizzas: $2 of dough each, plus cheese
-tr: Üç pizza: her biri 2 $ hamur, artı peynir
+en: Three pizzas: $2 each for dough, sauce and toppings, plus cheese
+tr: Üç pizza: hamur, sos ve malzeme 2 $, artı peynir
 # pizza.costbox.sides
 en: Everything else in the box
 tr: Kutudaki geri kalan her şey
@@ -597,8 +597,8 @@ tr: Avukat ikinci bir mektup yolluyor, daha kısa ve daha kibar.
 en: Sixty pizzas by noon
 tr: Öğlene altmış pizza
 # pizza.school.body
-en: The primary school wants sixty pizzas for sports day at eight dollars each. The ingredients cost you four. Rosa would have to start at six.
-tr: İlkokul, spor günü için tanesi sekiz dolardan altmış pizza istiyor. Malzemesi sana dört dolar. Rosa'nın altıda başlaması gerekir.
+en: The primary school wants sixty pizzas for sports day at eight dollars each. The ingredients cost you four, so half of it stays with you. Rosa would have to start at six.
+tr: İlkokul, spor günü için tanesi sekiz dolardan altmış pizza istiyor. Malzemesi dört dolar, yarısı sana kalıyor. Rosa'nın altıda başlaması gerekir.
 # pizza.school.take
 en: Take the order
 tr: Siparişi al

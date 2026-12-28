@@ -11,7 +11,7 @@ extension Catalog {
         staff: ["mei", "jonah"],
         causes: ["weddings", "cold", "van"],
         demand: [.normal: usd(3_500), .expert: usd(3_050)],
-        opening: [.normal: usd(9_480), .expert: usd(9_240)],
+        opening: [.normal: usd(9_600), .expert: usd(9_500)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
@@ -86,10 +86,10 @@ extension Catalog {
             w.missed("weddings", weddings * (usd(630) - 330 * 10 / 9 * w.value("stem") - usd(120)) / 100 * 100)
             let fresh = ((loose + bride) * 10 + 8) / 9
             w.truth("cold", max(0, all - fresh) * w.value("stem") / 100 * 100)
-            w.truth("van", courier ? 0 : max(0, w.value("detour")) * w.value("km") / 100 * 100)
+            w.truth("van", courier ? 0 : max(0, w.value("detour")) * w.value("km") / 100 * 100, left: true)
         },
         cards: [
-            Scene("mixup", "jonah", weeks: 2...9, [
+            Scene("mixup", "jonah", weeks: 2...11, [
                 Option("sorry", [.cash(-usd(140)), .rep(2)]),
                 Option("quiet", [.chance(500, [.rep(1)], [.rep(-4)])]),
                 Option("jonah", [.trust("jonah", -9), .rep(-1)]),
@@ -113,17 +113,17 @@ extension Catalog {
                 Option("swap", [.trust("jonah", 5), .trust("mei", -3)]),
                 Option("no", [.trust("jonah", -13)]),
             ]),
-            Scene("frost", "pieter", needs: ["mei"], weeks: 2...9, [
+            Scene("frost", "pieter", needs: ["mei"], weeks: 2...11, [
                 Option("pay", [.mod("stem", 8, weeks: 2)]),
                 Option("local", [.cash(-usd(110)), .chance(600, [.rep(2), .trust("mei", 4)], [.mod("customers", -26, weeks: 2)])]),
                 Option("dried", [.mod("customers", -19, weeks: 2), .trust("mei", 5), .trust("pieter", -6)]),
             ]),
-            Scene("funeral", "mei", weeks: 2...10, [
+            Scene("funeral", "mei", weeks: 2...11, [
                 Option("night", [.cash(usd(620), "cash/catering"), .cash(-usd(260), "cash/catering"), .trust("mei", -5), .rep(2)]),
                 Option("price", [.chance(450, [.cash(usd(840), "cash/catering"), .cash(-usd(260), "cash/catering"), .trust("mei", -5)], [.rep(-1)])]),
                 Option("no", [.rep(-1)]),
             ]),
-            Scene("supermarket", needs: ["mei"], weeks: 3...9, [
+            Scene("supermarket", needs: ["mei"], weeks: 3...11, [
                 Option("match", [.mod("customers", -6, weeks: 5), .mod("bits", usd(220), weeks: 5)]),
                 Option("hold", [.mod("customers", -28, weeks: 5)]),
                 Option("lesson", [.cash(-usd(120)), .mod("customers", -15, weeks: 5), .trust("mei", 4), .rep(1)]),
@@ -133,7 +133,7 @@ extension Catalog {
                 Option("leave", [.chance(550, [.mod("customers", 20, weeks: 2), .rep(1)], [.mod("customers", -30, weeks: 1)])]),
                 Option("smoke", [.trust("mei", -5), .trust("kaplan", -5)]),
             ]),
-            Scene("compressor", needs: ["jonah"], weeks: 3...9, when: { !$0.did("cold", "repair") }, [
+            Scene("compressor", needs: ["jonah"], weeks: 3...11, when: { !$0.did("cold", "repair") }, [
                 Option("fix", [.cash(-usd(340))]),
                 Option("ice", [.cash(-usd(70)), .mod("energy", usd(45), weeks: 5), .trust("mei", -3)]),
                 Option("hit", [.chance(500, [.trust("jonah", 3)], [.later(3, "compressor_dies")])]),
@@ -150,7 +150,7 @@ extension Catalog {
                 Option("weekly", [.loanWeekly("glasshouse_bill")]),
                 Option("clear", [.loanClear("glasshouse_bill")]),
             ]),
-            Scene("prom", needs: ["mei"], weeks: 2...9, [
+            Scene("prom", needs: ["mei"], weeks: 2...11, [
                 Option("give", [.cash(-usd(25)), .rep(2), .trust("mei", 5)]),
                 Option("work", [.trust("mei", 3), .mod("customers", 7, weeks: 3)]),
                 Option("no", [.trust("mei", -6), .rep(-1)]),
@@ -173,7 +173,7 @@ extension Catalog {
                 Option("sign", [.cash(-usd(900)), .mod("rent", -usd(130)), .trust("kaplan", 12)]),
                 Option("no", [.trust("kaplan", -3)]),
             ]),
-            Scene("sink", "kaplan", needs: ["mei"], weeks: 2...9, [
+            Scene("sink", "kaplan", needs: ["mei"], weeks: 2...11, [
                 Option("fix", [.cash(-usd(400)), .chance(650, [.mod("rent", -usd(200), weeks: 2), .trust("kaplan", 6)], [.trust("kaplan", -3)])]),
                 Option("bucket", [.cash(-usd(50)), .trust("mei", -5), .trust("kaplan", 3)]),
                 Option("withhold", [.mod("rent", -usd(400), weeks: 1), .trust("kaplan", -28)]),
@@ -187,12 +187,12 @@ extension Catalog {
                 Option("story", [.trust("kaplan", 6), .mod("customers", 8, weeks: 4)]),
                 Option("charge", [.cash(usd(3)), .trust("kaplan", -12)]),
             ]),
-            Scene("ticket", "jonah", weeks: 2...10, when: { !$0.did("jonah", "courier") }, [
+            Scene("ticket", "jonah", weeks: 2...11, when: { !$0.did("jonah", "courier") }, [
                 Option("pay", [.cash(-usd(180)), .trust("jonah", 6)]),
                 Option("half", [.cash(-usd(90)), .trust("jonah", -1)]),
                 Option("his", [.trust("jonah", -11)]),
             ]),
-            Scene("orchid", weeks: 2...10, [
+            Scene("orchid", weeks: 2...11, [
                 Option("tell", [.rep(2), .chance(500, [.cash(usd(160)), .rep(1)], [])]),
                 Option("sell", [.cash(usd(380)), .chance(600, [], [.rep(-6)])]),
             ]),
@@ -206,7 +206,7 @@ extension Catalog {
                 Option("mei", [.known({ $0.trust("mei") >= 68 }, [.mod("wage.mei", -usd(1_000), weeks: 1), .trust("mei", -4)], [.trust("mei", -6)])], when: { !$0.did("mei_leaves", "go") }),
                 Option("plain", [.rep(1)]),
             ]),
-            Scene("buyer", weeks: 8...10, kind: .forced, [
+            Scene("buyer", weeks: 8...11, kind: .forced, [
                 Option("no", [.rep(1)]),
                 Option("sell", [.sell(usd(9_000))]),
             ]),

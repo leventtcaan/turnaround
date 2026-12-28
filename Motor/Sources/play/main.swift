@@ -35,7 +35,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
 @MainActor func table() {
     let w = g.state.lastClosedWeek
     if g.isOver { return ending() }
-    print("=== \(b.say("shop.\(shop).name")) · week \(g.state.week) of 12 · cash \(b.money(g.cash)) · the bank takes \(g.paymentsLeft.map { "\(b.money($0.amount)) at the end of week \($0.week)" }.joined(separator: ", ")) ===\n\(b.say("ui.outlook", ["a": .money(g.outlook), "n": .n(g.nextPayment.week)]))")
+    print("=== \(b.say("shop.\(shop).name")) · week \(g.state.week) of 12 · cash \(b.money(g.cash)) · the bank takes \(g.paymentsLeft.map { "\(b.money($0.amount)) at the end of week \($0.week)" }.joined(separator: ", "))\(g.state.pledge.map { " · " + b.say("ui.pledged", ["a": .money($0)]) } ?? "") ===\n\(b.say("ui.outlook", ["a": .money(g.outlook), "n": .n(g.nextPayment.week)]))")
     print("\nTHE BOOKS, \(w == 0 ? "last week under the old owner" : "week \(w)")  (play FILE why ID)")
     for f in g.figures(week: w) {
         print("  \(f.id.padding(toLength: 18, withPad: " ", startingAt: 0)) \(b.say("figure.\(f.id)")): \(f.empty ? "–" : b.format(f.value, f.unit))" + (f.before.map { "   (week before: \(b.format($0, f.unit)))" } ?? ""))
@@ -54,6 +54,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
         print("\nCHANGE ONE THING THIS WEEK (optional): play FILE move ID OPTION")
         for m in g.legalMoves {
             print("   \(m.id): \(b.say("\(shop).\(m.id)")). \(b.say("\(shop).\(m.id).body", m.args(g.state)))")
+            if g.waitsForCheck(m.id) { print("      (\(b.say("ui.waitcheck")))") }
             for o in g.legalOptions(move: m.id) { print("      - \(o.id): \(b.say(g.label(m.id, o.id)))\(tag(o.effects))") }
         }
     }
