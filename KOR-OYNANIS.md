@@ -155,3 +155,47 @@ En iyi video anı: tartı (fatura 105 kg, tartı 87 kg); faturada 16 makine, sal
 - Bitişte tek karar değiştirilip aynı oyun yeniden çalıştırılabiliyor; oradan devam da edilebiliyor.
 - Açılış "Satış ↑ Kasa ↓" ve üç fişin faturasıyla eşleştirilmesi oldu.
 - Karar gerektirmeyen haftalar kendiliğinden geçiyor.
+
+## 9. tur: yeni açılış ve `redo` ile altı yeni oyuncu
+Bitişten sonra ne yapacakları serbestti: bırakmak, tek kararı değiştirmek ya da yeni bir oyun açmak. Hangisini beklediğimiz söylenmedi.
+
+| Oyuncu | Dükkân | Sonuç | Emin olduğu haftalar | Bitince kendiliğinden ne yaptı |
+|---|---|---|---|---|
+| hemşire, molada oynuyor | pizzacı | kurtardı, A+ | 3 ve 6 | `redo` bir kez ("962 $ eksik kalması içime oturdu"), sonra bıraktı |
+| muhasebeci, puan avcısı | çamaşırhane | kurtardı, krediyi de kapattı, A+ | 2 ve 6 | `redo` iki kez, sonra bıraktı |
+| edebiyat öğretmeni (tr) | kitapçı | kurtardı, A+, kredi için 385 $ eksik | 2 ve 7 | `redo` bir kez, sonra bıraktı |
+| üniversite öğrencisi, metroda (tr) | spor salonu | ödeyemedi, D | 2 ve 5-6 | `redo` bir kez, "yolu baştan oynamak istemedim" |
+| zor dedektif oyunu seven | çiçekçi, uzman | 353 $ eksikle ödeyemedi, C | 3 ve 7 | `redo` bir kez: "Devredildi -> Kurtuldu", "kazanılabilir olduğunu gördüm, bıraktım" |
+| lokanta işleten esnaf (tr) | pizzacı | kurtardı, krediyi de kapattı, A+ | 3 ve 8 | hiçbir şey, "iş kapanmış hissi verdi" |
+
+### Kaç oyuncu kendiliğinden ikinci tur istedi?
+**8. ve 9. turda dokuz oyuncudan sıfırı yeni bir tur açtı.** 9. turda altı oyuncunun beşi `redo`yu kendiliğinden denedi; hiçbiri ikinci dükkâna geçmedi.
+- **Neden bırakıyorlar:** bir oyun uzun ve tam kapanıyor. "Cevabı biliyorum", "iş kapandı", "baştan oynamak istemedim". Başka dükkân "başka bir akşam" deniyor.
+- **Neden `redo`:** az farkla kaçan bir hedef. "385 $ içimde kaldı."
+- **Ne demek:** oyun şu haliyle art arda oynanan bir oyun değil, bölüm bölüm oynanan bir hikâye. Reklamla değil, bir kez ödenerek satılmasına uyuyor; "bir tur daha" bağımlılığı bekleyen bir plana uymuyor.
+- **Sınır:** bunlar yapay oyuncular. Bir oturumda tek oyun için çağrılırlar ve bırakmaya yatkın olabilirler. Gerçek cevabı yalnız TestFlight verir: ikinci dükkânı aynı gün açanların oranı.
+
+### En iyi 10 saniyelik video anı
+1. **Tartı** (dört ayrı oyuncu, üç dükkân): fatura 109 kg, ibre 91'de duruyor, şoför sana bakmıyor. Çamaşırhanede torba 8 kg'dan 16 kg'a. Çiçekçide termometre: kapanışta 4°, gece üçte 15°.
+2. **Olmayan makineler:** faturada 16 numara, salonda 8, halıda soluk izler.
+3. **Kart kutusu:** dökülen kartlarda hep aynı yamuk baykuş damgası, sayaç 47.
+4. Açılış: "Satış ↑ Kasa ↓". Altı oyuncunun altısı da merak ettiğini söyledi. Fiş eşleştirme için ortak görüş: fazla kolay ama dersi veriyor.
+
+### Yeni bir dükkân ne kadar emek?
+| Parça | Miktar | Kod mu? |
+|---|---|---|
+| Kurallar (kartlar, hamleler, kontroller, haftalık hesap) | yaklaşık 330-420 satır | evet, Swift |
+| Sayılar | 460-540 sayı | hayır, JSON |
+| Metin, iki dilde | yaklaşık 430-500 anahtar | hayır, metin dosyası |
+| Dükkân simgesi ve fiş üçlüsü | 1 çizim, 3 fiş | simge kodda |
+
+Bu dört dükkânın ilk taslağı dükkân başına 12-40 dakika sürdü (yapay zekâ süresi). Asıl emek sonrası: inceleme, kör oynanış ve ayar; beş dükkân birlikte yaklaşık üç saat. Yani "kod değişikliği istemeden yeni dükkân" hedefi **tutmuyor**: sayılar ve metin dışarıda, kurallar kodda.
+
+**Değişenler**
+- `redo`, bankanın son ödemeyi almasından önceki kasayı karşılaştırıyor; kredi kapandıysa "Kurtuldu, artık senin" diyor. Eskisi, krediyi kapatan karar daha kötüymüş gibi gösteriyordu.
+- "Dükkânı sat" düğmesi kasadaki parayı da sayıyor.
+- Banka tahmini tek haftaya değil son iki haftanın ortalamasına bakıyor. İki oyuncuyu iyi giden tek hafta yanıltmıştı.
+- Yer kaybı ("haftada 75 kişilik yer eksilir") ve "evet" cevabının haftalık bedeli düğmede yazıyor.
+- Bankanın teklifi, son ödemenin yine isteneceğini açıkça söylüyor.
+- 10-11. haftalara kart kalsın diye on üç kartın son haftası uzatıldı.
+- 20'ye yakın cümle düzeltildi.
