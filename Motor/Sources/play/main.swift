@@ -101,7 +101,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
     print("\nWHAT NOW (all optional)")
     print("  play FILE redo   \(b.say("ui.redo")). \(b.say("ui.redo.about"))")
     print("  \(b.say("ui.again")). \(b.say("ui.again.about"))")
-    print("  Other shops: " + Catalog.shops.filter { $0.id != shop }.map { "\(b.say("shop.\($0.id).name")) (\(b.say("shop.\($0.id).problem")))" }.joined(separator: " · "))
+    print("  Other shops: " + Catalog.shops.filter { $0.id != shop }.map { "\(b.say("shop.\($0.id).name")) (\(b.say("shop.\($0.id).problem")))" }.joined(separator: " · ") + "   (play new NEWFILE pizza|laundry|books|gym|florist NUMBER normal \(save.lang))")
 }
 
 @MainActor func act(_ c: Choice) { guard g.apply(c) else { fail("not allowed now") }; save.state = g.state; store(save, file) }
