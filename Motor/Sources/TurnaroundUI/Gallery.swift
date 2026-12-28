@@ -47,7 +47,7 @@ public enum Gallery {
             ("redo", AnyView(RedoView(game: over, first: over.turns.first.map { ($0.id, $0.others[0]) })), nil),
             ("end-long", AnyView(EndView(game: over)), 3300),
             ("buy", AnyView(BuyView()), nil),
-            ("share", AnyView(ShareCard(game: over, report: over.report(), challenge: 4)), 430),
+            ("share", AnyView(ShareCard(game: over, report: over.report(), challenge: 4)), 500),
         ]
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         for (name, view, tall) in all where only == nil || name.hasPrefix(only!) {

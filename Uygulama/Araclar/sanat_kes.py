@@ -7,8 +7,8 @@ import numpy as np
 from scipy import ndimage
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 HEDEF = Path(__file__).resolve().parents[2] / "Motor/Sources/TurnaroundUI/Art"
-KISILER = {"pizza": "rosa danny vic ines walt", "laundry": "nadia gus priya teresa omar", "books": "harriet theo janet samuel lund",
-           "gym": "dana marcus sofia carl bernice", "florist": "mei jonah pieter grace ruth"}
+KISILER = {"pizza": "rosa danny vic ines walt", "laundry": "nadia gus priya teresa omar", "books": "harriet theo janet adeyemi lund",
+           "gym": "dana marcus sofia carl bernice", "florist": "mei jonah pieter grace kaplan"}
 
 def saydam(i):
     """Zemini siler; gömlek ve saçtaki kırık beyaz kalır."""

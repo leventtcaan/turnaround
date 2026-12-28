@@ -5,6 +5,7 @@ struct Asked: Identifiable { let id: String; let week: Int }
 
 /// One shop, one week: today, the books, the people.
 struct WeekView: View {
+    @Environment(\.dynamicTypeSize) private var type
     enum Page: String, CaseIterable { case today, books, people }
     @Environment(Store.self) private var store
     @Environment(\.words) private var words
@@ -49,18 +50,19 @@ struct WeekView: View {
                 Color.clear.frame(width: 44, height: 44)
             }
             Button { why = Asked(id: "cash", week: game.state.week) } label: {
-                HStack(alignment: .center, spacing: 10) {
+                let wide = type < .accessibility1, line = wide ? AnyLayout(HStackLayout(alignment: .center, spacing: 10)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                line {
                     Text(words.money(game.cash)).font(.figures(25, bold: true)).lineLimit(1).minimumScaleFactor(0.55).foregroundStyle(game.cash < 0 ? Ink.red : Ink.ink)
                         .padding(.leading, 40).padding(.trailing, 14).padding(.vertical, 5)
                         .background(Capsule().fill(.white)).overlay(alignment: .leading) { Coin().frame(width: 34, height: 34).padding(.leading, 2) }.layoutPriority(1)
-                    Spacer(minLength: 4)
-                    VStack(alignment: .trailing, spacing: 1) {
-                        Text(wants)
+                    if wide { Spacer(minLength: 4) }
+                    VStack(alignment: wide ? .trailing : .leading, spacing: 1) {
+                        Text(wide ? wants : wants.replacingOccurrences(of: "\n", with: " "))
                         if let p = game.state.pledge { Text(words.say("ui.pledged", ["a": .money(p)])).fontWeight(.heavy) }
                     }
-                    .font(.small).multilineTextAlignment(.trailing)
+                    .font(.small).multilineTextAlignment(wide ? .trailing : .leading).fixedSize(horizontal: false, vertical: true)
                 }
-                .contentShape(Rectangle())
+                .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }
             .buttonStyle(.plain).accessibilityIdentifier("cash").accessibilityHint(words.say("ui.tapwhy"))
             .accessibilityLabel([words.say("figure.cash"), words.money(game.cash), wants.replacingOccurrences(of: "\n", with: " "), game.state.pledge.map { words.say("ui.pledged", ["a": .money($0)]) }].compactMap { $0 }.joined(separator: ", "))
@@ -347,7 +349,7 @@ struct ChangeSheet: View {
                             Color.clear.frame(height: 6)
                         }
                     }
-                    .panel(padding: 12).id(m.id)
+                    .padding(.vertical, -6).panel(padding: 12).id(m.id)
                 }
             }
             .padding(20)
@@ -360,7 +362,7 @@ struct ChangeSheet: View {
     }
 }
 
-/// The first week of the first game teaches by doing: one pencilled line at a time, never a wall of text.
+/// The first week of the first game teaches by doing: one line at a time, never a wall of text.
 struct Lesson: View {
     @Environment(\.words) private var words
     let game: Game

@@ -55,7 +55,7 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 26) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(words.say("ui.title")).font(.system(.largeTitle, design: .rounded).weight(.bold)).lineLimit(1).minimumScaleFactor(0.55)
+                    Text(words.say("ui.title")).font(.system(.largeTitle, design: .rounded).weight(.heavy)).lineLimit(2).minimumScaleFactor(0.55).fixedSize(horizontal: false, vertical: true)
                     Spacer()
                     Button { settings = true } label: { Label(words.say("ui.settings"), systemImage: "gearshape").labelStyle(.iconOnly).frame(width: 44, height: 44) }
                 }
@@ -165,7 +165,7 @@ struct LetterView: View {
             }
             .padding(22)
         }
-        .foregroundStyle(Ink.ink).background(Ink.sheet)
+        .foregroundStyle(Ink.ink).background(Look.of(shop.id).wall)
     }
     private func due(_ w: Int, _ a: Cents) -> some View {
         HStack { Text(words.say("ui.dueweek", ["n": .n(w)])).font(.prose); Spacer(); Text(words.money(a)).font(.figures(17, bold: true)) }.accessibilityElement(children: .combine)
@@ -209,7 +209,7 @@ struct BuyView: View {
             }
             .padding(22)
         }
-        .foregroundStyle(Ink.ink).background(Ink.sheet)
+        .foregroundStyle(Ink.ink).background(Look.of("").wall)
         .task { await till.load() }
     }
 }
@@ -233,6 +233,6 @@ struct SettingsView: View {
             }
             .padding(22)
         }
-        .foregroundStyle(Ink.ink).background(Ink.sheet)
+        .foregroundStyle(Ink.ink).background(Look.of("").wall)
     }
 }

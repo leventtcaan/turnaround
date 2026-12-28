@@ -104,7 +104,7 @@ struct Stamp: View {
     var body: some View {
         Text(text).font(.round(24)).textCase(.uppercase).lineLimit(1).minimumScaleFactor(0.4)
             .padding(.horizontal, 20).padding(.vertical, 10).foregroundStyle(.white)
-            .background(Capsule().fill(good ? Ink.go : Ink.red).shadow(color: Ink.ink.opacity(0.25), radius: 0, y: 4))
+            .background { ZStack { Capsule().fill(Ink.ink.opacity(0.3)).offset(y: 4); Capsule().fill(good ? Ink.go : Ink.red) } }
             .overlay(Capsule().strokeBorder(.white, lineWidth: 3))
     }
 }

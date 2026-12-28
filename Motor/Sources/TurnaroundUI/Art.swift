@@ -16,6 +16,8 @@ import TurnaroundEngine
         return i
     }
     static func person(_ p: String, in shop: String) -> String { p == "bank" ? "bank" : "\(shop)-\(p)" }
+    /// Where a visitor stands, across the scene: beside the lamp and away from the till.
+    static func spot(_ shop: String) -> CGFloat { shop == "books" ? 0.62 : 0.37 }
     /// Where the counter begins in each scene, from the top; whoever visits stands behind it.
     static func counter(_ shop: String) -> CGFloat { ["pizza": 0.66, "laundry": 0.66, "books": 0.66, "gym": 0.66, "florist": 0.66][shop] ?? 0.66 }
 }
@@ -33,7 +35,7 @@ struct Scenery: View {
             ZStack(alignment: .topLeading) {
                 scene(wide, tall).offset(y: top)
                 if let person, let who = Art.image(Art.person(person, in: shop)) {
-                    who.resizable().scaledToFit().frame(height: line * 1.12).frame(width: wide).offset(y: line * 0.05)
+                    who.resizable().scaledToFit().frame(height: line * 1.12).frame(width: wide).offset(x: wide * (Art.spot(shop) - 0.5), y: line * 0.05)
                     scene(wide, tall).offset(y: top).mask(alignment: .top) { Rectangle().padding(.top, line) }
                 }
             }

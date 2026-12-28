@@ -49,13 +49,13 @@ struct RedoView: View {
                                 }
                             }
                         }
-                        .padding(.bottom, 8).overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.7) }
+                        .panel(padding: 12)
                     }
                 }
                 .padding(22)
             }
         }
-        .foregroundStyle(Ink.ink).background(Ink.sheet)
+        .foregroundStyle(Ink.ink).background(Look.of(game.shop.id).wall)
     }
 
     private func name(_ t: Turn, _ o: String) -> String { words.say(o.isEmpty ? "ui.redo.nothing" : "\(game.shop.id).\(t.scene).\(o)") }

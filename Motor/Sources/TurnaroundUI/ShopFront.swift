@@ -76,7 +76,7 @@ private struct Tag: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(words.say(name)).font(.small).foregroundStyle(color == Ink.ink ? Ink.faint : color).fixedSize(horizontal: false, vertical: true)
-            Text(words.money(amount, signed: signed)).font(.figures(15, bold: true)).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.6)
+            Text(words.money(amount, signed: signed)).font(.figures(15, bold: true)).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
     }

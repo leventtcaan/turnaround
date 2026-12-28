@@ -28,7 +28,7 @@ struct OptionRow: View {
                         .padding(.horizontal, 9).padding(.vertical, 3).background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(.white))
                 }
             }
-            .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
             .padding(.horizontal, 14).padding(.vertical, 8)
         }
         .buttonStyle(OptionStyle())
@@ -92,13 +92,13 @@ struct WhySheet: View {
                         LedgerRow(label: words.say("ui.sum"), value: f.over.reduce(0) { $0 + $1.amount }, unit: money(f.over) ? .money : .count, strong: true)
                     }
                     LedgerRow(label: words.say("figure.\(id)"), value: f.value, unit: f.unit, signed: false, strong: true)
-                        .overlay(alignment: .bottom) { Rectangle().fill(Ink.ink).frame(height: 1).offset(y: 3) }
                 }
+                .panel(padding: 14)
                 if week > 0 { history }
             }
             .padding(20)
         }
-        .background(Ink.sheet).foregroundStyle(Ink.ink)
+        .background(Look.of(game.shop.id).wall).foregroundStyle(Ink.ink)
     }
     private func money(_ e: [Entry]) -> Bool { e.first?.isMoney ?? false }
     private func topUnit(_ f: Figure) -> Measure { money(f.lines) ? .money : f.lines.first?.book.contains("kg") == true ? .kg : .count }
