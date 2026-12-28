@@ -276,7 +276,7 @@ private struct Vine: View {
     @Environment(\.words) private var words
     let game: Game, week: Int
     var body: some View {
-        Canvas { c, z in draw(c, z) }.frame(height: 196)
+        Canvas { c, z in draw(c, z) }.frame(height: 196).dynamicTypeSize(...DynamicTypeSize.xxLarge)
             .accessibilityLabel(words.say("figure.cash")).accessibilityValue((0...week).map { words.money(cash($0)) }.joined(separator: ", "))
     }
     private func cash(_ w: Int) -> Int { game.figure("cash", week: w)!.value }

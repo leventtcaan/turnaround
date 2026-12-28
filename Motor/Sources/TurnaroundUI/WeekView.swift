@@ -464,7 +464,7 @@ struct PeoplePage: View {
                                 Text(words.person(p, in: s.shop)).font(.round(19)).foregroundStyle(Ink.ink).fixedSize(horizontal: false, vertical: true)
                                 Text(words.say("person.\(s.shop).\(p).role")).font(.small).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
                                 ViewThatFits(in: .horizontal) {
-                                    HStack(spacing: 7) { heart(p); mood(p).lineLimit(1) }
+                                    HStack(spacing: 7) { heart(p); mood(p).lineLimit(1).fixedSize() }
                                     VStack(alignment: .leading, spacing: 3) { heart(p); mood(p).fixedSize(horizontal: false, vertical: true) }
                                 }
                             }

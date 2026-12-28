@@ -40,7 +40,7 @@ import XCTest
 
         shot("street", store: true)
         press("shop.\(shop)"); wait("takekeys"); shot("letter", store: true); press("takekeys")
-        wait("open.next"); Thread.sleep(forTimeInterval: 1.8); shot("opening", store: true); press("open.next")
+        wait("open.next"); Thread.sleep(forTimeInterval: 1.8); shot("opening", store: true); if reach("open.next") { shot("opening-button") }; press("open.next")
         for x in ["b", "a", "c"] {
             press("slip.\(x)")
             if x == "b" { press("bill.a"); shot("receipts-wrong") }
@@ -110,7 +110,10 @@ import XCTest
         app.launch()
 
         wait("shop.pizza"); keep("1-sokak")
-        press("shop.pizza"); press("takekeys"); wait("open.next"); Thread.sleep(forTimeInterval: 1.8); keep("3-grafik"); press("open.next")
+        press("shop.pizza")
+        // On a busy machine the first tap after a cold start can be lost; the full playthroughs still allow one tap only.
+        if !app.buttons["takekeys"].firstMatch.waitForExistence(timeout: 20) { print("first tap lost"); press("shop.pizza") }
+        press("takekeys"); wait("open.next"); Thread.sleep(forTimeInterval: 1.8); keep("3-grafik"); press("open.next")
         for x in ["b", "a", "c"] { press("slip.\(x)"); press("bill.\(x)") }
         press("open.done"); wait("endweek"); keep("2-pizza-hafta1")
         var g = Game(shop: "pizza", seed: seed, difficulty: .normal, cause: cause)
@@ -143,9 +146,9 @@ import XCTest
             last = d; drag(max(-500, min(500, d * gain)), 70, bottom)
         }
         // The heading and the grade are whole; the leaks and the people above them are off the screen.
-        let grade = app.staticTexts[g.report().grade].firstMatch
+        let grade = app.descendants(matching: .any)[words.say("ui.grade", ["g": .word(g.report().grade)])].firstMatch
         XCTAssertGreaterThan(title.frame.minY, 62); XCTAssertLessThan(title.frame.minY, 130)
-        XCTAssertTrue(grade.isHittable && grade.frame.maxY < app.frame.height - 34, "grade at \(grade.frame)"); keep("8-son")
+        XCTAssertTrue(grade.exists && grade.isHittable && grade.frame.maxY < app.frame.height - 34, "grade at \(grade.frame)"); keep("8-son")
 
         // Another shop, then the purchase page of somebody who has not bought it.
         app.terminate(); app.launchEnvironment["TRY_CAUSE"] = Catalog.shop("books").causes[0]; app.launch()
