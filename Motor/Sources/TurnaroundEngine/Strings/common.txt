@@ -6,7 +6,7 @@ en: Set aside for last week's bills
 tr: Geçen haftanın faturaları için ayrılan
 # line.opening.reputation
 en: What people already thought of the place
-tr: Dükkânın eskiden kalan adı
+tr: Dükkânın eskiden kalan itibarı
 # line.opening.trust
 en: You are the new owner. Benefit of the doubt.
 tr: Yeni patronsun. Şimdilik kredin var.
@@ -104,8 +104,8 @@ tr: Harbor Savings Bankası
 en: Cash
 tr: Kasa
 # figure.cash.about
-en: Everything you have. The bank looks at this one number at the end of week 12.
-tr: Elindeki bütün para. Banka 12. haftanın sonunda yalnız buna bakacak.
+en: Everything you have. The bank takes its payments from here, and counts what is left at the end of week 12.
+tr: Elindeki bütün para. Banka ödemelerini buradan alıyor, 12. haftanın sonunda da kalanı sayacak.
 # figure.profit
 en: This week
 tr: Bu hafta
@@ -116,8 +116,8 @@ tr: Giren her şey eksi çıkan her şey.
 en: Without the one-offs
 tr: Tek seferlikler hariç
 # figure.usual.about
-en: What a normal week earns or loses once surprises and one-time bills are left out.
-tr: Sürprizler ve bir kerelik faturalar çıkınca normal bir haftanın kazandırdığı ya da kaybettirdiği.
+en: What a normal week earns or loses, leaving out surprises, one-time bills and the bank's large payments.
+tr: Sürprizler, bir kerelik faturalar ve bankanın büyük ödemeleri çıkınca normal bir haftanın kazandırdığı ya da kaybettirdiği.
 # figure.sales
 en: Sales
 tr: Satış
@@ -126,10 +126,10 @@ en: What the till says you sold.
 tr: Kasanın sattığını söylediği tutar.
 # figure.reputation
 en: Reputation
-tr: Dükkânın adı
+tr: Dükkânın itibarı
 # figure.reputation.about
 en: Out of 100. Above 50 it brings extra people every week, below 50 it keeps them away.
-tr: 100 üzerinden. 50'nin üstü her hafta fazladan insan getirir, altı insan kaçırır.
+tr: 100 üzerinden. 50'nin üstündeyse her hafta fazladan müşteri gelir, altındaysa müşteri kaçar.
 # figure.customers
 en: Customers
 tr: Müşteri
@@ -162,7 +162,7 @@ en: What others keep before the money reaches you.
 tr: Para sana gelmeden başkalarının kestiği.
 # score.saved
 en: Paid the bank
-tr: Bankayı ödedin
+tr: Banka borcunu kapattın
 # score.sold
 en: Sold while it was still worth something
 tr: Hâlâ bir değeri varken sattın
@@ -173,20 +173,20 @@ tr: Devredildi, kapısı açık kaldı
 en: Closed for good
 tr: Tamamen kapandı
 # score.cash
-en: {a} in the till against {b} owed
-tr: {b} borca karşı kasada {a}
+en: {a} left against the last {b}
+tr: Son {b} ödemeye karşılık kasada {a}
 # score.found
-en: Closed the leak in week {n}
-tr: Kaçağı {n}. haftada kapattın
+en: Closed the first leak in week {n}
+tr: İlk kaçağı {n}. haftada kapattın
 # score.notfound
-en: Never closed the leak
-tr: Kaçağı hiç kapatmadın
+en: Never closed the first leak
+tr: İlk kaçağı hiç kapatmadın
 # score.people
 en: People trust you: {n} out of 100
 tr: İnsanların güveni: 100 üzerinden {n}
 # score.reputation
 en: Reputation: {n} out of 100
-tr: Dükkânın adı: 100 üzerinden {n}
+tr: Dükkânın itibarı: 100 üzerinden {n}
 # score.kept
 en: Promises kept: {n}
 tr: Tutulan söz: {n}
@@ -211,3 +211,45 @@ tr: Otobüsün güzergâhı değişti
 # line.street.down3
 en: The cinema is closed for repairs
 tr: Sinema tadilatta
+# score.second
+en: Closed the second leak in week {n}
+tr: İkinci kaçağı {n}. haftada kapattın
+# score.notsecond
+en: Never closed the second leak
+tr: İkinci kaçağı hiç kapatmadın
+# score.nosecond
+en: Shut every door before a second leak could start
+tr: İkinci kaçak başlamadan bütün kapıları kapattın
+# line.payment
+en: Bank, large payment
+tr: Banka, büyük ödeme
+# tag.pay
+en: {a} now
+tr: şimdi {a}
+# tag.get
+en: you get {a}
+tr: sana {a} girer
+# tag.costs
+en: costs {a} a week
+tr: haftada {a} gider
+# tag.saves
+en: saves {a} a week
+tr: haftada {a} kazandırır
+# tag.costs.for
+en: costs {a} a week for {n} weeks
+tr: {n} hafta boyunca haftada {a} gider
+# tag.saves.for
+en: saves {a} a week for {n} weeks
+tr: {n} hafta boyunca haftada {a} kazandırır
+# tag.costs.once
+en: costs {a} this week
+tr: bu hafta {a} gider
+# tag.saves.once
+en: saves {a} this week
+tr: bu hafta {a} kazandırır
+# tag.uncertain
+en: could go either way
+tr: sonucu belli değil
+# tag.sells
+en: you get {a}, the game ends
+tr: {a} alırsın, oyun biter

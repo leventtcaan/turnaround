@@ -30,21 +30,12 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
     return (u == .money ? b.money(e.amount, signed: true) : b.format(e.amount, u)) + "  " + b.say(e.why) + x
 }
 
-/// The price tag on a button: what is certain and visible, nothing else.
-@MainActor func tag(_ e: [Effect]) -> String {
-    let t = g.priceTag(e)
-    var p: [String] = []
-    if t.now != 0 { p.append(b.money(t.now, signed: true) + " now") }
-    for w in t.weekly { p.append(b.money(w.amount, signed: true) + " a week" + (w.weeks.map { " for \($0) weeks" } ?? "")) }
-    if t.uncertain { p.append("could go either way") }
-    if t.sells { p.append("ENDS THE GAME") }
-    return p.isEmpty ? "" : "  [" + p.joined(separator: ", ") + "]"
-}
+@MainActor func tag(_ e: [Effect]) -> String { let t = b.tag(g.priceTag(e)); return t.isEmpty ? "" : "  [\(t)]" }
 
 @MainActor func table() {
     let w = g.state.lastClosedWeek
     if g.isOver { return ending() }
-    print("=== \(b.say("shop.\(shop).name")) · week \(g.state.week) of 12 · cash \(b.money(g.cash)) · the bank wants \(b.money(g.bankDemand)) at the end of week 12 ===")
+    print("=== \(b.say("shop.\(shop).name")) · week \(g.state.week) of 12 · cash \(b.money(g.cash)) · the bank takes \(b.money(g.nextPayment.amount)) at the end of week \(g.nextPayment.week)" + (g.nextPayment.week < 12 ? ", and \(b.money(g.bankDemand)) at the end of week 12" : "") + " ===")
     print("\nTHE BOOKS, \(w == 0 ? "last week under the old owner" : "week \(w)")  (play FILE why ID)")
     for f in g.figures(week: w) {
         print("  \(f.id.padding(toLength: 18, withPad: " ", startingAt: 0)) \(b.say("figure.\(f.id)")): \(b.format(f.value, f.unit))" + (f.before.map { "   (week before: \(b.format($0, f.unit)))" } ?? ""))
@@ -67,7 +58,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
         }
     }
     let due = g.state.promises.filter { $0.kept == nil }
-    if !due.isEmpty { print("\nYOU PROMISED: " + due.map { "\(name($0.person)), week \($0.due)" }.joined(separator: "; ")) }
+    if !due.isEmpty { print("\nYOU PROMISED: " + due.map { "\(name($0.person)): \(b.say("\(shop).\($0.card).promise")), week \($0.due)" }.joined(separator: "; ")) }
     print("\nThen: play FILE end")
 }
 @MainActor func found(_ l: LookResult) {
@@ -78,10 +69,12 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
     let r = g.report()
     let key = r.ending == .saved && r.foundWeek == nil ? "savedblind" : r.ending.rawValue
     print("=== THE END: \(r.ending.rawValue) · cash \(b.money(g.cash)) of \(b.money(g.bankDemand)) ===\n\(b.say("end.\(shop).\(key)"))")
-    print("\nWHERE THE MONEY WENT: \(b.say("cause.\(shop).\(r.cause)")). \(b.say("cause.\(shop).\(r.cause).how")) It cost \(b.money(r.leaked)) on your watch.")
+    print("\nWHERE THE MONEY WENT: \(b.say("cause.\(shop).\(r.cause)")). \(b.say("cause.\(shop).\(r.cause).how")) The leaks took \(b.money(r.leaked)) while you were here.")
     for l in r.lines { print("  \(l.points)  \(b.say(l.what))") }
     print("  = \(r.score)  grade \(r.grade)")
-    for f in r.fates { print("  \(b.say("fate.\(shop).\(f.person).\(f.good ? "good" : "bad")"))") }
+    if let c = r.second { print("THE SECOND LEAK: \(b.say("cause.\(shop).\(c)")). \(b.say("cause.\(shop).\(c).how"))") }
+    print("BEFORE AND AFTER (a normal week)"); for x in g.beforeAndAfter() { print("  \(x.book): \(b.money(x.before)) -> \(b.money(x.after))") }
+    for f in r.fates { print("  \(b.say(f))") }
 }
 
 @MainActor func act(_ c: Choice) { guard g.apply(c) else { fail("not allowed now") }; save.state = g.state; store(save, file) }

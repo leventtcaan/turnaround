@@ -8,7 +8,10 @@ public struct Report: Sendable {
     public let foundWeek: Int?
     /// What the leak cost, from your first week to the last.
     public let leaked: Cents
-    public let fates: [(person: String, good: Bool)]
+    /// Text keys, one per person.
+    public let fates: [String]
+    /// The second leak, if there was one, and when you closed it.
+    public let second: String?, secondFound: Int?
     public let kept: Int, broken: Int
 }
 
@@ -25,8 +28,12 @@ extension Game {
         }
         let share = max(0, min(1500, s.cash * 1000 / bankDemand))
         l.append(.init(what: Phrase("score.cash", ["a": .money(s.cash), "b": .money(bankDemand)]), points: share / 5))
-        if let f = s.fixedWeek { l.append(.init(what: Phrase("score.found", ["n": .n(f)]), points: (13 - f) * 15)) }
+        if let f = s.fixedWeek { l.append(.init(what: Phrase("score.found", ["n": .n(f)]), points: (13 - f) * 12)) }
         else { l.append(.init(what: Phrase("score.notfound"), points: 0)) }
+        if let c = s.second {
+            if let f = s.closed[c] { l.append(.init(what: Phrase("score.second", ["n": .n(f)]), points: (13 - f) * 15)) }
+            else { l.append(.init(what: Phrase("score.notsecond"), points: 0)) }
+        } else if s.week >= s.secondWeek { l.append(.init(what: Phrase("score.nosecond"), points: 90)) }
         let t = shop.people.map(trust).reduce(0, +) / shop.people.count
         l.append(.init(what: Phrase("score.people", ["n": .n(t)]), points: t * 2))
         l.append(.init(what: Phrase("score.reputation", ["n": .n(reputation)]), points: reputation))
@@ -34,10 +41,13 @@ extension Game {
         if kept > 0 { l.append(.init(what: Phrase("score.kept", ["n": .n(kept)]), points: kept * 25)) }
         if broken > 0 { l.append(.init(what: Phrase("score.broken", ["n": .n(broken)]), points: broken * -40)) }
         let score = max(0, l.reduce(0) { $0 + $1.points })
-        let grade = score >= 1000 ? "A+" : score >= 900 ? "A" : score >= 780 ? "B" : score >= 600 ? "C" : score >= 350 ? "D" : "F"
+        let grade = score >= 1050 ? "A+" : score >= 940 ? "A" : score >= 800 ? "B" : score >= 600 ? "C" : score >= 350 ? "D" : "F"
         return Report(ending: ending, lines: l, score: score, grade: grade, cause: s.cause, foundWeek: s.fixedWeek,
-                      leaked: -s.ledger.entries.filter { $0.book == "truth/leak" && $0.week > 0 }.reduce(0) { $0 + $1.amount },
-                      fates: shop.people.map { ($0, trust($0) >= 50) }, kept: kept, broken: broken)
+                      leaked: -s.ledger.entries.filter { $0.book.hasPrefix("truth/") && $0.week > 0 }.reduce(0) { $0 + $1.amount },
+                      fates: shop.people.map { p in
+                          let k = shop.gone[p]?(s) == true ? "gone" : trust(p) >= 58 ? "good" : trust(p) >= 40 ? "same" : "bad"
+                          return "fate.\(shop.id).\(p).\(k)"
+                      }, second: s.second, secondFound: s.second.flatMap { s.closed[$0] }, kept: kept, broken: broken)
     }
 
     /// Same shop and same seed for everyone in a week. `days` counts whole days since 1 January 1970, UTC; weeks start on Monday.
@@ -45,5 +55,18 @@ extension Game {
         let week = (days + 3) / 7
         var d = Dice(seed: UInt64(week), week: 0, stream: "challenge")
         return (week - 2972, Catalog.shops[week % Catalog.shops.count].id, d.next() >> 16)
+    }
+}
+
+extension Game {
+    /// The inherited week against the average of the last two, book by book: what your choices added up to.
+    public func beforeAndAfter() -> [(book: String, before: Cents, after: Cents)] {
+        let last = state.lastClosedWeek, first = max(1, last - 1)
+        func sums(_ w: ClosedRange<Int>) -> [String: Int] {
+            state.ledger.lines(["cash/"], except: ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering"], weeks: w)
+                .reduce(into: [:]) { $0[$1.book.split(separator: "/").map(String.init)[1], default: 0] += $1.amount }
+        }
+        let a = sums(0...0), b = sums(first...max(first, last)), n = max(first, last) - first + 1
+        return Set(a.keys).union(b.keys).sorted().map { ($0, a[$0] ?? 0, (b[$0] ?? 0) / n / 100 * 100) }
     }
 }

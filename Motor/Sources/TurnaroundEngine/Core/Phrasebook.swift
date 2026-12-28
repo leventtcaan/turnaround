@@ -80,3 +80,18 @@ public struct Phrasebook: Sendable {
         return out
     }
 }
+
+extension Phrasebook {
+    /// The honest small print under an option.
+    public func tag(_ t: PriceTag) -> String {
+        var p: [String] = []
+        if t.sells { return say("tag.sells", ["a": .money(t.now)]) }
+        if t.now != 0 { p.append(say(t.now < 0 ? "tag.pay" : "tag.get", ["a": .money(abs(t.now))])) }
+        for w in t.weekly {
+            let how = w.amount < 0 ? "tag.costs" : "tag.saves"
+            p.append(w.weeks.map { say($0 == 1 ? how + ".once" : how + ".for", ["a": .money(abs(w.amount)), "n": .n($0)]) } ?? say(how, ["a": .money(abs(w.amount))]))
+        }
+        if t.uncertain { p.append(say("tag.uncertain")) }
+        return p.joined(separator: " · ")
+    }
+}

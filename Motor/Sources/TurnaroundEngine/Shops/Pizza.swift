@@ -10,37 +10,50 @@ extension Catalog {
         people: ["rosa", "danny", "vic", "ines", "walt"],
         staff: ["rosa", "danny"],
         causes: ["deal", "cheese", "voids"],
-        demand: [.normal: usd(11_000), .expert: usd(10_000)],
-        opening: [.normal: usd(9_800), .expert: usd(9_600)],
+        demand: [.normal: usd(3_700), .expert: usd(3_300)],
+        opening: [.normal: usd(9_800), .expert: usd(10_100)],
         instalment: usd(350), tail: usd(300),
+        payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
             let hard = s.difficulty == .expert
-            func leak(_ c: String) -> Bool { s.cause == c }
+            let deal = s.cause == "deal"
             func odd(_ c: String) -> Bool { s.decoy == c }
             s.vars = [
-                "customers": leak("deal") ? d.int(664...676) : d.int(608...620),
+                "customers": deal ? d.int(664...676) : d.int(608...620),
                 "room": 672,
-                "boxshare": leak("deal") ? 160 : 125, "appshare": 215,
+                "boxshare": deal ? 160 : 125, "appshare": 215,
                 "price.menu": usd(16), "price.app": usd(17), "commission": 30,
                 "wage.rosa": usd(980), "wage.danny": usd(920), "wage.helpers": usd(1950),
                 "rent": usd(1450), "energy": usd(520), "bits": usd(230),
                 "grams": odd("cheese") ? (hard ? 226 : 214) : 200,
-                "cheese.price": usd(leak("cheese") ? 11 : 9),
-                "short": leak("cheese") ? d.int(210...250) : 0,
-                "voids": leak("voids") ? d.int(46...51) : 0,
+                "cheese.price": usd(9),
+                "short": 0,
+                "voids": 0,
                 "slips": odd("voids") ? (hard ? 24 : 16) : 7,
-                "packing": leak("deal") ? usd(180) : 0,
+                "packing": deal ? usd(150) : 0,
                 "noise": hard ? 45 : 30,
             ]
-            if leak("deal") {
-                let p = d.int(20...23)
-                s.vars["price.box"] = usd(p); s.vars["sides"] = usd(p - 10)
-            } else {
-                let p = d.int(22...25)
-                s.vars["price.box"] = usd(p); s.vars["sides"] = usd(odd("deal") ? (hard ? 7 : 6) : 4)
-            }
+            s.vars["price.box"] = usd(deal ? d.int(20...23) : d.int(22...25))
+            s.vars["sides"] = usd(odd("deal") ? (hard ? 7 : 6) : 4)
             s.post("stock/cheese", 18_000, Phrase("line.stock.opening"))
         },
+        spring: { s, cause, full, d in
+            switch cause {
+            case "cheese":
+                s.vars["short"] = full ? d.int(210...250) : d.int(190...220)
+                s.vars["cheese.price", default: 0] += usd(2)
+            case "voids": s.vars["voids"] = full ? d.int(46...51) : d.int(42...47)
+            default: s.vars["sides"] = s.value("price.box") - usd(10)
+            }
+        },
+        blocked: { s, c in
+            switch c {
+            case "cheese": s.did("vic", "switch") || s.has("vicsettled")
+            case "voids": s.did("danny", "fire") || s.has("dannysettled")
+            default: s.did("box") || s.value("boxshare") < 60
+            }
+        },
+        gone: ["danny": { $0.did("danny", "fire") }, "vic": { $0.did("vic", "switch") }, "rosa": { $0.did("rosa_leaves", "go") }],
         simulate: { w in
             let served = w.crowd(room: max(0, w.value("room")), noise: w.value("noise"))
             let boxes = served * max(0, w.value("boxshare")) / 1000
@@ -76,25 +89,23 @@ extension Catalog {
             w.count("cheese/billed", billed, "line.cheese.billed")
             w.count("cheese/arrived", arrived, "line.cheese.arrived")
             w.money("food/cheese", -billed, x: w.value("cheese.price"), "line.food.cheese")
-            w.money("food/dough", -baked, x: usd(2), "line.food.dough")
+            w.money("food/dough", -baked * usd(2), "line.food.dough")
             for m in w.s.activeMods("flour") { w.s.post("cash/food/dough", -m.delta, m.why) }
-            w.money("food/sides", -boxes, x: w.value("sides"), "line.food.sides")
+            w.money("food/sides", -boxes * w.value("sides"), "line.food.sides")
 
             w.bill("wages/rosa", "wage.rosa", "line.wage.rosa")
-            w.bill("wages/danny", "wage.danny", "line.wage.danny")
+            w.bill("wages/danny", "wage.danny", w.s.did("danny", "fire") ? "line.wage.evenings" : "line.wage.danny")
             w.bill("wages/helpers", "wage.helpers", "line.wage.helpers")
             w.bill("wages/packing", "packing", "line.wage.packing")
             w.bill("rent", "rent", "line.rent")
             w.bill("energy", "energy", "line.energy")
             w.bill("bits", "bits", "line.bits")
 
-            switch w.s.cause {
-            case "cheese": w.truth((billed - arrived) * w.value("cheese.price") + arrived * (w.value("cheese.price") - usd(9)))
-            case "voids": w.truth(voided * w.value("price.menu"))
-            default:
-                let cost = usd(6) + 3 * w.value("grams") * w.value("cheese.price") / 1000 + w.value("sides")
-                w.truth(max(0, boxes * (cost - w.value("price.box"))) + w.value("packing"))
-            }
+            w.truth("cheese", (billed - arrived) * w.value("cheese.price") + arrived * (w.value("cheese.price") - usd(9)))
+            w.truth("voids", voided * w.value("price.menu"))
+            // Measured against a box that leaves about eight dollars, as it did before it grew.
+            let cost = usd(6) + 3 * w.value("grams") * w.value("cheese.price") / 1000 + w.value("sides")
+            w.truth("deal", max(0, boxes * (cost + usd(8) - w.value("price.box")) / 100 * 100) + w.value("packing"))
         },
         cards: [
             Scene("window", weeks: 2...8, [
@@ -144,12 +155,12 @@ extension Catalog {
                 Option("raise", [.mod("rent", usd(130)), .trust("ines", 8)]),
             ]),
             Scene("school", weeks: 2...10, [
-                Option("take", [.cash(usd(480), "cash/sales/catering"), .cash(-usd(240), "cash/food/sides"), .trust("rosa", -4), .rep(1)]),
-                Option("price", [.chance(450, [.cash(usd(660), "cash/sales/catering"), .cash(-usd(240), "cash/food/sides"), .trust("rosa", -4)], [])]),
+                Option("take", [.cash(usd(480), "cash/catering"), .cash(-usd(240), "cash/catering"), .trust("rosa", -4), .rep(1)]),
+                Option("price", [.chance(450, [.cash(usd(660), "cash/catering"), .cash(-usd(240), "cash/catering"), .trust("rosa", -4)], [])]),
                 Option("no", []),
             ]),
             Scene("critic", weeks: 3...10, [
-                Option("yes", [.when({ $0.reputation >= 60 }, [.rep(4), .mod("customers", 24, weeks: 3)], [.rep(-4)])]),
+                Option("yes", [.known({ $0.reputation >= 60 }, [.rep(4), .mod("customers", 24, weeks: 3)], [.rep(-4)])]),
                 Option("feed", [.cash(-usd(120)), .rep(2), .mod("customers", 10, weeks: 3)]),
                 Option("no", []),
             ]),
@@ -172,7 +183,7 @@ extension Catalog {
             ]),
             Scene("tab", "walt", weeks: 2...9, [
                 Option("forget", [.trust("walt", 12)]),
-                Option("ask", [.cash(usd(95), "cash/sales/counter"), .trust("walt", -12)]),
+                Option("ask", [.cash(usd(95)), .trust("walt", -12)]),
                 Option("work", [.trust("walt", 6), .mod("customers", 7, weeks: 4)]),
             ]),
             Scene("lease", "ines", weeks: 2...7, when: { $0.trust("ines") >= 45 }, [
@@ -188,7 +199,7 @@ extension Catalog {
                 Option("clear", [.cash(-usd(2_950))]),
             ]),
             Scene("storm", weeks: 2...11, [
-                Option("candles", [.trust("rosa", 3), .chance(650, [.rep(3), .cash(usd(180), "cash/sales/counter")], [.cash(-usd(260)), .rep(-1)])]),
+                Option("candles", [.trust("rosa", 3), .chance(650, [.rep(3), .cash(usd(180))], [.cash(-usd(260)), .rep(-1)])]),
                 Option("close", [.mod("customers", -60, weeks: 1)]),
             ]),
             Scene("granddaughter", "walt", weeks: 2...7, [
@@ -199,7 +210,7 @@ extension Catalog {
             Scene("tax", "bank", weeks: 3...8, [
                 Option("pay", [.cash(-usd(640))]),
                 Option("split", [.mod("bits", usd(95), weeks: 8)]),
-                Option("ignore", [.later(4, "taxback")]),
+                Option("ignore", [.chance(350, [], [.later(4, "taxback")])]),
             ]),
             Scene("taxback", "bank", kind: .agenda, [
                 Option("pay", [.cash(-usd(900))]),
@@ -227,6 +238,13 @@ extension Catalog {
                 Option("pay", [.cash(-usd(800))]),
                 Option("refuse", [.trust("rosa", -4), .chance(350, [.cash(-usd(250))], [.cash(-usd(1_300))])]),
             ]),
+            // The last week. Whoever still likes you picks up the phone.
+            Scene("lastweek", weeks: 12...12, kind: .forced, [
+                Option("ines", [.known({ $0.trust("ines") >= 56 }, [.mod("rent", -usd(1_100), weeks: 1), .trust("ines", -2)], [.trust("ines", -6)])]),
+                Option("party", [.cash(-usd(250)), .known({ $0.trust("walt") >= 60 }, [.mod("customers", 95, weeks: 1), .mod("room", 95, weeks: 1), .trust("walt", 3)], [.mod("customers", 22, weeks: 1)])]),
+                Option("rosa", [.known({ $0.trust("rosa") >= 68 }, [.mod("wage.rosa", -usd(900), weeks: 1), .trust("rosa", -4)], [.trust("rosa", -6)])]),
+                Option("plain", [.rep(1)]),
+            ]),
             Scene("buyer", weeks: 8...10, kind: .forced, [
                 Option("no", [.rep(1)]),
                 Option("sell", [.sell(usd(9_000))]),
@@ -235,23 +253,23 @@ extension Catalog {
         moves: [
             Scene("box", kind: .move, when: { !$0.did("box", "drop") }, args: { ["p": .money($0.value("price.box"))] }, [
                 Option("raise", [.mod("price.box", usd(7)), .fixes("deal"),
-                                 .when({ $0.value("sides") >= usd(10) }, [.mod("boxshare", -20), .mod("customers", -4), .mod("packing", -usd(120)), .rep(-1)], [.mod("boxshare", -90), .mod("customers", -36), .rep(-4)])]),
+                                 .when({ $0.value("sides") >= usd(10) }, [.mod("boxshare", -20), .mod("customers", -4), .mod("packing", -usd(110)), .rep(-1)], [.mod("boxshare", -90), .mod("customers", -36), .rep(-4)])]),
                 Option("slim", [.when({ $0.value("sides") >= usd(10) },
-                                      [.mod("sides", -usd(7)), .mod("packing", -usd(120)), .mod("boxshare", -25), .mod("customers", -12), .rep(-2), .fixed],
+                                      [.mod("sides", -usd(7)), .mod("packing", -usd(110)), .mod("boxshare", -25), .mod("customers", -12), .rep(-2), .fixes("deal")],
                                       [.mod("sides", -usd(2)), .mod("boxshare", -40), .mod("customers", -20), .rep(-3)])], when: { !$0.did("box", "raise") }),
                 Option("drop", [.cash(-usd(150)), .set("packing", 0), .set("boxshare", -500), .mod("customers", -103), .rep(-3), .trust("walt", -12),
                                 .fixes("deal")]),
             ]),
             Scene("vic", "vic", kind: .move, when: { !$0.did("vic", "switch") && !$0.has("vicsettled") }, [
-                Option("confront", [.when({ $0.proven("weigh") },
-                                          [.cash(usd(700), "cash/food/cheese"), .set("short", 0), .set("cheese.price", usd(9)), .trust("vic", -15), .flag("vicsettled"), .fixed],
+                Option("confront", [.known({ $0.proven("weigh") },
+                                          [.cash(usd(700)), .set("short", 0), .set("cheese.price", usd(9)), .trust("vic", -15), .flag("vicsettled"), .fixes("cheese")],
                                           [.trust("vic", -22), .mod("cheese.price", usd(1), weeks: 4)])]),
                 Option("switch", [.cash(-usd(450)), .set("short", 0), .set("cheese.price", usd(10)), .mod("room", -60, weeks: 1), .trust("vic", -40),
                                   .fixes("cheese")]),
             ]),
             Scene("danny", "danny", kind: .move, when: { !$0.did("danny", "fire") && !$0.has("dannysettled") }, [
-                Option("talk", [.cash(-usd(380)), .when({ $0.proven("tillroll") },
-                                                        [.set("voids", 0), .mod("wage.danny", -usd(70), weeks: 8), .trust("danny", 14), .trust("rosa", 4), .flag("dannysettled"), .fixed],
+                Option("talk", [.cash(-usd(380)), .known({ $0.proven("tillroll") },
+                                                        [.set("voids", 0), .mod("wage.danny", -usd(70), weeks: 8), .trust("danny", 14), .trust("rosa", 4), .flag("dannysettled"), .fixes("voids")],
                                                         [.set("slips", 6), .trust("danny", -20), .trust("rosa", -6)])]),
                 Option("fire", [.cash(-usd(550)), .set("voids", 0), .set("slips", 6), .mod("room", -110, weeks: 3), .mod("wage.danny", -usd(920), weeks: 2), .trust("danny", -50), .trust("rosa", -6),
                                 .fixes("voids")]),
@@ -261,15 +279,15 @@ extension Catalog {
                 Option("two", [.mod("price.menu", usd(2)), .mod("customers", -66), .rep(-6), .trust("walt", -10)], when: { !$0.did("prices", "one") }),
             ]),
             Scene("app", kind: .move, when: { !$0.did("app", "leave") }, [
-                Option("terms", [.when({ $0.looked("contract") }, [.mod("commission", -6)], [.chance(250, [.mod("commission", -5)], [])])]),
+                Option("terms", [.mod("commission", -6)], when: { $0.looked("contract") }),
                 Option("leave", [.set("commission", 0), .mod("appshare", -70), .mod("customers", -80), .mod("wage.helpers", usd(120))]),
             ]),
             Scene("oven", "rosa", kind: .move, [
-                Option("new", [.cash(-usd(950)), .mod("energy", -usd(95)), .mod("room", 30), .trust("rosa", 8), .flag("newoven")]),
+                Option("new", [.cash(-usd(700)), .mod("energy", -usd(95)), .mod("room", 30), .trust("rosa", 8), .flag("newoven")]),
                 Option("service", [.cash(-usd(220)), .mod("energy", -usd(40))], when: { !$0.has("newoven") }),
             ]),
             Scene("rentask", "ines", kind: .move, [
-                Option("ask", [.when({ $0.looked("papers") || $0.trust("ines") >= 62 }, [.mod("rent", -usd(110)), .trust("ines", -4)], [.trust("ines", -9)])]),
+                Option("ask", [.mod("rent", -usd(110)), .trust("ines", -4)], when: { $0.looked("papers") && $0.trust("ines") >= 35 }),
             ]),
             Scene("mondays", kind: .move, [
                 Option("close", [.mod("wage.helpers", -usd(300)), .mod("energy", -usd(40)), .mod("customers", -26), .trust("rosa", 6), .trust("danny", -3)]),
@@ -288,6 +306,12 @@ extension Catalog {
             ]),
         ],
         looks: [
+            Look("count", when: { !$0.looked("count") }) { s in
+                let w = s.lastClosedWeek, baked = s.ledger.sum(["dough"], week: w)
+                return .init([.init("pizza.count.dough", baked, .count), .init("pizza.count.till", s.ledger.sum(["pizzas/rung"], week: w), .count),
+                              .init("pizza.count.cheese", s.ledger.sum(["cheese/billed"], week: w) * 1000 / max(1, baked), .grams), .init("pizza.count.card", 200, .grams)],
+                             remark: s.remark("pizza.count", "any"), proof: false)
+            },
             Look("weigh", when: { $0.stale("weigh") }) { s in
                 let w = s.lastClosedWeek
                 let billed = s.ledger.sum(["cheese/billed"], week: w) / 2, arrived = s.ledger.sum(["cheese/arrived"], week: w) / 2
@@ -299,7 +323,7 @@ extension Catalog {
             Look("tillroll", when: { $0.stale("tillroll") }) { s in
                 let all = s.ledger.sum(["voided"], week: s.lastClosedWeek), bad = s.value("voids") > 0
                 return .init([.init("pizza.tillroll.all", all, .count), .init("pizza.tillroll.late", bad ? all * 91 / 100 : all * 4 / 10, .count),
-                              .init("pizza.tillroll.danny", bad ? all * 95 / 100 : all / 2, .count), .init("pizza.tillroll.spring", 8, .count)],
+                              .init("pizza.tillroll.cash", bad ? all * 95 / 100 : all / 2, .count), .init("pizza.tillroll.spring", 8, .count)],
                              remark: s.remark("pizza.tillroll", bad ? "bad" : all > 13 ? "odd" : "fine"), proof: bad)
             },
             Look("costbox", when: { $0.stale("costbox") && $0.value("boxshare") > 0 }) { s in
@@ -331,12 +355,14 @@ extension Catalog {
         notes: [
             Note("n.rosa.hello", "rosa", weeks: 1...1, urgent: true),
             Note("n.danny.hello", "danny", weeks: 1...2),
-            Note("n.voids.dough", "rosa", weeks: 2...6, urgent: true) { $0.value("voids") > 0 },
-            Note("n.voids.receipt", "walt", weeks: 2...8, urgent: true) { $0.value("voids") > 0 },
-            Note("n.cheese.tub", "rosa", weeks: 2...6, urgent: true) { $0.value("short") > 0 },
-            Note("n.cheese.prices", "vic", weeks: 2...8, urgent: true) { $0.value("short") > 0 },
-            Note("n.deal.packing", "danny", weeks: 2...6, urgent: true) { $0.value("packing") > usd(150) },
-            Note("n.deal.value", "walt", weeks: 2...8, urgent: true) { $0.value("packing") > usd(150) },
+            Note("n.second", "rosa", weeks: 7...9, urgent: true) { s in s.leaks.values.contains { $0 > 0 && $0 < s.week } && s.trust("rosa") >= 35 },
+            Note("n.tail", "bank", weeks: 4...4, urgent: true),
+            Note("n.voids.dough", "rosa", weeks: 2...11, urgent: true) { $0.value("voids") > 0 },
+            Note("n.voids.receipt", "walt", weeks: 2...11, urgent: true) { $0.value("voids") > 0 },
+            Note("n.cheese.tub", "rosa", weeks: 2...11, urgent: true) { $0.value("short") > 0 },
+            Note("n.cheese.prices", "vic", weeks: 2...11, urgent: true) { $0.value("short") > 0 },
+            Note("n.deal.packing", "danny", weeks: 2...11, urgent: true) { $0.leaks["deal"] != nil && !$0.did("danny", "fire") },
+            Note("n.deal.value", "walt", weeks: 2...11, urgent: true) { $0.leaks["deal"] != nil },
             Note("n.odd.voids", "danny", weeks: 1...5, urgent: true) { $0.decoy == "voids" },
             Note("n.odd.cheese", "danny", weeks: 1...5, urgent: true) { $0.decoy == "cheese" },
             Note("n.odd.deal", "rosa", weeks: 1...5, urgent: true) { $0.decoy == "deal" },
@@ -347,7 +373,7 @@ extension Catalog {
             Note("n.after.box", "walt", urgent: true) { $0.did("box") },
             Note("n.after.sign", "walt", urgent: true) { $0.did("sign") },
             Note("n.after.prices", "walt") { $0.did("prices") },
-            Note("n.rosa.fixed", "rosa", urgent: true) { $0.fixedWeek != nil && $0.week > $0.fixedWeek! },
+            Note("n.rosa.fixed", "rosa", weeks: 2...5, urgent: true) { $0.fixedWeek != nil && $0.week > $0.fixedWeek! },
             Note("n.rosa.low", "rosa") { $0.trust("rosa") < 42 },
             Note("n.rosa.high", "rosa") { $0.trust("rosa") > 72 },
             Note("n.ines.rent", "ines", weeks: 2...9),
@@ -357,17 +383,17 @@ extension Catalog {
             Note("n.vic.basil", "vic", weeks: 3...10) { $0.trust("vic") > 40 && !$0.did("vic") },
             Note("n.danny.rain", "danny", weeks: 3...11) { !$0.did("danny", "fire") },
             Note("n.danny.shoes", "danny", weeks: 4...11) { !$0.did("danny", "fire") && $0.value("voids") == 0 },
-            Note("n.bank.four", "bank", weeks: 5...5, urgent: true),
+            Note("n.bank.four", "bank", weeks: 3...3, urgent: true),
             Note("n.bank.nine", "bank", weeks: 9...9, urgent: true),
             Note("n.bank.last", "bank", weeks: 12...12, urgent: true),
         ],
         figures: [
             FigureDef("customers", .count, ["customers"], good: 1),
             FigureDef("pizza.rung", .count, ["pizzas/rung"], good: 1),
-            FigureDef("pizza.dough", .count, ["dough"]),
+            FigureDef("pizza.dough", .count, ["dough"], needs: "count"),
             FigureDef("food", .money, ["cash/food"], good: 1),
             FigureDef("pizza.foodshare", .percent, ["cash/food"], over: ["cash/sales"], scale: 100, good: -1),
-            FigureDef("pizza.cheese", .grams, ["cheese/billed"], over: ["dough"], scale: 1000, good: -1),
+            FigureDef("pizza.cheese", .grams, ["cheese/billed"], over: ["dough"], scale: 1000, good: -1, needs: "count"),
             FigureDef("pizza.sides", .money, ["cash/food/sides"], good: 1),
             FigureDef("pizza.takings", .money, ["cash/sales"], over: ["pizzas/rung"], good: 1),
             FigureDef("wages", .money, ["cash/wages"], good: 1),

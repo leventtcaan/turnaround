@@ -46,7 +46,13 @@ public struct GameState: Codable, Equatable, Sendable {
     public internal(set) var looks: [LookResult] = []
     public internal(set) var history: [Decision] = []
     public internal(set) var messages: [Message] = []
-    public internal(set) var fixedWeek: Int?
+    /// Leaks that are open now, and the week each began (0 for the one you inherited).
+    public internal(set) var leaks: [String: Int] = [:]
+    /// The leak that starts later, and when.
+    public internal(set) var second: String?
+    public internal(set) var secondWeek: Int
+    public internal(set) var closed: [String: Int] = [:]
+    public var fixedWeek: Int? { closed[cause] }
     public internal(set) var bounced = false
     public internal(set) var ending: Ending?
     public internal(set) var soldFor: Cents?
@@ -57,7 +63,7 @@ public struct GameState: Codable, Equatable, Sendable {
     public func has(_ flag: String) -> Bool { flags.contains(flag) }
     public func looked(_ id: String) -> Bool { looks.contains { $0.id == id } }
     /// You measured it yourself and the measurement showed the leak.
-    public func proven(_ id: String) -> Bool { looks.contains { $0.id == id && $0.finding.proof } }
+    public func proven(_ id: String) -> Bool { looks.last { $0.id == id }?.finding.proof ?? false }
     /// Not looked at yet, or long enough ago to be worth another look.
     public func stale(_ id: String) -> Bool { !looks.contains { $0.id == id && $0.week > week - 3 } }
     /// On expert you get the measurement and no comment.
@@ -148,8 +154,9 @@ public struct Week: Sendable {
         return n
     }
 
-    /// What the leak really cost this week. Never shown until the game is over.
-    public mutating func truth(_ amount: Cents) {
-        s.post("truth/leak", -abs(amount), Phrase("truth.\(s.shop).\(s.cause)"), shown: false)
+    /// What an open leak really cost this week. Never shown until the game is over.
+    public mutating func truth(_ cause: String, _ amount: Cents) {
+        guard s.leaks[cause] != nil else { return }
+        s.post("truth/" + cause, -abs(amount), Phrase("truth.\(s.shop).\(cause)"), shown: false)
     }
 }

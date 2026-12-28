@@ -21,10 +21,11 @@ public indirect enum Effect: Sendable {
     case kept(String)
     case broke(String)
     case chance(Int, [Effect], [Effect])
+    /// Depends on something the player cannot see from here; the button says so.
     case when(Test, [Effect], [Effect])
-    /// The leak is closed.
-    case fixed
-    /// Closes the leak only if this was it. The player is not told; the next week's books will show it.
+    /// Depends on something the player already knows, such as having measured it.
+    case known(Test, [Effect], [Effect])
+    /// Closes this leak if it is open. The player is not told; the next week's books will show it.
     case fixes(String)
     /// Hands the shop over for this much and ends the game.
     case sell(Int)
@@ -98,8 +99,10 @@ public struct FigureDef: Sendable {
     public let id: String, unit: Measure, books: [String], except: [String], over: [String], scale: Int, period: Period
     /// Is a bigger number good (+1), bad (-1), or neither (0)?
     public let good: Int
-    public init(_ id: String, _ unit: Measure, _ books: [String], except: [String] = [], over: [String] = [], scale: Int = 1, period: Period = .week, good: Int = 0) {
-        self.id = id; self.unit = unit; self.books = books; self.except = except; self.over = over; self.scale = scale; self.period = period; self.good = good
+    /// Not in the books until you have counted it yourself once.
+    public let needs: String?
+    public init(_ id: String, _ unit: Measure, _ books: [String], except: [String] = [], over: [String] = [], scale: Int = 1, period: Period = .week, good: Int = 0, needs: String? = nil) {
+        self.id = id; self.unit = unit; self.books = books; self.except = except; self.over = over; self.scale = scale; self.period = period; self.good = good; self.needs = needs
     }
 }
 
@@ -120,7 +123,15 @@ public struct Shop: Sendable {
     /// Something the last owner signed for. It runs out after week `tailWeeks`.
     public let tail: Cents
     public static let tailWeeks = 3
+    /// Lump sums the bank expects on the way; the last one is `demand`.
+    public let payments: [Int: Cents]
     public let setUp: @Sendable (inout GameState, inout Dice) -> Void
+    /// Opens a leak. `full` for the one you inherit; the one that starts later is smaller.
+    public let spring: @Sendable (inout GameState, String, Bool, inout Dice) -> Void
+    /// Can this leak no longer happen, because of something you already did?
+    public let blocked: @Sendable (GameState, String) -> Bool
+    /// People who are no longer around, whatever they think of you.
+    public let gone: [String: Test]
     public let simulate: @Sendable (inout Week) -> Void
     public let cards: [Scene]
     public let moves: [Scene]
@@ -135,7 +146,7 @@ public struct Shop: Sendable {
     static let common: [FigureDef] = [
         FigureDef("cash", .money, ["cash/"], period: .carried, good: 1),
         FigureDef("profit", .money, ["cash/"], except: ["cash/opening"], good: 1),
-        FigureDef("usual", .money, ["cash/"], except: ["cash/opening", "cash/oneoff"], good: 1),
+        FigureDef("usual", .money, ["cash/"], except: ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering"], good: 1),
         FigureDef("sales", .money, ["cash/sales"], good: 1),
         FigureDef("reputation", .points, ["reputation"], period: .allTime, good: 1),
     ]
@@ -145,9 +156,11 @@ public struct Shop: Sendable {
         var k = ["name", "sign", "problem", "intro", "ask", "tail"].map { "shop.\(id).\($0)" }
         for e in ["saved", "savedblind", "handedOver", "sold", "bust"] { k.append("end.\(id).\(e)") }
         for c in causes { k += ["cause.\(id).\(c)", "cause.\(id).\(c).how", "truth.\(id).\(c)"] }
-        for p in people { k += ["person.\(id).\(p)", "person.\(id).\(p).role", "fate.\(id).\(p).good", "fate.\(id).\(p).bad"] }
+        for p in people { k += ["person.\(id).\(p)", "person.\(id).\(p).role", "fate.\(id).\(p).good", "fate.\(id).\(p).same", "fate.\(id).\(p).bad"] }
+        for p in gone.keys { k.append("fate.\(id).\(p).gone") }
         for f in figures + Shop.common { k.append("figure.\(f.id)"); k.append("figure.\(f.id).about") }
         for s in cards + moves {
+            for o in s.options { for e in o.effects { if case let .promise(_, _, c) = e { k.append("\(id).\(c).promise") } } }
             k += ["\(id).\(s.id)", "\(id).\(s.id).body"]
             for o in s.options {
                 k.append("\(id).\(s.id).\(o.id)")
@@ -163,6 +176,7 @@ public struct Shop: Sendable {
     static func outcomes(_ e: [Effect]) -> [String] {
         for x in e {
             if case let .chance(_, a, b) = x { return outcomes(a).map { ".good" + $0 } + outcomes(b).map { ".bad" + $0 } }
+            if case let .known(_, a, b) = x { return outcomes(a).map { ".yes" + $0 } + outcomes(b).map { ".no" + $0 } }
             if case let .when(_, a, b) = x { return outcomes(a).map { ".yes" + $0 } + outcomes(b).map { ".no" + $0 } }
         }
         return [""]

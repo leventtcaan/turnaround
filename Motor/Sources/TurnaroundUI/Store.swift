@@ -1,0 +1,108 @@
+import Foundation
+import Observation
+import TurnaroundEngine
+
+/// One finished game, kept for the record on the wall.
+public struct Finished: Codable, Equatable, Sendable, Identifiable {
+    public var id: String
+    public var shop: String, difficulty: Difficulty, cause: String, ending: Ending, score: Int, grade: String
+    public var challenge: Int?
+}
+
+/// Everything the app remembers. It lives on the phone and nowhere else.
+@Observable @MainActor
+public final class Store {
+    /// Raised when a rule change would make an unfinished game play differently.
+    static let rules = 1
+
+    struct File: Codable {
+        var rules = Store.rules
+        var games: [String: GameState] = [:]
+        var finished: [Finished] = []
+        var learned = false
+    }
+
+    private var file = File()
+    private let url: URL?
+    public let words: Phrasebook
+    public let till: Till
+    /// The table that is open: a shop id, or "challenge".
+    var open: String?
+
+    public init(directory: URL? = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first, language: String? = nil, till: Till = Till()) {
+        url = directory?.appendingPathComponent("turnaround.json")
+        words = Phrasebook(language: language ?? Bundle.main.preferredLocalizations.first ?? "en")
+        self.till = till
+        if let url, let d = try? Data(contentsOf: url), let f = try? JSONDecoder().decode(File.self, from: d) {
+            file = f
+            if f.rules != Store.rules { file.games = [:]; file.rules = Store.rules }
+            file.games = file.games.filter { g in Catalog.shops.contains { $0.id == g.value.shop } }
+        }
+    }
+
+    private func save() {
+        guard let url, let d = try? JSONEncoder().encode(file) else { return }
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? d.write(to: url, options: .atomic)
+    }
+
+    // MARK: games
+
+    var game: Game? {
+        get { open.flatMap { file.games[$0] }.map(Game.init(state:)) }
+        set { if let open { file.games[open] = newValue?.state; save() } }
+    }
+    func unfinished(_ slot: String) -> GameState? { file.games[slot].flatMap { $0.ending == nil ? $0 : nil } }
+
+    func start(_ shop: String, _ d: Difficulty) {
+        file.games[shop] = Game(shop: shop, seed: UInt64.random(in: 1...UInt64(UInt32.max)), difficulty: d, cause: nextCause(shop)).state
+        open = shop; save()
+    }
+    /// A replay should be a new puzzle: causes you have not seen yet come first.
+    private func nextCause(_ shop: String) -> String {
+        let all = Catalog.shop(shop).causes
+        let played = file.finished.filter { $0.shop == shop }.map(\.cause)
+        let fewest = all.map { c in played.filter { $0 == c }.count }.min() ?? 0
+        let fresh = all.filter { c in played.filter { $0 == c }.count == fewest && (all.count < 2 || c != played.last) }
+        return (fresh.isEmpty ? all : fresh).randomElement()!
+    }
+
+    func play(_ c: Choice) {
+        guard var g = game, g.apply(c) else { return }
+        game = g
+        if g.isOver { record(g) }
+    }
+
+    private func record(_ g: Game) {
+        let r = g.report(), number = open == "challenge" ? challenge.number : nil
+        file.finished.append(Finished(id: "\(g.state.shop)-\(g.state.seed)-\(file.finished.count)", shop: g.state.shop, difficulty: g.state.difficulty,
+                                      cause: g.state.cause, ending: r.ending, score: r.score, grade: r.grade, challenge: number))
+        file.learned = true
+        save()
+    }
+    func leave() {
+        if let o = open, file.games[o]?.ending != nil { file.games[o] = nil }
+        open = nil; save()
+    }
+    func discard(_ slot: String) { file.games[slot] = nil; save() }
+
+    var learning: Bool { !file.learned && open != "challenge" }
+    func best(_ shop: String) -> Finished? { file.finished.filter { $0.shop == shop && $0.challenge == nil }.max { $0.score < $1.score } }
+    func causesFound(_ shop: String) -> Set<String> { Set(file.finished.filter { $0.shop == shop && $0.ending == .saved }.map(\.cause)) }
+
+    // MARK: the weekly challenge
+
+    var today = Date()
+    var challenge: (number: Int, shop: String, seed: UInt64) { Game.challenge(days: Int(today.timeIntervalSince1970 / 86_400)) }
+    /// One try a week; the first result is the one that counts.
+    var challengeResult: Finished? { file.finished.first { $0.challenge == challenge.number } }
+    func startChallenge() {
+        let c = challenge
+        if unfinished("challenge")?.seed != c.seed { file.games["challenge"] = Game(shop: c.shop, seed: c.seed, difficulty: .normal).state }
+        open = "challenge"; save()
+    }
+
+    // MARK: what is on the shelf
+
+    func owns(_ shop: String) -> Bool { shop == "pizza" || till.full }
+}

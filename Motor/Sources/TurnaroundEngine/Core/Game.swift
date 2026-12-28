@@ -13,13 +13,15 @@ public struct Game: Sendable {
         let real = cause ?? dealt
         let decoy = d.pick(shop.causes.filter { $0 != real })
         self.shop = shop
-        state = GameState(shop: id, seed: seed, difficulty: difficulty, cause: real, decoy: decoy)
+        state = GameState(shop: id, seed: seed, difficulty: difficulty, cause: real, decoy: decoy, secondWeek: d.int(6...7))
         state.week = -1
         state.post("cash/opening", shop.opening[difficulty]!, Phrase("line.opening"))
         state.week = 0
         state.postClamped("reputation", 60, Phrase("line.opening.reputation"))
         for p in shop.people { state.postClamped("trust/\(p)", 50, Phrase("line.opening.trust")) }
         shop.setUp(&state, &d)
+        shop.spring(&state, real, true, &d)
+        state.leaks[real] = 0
         // The last week before you got the keys. It is yours to read, not to change; the opening cash is what was left after it.
         trade()
         let spent = state.ledger.sum(["cash/"], week: 0)
@@ -37,6 +39,11 @@ public struct Game: Sendable {
     public var reputation: Int { state.reputation }
     public var bankDemand: Cents { shop.demand[state.difficulty]! }
     public func trust(_ p: String) -> Int { state.trust(p) }
+    /// The next lump sum the bank expects, and at the end of which week.
+    public var nextPayment: (week: Int, amount: Cents) {
+        let w = shop.payments.keys.filter { $0 > state.lastClosedWeek }.min()
+        return w.map { ($0, shop.payments[$0]!) } ?? (Game.weeks, bankDemand)
+    }
     public var weeksLeft: Int { max(0, Game.weeks - state.lastClosedWeek) }
 
     public var openCards: [Scene] { isOver ? [] : state.table.filter { !state.answered.contains($0) }.compactMap(shop.scene) }
@@ -49,12 +56,12 @@ public struct Game: Sendable {
 
     public var canLook: Bool { !isOver && !state.lookedThisWeek }
     public var canMove: Bool { !isOver && !state.movedThisWeek }
-    public var legalLooks: [String] { canLook ? shop.looks.filter { $0.when(state) }.map(\.id) : [] }
+    public var legalLooks: [String] { canLook && state.week < Game.weeks ? shop.looks.filter { $0.when(state) }.map(\.id) : [] }
     public var legalMoves: [Scene] {
         canMove ? shop.moves.filter { m in m.weeks.contains(state.week) && m.when(state) && !options(m.id).isEmpty } : []
     }
 
-    public func figures(week: Int) -> [Figure] { (Shop.common + shop.figures).map { figure($0, week: week) } }
+    public func figures(week: Int) -> [Figure] { (Shop.common + shop.figures).filter { $0.needs.map(state.looked) ?? true }.map { figure($0, week: week) } }
     public func figure(_ id: String, week: Int) -> Figure? { (Shop.common + shop.figures).first { $0.id == id }.map { figure($0, week: week) } }
 
     private func figure(_ f: FigureDef, week: Int) -> Figure {
@@ -149,8 +156,10 @@ public struct Game: Sendable {
             case let .when(t, a, b):
                 let yes = t(state)
                 suffix = (yes ? ".yes" : ".no") + perform(yes ? a : b, scene: scene, option: option, label: label)
-            case .fixed: if state.fixedWeek == nil { state.fixedWeek = state.week }
-            case let .fixes(c): if state.cause == c, state.fixedWeek == nil { state.fixedWeek = state.week }
+            case let .known(t, a, b):
+                let yes = t(state)
+                suffix = (yes ? ".yes" : ".no") + perform(yes ? a : b, scene: scene, option: option, label: label)
+            case let .fixes(c): if state.leaks.removeValue(forKey: c) != nil { state.closed[c] = state.week }
             case let .sell(price): state.soldFor = price; state.ending = .sold
             }
         }
@@ -164,6 +173,7 @@ public struct Game: Sendable {
         shop.simulate(&w)
         state = w.s
         state.post("cash/bank", -shop.instalment, Phrase("line.instalment"))
+        if let p = shop.payments[state.week] { state.post("cash/debt", -p, Phrase("line.payment")) }
         if state.week <= Shop.tailWeeks { state.post("cash/bank", -shop.tail, Phrase("shop.\(shop.id).tail")) }
     }
 
@@ -186,7 +196,18 @@ public struct Game: Sendable {
 
     private mutating func openWeek() {
         state.lookedThisWeek = false; state.movedThisWeek = false; state.answered = []
+        if state.week == state.secondWeek { springSecond() }
         dealCards(); sendMessages()
+    }
+
+    /// Halfway through, something else gives way. Closing a door for good early on can keep this from happening.
+    private mutating func springSecond() {
+        var d = Dice(seed: state.seed, week: 0, stream: "second")
+        let left = shop.causes.filter { $0 != state.cause && state.leaks[$0] == nil && !shop.blocked(state, $0) }
+        guard !left.isEmpty else { return }
+        let c = d.pick(left)
+        shop.spring(&state, c, false, &d)
+        state.leaks[c] = state.week; state.second = c
     }
 
     /// The order of the deck is fixed by the seed; what happened in the shop only decides which cards qualify.
@@ -241,6 +262,7 @@ extension Game {
             case let .cash(a, _): t.now += a
             case let .mod(n, d, weeks) where n.hasPrefix("wage.") || Game.bills.contains(n): t.weekly.append(.init(amount: -d, weeks: weeks))
             case .chance, .when: t.uncertain = true
+            case .known(let q, let a, let b): t.uncertain = t.uncertain || priceTag(q(state) ? a : b).uncertain
             case .sell(let p): t.now += p; t.sells = true
             default: break
             }

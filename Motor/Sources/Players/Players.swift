@@ -25,8 +25,10 @@ public enum Player: Sendable, Equatable {
 public struct Guide: Sendable {
     public let proof: [String: String]
     public let fixes: [String: [String]]
-    /// Causes, most suspicious first, using only figures a player can see.
-    public let suspects: @Sendable (Game) -> [String]
+    /// The check that opens up the kitchen's own numbers, if the shop has one.
+    public let first: String?
+    /// Causes, most suspicious first, and whether the number is plainly out of line. Uses only figures a player can see.
+    public let suspects: @Sendable (Game) -> [(String, Bool)]
 }
 
 public struct Played: Sendable {
@@ -59,8 +61,7 @@ public func play(_ player: Player, shop: String, cause: String, seed: UInt64, di
 }
 
 private func provenCause(_ g: Game, _ guide: Guide) -> String? {
-    guard g.state.fixedWeek == nil else { return nil }
-    return guide.proof.first { g.state.proven($0.value) }?.key
+    guide.proof.keys.sorted().first { g.state.leaks[$0] != nil && g.state.proven(guide.proof[$0]!) }
 }
 
 private func look(_ p: Player, _ g: inout Game, _ guide: Guide, _ d: inout Dice) {
@@ -70,13 +71,16 @@ private func look(_ p: Player, _ g: inout Game, _ guide: Guide, _ d: inout Dice)
     switch p {
     case .random: if d.chance(500) { g.apply(.look(d.pick(can))) }
     case .greedy, .script: break
-    case .cautious: let new = can.filter { !g.state.looked($0) }; if !new.isEmpty { g.apply(.look(d.pick(new))) }
+    case .cautious: let new = can.filter { !g.state.looked($0) }; g.apply(.look(d.pick(new.isEmpty ? can : new)))
     case .knower:
-        let l = guide.proof[g.state.cause]!
-        if g.state.fixedWeek == nil, !g.state.proven(l), can.contains(l) { g.apply(.look(l)) } else if !rest.isEmpty { g.apply(.look(d.pick(rest))) }
+        // A leak that starts later shows in the books after one week; that is when the knower hears of it.
+        let known = g.state.leaks.filter { $0.value < g.state.week }.keys.sorted().map { guide.proof[$0]! }
+        if let l = known.first(where: { !g.state.proven($0) && can.contains($0) }) { g.apply(.look(l)) } else if !rest.isEmpty { g.apply(.look(d.pick(rest))) }
     case .detective:
-        if g.state.fixedWeek == nil, provenCause(g, guide) == nil {
-            let l = guide.suspects(g).map { guide.proof[$0]! }.first { can.contains($0) && !g.state.looked($0) }
+        if provenCause(g, guide) == nil {
+            // Count first, then the most suspicious thing; later on, whatever the books say is out of line.
+            if let c = guide.first, can.contains(c) { g.apply(.look(c)); return }
+            let l = guide.suspects(g).filter { g.state.closed.isEmpty || $0.1 }.map { guide.proof[$0.0]! }.first { can.contains($0) }
             if let l { g.apply(.look(l)); return }
         }
         if !rest.isEmpty { g.apply(.look(d.pick(rest))) }
@@ -84,7 +88,7 @@ private func look(_ p: Player, _ g: inout Game, _ guide: Guide, _ d: inout Dice)
 }
 
 private func fix(_ p: Player, _ g: Game, _ guide: Guide, _ proven: String?, _ d: inout Dice) -> Choice? {
-    guard g.state.fixedWeek == nil, let cause = proven, g.canMove else { return nil }
+    guard let cause = proven, g.canMove else { return nil }
     let ways = guide.fixes[cause]!.map(split).filter { w in g.legalMoves.contains { $0.id == w.0 } && g.legalOptions(move: w.0).contains { $0.id == w.1 } }
     guard !ways.isEmpty else { return nil }
     switch p {
@@ -156,7 +160,7 @@ private func cashNow(_ e: [Effect], _ s: GameState) -> Int {
         switch x {
         case let .cash(a, _): return t + a
         case let .chance(p, a, b): return t + (cashNow(a, s) * p + cashNow(b, s) * (1000 - p)) / 1000
-        case let .when(q, a, b): return t + cashNow(q(s) ? a : b, s)
+        case let .when(q, a, b), let .known(q, a, b): return t + cashNow(q(s) ? a : b, s)
         default: return t
         }
     }
@@ -173,7 +177,7 @@ private func caution(_ e: [Effect], _ s: GameState) -> Int {
         case let .trust(_, a): return t + a * 1_500
         case let .rep(a): return t + a * 5_000
         case let .chance(_, _, b): return t + caution(b, s) - 10_000
-        case let .when(q, a, b): return t + caution(q(s) ? a : b, s)
+        case let .when(q, a, b), let .known(q, a, b): return t + caution(q(s) ? a : b, s)
         case let .mod(n, d, w): return t + (Catalog.shop(s.shop).worth[n] ?? 0) * d * min(w ?? 6, 6) / 2
         case .later, .promise: return t - 15_000
         default: return t
@@ -196,7 +200,7 @@ private func worth(_ e: [Effect], _ g: Game, _ style: Player.Style) -> Int {
         case let .rep(a): return t + a * 2_000 * left
         case let .trust(p, a): return t + a * 700 * care * (g.trust(p) < 45 ? 2 : 1)
         case let .chance(p, a, b): return t + (worth(a, g, style) * p + worth(b, g, style) * (1000 - p)) / 1000
-        case let .when(q, a, b): return t + worth(q(g.state) ? a : b, g, style)
+        case let .when(q, a, b), let .known(q, a, b): return t + worth(q(g.state) ? a : b, g, style)
         case let .later(_, c), let .promise(_, _, c): return t + (g.shop.scene(c)!.options.map { worth($0.effects, g, style) }.max() ?? 0) * 9 / 10
         case .broke: return t - 6_000 * care
         default: return t
@@ -208,12 +212,13 @@ private func worth(_ e: [Effect], _ g: Game, _ style: Player.Style) -> Int {
 
 public let guides: [String: Guide] = [
     "pizza": Guide(proof: ["deal": "costbox", "cheese": "weigh", "voids": "tillroll"],
-                   fixes: ["deal": ["box.raise", "box.slim", "box.drop"], "cheese": ["vic.confront", "vic.switch"], "voids": ["danny.talk", "danny.fire"]]) { g in
+                   fixes: ["deal": ["box.raise", "box.slim", "box.drop"], "cheese": ["vic.confront", "vic.switch"], "voids": ["danny.talk", "danny.fire"]], first: "count") { g in
         let w = g.state.lastClosedWeek
         func f(_ id: String) -> Int { abs(g.figure(id, week: w)!.value) }
-        return rank(["cheese": f("pizza.cheese") * 100 / 200, "voids": f("pizza.dough") * 1000 / max(1, f("pizza.rung")) - 900,
-                     "deal": f("pizza.sides") / 1000])
+        // 100 is normal; 112 is out of line.
+        let boxes = g.state.ledger.sum(["cash/sales/box"], week: w) / max(1, g.state.value("price.box"))
+        return rank(["cheese": f("pizza.cheese") * 100 / 200, "voids": 98 + (f("pizza.dough") - f("pizza.rung")) / 3, "deal": 60 + f("pizza.sides") * 6 / 100 / max(1, boxes)])
     },
 ]
 
-private func rank(_ d: [String: Int]) -> [String] { d.sorted { ($0.value, $0.key) > ($1.value, $1.key) }.map(\.key) }
+private func rank(_ d: [String: Int]) -> [(String, Bool)] { d.sorted { ($0.value, $0.key) > ($1.value, $1.key) }.map { ($0.key, $0.value >= 112) } }
