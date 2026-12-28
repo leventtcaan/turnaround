@@ -107,8 +107,8 @@ tr: Harriet polisiye rafına A harfinden yeniden başladı.
 en: Harriet recommends other bookshops, with directions.
 tr: Harriet müşterilere başka kitapçılar öneriyor, yolunu da tarif ediyor.
 # fate.books.harriet.gone
-en: Harriet works at the library. She says it is the same job without the lying about money.
-tr: Harriet kütüphanede çalışıyor. Aynı iş, yalnız para konusunda yalan yok diyor.
+en: Harriet works at the library. She says it is the same job, and nobody there asks her what a book earns.
+tr: Harriet kütüphanede çalışıyor. Aynı iş diyor, yalnız orada kimse bir kitabın kaç para kazandırdığını sormuyor.
 # fate.books.theo.good
 en: Theo's novel is finished. There is a landlord in it, a sales rep, and somebody quite like you who turns out all right.
 tr: Theo'nun romanı bitti. İçinde bir mülk sahibi, bir satış temsilcisi, bir de sana epey benzeyen ve sonunda iyi çıkan biri var.
@@ -965,8 +965,8 @@ tr: Camdan tek bir fotoğraf çekiyorlar. İçinde sen de varsın.
 en: Bexley's legal department
 tr: Bexley'in hukuk servisi
 # books.claim.body
-en: You left without a reason and with a contract. They would like to know how you feel about eight hundred and fifty dollars.
-tr: Gerekçesiz ayrıldın, ortada sözleşme var. Sekiz yüz elli dolar hakkında ne hissettiğini soruyorlar.
+en: You left without a reason and with a contract. They would like to know how you feel about twelve hundred and fifty dollars.
+tr: Gerekçesiz ayrıldın, ortada sözleşme var. Bin iki yüz elli dolar hakkında ne hissettiğini soruyorlar.
 # books.claim.pay
 en: Pay and be done
 tr: Öde, kurtul

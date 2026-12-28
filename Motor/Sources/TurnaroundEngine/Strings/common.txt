@@ -351,7 +351,7 @@ en: may cost you up to {m} customers a week, for good
 tr: haftada {m} müşteriye kadar eksiltebilir, kalıcı
 # tag.perhaps
 en: up to {a} more if it turns out worse
-tr: iş büyürse {a} daha
+tr: işler ters giderse {a} daha
 # group.owed
 en: Old bills, settled at the sale
 tr: Satışta ödenen eski faturalar
@@ -403,3 +403,9 @@ tr: {w} hafta boyunca yaklaşık {n} müşteri eksilir
 # tag.away.once
 en: about {n} fewer customers this week
 tr: bu hafta yaklaşık {n} müşteri eksilir
+# ledger.materials
+en: {what}: what the job cost
+tr: {what}: işin malzemesi ve emeği
+# story.odd
+en: Until then the numbers were only a little odd, and it cost you next to nothing.
+tr: O zamana kadar sayılar yalnız biraz tuhaftı, sana neredeyse hiçbir şeye mal olmuyordu.

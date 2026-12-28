@@ -33,7 +33,7 @@ struct WeekView: View {
         }
         .background(Desk())
         .sheet(item: $why) { WhySheet(game: game, id: $0.id, week: $0.week).presentationDetents([.medium, .large]) }
-        .overlay { if let turned { WeekTurn(game: game, week: turned) { withAnimation { self.turned = nil }; page = .today } } }
+        .overlay { if let turned { WeekTurn(game: game, weeks: turned...max(turned, game.state.lastClosedWeek)) { withAnimation { self.turned = nil }; page = .today } } }
         .sensoryFeedback(.impact(weight: .light), trigger: game.state.history.count)
     }
 
@@ -439,10 +439,11 @@ struct WeekTurn: View {
     @Environment(\.accessibilityReduceMotion) private var still
     @Environment(\.accessibilityVoiceOverEnabled) private var spoken
     @State private var shown = 0
-    let game: Game, week: Int, done: () -> Void
+    let game: Game, weeks: ClosedRange<Int>, done: () -> Void
 
     var body: some View {
-        let rows = Dictionary(grouping: game.state.ledger.entries.filter { $0.week == week && $0.book.hasPrefix("cash/") }) { group($0.book, shop: game.shop.id) }
+        let week = weeks.upperBound
+        let rows = Dictionary(grouping: game.state.ledger.entries.filter { weeks.contains($0.week) && $0.book.hasPrefix("cash/") }) { group($0.book, shop: game.shop.id) }
             .map { (key: $0.key, sum: $0.value.reduce(0) { $0 + $1.amount }) }.sorted { ($0.sum, $1.key) > ($1.sum, $0.key) }
         let net = rows.reduce(0) { $0 + $1.sum }
         ZStack {
@@ -451,7 +452,7 @@ struct WeekTurn: View {
                 VStack(spacing: 22) {
                     VStack(spacing: 0) {
                         Text(words.say("shop.\(game.shop.id).name")).font(.typed(19, bold: true)).lineLimit(2).minimumScaleFactor(0.55).multilineTextAlignment(.center).padding(.bottom, 2)
-                        Text(words.say("ui.week", ["n": .n(week)])).font(.typed(14)).foregroundStyle(Ink.faint).padding(.bottom, 12)
+                        Text(weeks.count == 1 ? words.say("ui.week", ["n": .n(week)]) : words.say("ui.weeks", ["n": .n(weeks.lowerBound), "m": .n(week)])).font(.typed(14)).foregroundStyle(Ink.faint).padding(.bottom, 12)
                         ForEach(Array(rows.enumerated()), id: \.element.key) { i, r in
                             HStack { Text(words.say(r.key)).lineLimit(2).minimumScaleFactor(0.55); Spacer(minLength: 6); Text(words.money(r.sum, signed: true)).lineLimit(1).fixedSize() }
                                 .font(.typed(16)).padding(.vertical, 5).opacity(i < shown ? 1 : 0).accessibilityElement(children: .combine)
@@ -463,6 +464,7 @@ struct WeekTurn: View {
                             .font(.typed(16)).padding(.top, 8).opacity(shown > rows.count ? 1 : 0)
                     }
                     .padding(22).padding(.bottom, 14).background(Torn().fill(Ink.sheet).shadow(color: .black.opacity(0.14), radius: 5, y: 3))
+                    ForEach(game.state.calm.filter(weeks.contains), id: \.self) { Handwritten(text: words.say("ui.calm", ["n": .n($0)]), size: 21) }
                     Button(words.say(game.isOver ? "ui.toending" : "ui.openshop")) { done() }.buttonStyle(PenButton(loud: true)).opacity(shown > rows.count ? 1 : 0)
                 }
                 .foregroundStyle(Ink.ink).padding(.horizontal, 24).padding(.vertical, 60)

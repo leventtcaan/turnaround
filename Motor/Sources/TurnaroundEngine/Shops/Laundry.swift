@@ -202,7 +202,7 @@ extension Catalog {
             ]),
             Scene("floor", kind: .move, [
                 Option("dig", [.cash(usd(num("floor/dig.cash"))), .set("pipe", num("floor/dig.pipe")), .mod("room", num("floor/dig.room"), weeks: num("floor/dig.room.weeks")), .fixes("pipe")]),
-                Option("liner", [.cash(usd(num("floor/liner.cash"))), .when({ $0.value("pipe") > 0 }, [.set("pipe", num("floor/liner.yes.pipe")), .fixes("pipe")], [])]),
+                Option("liner", [.cash(usd(num("floor/liner.cash"))), .when({ $0.value("pipe") > 0 }, [.set("pipe", num("floor/liner.yes.pipe")), .fixes("pipe")], [.cash(usd(num("floor/liner.no.cash")))])]),
             ]),
             Scene("gus", "gus", kind: .move, when: { !$0.did("gus", "locks") && !$0.has("gussettled") }, [
                 Option("settle", [.known({ $0.proven("boxes") },

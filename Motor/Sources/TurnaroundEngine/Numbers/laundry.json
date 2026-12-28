@@ -283,17 +283,17 @@
     "leave.customers.weeks": 4
   },
   "gus_invoice": {
-    "pay.cash": -1100,
+    "pay.cash": -1900,
     "refuse.rep": -2,
     "refuse.odds": 350,
     "refuse.good.cash": -300,
-    "refuse.bad.cash": -1300
+    "refuse.bad.cash": -2400
   },
   "hotel_notice": {
-    "pay.cash": -700,
+    "pay.cash": -1200,
     "refuse.odds": 350,
     "refuse.good.cash": -200,
-    "refuse.bad.cash": -1150
+    "refuse.bad.cash": -1600
   },
   "lastweek": {
     "from": 12,
@@ -354,7 +354,8 @@
     "dig.room": -150,
     "dig.room.weeks": 1,
     "liner.cash": -690,
-    "liner.yes.pipe": 11
+    "liner.yes.pipe": 11,
+    "liner.no.cash": -1100
   },
   "gus": {
     "settle.yes.short": 10,

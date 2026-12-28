@@ -9,6 +9,7 @@ struct EndView: View {
     @Environment(\.dynamicTypeSize) private var type
     @ScaledMetric(relativeTo: .footnote) private var column = 92
     let game: Game
+    @State private var redo = false
 
     var body: some View {
         let r = game.report(), shop = game.shop.id
@@ -45,9 +46,11 @@ struct EndView: View {
                         .accessibilityElement(children: .combine).accessibilityLabel(words.say("ui.grade", ["g": .word(r.grade)]))
                 }
                 VStack(spacing: 11) {
-                    share(r)
+                    Button(words.say("ui.redo")) { redo = true }.buttonStyle(PenButton(loud: true))
+                    Text(words.say(game.state.rewritten ? "ui.redo.go.about" : "ui.redo.about")).font(.small).foregroundStyle(Ink.faint).multilineTextAlignment(.center)
+                    if !game.state.rewritten { share(r) }
                     if store.open != "challenge" {
-                        Button(words.say("ui.again")) { store.leave(); store.start(shop, game.state.difficulty) }.buttonStyle(PenButton(loud: true))
+                        Button(words.say("ui.again")) { store.leave(); store.start(shop, game.state.difficulty) }.buttonStyle(PenButton())
                         Text(words.say("ui.again.about")).font(.small).foregroundStyle(Ink.faint)
                     }
                     Button(words.say("ui.street")) { store.leave() }.buttonStyle(PenButton())
@@ -56,6 +59,7 @@ struct EndView: View {
             .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.vertical, 30)
         }
         .foregroundStyle(Ink.ink).background(Desk())
+        .sheet(isPresented: $redo) { RedoView(game: game) }
     }
 
     private func section(_ key: String, @ViewBuilder _ body: () -> some View) -> some View {

@@ -48,7 +48,7 @@ en: Paid for, then cancelled on the till
 tr: Parası alınıp kasada iptal edilen
 # end.pizza.saved
 en: You put the money on Claire Lindqvist's desk at ten past nine. She counts it twice, because that is her job, and then asks if you deliver to the bank.
-tr: Parayı dokuzu on geçe Claire Lindqvist'in masasına koyuyorsun. İşi bu olduğu için iki kez sayıyor, sonra bankaya paket servis yapıp yapmadığını soruyor.
+tr: Parayı dokuzu on geçe Claire Lindqvist'in masasına koyuyorsun. İşi bu olduğu için iki kez sayıyor, sonra "Bankaya da servisiniz var mı?" diye soruyor.
 # end.pizza.savedblind
 en: You paid the bank. You also never found out where the money was going, and it is still going there. Claire gives you a receipt and a long look.
 tr: Bankayı ödedin. Ama paranın nereye gittiğini hiç bulamadın ve hâlâ oraya gidiyor. Claire makbuzu veriyor, bir süre yüzüne bakıyor.
@@ -119,8 +119,8 @@ tr: Ines artık sana taahhütlü mektupla yazıyor.
 en: Walt's stool has a small brass plate on it. He pretends he has not noticed.
 tr: Walt'un taburesinde küçük bir pirinç plaka var. Görmemiş gibi yapıyor.
 # fate.pizza.walt.bad
-en: The stool by the window is empty on Tuesdays.
-tr: Cam kenarındaki tabure salıları boş.
+en: Walt no longer comes in. The stool by the window is empty on Tuesdays.
+tr: Walt artık gelmiyor. Salı günleri cam kenarındaki tabure boş.
 
 # line.pizzas.counter
 en: Rung up at the counter
@@ -276,7 +276,7 @@ en: What the customer pays
 tr: Müşterinin ödediği
 # pizza.costbox.pizzas
 en: Three pizzas: $2 each for dough, sauce and toppings, plus cheese
-tr: Üç pizza: hamur, sos ve malzeme 2 $, artı peynir
+tr: Üç pizza: her birine 2 $ hamur, sos ve malzeme, bir de peynir
 # pizza.costbox.sides
 en: Everything else in the box
 tr: Kutudaki geri kalan her şey
@@ -568,7 +568,7 @@ en: Buckets, and wait for her roofer
 tr: Kova koy, onun ustasını bekle
 # pizza.roof.wait.after
 en: Three sacks go in the bin before the man comes. Rosa carries them out herself so that you can watch.
-tr: Usta gelene kadar üç çuval çöpe gidiyor. Rosa sen gör diye çuvalları kendi taşıyor.
+tr: Usta gelene kadar üç çuval çöpe gidiyor. Rosa, göresin diye çuvalları kendi taşıyor.
 # pizza.roof.withhold
 en: Hold back this week's rent
 tr: Bu haftanın kirasından kes
@@ -1168,8 +1168,8 @@ tr: Pazartesiler sakin, hafta sonu on birden sonra ise hâlâ kapıyı çalan va
 en: Close on Mondays
 tr: Pazartesi kapat
 # pizza.mondays.close.after
-en: The kitchen has two days off in a row for the first time in years. Somebody paints a room at home.
-tr: Mutfak yıllardır ilk kez üst üste iki gün izin yapıyor. Biri evde bir odayı boyuyor.
+en: Nobody has to be anywhere on a Monday. Somebody paints a room at home.
+tr: Pazartesi kimsenin bir yere yetişmesi gerekmiyor. Biri evde bir odayı boyuyor.
 # pizza.mondays.late
 en: Stay open until one on weekends
 tr: Hafta sonu bire kadar açık kal
@@ -1380,7 +1380,7 @@ en: You read them the clause over the phone. There is typing. "That's been appli
 tr: Maddeyi telefonda okuyorsun. Klavye sesi geliyor. "Tanımlandı, sabrınız için teşekkür ederiz." Bundan sonra %24.
 # pizza.rentask.ask.after
 en: She puts on her glasses, checks your numbers and takes a hundred and forty a week off. "Bring a pizza next time. Not the box."
-tr: Gözlüğünü takıyor, sayılarına bakıyor, kirayı haftada yüz kırk dolar indiriyor. "Bir dahakine pizza getir. Ama kutuyu değil."
+tr: Gözlüğünü takıyor, hesabına bakıyor, kirayı haftada yüz kırk dolar indiriyor. "Bir dahakine pizza getir. Ama kutuyu değil."
 # pizza.tax.ignore.after.good
 en: Nothing happens. Weeks later you still listen for the letterbox.
 tr: Hiçbir şey olmuyor. Haftalar sonra bile posta kutusunun sesine kulak kesiliyorsun.

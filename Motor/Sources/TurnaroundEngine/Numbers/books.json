@@ -336,11 +336,11 @@
     "free.customers.weeks": 2
   },
   "claim": {
-    "pay.cash": -850,
+    "pay.cash": -1250,
     "refuse.trust.theo": -3,
     "refuse.odds": 350,
     "refuse.good.cash": -260,
-    "refuse.bad.cash": -1300
+    "refuse.bad.cash": -1700
   },
   "lastweek": {
     "from": 12,

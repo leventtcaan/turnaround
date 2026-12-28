@@ -7,7 +7,9 @@ public struct RootView: View {
     public var body: some View {
         Group {
             if let g = store.game {
-                if g.isOver { EndingGate(game: g) } else { WeekView(game: g).id(g.state.seed) }
+                if g.isOver { EndingGate(game: g) }
+                else if store.opening { OpeningView(game: g, lesson: store.needsReceipts) { withAnimation { store.opening = false } } }
+                else { WeekView(game: g).id("\(g.state.seed)\(g.state.rewritten)") }
             } else { HomeView() }
         }
         .safeAreaInset(edge: .top, spacing: 0) {
@@ -33,7 +35,7 @@ struct EndingGate: View {
     var body: some View {
         ZStack {
             EndView(game: game)
-            if receipt { WeekTurn(game: game, week: game.state.ending == .sold ? game.state.week : game.state.lastClosedWeek) { withAnimation { receipt = false } } }
+            if receipt { WeekTurn(game: game, weeks: game.state.ending == .sold ? game.state.week...game.state.week : game.state.lastClosedWeek...game.state.lastClosedWeek) { withAnimation { receipt = false } } }
         }
     }
 }

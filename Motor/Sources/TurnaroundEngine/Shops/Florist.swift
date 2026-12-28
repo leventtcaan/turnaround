@@ -222,7 +222,7 @@ extension Catalog {
                 Option("stop", [.set("weddings", num("grace/stop.weddings")), .mod("customers", num("grace/stop.customers")), .mod("wage.helper", usd(num("grace/stop.wage.helper"))), .trust("grace", num("grace/stop.trust.grace")), .fixes("weddings"), .unless({ $0.everProven("quote") }, [.later(num("grace/stop.else.later"), "claim")])]),
             ]),
             Scene("cold", kind: .move, when: { !$0.did("cold", "repair") }, [
-                Option("repair", [.cash(usd(num("cold/repair.cash"))), .set("waste", num("cold/repair.waste")), .fixes("cold")]),
+                Option("repair", [.cash(usd(num("cold/repair.cash"))), .when({ $0.value("waste") > num("cold/repair.when.waste") }, [.set("waste", num("cold/repair.waste")), .fixes("cold")], [.cash(usd(num("cold/repair.no.cash"))), .set("waste", num("cold/repair.waste"))])]),
                 Option("seal", [.cash(usd(num("cold/seal.cash"))), .when({ $0.value("waste") > num("cold/seal.when.waste") }, [.set("waste", num("cold/seal.yes.waste")), .fixes("cold")], [.cash(usd(num("cold/seal.no.cash"))), .mod("customers", num("cold/seal.no.customers"), weeks: num("cold/seal.no.customers.weeks"))])], when: { !$0.did("cold", "daily") }),
                 Option("daily", [.when({ $0.value("waste") > num("cold/daily.when.waste") }, [.set("waste", num("cold/daily.yes.waste")), .mod("stem", num("cold/daily.yes.stem")), .trust("pieter", num("cold/daily.yes.trust.pieter")), .fixes("cold")], [.set("waste", num("cold/daily.no.waste")), .mod("stem", num("cold/daily.no.stem")), .trust("pieter", num("cold/daily.no.trust.pieter"))])], when: { !$0.did("cold", "seal") }),
             ]),

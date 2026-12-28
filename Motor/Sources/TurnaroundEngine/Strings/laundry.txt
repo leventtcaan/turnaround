@@ -1029,8 +1029,8 @@ tr: İçinden plastik kılıf geçir
 en: The man listens to the floor with a stick. "Nearly," he says. The meter still turns at night, slowly: about $130 a week that you will have to live with.
 tr: Usta bir çubukla zemini dinliyor. "Neredeyse," diyor. Sayaç gece yine dönüyor, ama ağır ağır. Haftada 130 $ kadar akmaya devam edecek; bununla yaşayacaksın.
 # laundry.floor.liner.after.no
-en: The man listens to the floor with a stick. "Nothing wrong with this one," he says, and hands you the bill.
-tr: Usta bir çubukla zemini dinliyor. "Bunun bir şeyi yok," diyor ve faturayı uzatıyor.
+en: The man listens to the floor with a stick. "Nothing wrong with this one," he says. Closing the floor again costs extra.
+tr: Usta bir çubukla zemini dinliyor. "Bunun bir şeyi yok," diyor. Zemini geri kapatmak ayrıca para.
 # laundry.gus
 en: Gus and the coin boxes
 tr: Gus ve para kutuları

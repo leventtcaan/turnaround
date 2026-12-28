@@ -101,4 +101,14 @@ import XCTest
         a.leave(); XCTAssertNil(a.challengeResult)
         a.startChallenge(); XCTAssertNotEqual(a.game!.state.seed, seed); XCTAssertNotEqual(a.openChallenge, old)
     }
+
+    func testACarriedOnGameLeavesTheResultAlone() {
+        let a = open(); a.start("pizza", .normal); XCTAssertTrue(a.opening && a.needsReceipts); a.opening = false
+        playToTheEnd(a); let best = a.best("pizza"), g = a.game!
+        XCTAssertNotNil(best); XCTAssertFalse(a.needsReceipts)
+        let t = g.turns.first { !$0.isMove && $0.others.contains { $0 != "sell" } }!
+        a.carryOn(g.changed(t, to: t.others.first { $0 != "sell" }!)!)
+        XCTAssertFalse(a.game!.isOver); XCTAssertEqual(a.game!.state.week, t.week)
+        playToTheEnd(a); XCTAssertTrue(a.game!.isOver); XCTAssertEqual(a.best("pizza"), best); XCTAssertEqual(open().best("pizza"), best)
+    }
 }

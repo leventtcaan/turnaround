@@ -1067,7 +1067,10 @@ tr: Müşterilerinin çoğundan yaşlı, soğuk konusunda da alıngan.
 # florist.cold.repair
 en: New motor, new seal
 tr: Yeni motor, yeni lastik
-# florist.cold.repair.after
+# florist.cold.repair.after.no
+en: The man takes the old motor out and says it had ten good years in it. The new one is in. He also charges for the ten years.
+tr: Usta eski motoru söküyor, "Bunun daha on yılı varmış," diyor. Yenisi takıldı bile. O on yılın da parasını alıyor.
+# florist.cold.repair.after.yes
 en: You close the door at night and it says "thup". You open it again just to hear it.
 tr: Gece kapıyı kapatınca "tup" diye bir ses çıkıyor. Sırf duymak için bir daha açıyorsun.
 # florist.cold.seal

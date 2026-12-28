@@ -188,7 +188,7 @@ public struct Game: Sendable {
         var suffix = ""
         for e in effects {
             switch e {
-            case let .cash(a, book): state.post(book, a, label)
+            case let .cash(a, book): state.post(book, a, book == "cash/catering" && a < 0 ? Phrase("ledger.materials", label.args) : label)
             case let .mod(t, d, weeks): state.mods.append(Mod(target: t, delta: d, from: state.week, until: weeks.map { state.week + $0 - 1 }, why: label))
             case let .set(n, v): state.vars[n] = v
             case let .rep(a): state.postClamped("reputation", a, label)

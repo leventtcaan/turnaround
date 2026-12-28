@@ -322,11 +322,11 @@ tr: Marcus'un ajandasıyla bir sehpaya otur
 en: Two evenings. Compare who is being coached with who is written down.
 tr: İki akşam. Kim çalıştırılıyor, kim yazılı, karşılaştır.
 # gym.diary.booked
-en: Written in the diary
-tr: Ajandada yazılı
+en: Written in the diary, those two evenings
+tr: Ajandada o iki akşam yazılı
 # gym.diary.seen
-en: Being coached on the floor
-tr: Salonda çalıştırılan
+en: Being coached on the floor, those two evenings
+tr: Salonda o iki akşam çalıştırılan
 # gym.diary.strangers
 en: Trainers who do not work here
 tr: Dışarıdan gelen antrenör
@@ -1023,8 +1023,8 @@ tr: Bir sehpanın üstünde imzalıyorsun. Lambaların uğultusunu ilk kez duyuy
 en: Payments that fail
 tr: Çekilemeyen ödemeler
 # gym.payments.body
-en: The system tries once, writes a red line and gives up. It has never told anyone about the red lines.
-tr: Sistem bir kez deniyor, kırmızı bir satır yazıp vazgeçiyor. Kırmızı satırlardan da kimseye bahsetmiyor.
+en: The system tries once, writes a red line and gives up. Nobody has ever been asked to look at the red lines.
+tr: Sistem bir kez deniyor, kırmızı bir satır yazıp vazgeçiyor. Kırmızı satırlara bakmak kimsenin işi olmamış.
 # gym.payments.call
 en: The front desk calls everyone on the list
 tr: Ön büro listedeki herkesi arasın
@@ -1246,8 +1246,8 @@ tr: Selam! Formdasın! Herkese böyle derim. Ama sen biraz yorgun görünüyorsu
 en: hello. i am marcus. i am the large one. sorry about the noise
 tr: merhaba. ben marcus. iri olan. gürültü için özür dilerim
 # gym.n.tail
-en: The rowing club has let you go, so three hundred a week stays with you now. The first large payment leaves at the end of this week.
-tr: Kürek kulübü seni bıraktı, haftada üç yüz dolar sende kalıyor. İlk büyük ödeme bu haftanın sonunda çıkıyor.
+en: The last owner had also signed for a rowing club, three hundred a week. That contract has run out, so the money stays with you now. The first large payment leaves at the end of this week.
+tr: Eski sahibi haftada üç yüz dolara bir kürek kulübüne de imza atmıştı. O sözleşme bitti, para artık sende kalıyor. İlk büyük ödeme bu haftanın sonunda çıkıyor.
 # gym.n.bank.three
 en: First large payment at the end of week 4. I would come and remind you in person, but I have seen the stairs.
 tr: İlk büyük ödeme 4. haftanın sonunda. Gelip yüz yüze hatırlatırdım ama merdiveni gördüm.
@@ -1309,8 +1309,8 @@ tr: On dört dolar. 1974'te o paraya palto almıştım. Palto hâlâ duruyor.
 en: People keep coming down, looking and going back up. There is no space at six. I counted the backs.
 tr: İnsanlar iniyor, bakıyor, geri çıkıyor. Altıda yer yok. Sırtları saydım.
 # gym.n.dana.low
-en: Hello.
-tr: Merhaba.
+en: Hello. I am only saying hello because it is in my contract.
+tr: Merhaba. Merhaba diyorum çünkü sözleşmemde yazıyor.
 # gym.n.dana.high
 en: You looked tired so I told everyone you were in a meeting. You were asleep on the mats.
 tr: Yorgun görünüyordun, herkese toplantıda dedim. Matların üstünde uyuyordun.

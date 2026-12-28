@@ -362,19 +362,19 @@
     "no.trust.danny": -6
   },
   "lawyer": {
-    "settle.cash": -900,
+    "settle.cash": -1400,
     "court.trust.rosa": -8,
     "court.odds": 350,
     "court.good.cash": -300,
-    "court.bad.cash": -1500,
+    "court.bad.cash": -1900,
     "court.bad.rep": -3
   },
   "notice": {
-    "pay.cash": -800,
+    "pay.cash": -1250,
     "refuse.trust.rosa": -4,
     "refuse.odds": 350,
     "refuse.good.cash": -250,
-    "refuse.bad.cash": -1300
+    "refuse.bad.cash": -1700
   },
   "lastweek": {
     "from": 12,

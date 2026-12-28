@@ -38,7 +38,11 @@ public enum Gallery {
             ("why-customers", AnyView(WhySheet(game: mid, id: "customers", week: 6)), nil),
             ("check", AnyView(CheckSheet(game: early)), nil),
             ("change", AnyView(ChangeSheet(game: mid)), nil),
-            ("turn", AnyView(WeekTurn(game: mid, week: 6, done: {})), nil),
+            ("turn", AnyView(WeekTurn(game: mid, weeks: 6...6, done: {})), nil),
+            ("open", AnyView(OpeningView(game: early, lesson: true, done: {})), nil),
+            ("slips", AnyView(ScrollView { SlipMatch(game: early, done: {}) }.background(Desk())), nil),
+            ("slips-done", AnyView(ScrollView { SlipMatch(game: early, matched: ["a", "b", "c"], done: {}) }.background(Desk())), nil),
+            ("redo", AnyView(RedoView(game: over, first: over.turns.first.map { ($0.id, $0.others[0]) })), nil),
             ("end-long", AnyView(EndView(game: over)), 3300),
             ("buy", AnyView(BuyView()), nil),
             ("share", AnyView(ShareCard(game: over, report: over.report(), challenge: 4)), 430),
@@ -55,7 +59,7 @@ public enum Gallery {
                 let win = NSWindow(contentRect: CGRect(origin: .zero, size: s), styleMask: .borderless, backing: .buffered, defer: false)
                 win.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
                 win.contentView = host; host.frame = CGRect(origin: .zero, size: s); host.layoutSubtreeIfNeeded()
-                RunLoop.main.run(until: Date().addingTimeInterval(name == "turn" ? 2.6 : 0.25))
+                RunLoop.main.run(until: Date().addingTimeInterval(name == "turn" || name == "open" ? 2.6 : 0.25))
                 guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(s.width) * 2, pixelsHigh: Int(s.height) * 2, bitsPerSample: 8, samplesPerPixel: 4,
                                                  hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { continue }
                 rep.size = s

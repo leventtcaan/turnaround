@@ -103,7 +103,7 @@ case "match":
     let n = g.shop.slips, order = [n[1], n[2], n[0]]
     guard a.count > 3, let x = n.first(where: { $0.id == a[2] }), let i = Int(a[3]), (1...3).contains(i) else { fail("play FILE match a 1") }
     if order[i - 1] != x { print(b.say("ui.open.wrong")) }
-    else { print(b.say("ui.open.left", ["a": .money(x.left)])); if x.left < 0 { print(b.say("ui.open.loser")) } }
+    else { print(b.say(x.left < 0 ? "ui.open.gone" : "ui.open.left", ["a": .money(abs(x.left))])); if x.left < 0 { print(b.say("ui.open.loser")) } }
 case "redo":
     guard g.isOver else { fail("only after the end") }
     let turns = g.turns

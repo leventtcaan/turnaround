@@ -318,11 +318,11 @@
     "sell.bad.rep": -6
   },
   "claim": {
-    "pay.cash": -820,
+    "pay.cash": -1350,
     "refuse.rep": -1,
     "refuse.odds": 350,
     "refuse.good.cash": -260,
-    "refuse.bad.cash": -1280
+    "refuse.bad.cash": -1800
   },
   "lastweek": {
     "from": 12,
@@ -379,7 +379,9 @@
   },
   "cold": {
     "repair.cash": -1900,
+    "repair.when.waste": 200,
     "repair.waste": 98,
+    "repair.no.cash": -1000,
     "seal.cash": -520,
     "seal.when.waste": 200,
     "seal.yes.waste": 142,

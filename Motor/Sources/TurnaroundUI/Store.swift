@@ -15,7 +15,7 @@ public struct Finished: Codable, Equatable, Sendable, Identifiable {
 @Observable @MainActor
 public final class Store {
     /// Raised when a rule change would make an unfinished game play differently.
-    nonisolated static let rules = 4
+    nonisolated static let rules = 5
 
     struct File: Codable {
         var rules = Store.rules
@@ -43,6 +43,8 @@ public final class Store {
     public let till: Till
     /// The table that is open: a shop id, or "challenge".
     var open: String?
+    /// A shop just taken over starts with its first ten seconds, once.
+    var opening = false
 
     public init(directory: URL? = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first, language: String? = nil, till: Till = Till()) {
         url = directory?.appendingPathComponent("turnaround.json")
@@ -79,7 +81,7 @@ public final class Store {
 
     func start(_ shop: String, _ d: Difficulty) {
         file.games[shop] = Game(shop: shop, seed: UInt64.random(in: 1...UInt64(UInt32.max)), difficulty: d, cause: nextCause(shop)).state
-        open = shop; save()
+        open = shop; opening = true; save()
     }
     /// A replay should be a new puzzle: causes you have not seen yet come first.
     private func nextCause(_ shop: String) -> String {
@@ -99,6 +101,7 @@ public final class Store {
     }
 
     private func record(_ g: Game) {
+        guard !g.state.rewritten else { return }
         let r = g.report(), number = open == "challenge" ? file.challenge ?? challenge.number : nil
         file.finished.append(Finished(id: "\(g.state.shop)-\(g.state.seed)-\(file.finished.count)", shop: g.state.shop, difficulty: g.state.difficulty,
                                       cause: g.state.cause, ending: r.ending, score: r.score, grade: r.grade, challenge: number,
@@ -109,6 +112,10 @@ public final class Store {
         if let o = open, file.games[o]?.ending != nil { file.games[o] = nil }
         open = nil; save()
     }
+    /// Plays on from a changed decision. The result that was written down stays as it is.
+    func carryOn(_ g: Game) { guard let open, open != "challenge", g.state.rewritten else { return }; file.games[open] = g.state; save() }
+    /// The receipts at the start are for a shop you have never finished.
+    var needsReceipts: Bool { game.map { g in !file.finished.contains { $0.shop == g.shop.id } } ?? false }
     func discard(_ slot: String) { file.games[slot] = nil; save() }
 
     var learning: Bool { !file.learned && open != "challenge" }
@@ -125,7 +132,7 @@ public final class Store {
         // One that is half played is finished first; it keeps its own week's number.
         if unfinished("challenge") == nil {
             let c = challenge
-            file.games["challenge"] = Game(shop: c.shop, seed: c.seed, difficulty: .normal).state; file.challenge = c.number
+            file.games["challenge"] = Game(shop: c.shop, seed: c.seed, difficulty: .normal).state; file.challenge = c.number; opening = true
         }
         open = "challenge"; save()
     }

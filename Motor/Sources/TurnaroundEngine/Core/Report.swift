@@ -28,6 +28,7 @@ extension Game {
         var p: [Phrase] = []
         let took = -state.ledger.entries.filter { $0.book == "truth/" + cause && $0.week > 0 }.reduce(0) { $0 + $1.amount }
         p.append(cause == state.second ? Phrase("story.began", ["n": .n(state.secondWeek)]) : Phrase("story.inherited"))
+        if cause == state.second, cause == state.decoy { p.append(Phrase("story.odd")) }
         if took > 0 { p.append(Phrase("story.took", ["a": .money(took)])) }
         let lost = -state.ledger.entries.filter { $0.book == "missed/" + cause && $0.week > 0 }.reduce(0) { $0 + $1.amount }
         if lost > 0, took > 0 { p.append(Phrase("missed.\(shop.id).\(cause)", ["a": .money(lost)])) }

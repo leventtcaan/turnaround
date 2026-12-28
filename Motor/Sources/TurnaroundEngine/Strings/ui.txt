@@ -436,3 +436,6 @@ tr: Buradan devam et
 # ui.redo.go.about
 en: This does not change your result.
 tr: Sonucunu değiştirmez.
+# ui.open.gone
+en: {a} lost on each
+tr: her birinde {a} gidiyor
