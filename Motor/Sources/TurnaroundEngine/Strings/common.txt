@@ -290,8 +290,8 @@ tr: kabul ederse {a} kasada kalır
 en: The bank's other offer
 tr: Bankanın öbür teklifi
 # any.deed.body
-en: Claire has done the sum twice. "You are going to make it," she says, as if it were a medical result. "So here is the other form. Pay {a} on top of the last payment in week 12, and from that day there is no loan. Until then the weekly instalment stays. Nobody from the bank ever comes here again. Except me, as a customer."
-tr: Claire hesabı iki kez yapmış. "Başaracaksınız," diyor, tahlil sonucu açıklar gibi. "O zaman öbür formu da göstereyim. 12. haftada son ödemenin üstüne {a} verirseniz kredi o gün biter. O güne kadar haftalık taksit sürer. Sonra bankadan kimse gelmez. Ben hariç, o da müşteri olarak."
+en: Claire has done the sum twice. "You are going to make it," she says, as if it were a medical result. "So here is the other form. Pay {a} on top of the last payment in week 12, and from that day there is no loan. It will be tight. If the money is not there, nothing happens to the shop; you have only paid for the form. Until then the weekly instalment stays."
+tr: Claire hesabı iki kez yapmış. "Başaracaksınız," diyor, tahlil sonucu açıklar gibi. "O zaman öbür formu da göstereyim. 12. haftada son ödemenin üstüne {a} verirseniz kredi o gün biter. Kıl payı olur. Para yetmezse dükkâna bir şey olmaz, yalnız formun parası gider. O güne kadar haftalık taksit sürer."
 # any.deed.take
 en: Sign it. The shop will be mine.
 tr: İmzala. Dükkân benim olacak.
@@ -327,7 +327,7 @@ en: It was there when you came.
 tr: Sen geldiğinde vardı.
 # story.took
 en: It took {a} from you.
-tr: Senden {a} götürdü.
+tr: Sana {a} kaybettirdi.
 # story.closed
 en: You closed it in week {n}.
 tr: {n}. haftada kapattın.
@@ -383,8 +383,8 @@ tr: yıka-katla torbası
 en: hotel bags
 tr: otel torbası
 # story.mostly
-en: You closed most of it in week {n}. The rest kept running.
-tr: {n}. haftada çoğunu kapattın. Kalanı akmaya devam etti.
+en: You closed most of it in week {n}. A small part stayed.
+tr: {n}. haftada çoğunu kapattın. Küçük bir kısmı kaldı.
 # score.walked
 en: You walk away with {a}
 tr: Cebinde {a} ile ayrılıyorsun

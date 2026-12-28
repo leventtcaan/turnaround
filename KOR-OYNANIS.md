@@ -119,3 +119,19 @@ Uzman zorluk üç farklı sonla bitti. Beşi de bir dükkân daha oynardı. Sık
 - "Hayır" diyen kişilerin cevabı artık açıkça hayır.
 - İlk kaçağı erken kapatan oyuncuya ikinci kaçak daha erken geliyor, en erken 5. haftada.
 - 25'e yakın cümle düzeltildi.
+
+## 7. tur: ikinci kaçak erkene alındıktan sonra üç oyun
+| Oyuncu | Dükkân, zorluk | Sonuç | Emin olduğu haftalar | Boş haftalar |
+|---|---|---|---|---|
+| editör (tr) | kitapçı, uzman | kurtardı, A+, krediyi de kapattı | 2 ve 6 | 7-9 ve 12 |
+| gece nöbetindeki hemşire | çiçekçi, normal | kurtardı, A+ | 1-2 ve 5-6 | 10-11 |
+| puan avcısı mühendis (tr) | çamaşırhane, normal | ödemeye 150 $ eksik kaldı, C | 3 ve 7 | 10-11 |
+
+Üçü de bir dükkân daha oynardı. Orta haftalar doldu, boşluk ikinci yarıya kaydı. "Zor oyun arayan biri olarak kaçaklar ilk kontrolde ele vermeyecekse" diyen var. Kazanan kayıp dağılımı sağlıklı: son iki turda sekiz oyunda beş kurtarma, bir satış, iki kıl payı kayıp.
+
+**Değişenler**
+- Bankanın büyük teklifi artık %20 değil %10 yukarıda; yetmezse ne olacağını açıkça söylüyor ve cevap verene kadar fiyatı değişmiyor. (Önceden, aynı hafta para harcayınca kart kayboluyordu. Gerçek hataydı.)
+- Kimse ikinci kaçağı, ilk haftası defterlere geçmeden fark etmiyor.
+- Geçici kapasite düşüşü "makinelerin yetişebildiği" sayıya karışmıyor.
+- Boruları temizlemiş oyuncuya "temizlenirse" denmiyor.
+- Editörün düzelttiği on bir Türkçe cümle değişti.

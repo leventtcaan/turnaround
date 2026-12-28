@@ -9,7 +9,7 @@ en: Everybody loves it. It loses money every single week.
 tr: Herkes seviyor. Her hafta istisnasız zarar ediyor.
 # shop.books.intro
 en: Two floors, one ladder, a smell people pay to stand in. The last owner knew every book by its first sentence and no bill by its last line.
-tr: İki kat, bir merdiven ve insanları sırf içine çekmek için içeri sokan bir koku. Eski sahibi her kitabı ilk cümlesinden tanırmış, hiçbir faturanın son satırına bakmamış.
+tr: İki kat, bir merdiven, insanın sırf içine çekmek için içeri girdiği bir koku. Eski sahibi her kitabı ilk cümlesinden tanırmış, hiçbir faturanın son satırına bakmamış.
 # shop.books.ask
 en: The books leave the shop. Where does the money go?
 tr: Kitaplar dükkândan çıkıyor. Peki para nereye gidiyor?
@@ -576,7 +576,7 @@ en: Harriet has a girl of about eleven by the sleeve. In her coat is the third b
 tr: Harriet on bir yaşlarında bir kızı kolundan tutmuş. Paltosunda ejderha serisinin üçüncü kitabı var. İlk ikisini de buradan çaldığını, yarım bırakmanın olmayacağını anlatıyor.
 # books.thief.let
 en: Let her borrow it
-tr: Ödünç al de
+tr: "Ödünç al, geri getir" de
 # books.thief.let.after.good
 en: She brings back all three on Saturday, with a coin for each dragon.
 tr: Cumartesi üçünü de geri getiriyor, her ejderha için bir bozuk parayla.
@@ -678,7 +678,7 @@ en: People come for the second book and forget the first one.
 tr: İnsanlar ikinci kitap için geliyor, birincisini unutuyor.
 # books.chain.hold
 en: Do nothing and be yourself
-tr: Bir şey yapma, kendin ol
+tr: Hiçbir şey yapma, bildiğin gibi devam et
 # books.chain.hold.after
 en: Being yourself is quiet for a few weeks.
 tr: Kendin olmak birkaç hafta sessiz geçiyor.
@@ -705,7 +705,7 @@ en: The window is taken
 tr: Vitrin dolu
 # books.window.no.after
 en: "By what?" asks Janet. By a chair, a lamp and one good book.
-tr: "Neyle?" diyor Janet. Bir sandalye, bir lamba ve bir iyi kitapla.
+tr: "Neyle?" diyor Janet. Bir sandalye, bir lamba, bir de iyi bir kitapla.
 # books.window_bill
 en: The small weekly target
 tr: Küçük haftalık hedef
@@ -1096,7 +1096,7 @@ en: Two dollars more for the same brown paper. Some people do the sum.
 tr: Aynı kahverengi kâğıt iki dolar daha pahalı. Bazıları hesabı yapıyor.
 # books.post.collect
 en: Stop sending, let people collect
-tr: Kargoyu bırak, gelip alsınlar
+tr: Kargoyu kaldır, gelip kendileri alsın
 # books.post.collect.after
 en: Some of them come. They stand in the shop with their one book and then they look around.
 tr: Bir kısmı geliyor. Ellerinde tek kitapla dükkânda duruyor, sonra etrafa bakıyorlar.
@@ -1147,7 +1147,7 @@ en: The corner under the stairs
 tr: Merdiven altındaki köşe
 # books.corner.body
 en: At present it holds a broken globe and a lot of potential.
-tr: Şu an içinde kırık bir küre ve epey potansiyel var.
+tr: Şu an içinde kırık bir küre var, bir de umut.
 # books.corner.chairs
 en: Two more armchairs
 tr: İki koltuk daha
@@ -1201,7 +1201,7 @@ en: The website
 tr: İnternet sitesi
 # books.online.body
 en: Theo built it in a weekend. It looks like a weekend.
-tr: Theo bir hafta sonunda yapmış. Hafta sonu gibi görünüyor.
+tr: Theo bir hafta sonunda yapmış. Belli de oluyor.
 # books.online.list
 en: List the second floor as well
 tr: Üst kattakileri de siteye koy
@@ -1334,7 +1334,7 @@ en: Changed the parcels like you said. The guy on the motorcycle shook my hand. 
 tr: Kargoları dediğin gibi değiştirdim. Motosikletli çocuk elimi sıktı. Garip biçimde duygulandım.
 # books.n.after.card
 en: I see that the owl has been reformed. I had seven stamps. I shall say no more about it.
-tr: Baykuşta reforma gidilmiş. Yedi damgam vardı. Bu konuda başka bir şey söylemeyeceğim.
+tr: Baykuşun reformdan geçtiğini gördüm. Yedi damgam vardı. Bu konuda başka bir şey söylemeyeceğim.
 # books.n.after.case
 en: The glass case is empty. I used to nod to it.
 tr: Camlı dolap boş. Eskiden ona selam verirdim.

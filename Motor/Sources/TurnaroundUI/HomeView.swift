@@ -53,7 +53,7 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 26) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(words.say("ui.title")).font(.system(.largeTitle, design: .serif).weight(.bold))
+                    Text(words.say("ui.title")).font(.system(.largeTitle, design: .serif).weight(.bold)).lineLimit(1).minimumScaleFactor(0.55)
                     Spacer()
                     Button { settings = true } label: { Label(words.say("ui.settings"), systemImage: "gearshape").labelStyle(.iconOnly).frame(width: 44, height: 44) }
                 }
@@ -181,7 +181,7 @@ struct LetterView: View {
                 HStack(spacing: 14) {
                     ShopMark(id: shop.id).frame(width: 58, height: 58).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(words.say("shop.\(shop.id).name")).font(.system(.title, design: .serif).weight(.bold))
+                        Text(words.say("shop.\(shop.id).name")).font(.system(.title, design: .serif).weight(.bold)).lineLimit(2).minimumScaleFactor(0.5)
                         Text(words.say("shop.\(shop.id).sign")).font(.typed(14, .footnote)).foregroundStyle(Ink.faint)
                     }
                 }

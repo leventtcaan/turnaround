@@ -43,14 +43,14 @@ struct WeekView: View {
                 Button { store.leave() } label: { Label(words.say("ui.street"), systemImage: "chevron.left").labelStyle(.iconOnly).frame(width: 44, height: 44) }
                     .foregroundStyle(Ink.ink)
                 Spacer()
-                Text(words.say("shop.\(game.shop.id).name")).font(.system(.headline, design: .serif))
+                Text(words.say("shop.\(game.shop.id).name")).font(.system(.headline, design: .serif)).lineLimit(2).minimumScaleFactor(0.55).multilineTextAlignment(.center)
                 Spacer()
                 Color.clear.frame(width: 44, height: 44)
             }
             Calendar12(week: game.state.week, due: Set(game.shop.payments.keys).union([Game.weeks]))
             Button { why = Asked(id: "cash", week: game.state.week) } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(words.money(game.cash)).font(.typed(26, bold: true, .title)).foregroundStyle(game.cash < 0 ? Ink.red : Ink.ink)
+                    Text(words.money(game.cash)).font(.typed(26, bold: true, .title)).lineLimit(1).minimumScaleFactor(0.55).layoutPriority(1).foregroundStyle(game.cash < 0 ? Ink.red : Ink.ink)
                     Spacer(minLength: 6)
                     VStack(alignment: .trailing, spacing: 1) {
                         Text(words.say("ui.bankwants", ["a": .money(game.nextPayment.amount), "n": .n(game.nextPayment.week)])).foregroundStyle(Ink.faint)
@@ -143,7 +143,7 @@ struct TodayPage: View {
             Text(w == 0 ? words.say("ui.oldownerweek") : words.say("ui.lastweek", ["n": .n(w)])).font(.system(.title3, design: .serif).weight(.bold))
             let f = game.figure("profit", week: w)!
             Button { ask("profit") } label: {
-                Text(words.money(f.value, signed: true)).font(.typed(38, bold: true, .largeTitle)).foregroundStyle(f.value < 0 ? Ink.red : Ink.green)
+                Text(words.money(f.value, signed: true)).font(.typed(38, bold: true, .largeTitle)).lineLimit(1).minimumScaleFactor(0.55).foregroundStyle(f.value < 0 ? Ink.red : Ink.green)
                     .padding(.horizontal, 12).padding(.vertical, 4)
                     .overlay { if w == 0 { PenLoop(seed: 5).stroke(Ink.red, lineWidth: 1.8).padding(-4) } }
             }
@@ -405,7 +405,7 @@ struct PeoplePage: View {
                     Button { withAnimation(.easeOut(duration: 0.18)) { open = open == p ? nil : p } } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             HStack(alignment: .firstTextBaseline) {
-                                Handwritten(text: words.person(p, in: s.shop), size: 22, color: Ink.ink)
+                                Handwritten(text: words.person(p, in: s.shop), size: 22, color: Ink.ink).lineLimit(1).minimumScaleFactor(0.55).layoutPriority(1)
                                 Spacer()
                                 Text(words.say(game.isGone(p) ? "mood.gone" : mood(game.trust(p)))).font(.small).foregroundStyle(game.trust(p) < 40 ? Ink.red : Ink.faint)
                             }
@@ -449,14 +449,14 @@ struct WeekTurn: View {
             ScrollView {
                 VStack(spacing: 22) {
                     VStack(spacing: 0) {
-                        Text(words.say("shop.\(game.shop.id).name")).font(.typed(19, bold: true)).padding(.bottom, 2)
+                        Text(words.say("shop.\(game.shop.id).name")).font(.typed(19, bold: true)).lineLimit(2).minimumScaleFactor(0.55).multilineTextAlignment(.center).padding(.bottom, 2)
                         Text(words.say("ui.week", ["n": .n(week)])).font(.typed(14)).foregroundStyle(Ink.faint).padding(.bottom, 12)
                         ForEach(Array(rows.enumerated()), id: \.element.key) { i, r in
-                            HStack { Text(words.say(r.key)); Spacer(); Text(words.money(r.sum, signed: true)) }
+                            HStack { Text(words.say(r.key)).lineLimit(2).minimumScaleFactor(0.55); Spacer(minLength: 6); Text(words.money(r.sum, signed: true)).lineLimit(1).fixedSize() }
                                 .font(.typed(16)).padding(.vertical, 5).opacity(i < shown ? 1 : 0).accessibilityElement(children: .combine)
                         }
                         Rectangle().fill(Ink.ink).frame(height: 1).padding(.vertical, 8)
-                        HStack { Text(words.say("ui.net")); Spacer(); Text(words.money(net, signed: true)).foregroundStyle(net < 0 ? Ink.red : Ink.green) }
+                        HStack { Text(words.say("ui.net")); Spacer(); Text(words.money(net, signed: true)).foregroundStyle(net < 0 ? Ink.red : Ink.green) }.lineLimit(1).minimumScaleFactor(0.5)
                             .font(.typed(21, bold: true)).opacity(shown > rows.count ? 1 : 0)
                         HStack { Text(words.say("figure.cash")); Spacer(); Text(words.money(game.figure("cash", week: week)!.value)) }
                             .font(.typed(16)).padding(.top, 8).opacity(shown > rows.count ? 1 : 0)
@@ -464,7 +464,7 @@ struct WeekTurn: View {
                     .padding(22).padding(.bottom, 14).background(Torn().fill(Ink.sheet).shadow(color: .black.opacity(0.14), radius: 5, y: 3))
                     Button(words.say(game.isOver ? "ui.toending" : "ui.openshop")) { done() }.buttonStyle(PenButton(loud: true)).opacity(shown > rows.count ? 1 : 0)
                 }
-                .foregroundStyle(Ink.ink).padding(.horizontal, 30).padding(.vertical, 60)
+                .foregroundStyle(Ink.ink).padding(.horizontal, 24).padding(.vertical, 60)
             }
         }
         .contentShape(Rectangle()).onTapGesture { shown = 99 }

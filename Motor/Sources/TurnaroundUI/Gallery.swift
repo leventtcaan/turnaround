@@ -46,7 +46,9 @@ public enum Gallery {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         for (name, view, tall) in all where only == nil || name.hasPrefix(only!) {
             for (device, size) in sizes where device == "tall" || (tall == nil && only == nil) {
-                let s = CGSize(width: name == "share" ? 340 : size.width, height: tall ?? size.height)
+                // Text does not grow on the Mac. A screen 1.7 times smaller puts the same pressure on the layout as text 1.7 times larger.
+                let squeeze: CGFloat = large && name != "share" ? 1.7 : 1
+                let s = CGSize(width: name == "share" ? 340 : (size.width / squeeze).rounded(), height: tall.map { $0 * squeeze } ?? (size.height / squeeze).rounded())
                 let v = view.environment(store).environment(store.till).environment(\.words, w).environment(\.accessibilityReduceMotion_, true)
                     .buttonStyle(.plain).dynamicTypeSize(large ? .accessibility2 : .large).frame(width: s.width, height: s.height).background(Ink.paper)
                 let host = NSHostingView(rootView: v)

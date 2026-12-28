@@ -244,7 +244,7 @@ extension Catalog {
         looks: [
             Look("counters", when: { !$0.looked("counters") }) { s in
                 let w = s.lastClosedWeek, loads = s.ledger.sum(["loads"], week: w)
-                return .init([.init("laundry.counters.loads", loads, .count), .init("laundry.counters.litres", s.ledger.sum(["litres"], week: w) / max(1, loads), .litres),
+                return .init([.init("laundry.counters.loads", loads, .count), .init("laundry.counters.litres", (s.ledger.sum(["litres"], week: w) + loads / 2) / max(1, loads), .litres),
                               .init("laundry.counters.plate", 60, .litres),
                               .init("laundry.counters.due", s.ledger.sum(["coins/due"], week: w), .money), .init("laundry.counters.found", s.ledger.sum(["coins/found"], week: w), .money)],
                              remark: s.remark("laundry.counters", "any"), proof: false)
@@ -270,12 +270,12 @@ extension Catalog {
             Look("saturday", when: { !$0.looked("saturday") }) { s in
                 let w = s.lastClosedWeek, n = s.ledger.sum(["customers"], week: w)
                 return .init([.init("laundry.saturday.served", n, .count), .init("laundry.saturday.away", s.ledger.sum(["turnedaway"], week: w), .count),
-                              .init("laundry.saturday.room", s.value("room"), .count)],
+                              .init("laundry.saturday.room", s.lasting("room"), .count)],
                              remark: s.remark("laundry.saturday", s.ledger.sum(["turnedaway"], week: w) > 0 ? "full" : "slack"), proof: false)
             },
             Look("vents", when: { !$0.looked("vents") && !$0.did("dryers", "new") }) { s in
-                .init([.init("laundry.vents.bill", -s.ledger.sum(["cash/gas"], week: s.lastClosedWeek), .money), .init("laundry.vents.lint", usd(35), .money), .init("laundry.vents.new", usd(70), .money)],
-                      remark: s.remark("laundry.vents", "any"), proof: false)
+                .init([.init("laundry.vents.bill", -s.ledger.sum(["cash/gas"], week: s.lastClosedWeek), .money), .init("laundry.vents.lint", s.did("dryers", "clean") ? 0 : usd(35), .money), .init("laundry.vents.new", usd(70), .money)],
+                      remark: s.remark("laundry.vents", s.did("dryers", "clean") ? "clean" : "any"), proof: false)
             },
             Look("papers", when: { !$0.looked("papers") }) { s in
                 .init([.init("laundry.papers.rent", s.lasting("rent"), .money), .init("laundry.papers.street", usd(1_720), .money)], remark: s.remark("laundry.papers", s.lasting("rent") > usd(1_720) ? "any" : "below"), proof: false)

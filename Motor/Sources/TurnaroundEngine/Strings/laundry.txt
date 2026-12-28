@@ -114,7 +114,7 @@ en: Gus empties the boxes on Sundays with the back door open and the radio on, s
 tr: Gus kutuları pazar günleri arka kapı açık, radyo açıkken boşaltıyor; isteyen bakabilsin diye.
 # fate.laundry.gus.same
 en: Gus still says machine four "has a personality". You still pay him to argue with it.
-tr: Gus dört numaranın "kişiliği var" demeye devam ediyor. Sen de onunla tartışsın diye para veriyorsun.
+tr: Gus dört numaranın "kişiliği var" demeye devam ediyor. Sen de makineyle tartışması için ona para veriyorsun.
 # fate.laundry.gus.bad
 en: Gus sends his invoice before he opens his toolbox.
 tr: Gus alet çantasını açmadan faturayı yolluyor.
@@ -362,7 +362,7 @@ en: Water, gas, soap and overtime
 tr: Su, gaz, deterjan ve mesai
 # laundry.bags.bad
 en: You cannot lift it with one hand. Nadia can, and tells you not to make a face.
-tr: Tek elle kaldıramıyorsun. Nadia kaldırıyor, yüzünü buruşturma diyor.
+tr: Tek elle kaldıramıyorsun. Nadia kaldırıyor. "Yüzünü buruşturma," diyor.
 # laundry.bags.odd
 en: Bathrobes. A bit more than agreed, still worth doing.
 tr: Bornoz. Anlaşılandan biraz fazla, yine de yapmaya değer.
@@ -371,7 +371,7 @@ en: Sheets, pillowcases, one lost pyjama leg. As agreed.
 tr: Çarşaf, yastık kılıfı, sahipsiz bir pijama altı. Anlaşıldığı gibi.
 # laundry.saturday
 en: Spend Saturday on the bench
-tr: Cumartesiyi bankta geçir
+tr: Cumartesiyi dükkânda oturarak geçir
 # laundry.saturday.body
 en: Bring a book and count who comes in, and who looks at the machines and leaves.
 tr: Bir kitap al; kim giriyor, kim makinelere bakıp çıkıyor, say.
@@ -953,8 +953,8 @@ tr: Nadia'dan maaşını gelecek ay almasını iste
 en: "You gave me Sundays," she says, or something like it, and goes back to folding.
 tr: "Sen de bana iyi davrandın," gibi bir şey deyip katlamaya dönüyor.
 # laundry.lastweek.nadia.after.no
-en: "My daughter needs boots," says Nadia. It is not an argument. It is just true.
-tr: "Kızıma krampon lazım," diyor Nadia. İtiraz değil, sadece doğru.
+en: "No," says Nadia. "My daughter needs boots."
+tr: "Olmaz," diyor Nadia. "Kızıma krampon lazım."
 # laundry.lastweek.plain
 en: Ask for nothing. Wash.
 tr: Bir şey isteme. Yıka.
@@ -1223,7 +1223,7 @@ en: My back says the hotel bags are not the same bags. I finished at ten last ni
 tr: Belim, otel torbalarının aynı torba olmadığını söylüyor. Dün gece onda bitirdim.
 # laundry.n.hotel.happy
 en: Everyone here is very pleased with you. Purchasing says you are the best value in the building's history.
-tr: Burada herkes sizden çok memnun. Satın alma, binanın tarihindeki en hesaplı anlaşma olduğunuzu söylüyor.
+tr: Burada herkes sizden çok memnun. Satın alma bölümü, binanın tarihindeki en kârlı anlaşma sizinki diyor.
 # laundry.n.odd.pipe
 en: Those old washers drink, by the way. Always have. Nothing you can do but love them.
 tr: O eski makineler su içer, bilesin. Hep içtiler. Yapacak bir şey yok, seveceksin.
@@ -1290,3 +1290,7 @@ tr: Kırmızı çark dönüyor, ama ağır ağır. Kılıf tutuyor, yine de bira
 # laundry.papers.below
 en: Your rent is already below the street. Teresa does not need to know.
 tr: Kiran zaten sokaktan ucuz. Teresa'nın bilmesi gerekmez.
+
+# laundry.vents.clean
+en: Bare metal, for the first time in years. Only the machines themselves are old now.
+tr: Yıllar sonra ilk kez çıplak metal görünüyor. Artık eski olan yalnız makineler.

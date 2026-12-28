@@ -343,8 +343,8 @@ extension Catalog {
             Look("queue", when: { !$0.looked("queue") }) { s in
                 let w = s.lastClosedWeek, n = s.ledger.sum(["customers"], week: w), b = s.ledger.sum(["boxes"], week: w)
                 return .init([.init("pizza.queue.served", n, .count), .init("pizza.queue.away", s.ledger.sum(["turnedaway"], week: w), .count),
-                              .init("pizza.queue.room", s.value("room"), .count), .init("pizza.queue.box", b * 100 / max(1, n), .percent)],
-                             remark: s.remark("pizza.queue", n > s.value("room") - 25 ? "full" : "slack"), proof: false)
+                              .init("pizza.queue.room", s.lasting("room"), .count), .init("pizza.queue.box", b * 100 / max(1, n), .percent)],
+                             remark: s.remark("pizza.queue", n > s.lasting("room") - 25 ? "full" : "slack"), proof: false)
             },
             Look("contract", when: { !$0.looked("contract") && !$0.did("app") }) { s in
                 .init([.init("pizza.contract.now", s.value("commission"), .percent), .init("pizza.contract.kept", s.value("price.app") * (100 - s.value("commission")) / 100, .money),

@@ -276,8 +276,8 @@ extension Catalog {
             },
             Look("sixoclock", when: { !$0.looked("sixoclock") }) { s in
                 let w = s.lastClosedWeek, n = s.ledger.sum(["customers"], week: w)
-                return .init([.init("gym.sixoclock.members", n, .count), .init("gym.sixoclock.away", s.ledger.sum(["turnedaway"], week: w), .count), .init("gym.sixoclock.room", s.value("room"), .count)],
-                             remark: s.remark("gym.sixoclock", n > s.value("room") - 30 ? "full" : "slack"), proof: false)
+                return .init([.init("gym.sixoclock.members", n, .count), .init("gym.sixoclock.away", s.ledger.sum(["turnedaway"], week: w), .count), .init("gym.sixoclock.room", s.lasting("room"), .count)],
+                             remark: s.remark("gym.sixoclock", n > s.lasting("room") - 30 ? "full" : "slack"), proof: false)
             },
             Look("papers", when: { !$0.looked("papers") && !$0.did("lease", "sign") }) { s in
                 .init([.init("gym.papers.rent", s.lasting("rent"), .money), .init("gym.papers.street", usd(3_090), .money)], remark: s.remark("gym.papers", s.lasting("rent") > usd(3_090) ? "any" : "below"), proof: false)

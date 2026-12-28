@@ -228,7 +228,7 @@ public struct Game: Sendable {
             case let .loanWeekly(card): for i in state.debts.indices where state.debts[i].card == card { state.debts[i].clear = nil }
             case let .loanClear(card):
                 for i in state.debts.indices where state.debts[i].card == card { state.post("cash/oneoff", -(state.debts[i].clear ?? 0), label); state.debts[i].left = 0 }
-            case .pledge: state.pledge = state.deedPrice
+            case .pledge: state.pledge = state.offer
             case let .end(t): for i in state.mods.indices where state.mods[i].target == t { state.mods[i].until = min(state.mods[i].until ?? .max, state.week - 1) }
             case let .sell(price):
                 let owed = paymentsLeft.reduce(0) { $0 + $1.amount }
@@ -321,11 +321,15 @@ public struct Game: Sendable {
         state.agenda.removeAll { $0.week <= w && (state.table.contains($0.card) || !table.contains($0.card)) }
         state.seen.formUnion(state.table)
         state.cardsPerWeek[w] = state.table.count
+        if !offer.isEmpty { state.offer = state.deedPrice }
         state.table += offer; state.seen.formUnion(offer)
     }
 
+    /// Nobody notices the second leak before its first week is in the books.
+    private func tooEarly(_ n: Note) -> Bool { state.second.map { n.id.hasPrefix("n.\($0).") && state.week <= state.secondWeek } ?? false }
+
     private mutating func sendMessages() {
-        let ready = shop.notes.filter { !state.seen.contains($0.id) && $0.weeks.contains(state.week) && $0.when(state) && (!isGone($0.person) || ($0.id.hasPrefix("n.after") && $0.person != shop.people[0])) }
+        let ready = shop.notes.filter { !state.seen.contains($0.id) && $0.weeks.contains(state.week) && $0.when(state) && !tooEarly($0) && (!isGone($0.person) || ($0.id.hasPrefix("n.after") && $0.person != shop.people[0])) }
             .map { ($0, order($0.id, "note/")) }.sorted { ($0.0.urgent ? 0 : 1, $0.1) < ($1.0.urgent ? 0 : 1, $1.1) }.map(\.0)
         var from: Set<String> = []
         for n in ready where from.count < 2 && !from.contains(n.person) {

@@ -373,8 +373,8 @@ tr: Alan
 en: Bouquets that were an apology
 tr: Özür için alınan buket
 # florist.morning.any
-en: The sorry ones never ask the price. They get the good ribbon, and nobody charges for it. It is the custom here.
-tr: Özür dilemeye gelen fiyat sormuyor. Ona iyi kurdele bağlanıyor, parası da alınmıyor. Buranın âdeti bu.
+en: The sorry ones never ask the price. They get the good ribbon, and nobody charges for it. It costs you a few cents, and it is the custom here.
+tr: Özür dilemeye gelen fiyat sormuyor. Ona iyi kurdele bağlanıyor, parası da alınmıyor. Sana maliyeti birkaç sent; buranın âdeti bu.
 # florist.papers
 en: Ask to see the lease
 tr: Kira sözleşmesini iste

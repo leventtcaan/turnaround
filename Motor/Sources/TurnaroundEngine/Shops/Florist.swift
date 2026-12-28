@@ -287,7 +287,7 @@ extension Catalog {
             },
             Look("odometer", proves: "van", when: { $0.stale("odometer") && !$0.did("jonah", "courier") }) { s in
                 let w = s.lastClosedWeek, x = s.value("detour"), bad = x > 200, n = s.ledger.sum(["deliveries"], week: w)
-                return .init([.init("florist.odometer.all", n * 6 + x, .count), .init("florist.odometer.list", n * 6, .count), .init("florist.odometer.night", bad ? x * 94 / 100 : 0, .count)],
+                return .init([.init("florist.odometer.all", n * 6 + x, .count), .init("florist.odometer.list", n * 6, .count), .init("florist.odometer.night", bad ? x : 0, .count)],
                              remark: s.remark("florist.odometer", bad ? "bad" : s.has("vansettled") ? "settled" : x > 0 ? "odd" : "fine"), proof: bad)
             },
             Look("morning", when: { !$0.looked("morning") }) { s in

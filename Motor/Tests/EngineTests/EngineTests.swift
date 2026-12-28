@@ -419,7 +419,7 @@ final class EngineTests: XCTestCase {
                         let o = g.legalOptions(card: c.id)
                         if c.id == "deed" {
                             offered += 1
-                            XCTAssertTrue(g.state.leaks.isEmpty); XCTAssertGreaterThanOrEqual(g.state.deedPrice!, usd(2_000))
+                            XCTAssertTrue(g.state.leaks.isEmpty); XCTAssertGreaterThanOrEqual(g.state.offer!, usd(2_000))
                             XCTAssertTrue(g.apply(.card("deed", "take"))); XCTAssertNotNil(g.state.pledge)
                         } else { g.apply(.card(c.id, (o.first { $0.id != "sell" } ?? o[0]).id)) }
                     }
