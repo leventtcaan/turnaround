@@ -69,7 +69,7 @@ struct WeekView: View {
             .accessibilityLabel([words.say("figure.cash"), words.money(game.cash), wants.replacingOccurrences(of: "\n", with: " "), game.state.pledge.map { words.say("ui.pledged", ["a": .money($0)]) }].compactMap { $0 }.joined(separator: ", "))
             WeekRow(week: game.state.week, due: Set(game.shop.payments.keys).union([Game.weeks]))
         }
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1) // it stays on screen, so it must leave room for the page
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // it stays on screen, so it must leave room for the page
         .foregroundStyle(.white).padding(.horizontal, 16).padding(.bottom, 10)
         .background(Look.of(game.shop.id).main, ignoresSafeAreaEdges: .top)
     }
@@ -91,7 +91,7 @@ struct WeekView: View {
                 }
             }
         }
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .padding(.horizontal, 16).padding(.top, 10).padding(.bottom, 2)
         .background { UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22, style: .continuous).fill(Ink.sheet).shadow(color: Ink.ink.opacity(0.12), radius: 6, y: -2).ignoresSafeArea(edges: .bottom) }
     }
@@ -384,6 +384,7 @@ struct Lesson: View {
 // MARK: books
 
 struct BooksPage: View {
+    @Environment(\.dynamicTypeSize) private var type
     @Environment(\.words) private var words
     @State private var week: Int
     let game: Game, ask: (String, Int) -> Void
@@ -414,11 +415,10 @@ struct BooksPage: View {
             Lead(text: title, size: 20).padding(.bottom, 4)
             ForEach(f) { x in
                 Button { ask(x.id, week) } label: {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(words.say("figure.\(x.id)")).font(.prose).multilineTextAlignment(.leading)
-                        Spacer(minLength: 8)
+                    Beside(align: .firstTextBaseline, spacing: 8) {
+                        Text(words.say("figure.\(x.id)")).font(.prose).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                         VStack(alignment: .trailing, spacing: 0) {
-                            Text(words.value(x)).font(.figures(17, bold: true)).foregroundStyle(x.unit == .money && x.value < 0 && x.good == 1 && (x.id == "profit" || x.id == "usual" || x.id == "cash") ? Ink.red : Ink.ink)
+                            Text(words.value(x)).font(.figures(17, bold: true)).lineLimit(1).foregroundStyle(x.unit == .money && x.value < 0 && x.good == 1 && (x.id == "profit" || x.id == "usual" || x.id == "cash") ? Ink.red : Ink.ink)
                             if let b = x.before, b != x.value {
                                 // A bill is kept as a minus; when it grows, the arrow must go up.
                                 let bill = x.unit == .money && !["profit", "usual", "cash"].contains(x.id) && x.value <= 0 && b <= 0
@@ -426,6 +426,7 @@ struct BooksPage: View {
                                     .foregroundStyle(x.good == 0 ? Ink.faint : (x.value > b) == (x.good > 0) ? Ink.green : Ink.red)
                             }
                         }
+                        .fixedSize(horizontal: true, vertical: false).frame(maxWidth: type.isAccessibilitySize ? .infinity : nil, alignment: .trailing)
                     }
                     .frame(minHeight: 46).contentShape(Rectangle())
                     .overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.8) }

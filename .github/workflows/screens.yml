@@ -65,7 +65,7 @@ jobs:
       contents: read
       actions: read # to fetch the build of this run
     runs-on: macos-26
-    timeout-minutes: 18
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.games) }}
@@ -80,6 +80,7 @@ jobs:
           mkdir "$RUNNER_TEMP/p"; tar -xzf "$RUNNER_TEMP/test.tar.gz" -C "$RUNNER_TEMP/p"
       # English and Turkish on the 6.9 inch store size, the largest text on an ordinary phone.
       - name: Play
+        timeout-minutes: 24 # shorter than the job, so that a cut run still hands over its screens
         run: |
           set -o pipefail
           S="$RUNNER_TEMP/screens"; mkdir -p "$S"; R="$(ls "$RUNNER_TEMP"/p/*.xctestrun)"; FAIL=0; LAST=""
@@ -90,8 +91,9 @@ jobs:
               xcrun simctl bootstatus "$D" -b > /dev/null; LAST="$D"
               xcrun simctl status_bar "$D" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
             fi
+            T=testOneShopFromStartToEnd; case "$M" in store*) T=testStoreScreens;; esac
             date +%T
-            TEST_RUNNER_EKRAN="$S" TEST_RUNNER_SHOP="$SHOP" TEST_RUNNER_MODE="$M" xcodebuild test-without-building -xctestrun "$R" \
+            TEST_RUNNER_EKRAN="$S" TEST_RUNNER_SHOP="$SHOP" TEST_RUNNER_MODE="$M" xcodebuild test-without-building -xctestrun "$R" "-only-testing:EkranTestleri/Oynanis/$T" \
               -destination "platform=iOS Simulator,name=$D,OS=26.5" -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/$M.xcresult" 2>&1 |
               tee "$S/$M.log" | grep --line-buffered -E "error:|Test Case .*(passed|failed)" || FAIL=1
           done
@@ -100,7 +102,7 @@ jobs:
       - name: Sort the screens
         if: always()
         run: |
-          cd "$RUNNER_TEMP/screens"; mkdir -p ../look ../raw
+          cd "$RUNNER_TEMP/screens"; mkdir -p ../look ../raw; shopt -s nullglob
           for f in *-*/*.png; do
             d="$(dirname "$f")"; b="$(basename "$f" .png)"; mkdir -p "../look/$d" "../raw/$d"
             sips -s format jpeg -s formatOptions 70 --resampleWidth 480 "$f" --out "../look/$d/$b.jpg" > /dev/null

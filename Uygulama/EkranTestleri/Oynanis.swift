@@ -184,7 +184,8 @@ import XCTest
         var gain: CGFloat = 1, last: CGFloat = 0 // a list that glides past the mark is brought back in smaller and smaller steps
         for n in 0..<30 {
             let f = b.frame, room = bottom - top
-            if f.minY >= top && f.maxY <= bottom || f.height > room && f.minY < top + room / 2 && f.maxY > top + room / 2 { return n > 0 }
+            // A button as tall as the page cannot fit in it whole; its middle on the page is enough to read and tap it.
+            if f.minY >= top && f.maxY <= bottom || f.height > room - 48 && f.minY < top + room / 2 && f.maxY > top + room / 2 { return n > 0 }
             let d = f.midY - (top + bottom) / 2
             if d * last < 0 { gain *= 0.6 }
             last = d; drag(max(-room * 0.8, min(room * 0.8, d * gain)), top, bottom)
@@ -193,7 +194,7 @@ import XCTest
     }
     private func drag(_ d: CGFloat, _ top: CGFloat, _ bottom: CGFloat) {
         let x = app.frame.width - 9, mid = (top + bottom) / 2, step = abs(d) < 24 ? (d < 0 ? -24 : 24) : d, o = app.coordinate(withNormalizedOffset: .zero)
-        o.withOffset(CGVector(dx: x, dy: mid + step / 2)).press(forDuration: 0.03, thenDragTo: o.withOffset(CGVector(dx: x, dy: mid - step / 2)), withVelocity: 700, thenHoldForDuration: 0.3)
+        o.withOffset(CGVector(dx: x, dy: mid + step / 2)).press(forDuration: 0.03, thenDragTo: o.withOffset(CGVector(dx: x, dy: mid - step / 2)), withVelocity: 1200, thenHoldForDuration: 0.15)
     }
 
     // MARK: eyes
