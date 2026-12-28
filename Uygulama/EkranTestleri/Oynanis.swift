@@ -194,7 +194,7 @@ import XCTest
     private var band: (CGFloat, CGFloat) {
         let all = app.frame.height, end = app.buttons["endweek"].firstMatch, cash = app.buttons["cash"].firstMatch
         let sheet = app.buttons["close"].exists || app.buttons["receipt.done"].exists
-        return (!sheet && cash.exists ? cash.frame.maxY + 14 : 70, !sheet && end.exists ? end.frame.minY - 12 : !sheet && cash.exists ? all - 100 : all - 40)
+        return (!sheet && cash.exists ? cash.frame.maxY + 14 : 70, !sheet && end.exists ? end.frame.minY - 12 : !sheet && cash.exists ? all - 100 : all - (all < 700 ? 4 : 40)) // a phone with a home button has no bar at the bottom
     }
     /// Scrolls until it can be tapped. True if it had to.
     @discardableResult private func reach(_ id: String) -> Bool {
