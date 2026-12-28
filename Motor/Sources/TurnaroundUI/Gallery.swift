@@ -56,7 +56,7 @@ public enum Gallery {
                 let squeeze: CGFloat = large && name != "share" ? 1.7 : 1
                 let s = CGSize(width: name == "share" ? 340 : (size.width / squeeze).rounded(), height: tall.map { $0 * squeeze } ?? (size.height / squeeze).rounded())
                 let v = view.environment(store).environment(store.till).environment(\.words, w).environment(\.accessibilityReduceMotion_, true)
-                    .buttonStyle(.plain).dynamicTypeSize(large ? .accessibility2 : .large).frame(width: s.width, height: s.height).background(Ink.paper)
+                    .buttonStyle(.plain).dynamicTypeSize(large ? .accessibility2 : .large).frame(width: s.width, height: s.height).background(Ink.sheet)
                 let host = NSHostingView(rootView: v)
                 let win = NSWindow(contentRect: CGRect(origin: .zero, size: s), styleMask: .borderless, backing: .buffered, defer: false)
                 win.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)

@@ -6,7 +6,7 @@ Sahibi: ana oturum. Ad: Busy and Broke / Dolu Dükkân Boş Kasa (Levent, 28 Ara
 Batmakta olan bir dükkânı devraldın. Bankanın kapıya dayanmasına 10 hafta var. Para nereden kaçıyor, bul ve kurtar.
 
 ## Neden bu tür
-Kanıtlı tür: ekranda karakter olmayan işletme yönetimi. 28 Aralık 2026'da ABD App Store: Coffee Inc 2 2,99 $, 2.520 puanlama (4,7) ve 0,99-1,99 $ ek paketler; Apple Arcade sürümü 2.987 puanlama (4,6). Gelir rakamı bulunamadı.
+Kanıtlı tür: işletme yönetimi. 28 Aralık 2026'da ABD App Store: Coffee Inc 2 2,99 $, 2.520 puanlama (4,7) ve 0,99-1,99 $ ek paketler; Apple Arcade sürümü 2.987 puanlama (4,6). Gelir rakamı bulunamadı.
 Yorumlarda tekrar eden kusurlar: öğretici yok, hesaplar anlaşılmıyor ("math doesn't math"), 20 dükkânda angarya, senaryolar tekrar ediyor, oyunun sonu yok.
 
 ## Bizi ayıran
@@ -33,8 +33,13 @@ Coffee Inc'in kahve teması, metni, ekran düzeni ve adı kullanılmaz.
 - Değişmezler testlidir: kasa farkı = giriş − çıkış; stok eksiye düşmez; her gider bir olaya bağlıdır.
 - Denge botlarla ölçülür: rastgele, açgözlü, temkinli ve "nedeni bilen" oyuncu. Hedef: rastgele %10'dan az, temkinli %25-45, nedeni bulan %75-90 kurtarır. Tek kazanan strateji kalmaz.
 
-## Görsel dil
-Kâğıt muhasebe defteri, fiş, yapışkan not; karakter ve 3D yok. Oyun arayüzünün kendisi güzeldir. Görsel gerekirse Codex ile üretilir ve tek tek elenir. Özensiz yapay zekâ metni ve görseli yasak.
+## Görsel dil (28 Aralık 2026 akşamı değişti; Levent'in uyarısı)
+İlk görünüm (defter, el yazısı, kırmızı kalem, yapışkan not) Levent'in artifact tercihlerinden yanlışlıkla alınmıştı ve piyasada karşılığı yoktu; bırakıldı. Ölçü artık tutmuş dükkân oyunlarıdır: `GORUNUM.md`.
+- Renkli, çizgi film tadında dükkân sahnesi; tezgâhta yüzü olan insanlar, konuşma balonu.
+- Üstte para göstergesi, hafta ilerleme çubuğu. Beyaz yuvarlak köşeli paneller, dolgun renkli düğmeler, yuvarlak kalın yazı.
+- Her dükkânın kendi rengi ve sahnesi var. Tek tema, açık; koyu tema yok.
+- Tür alışkanlığı alınır; hiçbir oyunun karakteri, çizimi, metni ya da ekran düzeni kopyalanmaz.
+- Görseller Codex ile üretilir, tek tek elenir. Özensiz yapay zekâ metni ve görseli yasak.
 
 ## Teknoloji
 Swift, SwiftUI, Swift Charts, en düşük iOS 17, iPhone dikey, StoreKit 2. İngilizce ana dil, Türkçe ikinci; altyapı çok dile hazır.

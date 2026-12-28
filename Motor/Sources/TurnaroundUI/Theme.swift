@@ -1,23 +1,33 @@
 import SwiftUI
+import TurnaroundEngine
 
-/// Paper, ink, one red pencil, one yellow note. Nothing else.
+/// The colours every shop shares. One light theme, like the shop games people already play (GORUNUM.md).
 enum Ink {
-    static let paper = pair(0xFAF8F2, 0x1C1D20)
-    static let sheet = pair(0xFFFEFB, 0x26282C)
-    static let ink = pair(0x23262C, 0xECE8DF)
-    static let faint = pair(0x6A6E76, 0xA6A49D)
-    static let rule = pair(0xD5DEE6, 0x3A3E45)
-    static let red = pair(0xB3332B, 0xF0857B)
-    static let green = pair(0x2E6A4A, 0x86C9A1)
-    static let note = pair(0xFBEFA9, 0x3B3831)
-    static let marker = pair(0xF6E27A, 0x6B6026)
+    static let ink = Color(hex: 0x33251F)
+    static let faint = Color(hex: 0x6F5E56)
+    static let sheet = Color.white
+    static let rule = Color(hex: 0xE9DFD6)
+    static let red = Color(hex: 0xC62828)
+    static let green = Color(hex: 0x1B7F3B)
+    /// Something found out, or something from the bank.
+    static let note = Color(hex: 0xFFE9A8)
+    static let gold = Color(hex: 0xFFC53D)
+    static let choice = Color(hex: 0x1F6FD6)
+    static let go = Color(hex: 0x1B8540)
+}
 
-    private static func pair(_ light: UInt32, _ dark: UInt32) -> Color {
-        #if canImport(UIKit)
-        Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light)) })
-        #else
-        Color(NSColor(name: nil) { $0.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? NSColor(Color(hex: dark)) : NSColor(Color(hex: light)) })
-        #endif
+/// A shop's own colour: the bar at the top, and the wall behind the panels.
+struct Look {
+    let main: Color, wall: Color
+    static func of(_ shop: String) -> Look {
+        switch shop {
+        case "pizza": Look(main: Color(hex: 0xC23B2A), wall: Color(hex: 0xFFEBD6))
+        case "laundry": Look(main: Color(hex: 0x1670B0), wall: Color(hex: 0xDCF0FA))
+        case "books": Look(main: Color(hex: 0x0F736B), wall: Color(hex: 0xDFF2EC))
+        case "gym": Look(main: Color(hex: 0x4A3FB0), wall: Color(hex: 0xE7E6FA))
+        case "florist": Look(main: Color(hex: 0xB02E78), wall: Color(hex: 0xFCE6F0))
+        default: Look(main: Color(hex: 0xC23B2A), wall: Color(hex: 0xFFF1DE))
+        }
     }
 }
 
@@ -26,125 +36,65 @@ extension Color {
 }
 
 extension Font {
-    static func hand(_ size: CGFloat, _ style: TextStyle = .body) -> Font { .custom("BradleyHandITCTT-Bold", size: size, relativeTo: style) }
-    static func typed(_ size: CGFloat, bold: Bool = false, _ style: TextStyle = .body) -> Font {
-        .custom(bold ? "AmericanTypewriter-Bold" : "AmericanTypewriter", size: size, relativeTo: style)
+    /// Round and heavy, as on a shop sign. Built on the text styles, so it grows with the reader's text size and obeys the caps.
+    static func round(_ size: CGFloat, bold: Bool = true) -> Font {
+        let style: TextStyle = size < 13 ? .caption : size < 15 ? .footnote : size < 17 ? .callout : size < 19 ? .body : size < 22 ? .title3 : size < 25 ? .title2 : size < 34 ? .title : .largeTitle
+        return .system(style, design: .rounded).weight(bold ? .heavy : .medium)
     }
-    static let prose = Font.system(.body, design: .serif)
-    static let small = Font.system(.footnote, design: .serif)
+    /// The same for amounts: digits keep their width, so columns line up.
+    static func figures(_ size: CGFloat, bold: Bool = false) -> Font { round(size, bold: bold).monospacedDigit() }
+    static let prose = Font.system(.body, design: .rounded)
+    static let small = Font.system(.footnote, design: .rounded).weight(.medium)
 }
 
-/// Repeatable wobble for hand-drawn lines.
-struct Wobble {
-    var s: UInt64
-    init(_ seed: Int) { s = UInt64(bitPattern: Int64(seed)) &* 2_654_435_761 &+ 12_345 }
-    mutating func next(_ r: CGFloat) -> CGFloat {
-        s = s &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
-        return (CGFloat(s >> 40) / CGFloat(1 << 24) * 2 - 1) * r
-    }
-}
-
-/// A box drawn with a pen: corners do not quite meet.
-struct PenBox: Shape {
-    var seed = 1
-    func path(in r: CGRect) -> Path {
-        var w = Wobble(seed), p = Path()
-        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x + w.next(1.6), y: y + w.next(1.6)) }
-        let c = [(r.minX, r.minY), (r.maxX, r.minY), (r.maxX, r.maxY), (r.minX, r.maxY)]
-        for i in 0..<4 {
-            let a = c[i], b = c[(i + 1) % 4]
-            p.move(to: pt(a.0, a.1))
-            p.addQuadCurve(to: pt(b.0, b.1), control: pt((a.0 + b.0) / 2, (a.1 + b.1) / 2))
-        }
-        return p
-    }
-}
-
-/// A red-pencil circle around something that matters.
-struct PenLoop: Shape {
-    var seed = 3
-    func path(in r: CGRect) -> Path {
-        var w = Wobble(seed), p = Path()
-        let n = 26
-        for i in 0...n + 2 {
-            let a = CGFloat(i) / CGFloat(n) * 2 * .pi - 2.2
-            let grow = 1 + CGFloat(i) / CGFloat(n) * 0.04
-            let q = CGPoint(x: r.midX + cos(a) * r.width / 2 * grow + w.next(1), y: r.midY + sin(a) * r.height / 2 * grow + w.next(1))
-            i == 0 ? p.move(to: q) : p.addLine(to: q)
-        }
-        return p
-    }
-}
-
-/// The torn lower edge of a till receipt.
-struct Torn: Shape {
-    func path(in r: CGRect) -> Path {
-        var p = Path(); let step: CGFloat = 9
-        p.move(to: r.origin); p.addLine(to: CGPoint(x: r.maxX, y: r.minY)); p.addLine(to: CGPoint(x: r.maxX, y: r.maxY - 5))
-        var x = r.maxX, up = false
-        while x > r.minX { x = max(r.minX, x - step / 2); p.addLine(to: CGPoint(x: x, y: up ? r.maxY - 5 : r.maxY)); up.toggle() }
-        p.closeSubpath()
-        return p
-    }
-}
-
-/// Squared paper behind everything.
+/// The wall behind the panels.
 struct Desk: View {
-    /// Each shop keeps its books on its own paper; the street uses plain ruled paper.
     var shop = ""
-    var body: some View {
-        Canvas { c, size in
-            var p = Path()
-            func across(_ y: CGFloat) { p.move(to: CGPoint(x: 0, y: y)); p.addLine(to: CGPoint(x: size.width, y: y)) }
-            func down(_ x: CGFloat) { p.move(to: CGPoint(x: x, y: 0)); p.addLine(to: CGPoint(x: x, y: size.height)) }
-            switch shop {
-            case "laundry": for y in stride(from: 28.0, through: size.height, by: 56) { across(y); across(y + 4) }
-            case "gym": for y in stride(from: 24.0, through: size.height, by: 24) { across(y) }; for x in stride(from: 12.0, through: size.width, by: 24) { down(x) }
-            case "florist": for y in stride(from: 24.0, through: size.height, by: 24) { for x in stride(from: 12.0, through: size.width, by: 24) { p.addEllipse(in: CGRect(x: x, y: y, width: 1.4, height: 1.4)) } }
-            case "books": for y in stride(from: 28.0, through: size.height, by: 28) { across(y) }; down(9)
-            default: for y in stride(from: 28.0, through: size.height, by: 28) { across(y) }
-            }
-            c.stroke(p, with: .color(Ink.rule.opacity(0.45)), lineWidth: 0.6)
-        }
-        .background(Ink.paper).ignoresSafeArea().accessibilityHidden(true)
-    }
+    var body: some View { Look.of(shop).wall.ignoresSafeArea().accessibilityHidden(true) }
 }
 
 extension View {
     /// The page runs under the clock without being read through it.
-    func underTheClock() -> some View { overlay(alignment: .top) { Color.clear.frame(height: 0).background(Ink.paper.opacity(0.96), ignoresSafeAreaEdges: .top) } }
-    /// A loose sheet on the desk.
-    func sheetOfPaper(seed: Int = 1, padding: CGFloat = 16) -> some View {
+    func underTheClock(_ shop: String = "") -> some View { overlay(alignment: .top) { Color.clear.frame(height: 0).background(Look.of(shop).wall, ignoresSafeAreaEdges: .top) } }
+    /// A white panel with round corners.
+    func panel(padding: CGFloat = 16) -> some View {
         self.padding(padding).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Ink.sheet)
-            .overlay(PenBox(seed: seed).stroke(Ink.ink.opacity(0.55), lineWidth: 1.1))
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Ink.sheet).shadow(color: Ink.ink.opacity(0.13), radius: 0, y: 4))
     }
-    func sticky(tilt: Double = -0.7) -> some View {
-        self.padding(14).frame(maxWidth: .infinity, alignment: .leading).background(Ink.note)
-            .shadow(color: .black.opacity(0.13), radius: 2.5, x: 0, y: 2).rotationEffect(.degrees(tilt))
+    /// A yellow one: something found out, or something that is due.
+    func clue() -> some View {
+        self.padding(16).frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Ink.note).shadow(color: Color(hex: 0xD9A628), radius: 0, y: 4))
     }
 }
 
-struct PenButton: ButtonStyle {
+/// A button you want to press: solid colour, a thicker lower edge, and it goes down under the finger.
+struct ChunkyButton: ButtonStyle {
     var loud = false
+    var color: Color?
     func makeBody(configuration c: Configuration) -> some View {
-        c.label.font(.system(.body, design: .serif).weight(.semibold)).multilineTextAlignment(.center)
+        let fill = color ?? (loud ? Ink.go : Ink.choice)
+        c.label.font(.system(.body, design: .rounded).weight(.bold)).multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: 50).padding(.horizontal, 14).padding(.vertical, 4)
-            .foregroundStyle(loud ? Ink.paper : Ink.ink)
-            .background(loud ? Ink.ink : Ink.sheet)
-            .overlay(PenBox(seed: loud ? 9 : 4).stroke(Ink.ink, lineWidth: 1.3))
-            .opacity(c.isPressed ? 0.7 : 1).contentShape(Rectangle())
+            .foregroundStyle(.white).chunky(fill, pressed: c.isPressed)
     }
 }
 
-/// A rubber stamp, slightly crooked.
+extension View {
+    func chunky(_ fill: Color, pressed: Bool = false) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        return self.background(shape.fill(fill)).background(shape.fill(fill).brightness(-0.16).offset(y: pressed ? 1 : 4))
+            .offset(y: pressed ? 3 : 0).padding(.bottom, 4).contentShape(Rectangle())
+    }
+}
+
+/// How it ended, on a badge.
 struct Stamp: View {
     let text: String, good: Bool
     var body: some View {
-        Text(text).font(.typed(24, bold: true, .title)).tracking(2).textCase(.uppercase).lineLimit(1).minimumScaleFactor(0.4)
-            .padding(.horizontal, 16).padding(.vertical, 8)
-            .foregroundStyle(good ? Ink.green : Ink.red)
-            .overlay(RoundedRectangle(cornerRadius: 4).stroke(good ? Ink.green : Ink.red, lineWidth: 3))
-            .rotationEffect(.degrees(-4)).opacity(0.9)
+        Text(text).font(.round(24)).textCase(.uppercase).lineLimit(1).minimumScaleFactor(0.4)
+            .padding(.horizontal, 20).padding(.vertical, 10).foregroundStyle(.white)
+            .background(Capsule().fill(good ? Ink.go : Ink.red).shadow(color: Ink.ink.opacity(0.25), radius: 0, y: 4))
+            .overlay(Capsule().strokeBorder(.white, lineWidth: 3))
     }
 }

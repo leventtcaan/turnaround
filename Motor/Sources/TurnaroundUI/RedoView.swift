@@ -22,7 +22,7 @@ struct RedoView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text(words.say("ui.redo")).font(.system(.title2, design: .serif).weight(.bold))
+                        Text(words.say("ui.redo")).font(.system(.title2, design: .rounded).weight(.bold))
                         Spacer(minLength: 8)
                         TextButton(words.say("ui.close")) { dismiss() }.accessibilityIdentifier("close")
                     }
@@ -35,7 +35,7 @@ struct RedoView: View {
                             Button { withAnimation { open = open == t.id ? nil : t.id } } label: {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(words.say("ui.week", ["n": .n(t.week)]) + " · " + words.say("\(game.shop.id).\(t.scene)")).font(.small).foregroundStyle(Ink.faint)
-                                    Text(name(t, t.option)).font(.system(.body, design: .serif).weight(.semibold))
+                                    Text(name(t, t.option)).font(.system(.body, design: .rounded).weight(.semibold))
                                 }
                                 .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
                             }
@@ -43,10 +43,9 @@ struct RedoView: View {
                             if open == t.id {
                                 ForEach(t.others, id: \.self) { o in
                                     Button { if let r = game.rerun(t, to: o) { withAnimation { tried = Tried(turn: t, option: o, run: r); open = nil; page.scrollTo("top", anchor: .top) } } } label: {
-                                        Text(name(t, o)).font(.prose).multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).padding(.horizontal, 14)
-                                            .overlay(PenBox(seed: 3).stroke(Ink.ink.opacity(0.7), lineWidth: 1.1)).contentShape(Rectangle())
+                                        Text(name(t, o))
                                     }
-                                    .buttonStyle(.plain)
+                                    .buttonStyle(ChunkyButton())
                                 }
                             }
                         }
@@ -65,7 +64,7 @@ struct RedoView: View {
         let r = x.run
         return VStack(alignment: .leading, spacing: 10) {
             Text(words.say("ui.redo.was", ["what": .word(name(x.turn, x.turn.option))])).font(.prose)
-            Handwritten(text: words.say("ui.redo.instead", ["what": .word(name(x.turn, x.option))]), size: 21)
+            Lead(text: words.say("ui.redo.instead", ["what": .word(name(x.turn, x.option))]), size: 21)
             if let o = r.outcome { Text(words.say(o)).font(.prose).fixedSize(horizontal: false, vertical: true) }
             pair("ui.redo.week", ["n": .n(r.week)], words.money(r.before), words.money(r.after), better: r.after - r.before)
             pair(r.sold ? "ui.redo.end.sold" : "ui.redo.end", [:], words.money(r.endBefore), words.money(r.endAfter), better: r.endAfter - r.endBefore)
@@ -75,11 +74,11 @@ struct RedoView: View {
             }
             if !r.strangers.isEmpty { Text(words.say(r.strangers.count == 1 ? "ui.redo.stranger" : "ui.redo.strangers", ["n": .n(r.strangers.count)]) + " " + r.strangers.map { words.say("\(game.shop.id).\($0)") }.joined(separator: " · ")).font(.small).fixedSize(horizontal: false, vertical: true) }
             if store.open != "challenge", let g = game.changed(x.turn, to: x.option), !g.isOver {
-                Button(words.say("ui.redo.go")) { dismiss(); store.carryOn(g) }.buttonStyle(PenButton(loud: true)).padding(.top, 4)
+                Button(words.say("ui.redo.go")) { dismiss(); store.carryOn(g) }.buttonStyle(ChunkyButton(loud: true)).padding(.top, 4)
                 Text(words.say("ui.redo.go.about")).font(.small)
             }
         }
-        .foregroundStyle(Ink.ink).sticky(tilt: 0)
+        .foregroundStyle(Ink.ink).clue()
     }
     private func stamp(_ g: Game) -> String { words.say(g.state.owned ? "stamp.owned" : "stamp.\((g.state.ending ?? .handedOver).rawValue)") }
     private func pair(_ key: String, _ args: [String: Arg], _ a: String, _ b: String, better: Int) -> some View {
@@ -87,10 +86,10 @@ struct RedoView: View {
             Text(words.say(key, args)).font(.small)
             HStack(alignment: .firstTextBaseline) {
                 Text(a).frame(maxWidth: .infinity, alignment: .leading)
-                Text("→").font(.hand(22)).accessibilityHidden(true)
+                Text("→").font(.round(22)).accessibilityHidden(true)
                 Text(b).foregroundStyle(better > 0 ? Ink.green : better < 0 ? Ink.red : Ink.ink).frame(maxWidth: .infinity, alignment: .trailing)
             }
-            .font(.typed(20, bold: true, .title3)).lineLimit(1).minimumScaleFactor(0.5).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            .font(.figures(20, bold: true)).lineLimit(1).minimumScaleFactor(0.5).dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
         .accessibilityElement(children: .combine)
     }

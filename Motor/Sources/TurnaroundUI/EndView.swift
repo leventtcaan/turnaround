@@ -15,27 +15,29 @@ struct EndView: View {
     var body: some View {
         let r = game.report(), shop = game.shop.id
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
+            VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(words.say("shop.\(shop).name")).font(.system(.title2, design: .serif).weight(.bold))
-                    Stamp(text: words.say("stamp.\(r.ending.rawValue)"), good: r.ending == .saved).frame(maxWidth: .infinity)
-                    Text(words.say(game.endingText)).font(.system(.title3, design: .serif))
-                    if let d = game.deedText { Handwritten(text: words.say(d), size: 21, color: Ink.red) }
+                    Scenery(shop: shop, person: "bank", height: 230).saturation(r.ending == .saved ? 1 : 0.35)
+                        .overlay(alignment: .bottom) { Stamp(text: words.say("stamp.\(r.ending.rawValue)"), good: r.ending == .saved).padding(.horizontal, 20).offset(y: 20) }
+                        .padding(.horizontal, -18).padding(.top, -30).padding(.bottom, 20)
+                    Text(words.say("shop.\(shop).name")).font(.round(24))
+                    Text(words.say(game.endingText)).font(.system(.title3, design: .rounded))
+                    if let d = game.deedText { Lead(text: words.say(d), size: 21, color: Ink.red) }
                 }
                 section("ui.end.where") {
                     leak(r, r.cause, found: r.foundWeek, first: true)
                     if let s = r.second { leak(r, s, found: r.secondFound, first: false) }
                     chart
-                    Text(words.say("ui.end.leaked", ["a": .money(r.leaked)])).font(.typed(15, bold: true))
+                    Text(words.say("ui.end.leaked", ["a": .money(r.leaked)])).font(.figures(15, bold: true))
                     if let o = r.odd {
-                        Text(words.say("ui.end.odd")).font(.system(.body, design: .serif).weight(.bold)).padding(.top, 6)
+                        Text(words.say("ui.end.odd")).font(.system(.body, design: .rounded).weight(.bold)).padding(.top, 6)
                         Text(words.say("odd.\(shop).\(o)")).font(.prose)
                     }
                 }
                 if r.ending == .handedOver || r.ending == .bust { section("ui.end.way") { wayOut } }
                 section("ui.end.before") {
                     HStack { Spacer(); cell(words.say("ui.end.then")); cell(words.say("ui.end.now")) }.lineLimit(1).minimumScaleFactor(0.5)
-                        .font(.typed(13, .footnote)).foregroundStyle(Ink.faint)
+                        .font(.figures(13)).foregroundStyle(Ink.faint)
                     let rows = game.beforeAndAfter()
                     ForEach(rows, id: \.book) { x in compare(words.say("group.\(x.book)"), x.before, x.after) }
                     compare(words.say("ui.net"), rows.reduce(0) { $0 + $1.before }, rows.reduce(0) { $0 + $1.after }, strong: true)
@@ -44,29 +46,29 @@ struct EndView: View {
                 section("ui.end.card") {
                     ForEach(Array(r.lines.enumerated()), id: \.offset) { LedgerRow(label: words.say($1.what), value: $1.points, unit: .points) }
                     LedgerRow(label: words.say("ui.score"), value: r.score, unit: .points, strong: true)
-                    HStack { Spacer(); Text(r.grade).font(.hand(64, .largeTitle)).foregroundStyle(Ink.red).rotationEffect(.degrees(-5)).padding(14).overlay(PenLoop(seed: 8).stroke(Ink.red, lineWidth: 2)) }
+                    HStack { Spacer(); Text(r.grade).font(.system(size: 52, weight: .black, design: .rounded)).foregroundStyle(.white).frame(minWidth: 96, minHeight: 96).padding(4).background(Circle().fill(r.ending == .saved ? Ink.go : Ink.red)).overlay(Circle().strokeBorder(Ink.gold, lineWidth: 6)) }
                         .accessibilityElement(children: .combine).accessibilityLabel(words.say("ui.grade", ["g": .word(r.grade)]))
                 }
                 VStack(spacing: 11) {
-                    Button(words.say("ui.redo")) { redo = true }.buttonStyle(PenButton(loud: true)).accessibilityIdentifier("redo")
+                    Button(words.say("ui.redo")) { redo = true }.buttonStyle(ChunkyButton(loud: true)).accessibilityIdentifier("redo")
                     Text(words.say(game.state.rewritten ? "ui.redo.go.about" : "ui.redo.about")).font(.small).foregroundStyle(Ink.faint).multilineTextAlignment(.center)
                     if !game.state.rewritten { share(r) }
                     if store.open != "challenge" {
-                        Button(words.say("ui.again")) { store.leave(); store.start(shop, game.state.difficulty) }.buttonStyle(PenButton())
+                        Button(words.say("ui.again")) { store.leave(); store.start(shop, game.state.difficulty) }.buttonStyle(ChunkyButton())
                         Text(words.say("ui.again.about")).font(.small).foregroundStyle(Ink.faint)
                     }
-                    Button(words.say("ui.street")) { store.leave() }.buttonStyle(PenButton()).accessibilityIdentifier("street")
+                    Button(words.say("ui.street")) { store.leave() }.buttonStyle(ChunkyButton()).accessibilityIdentifier("street")
                 }
             }
-            .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.vertical, 30)
+            .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 18).padding(.vertical, 30)
         }
-        .foregroundStyle(Ink.ink).underTheClock().background(Desk())
+        .foregroundStyle(Ink.ink).underTheClock(game.shop.id).background(Desk(shop: game.shop.id))
         .sheet(isPresented: $redo) { RedoView(game: game) }
         .task(id: game.state.seed) { let g = game; way = await Task.detached(priority: .userInitiated) { g.wayOut() }.value }
     }
 
     private func section(_ key: String, @ViewBuilder _ body: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 9) { Handwritten(text: words.say(key), size: 24); body() }
+        VStack(alignment: .leading, spacing: 9) { Lead(text: words.say(key), size: 24); body() }.panel()
     }
     @ViewBuilder private var wayOut: some View {
         if let way {
@@ -74,7 +76,7 @@ struct EndView: View {
             ForEach(Array(way.enumerated()), id: \.offset) { _, c in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(words.say("ui.week", ["n": .n(c.week)]) + " · " + words.say("\(game.shop.id).\(c.scene)")).font(.small).foregroundStyle(Ink.faint)
-                    Text(words.say(c.option.isEmpty ? "ui.redo.nothing" : "\(game.shop.id).\(c.scene).\(c.option)")).font(.system(.body, design: .serif).weight(.semibold))
+                    Text(words.say(c.option.isEmpty ? "ui.redo.nothing" : "\(game.shop.id).\(c.scene).\(c.option)")).font(.system(.body, design: .rounded).weight(.semibold))
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -83,7 +85,7 @@ struct EndView: View {
     private func leak(_ r: Report, _ c: String, found: Int?, first: Bool) -> some View {
         let shop = game.shop.id
         return VStack(alignment: .leading, spacing: 4) {
-            Text(words.say(first ? "ui.end.first" : "ui.end.second", ["what": .word("cause.\(shop).\(c)")])).font(.system(.body, design: .serif).weight(.bold))
+            Text(words.say(first ? "ui.end.first" : "ui.end.second", ["what": .word("cause.\(shop).\(c)")])).font(.system(.body, design: .rounded).weight(.bold))
             Text(words.say("cause.\(shop).\(c).how")).font(.prose)
             Text(game.story(c).map { words.say($0) }.joined(separator: " ")).font(.small).foregroundStyle(found == nil ? Ink.red : Ink.green)
         }
@@ -92,11 +94,11 @@ struct EndView: View {
     private var chart: some View {
         let d = game.state.ledger.entries.filter { $0.book.hasPrefix("truth/") }
         return Chart(Array(d.enumerated()), id: \.offset) { _, e in
-            BarMark(x: .value("w", e.week), y: .value("a", -e.amount / 100), width: 13).foregroundStyle(e.book == "truth/\(game.state.cause)" ? Ink.red : Ink.ink.opacity(0.75))
+            BarMark(x: .value("w", e.week), y: .value("a", -e.amount / 100), width: 13).foregroundStyle(e.book == "truth/\(game.state.cause)" ? Ink.red : Ink.gold)
                 .accessibilityLabel(words.say(e.week == 0 ? "ui.oldownerweek" : "ui.week", ["n": .n(e.week)])).accessibilityValue(words.money(-e.amount))
         }
-        .chartXScale(domain: -1...(Game.weeks + 1)).chartXAxis { AxisMarks(values: [0] + game.shop.payments.keys.sorted() + [Game.weeks]) { AxisValueLabel(anchor: .top).font(.typed(11, .caption2)) } }
-        .chartYAxis { AxisMarks(values: .automatic(desiredCount: 3)) { v in AxisGridLine().foregroundStyle(Ink.rule); AxisValueLabel(words.number(v.as(Int.self) ?? 0)).font(.typed(11, .caption2)) } }
+        .chartXScale(domain: -1...(Game.weeks + 1)).chartXAxis { AxisMarks(values: [0] + game.shop.payments.keys.sorted() + [Game.weeks]) { AxisValueLabel(anchor: .top).font(.figures(11)) } }
+        .chartYAxis { AxisMarks(values: .automatic(desiredCount: 3)) { v in AxisGridLine().foregroundStyle(Ink.rule); AxisValueLabel(words.number(v.as(Int.self) ?? 0)).font(.figures(11)) } }
         .frame(height: 130).dynamicTypeSize(...DynamicTypeSize.xxxLarge).accessibilityLabel(words.say("ui.end.where"))
     }
     /// With very large text the two columns share the page; fixed ones grew wider than the phone.
@@ -107,11 +109,11 @@ struct EndView: View {
         // With very large text the name gets its own line above the two amounts.
         let layout = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
         return layout {
-            Text(label).font(strong ? .system(.body, design: .serif).weight(.bold) : .prose).lineLimit(3).minimumScaleFactor(1).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
+            Text(label).font(strong ? .system(.body, design: .rounded).weight(.bold) : .prose).lineLimit(3).minimumScaleFactor(1).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
             HStack(alignment: .firstTextBaseline) {
             Spacer(minLength: 0)
-            cell(words.money(a, signed: true)).font(.typed(14, bold: strong))
-            cell(words.money(b, signed: true)).font(.typed(14, bold: strong)).foregroundStyle(b > a ? Ink.green : b < a ? Ink.red : Ink.ink)
+            cell(words.money(a, signed: true)).font(.figures(14, bold: strong))
+            cell(words.money(b, signed: true)).font(.figures(14, bold: strong)).foregroundStyle(b > a ? Ink.green : b < a ? Ink.red : Ink.ink)
             }
             .fixedSize(horizontal: !type.isAccessibilitySize, vertical: false)
         }
@@ -122,7 +124,7 @@ struct EndView: View {
     @ViewBuilder private func share(_ r: Report) -> some View {
         let card = ShareCard(game: game, report: r, challenge: store.openChallenge).environment(\.words, words).environment(\.colorScheme, .light)
         if let img = render(card) {
-            ShareLink(item: img, preview: SharePreview(words.say("shop.\(game.shop.id).name"), image: img)) { Text(words.say("ui.share")) }.buttonStyle(PenButton())
+            ShareLink(item: img, preview: SharePreview(words.say("shop.\(game.shop.id).name"), image: img)) { Text(words.say("ui.share")) }.buttonStyle(ChunkyButton())
         }
     }
     @MainActor private func render(_ v: some View) -> Image? {
@@ -141,18 +143,18 @@ struct ShareCard: View {
     let game: Game, report: Report, challenge: Int?
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(words.say("ui.title")).font(.typed(14)).foregroundStyle(Ink.faint)
+            Scenery(shop: game.shop.id, person: game.shop.staff.first, height: 170).padding(.horizontal, -24).padding(.top, -24)
+            Text(words.say("ui.title")).font(.figures(14)).foregroundStyle(Ink.faint)
             HStack(spacing: 12) {
-                ShopMark(id: game.shop.id).frame(width: 46, height: 46)
-                Text(words.say("shop.\(game.shop.id).name")).font(.system(size: 25, weight: .bold, design: .serif))
+                Text(words.say("shop.\(game.shop.id).name")).font(.system(size: 25, weight: .bold, design: .rounded))
             }
-            Text(words.say("shop.\(game.shop.id).problem")).font(.system(size: 17, design: .serif))
-            if let challenge { Text(words.say("ui.challenge", ["n": .n(challenge)])).font(.hand(20)).foregroundStyle(Ink.red) }
+            Text(words.say("shop.\(game.shop.id).problem")).font(.system(size: 17, design: .rounded))
+            if let challenge { Text(words.say("ui.challenge", ["n": .n(challenge)])).font(.round(20)).foregroundStyle(Ink.red) }
             bars.frame(height: 92)
             HStack(alignment: .center) {
                 Stamp(text: words.say("stamp.\(report.ending.rawValue)"), good: report.ending == .saved)
                 Spacer()
-                VStack(spacing: 0) { Text(report.grade).font(.hand(46)).foregroundStyle(Ink.red); Text(words.number(report.score)).font(.typed(15, bold: true)) }
+                VStack(spacing: 0) { Text(report.grade).font(.system(size: 42, weight: .black, design: .rounded)).foregroundStyle(report.ending == .saved ? Ink.green : Ink.red); Text(words.number(report.score)).font(.figures(15, bold: true)) }
             }
         }
         .dynamicTypeSize(.large).foregroundStyle(Ink.ink).padding(24).frame(width: 340).background(Ink.sheet)
@@ -162,7 +164,7 @@ struct ShareCard: View {
         let last = max(1, game.state.lastClosedWeek), v = (0...last).map { game.figure("cash", week: $0)!.value }, top = max(1, v.map(abs).max()!)
         return HStack(alignment: .bottom, spacing: 5) {
             ForEach(Array(v.enumerated()), id: \.offset) { _, x in
-                Rectangle().fill(x < 0 ? Ink.red : Ink.ink.opacity(0.8)).frame(height: max(2, 92 * CGFloat(abs(x)) / CGFloat(top)))
+                RoundedRectangle(cornerRadius: 4).fill(x < 0 ? Ink.red : Look.of(game.shop.id).main).frame(height: max(2, 92 * CGFloat(abs(x)) / CGFloat(top)))
             }
         }
         .frame(maxHeight: .infinity, alignment: .bottom)

@@ -9,28 +9,33 @@ extension Phrasebook {
     func value(_ f: Figure) -> String { f.empty ? "–" : format(f.value, f.unit) }
 }
 
-struct Handwritten: View {
-    let text: String; var size: CGFloat = 20; var color = Ink.red
-    var body: some View { Text(text).font(.hand(size)).foregroundStyle(color).fixedSize(horizontal: false, vertical: true) }
+struct Lead: View {
+    let text: String; var size: CGFloat = 20; var color = Ink.ink
+    var body: some View { Text(text).font(.round(size)).foregroundStyle(color).fixedSize(horizontal: false, vertical: true) }
 }
 
 /// One option on a card: what you do, and what it surely costs.
 struct OptionRow: View {
     @Environment(\.words) private var words
-    let label: String, tag: PriceTag, seed: Int, act: () -> Void
+    let label: String, tag: PriceTag, act: () -> Void
     var body: some View {
         Button(action: act) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(label).font(.system(.body, design: .serif).weight(.semibold)).foregroundStyle(Ink.ink)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(label).font(.system(.body, design: .rounded).weight(.bold)).foregroundStyle(.white)
                 let t = words.tag(tag)
-                if !t.isEmpty { Text(t).font(.typed(13, .footnote)).foregroundStyle(tag.now < 0 || tag.weekly.contains { $0.amount < 0 } ? Ink.red : Ink.faint) }
+                if !t.isEmpty {
+                    Text(t).font(.figures(13, bold: true)).foregroundStyle(tag.now < 0 || tag.weekly.contains { $0.amount < 0 } ? Ink.red : Ink.ink)
+                        .padding(.horizontal, 9).padding(.vertical, 3).background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(.white))
+                }
             }
             .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
             .padding(.horizontal, 14).padding(.vertical, 8)
-            .background(Ink.paper).overlay(PenBox(seed: seed).stroke(Ink.ink.opacity(0.7), lineWidth: 1.1)).contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(OptionStyle())
     }
+}
+private struct OptionStyle: ButtonStyle {
+    func makeBody(configuration c: Configuration) -> some View { c.label.chunky(Ink.choice, pressed: c.isPressed) }
 }
 
 /// A line in the books: words on the left, money on the right.
@@ -49,14 +54,14 @@ struct LedgerRow: View {
     }
     private var left: some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(label).font(strong ? .system(.body, design: .serif).weight(.bold) : .prose).fixedSize(horizontal: false, vertical: true)
-            if let detail { Text(detail).font(.typed(12, .caption)).foregroundStyle(Ink.faint) }
+            Text(label).font(strong ? .system(.body, design: .rounded).weight(.bold) : .prose).fixedSize(horizontal: false, vertical: true)
+            if let detail { Text(detail).font(.figures(12)).foregroundStyle(Ink.faint) }
         }
         .foregroundStyle(Ink.ink)
     }
     private var right: some View {
         Text(unit == .money ? words.money(value, signed: signed) : words.format(value, unit))
-            .font(.typed(16, bold: strong)).foregroundStyle(unit == .money && value < 0 ? Ink.red : Ink.ink).lineLimit(1)
+            .font(.figures(16, bold: strong)).foregroundStyle(unit == .money && value < 0 ? Ink.red : Ink.ink).lineLimit(1)
     }
 }
 
@@ -71,18 +76,18 @@ struct WhySheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(words.say("figure.\(id)")).font(.system(.title2, design: .serif).weight(.bold))
+                    Text(words.say("figure.\(id)")).font(.system(.title2, design: .rounded).weight(.bold))
                     Spacer()
                     TextButton(words.say("ui.close")) { dismiss() }.accessibilityIdentifier("close")
                 }
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1) // a longer word would break beside the button
-                Text(words.value(f)).font(.typed(34, bold: true, .largeTitle)).foregroundStyle(f.unit == .money && f.value < 0 ? Ink.red : Ink.ink)
+                Text(words.value(f)).font(.figures(34, bold: true)).foregroundStyle(f.unit == .money && f.value < 0 ? Ink.red : Ink.ink)
                 Text(words.say("figure.\(id).about")).font(.prose).foregroundStyle(Ink.faint)
                 VStack(spacing: 0) {
                     ForEach(Array(f.lines.enumerated()), id: \.offset) { row($1, f) }
                     if f.kind == .ratio {
                         LedgerRow(label: words.say("ui.sum"), value: f.lines.reduce(0) { $0 + $1.amount }, unit: topUnit(f), strong: true)
-                        Handwritten(text: words.say("ui.dividedby"), size: 18).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 10)
+                        Lead(text: words.say("ui.dividedby"), size: 18).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 10)
                         ForEach(Array(f.over.enumerated()), id: \.offset) { row($1, f, over: true) }
                         LedgerRow(label: words.say("ui.sum"), value: f.over.reduce(0) { $0 + $1.amount }, unit: money(f.over) ? .money : .count, strong: true)
                     }
@@ -106,13 +111,13 @@ struct WhySheet: View {
         let points = (0...week).map { (w: $0, v: game.figure(id, week: $0)!.value) }
         let unit = game.figure(id, week: week)!.unit
         return VStack(alignment: .leading, spacing: 6) {
-            Handwritten(text: words.say("ui.weekbyweek"), size: 18)
+            Lead(text: words.say("ui.weekbyweek"), size: 18)
             Chart(points, id: \.w) { p in
                 LineMark(x: .value("w", p.w), y: .value("v", unit == .money ? p.v / 100 : p.v)).foregroundStyle(Ink.ink).lineStyle(.init(lineWidth: 1.6))
                 PointMark(x: .value("w", p.w), y: .value("v", unit == .money ? p.v / 100 : p.v)).foregroundStyle(p.w == week ? Ink.red : Ink.ink).symbolSize(p.w == week ? 60 : 26)
             }
-            .chartXScale(domain: 0...Game.weeks).chartXAxis { AxisMarks(values: Array(stride(from: 0, through: Game.weeks, by: 2))) { AxisValueLabel(anchor: .top).font(.typed(11, .caption2)) } }
-            .chartYAxis { AxisMarks(values: .automatic(desiredCount: 4)) { v in AxisGridLine().foregroundStyle(Ink.rule); AxisValueLabel(words.number(v.as(Int.self) ?? 0)).font(.typed(11, .caption2)) } }
+            .chartXScale(domain: 0...Game.weeks).chartXAxis { AxisMarks(values: Array(stride(from: 0, through: Game.weeks, by: 2))) { AxisValueLabel(anchor: .top).font(.figures(11)) } }
+            .chartYAxis { AxisMarks(values: .automatic(desiredCount: 4)) { v in AxisGridLine().foregroundStyle(Ink.rule); AxisValueLabel(words.number(v.as(Int.self) ?? 0)).font(.figures(11)) } }
             .chartYScale(domain: .automatic(includesZero: false)).frame(height: 150).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .accessibilityLabel(words.say("ui.weekbyweek"))
             .accessibilityValue(points.map { words.format($0.v, unit) }.joined(separator: ", "))
@@ -135,17 +140,17 @@ struct FindingNote: View {
     let shop: String, result: LookResult
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Handwritten(text: words.say("\(shop).\(result.id)"), size: 21, color: Ink.ink)
+            Lead(text: words.say("\(shop).\(result.id)"), size: 21, color: Ink.ink)
             ForEach(Array(result.finding.rows.enumerated()), id: \.offset) { _, r in
                 HStack(alignment: .firstTextBaseline) {
                     Text(words.say(r.label)).font(.small).fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 10)
-                    Text(words.format(r.value, r.unit)).font(.typed(16, bold: true)).lineLimit(1)
+                    Text(words.format(r.value, r.unit)).font(.figures(16, bold: true)).lineLimit(1)
                 }
                 .accessibilityElement(children: .combine)
             }
-            Text(words.say(result.finding.remark)).font(.system(.callout, design: .serif).italic()).padding(.top, 2)
+            Text(words.say(result.finding.remark)).font(.system(.callout, design: .rounded).weight(.semibold)).padding(.top, 2)
         }
-        .foregroundStyle(Ink.ink).padding(.top, 6).sticky().overlay(alignment: .top) { NoteHead(shop: shop).rotationEffect(.degrees(-0.7)) }
+        .foregroundStyle(Ink.ink).clue()
     }
 }
