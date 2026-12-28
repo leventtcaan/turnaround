@@ -590,6 +590,17 @@ final class EngineTests: XCTestCase {
         } } }
     }
 
+    /// The length of the game is said in one way only, from the data, never written out in a sentence.
+    func testNoSentenceWritesOutTheLengthOfTheGame() {
+        for language in ["en", "tr"] {
+            let book = Phrasebook(language: language)
+            for key in book.keys {
+                let t = book.text(key)!.lowercased()
+                for old in ["twelve weeks", "12 weeks", "week 12", "on iki hafta", "12 hafta", "12. hafta", "three months", "son üç ay"] { XCTAssertNil(t.range(of: "\\b" + NSRegularExpression.escapedPattern(for: old), options: .regularExpression), "\(language) \(key)") }
+            }
+        }
+    }
+
     /// An accusation without a measurement says so on the button, and stops saying so once there is one.
     func testAnUnprovenAccusationIsMarked() {
         var g = Game(shop: "pizza", seed: 5, difficulty: .normal, cause: "voids")

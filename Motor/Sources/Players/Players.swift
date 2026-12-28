@@ -200,7 +200,7 @@ private func caution(_ e: [Effect], _ s: GameState) -> Int {
     }
 }
 
-/// Rough worth in cents until week 12, the way a sensible player would guess it.
+/// Rough worth in cents until the last week, the way a sensible player would guess it.
 ///
 /// `blind` is a player who sees only what the button says: money and bills are read off the tag, the size of everything else is a guess
 /// that can be off by up to 70 percent, nobody tells them how an answer depends on trust, and what a promise will cost is not known.
@@ -237,7 +237,7 @@ private func worth(_ e: [Effect], _ g: Game, _ style: Player.Style, blind: Bool 
         case let .promise(_, _, c): return t + (g.shop.scene(c)!.options.map { worth($0.effects, g, style) }.max() ?? 0) * 9 / 10
         case let .unless(q, a): return t + (q(g.state) ? 0 : worth(a, g, style))
         case .broke: return t - 6_000 * care
-        case .pledge: return t - usd(300) // more to pay in week 12; no test player reaches for it
+        case .pledge: return t - usd(300) // more to pay in the last week; no test player reaches for it
         default: return t
         }
     }

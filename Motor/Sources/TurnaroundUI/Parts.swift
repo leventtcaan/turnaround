@@ -119,7 +119,7 @@ struct WhySheet: View {
     }
 }
 
-/// Twelve boxes, one ticked each Monday.
+/// A box for each week, one ticked each Monday.
 struct Calendar12: View {
     @Environment(\.words) private var words
     let week: Int, due: Set<Int>
