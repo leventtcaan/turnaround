@@ -43,6 +43,7 @@ extension Catalog {
             }
         },
         gone: ["gus": { $0.did("gus", "locks") }, "priya": { $0.did("hotel", "end") }, "nadia": { $0.did("nadia_leaves", "go") }],
+        withoutThem: ["handedOver"],
         simulate: { w in
             let bags = max(0, w.value("hotelbags")), hotel = bags * w.value("hotelload") / 10
             // Heavy hotel bags take machines away from people.

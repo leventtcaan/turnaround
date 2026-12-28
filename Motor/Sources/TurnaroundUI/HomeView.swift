@@ -10,6 +10,16 @@ public struct RootView: View {
                 if g.isOver { EndingGate(game: g) } else { WeekView(game: g).id(g.state.seed) }
             } else { HomeView() }
         }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if store.unsaved {
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    Text(store.words.say("ui.unsaved")).font(.small)
+                    Spacer(minLength: 0)
+                    Button(store.words.say("ui.unsaved.retry")) { store.save() }.font(.small.weight(.bold)).frame(minHeight: 44)
+                }
+                .foregroundStyle(Ink.red).padding(.horizontal, 22).background(Ink.sheet)
+            }
+        }
         .environment(store).environment(store.till).environment(\.words, store.words)
         .tint(Ink.ink)
         .task { await store.till.open() }

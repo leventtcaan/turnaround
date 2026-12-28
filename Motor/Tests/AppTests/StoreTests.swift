@@ -52,6 +52,24 @@ import XCTest
         XCTAssertNil(open().best(a.challenge.shop), "a challenge is not a normal best result")
     }
 
+    func testAChallengeFinishedAfterMidnightKeepsItsOwnWeek() {
+        let a = open(); a.today = Date(timeIntervalSince1970: 86_400 * 20_818) // a Friday
+        let number = a.challenge.number
+        a.startChallenge(); a.today = a.today.addingTimeInterval(86_400 * 5)
+        XCTAssertEqual(a.challenge.number, number + 1)
+        playToTheEnd(a)
+        XCTAssertEqual(a.openChallenge, number); XCTAssertNil(a.challengeResult, "the new week is still to be played")
+    }
+
+    func testAFullPhoneIsReportedAndNothingIsLost() throws {
+        try Data().write(to: dir) // a file where the folder should be: every write fails
+        let a = open(); a.start("pizza", .normal)
+        XCTAssertTrue(a.unsaved); XCTAssertNotNil(a.game)
+        try FileManager.default.removeItem(at: dir)
+        a.save()
+        XCTAssertFalse(a.unsaved); XCTAssertNotNil(open().unfinished("pizza"))
+    }
+
     func testReplaysBringCausesNotSeenYet() {
         let a = open(); var seen: [String] = []
         for _ in 0..<3 { a.start("pizza", .normal); seen.append(a.game!.state.cause); playToTheEnd(a); a.leave() }

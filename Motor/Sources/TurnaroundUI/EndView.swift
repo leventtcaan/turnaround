@@ -15,7 +15,7 @@ struct EndView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(words.say("shop.\(shop).name")).font(.system(.title2, design: .serif).weight(.bold))
                     Stamp(text: words.say("stamp.\(r.ending.rawValue)"), good: r.ending == .saved).frame(maxWidth: .infinity)
-                    Text(words.say("end.\(shop).\(r.ending == .saved && r.foundWeek == nil ? "savedblind" : r.ending.rawValue)")).font(.system(.title3, design: .serif))
+                    Text(words.say(game.endingText)).font(.system(.title3, design: .serif))
                 }
                 section("ui.end.where") {
                     leak(r, r.cause, found: r.foundWeek, first: true)
@@ -90,7 +90,7 @@ struct EndView: View {
     }
 
     @ViewBuilder private func share(_ r: Report) -> some View {
-        let card = ShareCard(game: game, report: r, challenge: store.open == "challenge" ? store.challenge.number : nil).environment(\.words, words).environment(\.colorScheme, .light)
+        let card = ShareCard(game: game, report: r, challenge: store.openChallenge).environment(\.words, words).environment(\.colorScheme, .light)
         if let img = render(card) {
             ShareLink(item: img, preview: SharePreview(words.say("shop.\(game.shop.id).name"), image: img)) { Text(words.say("ui.share")) }.buttonStyle(PenButton())
         }

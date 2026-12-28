@@ -13,10 +13,12 @@ public enum Gallery {
         var g = Game(shop: shop, seed: seed, difficulty: .normal)
         while !g.isOver, g.state.lastClosedWeek < weeks {
             if let l = g.legalLooks.first { g.apply(.look(l)) }
-            for c in g.openCards { let o = g.legalOptions(card: c.id); g.apply(.card(c.id, (o.first { !g.priceTag($0.effects).sells } ?? o[0]).id)) }
+            answer()
             if g.state.week > 1, let m = g.legalMoves.first { g.apply(.move(m.id, g.legalOptions(move: m.id)[0].id)) }
+            answer()
             g.apply(.endWeek)
         }
+        func answer() { while let c = g.openCards.first { let o = g.legalOptions(card: c.id); g.apply(.card(c.id, (o.first { !g.priceTag($0.effects).sells } ?? o[0]).id)) } }
         return g
     }
 

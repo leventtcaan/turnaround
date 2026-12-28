@@ -92,6 +92,7 @@ extension Phrasebook {
             p.append(w.weeks.map { say($0 == 1 ? how + ".once" : how + ".for", ["a": .money(abs(w.amount)), "n": .n($0)]) } ?? say(how, ["a": .money(abs(w.amount))]))
         }
         if t.rest != 0 { p.append(say("tag.rest", ["a": .money(t.rest)])) }
+        if t.favour != 0 { p.append(say("tag.favour", ["a": .money(t.favour)])) }
         if t.later { p.append(say("tag.later")) }
         if t.uncertain { p.append(say("tag.uncertain")) }
         return p.joined(separator: " · ")

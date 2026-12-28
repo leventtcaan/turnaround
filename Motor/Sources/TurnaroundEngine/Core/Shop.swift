@@ -148,6 +148,8 @@ public struct Shop: Sendable {
     public let blocked: @Sendable (GameState, String) -> Bool
     /// People who are no longer around, whatever they think of you.
     public let gone: [String: Test]
+    /// Endings that are told differently when the first of `people` has left.
+    public var withoutThem: [String] = []
     public let simulate: @Sendable (inout Week) -> Void
     public let cards: [Scene]
     public let moves: [Scene]
@@ -171,6 +173,7 @@ public struct Shop: Sendable {
     public var requiredKeys: [String] {
         var k = ["name", "sign", "problem", "intro", "ask", "tail"].map { "shop.\(id).\($0)" }
         for e in ["saved", "savedblind", "handedOver", "sold", "bust"] { k.append("end.\(id).\(e)") }
+        for e in withoutThem { k.append("end.\(id).\(e).gone") }
         for c in causes { k += ["cause.\(id).\(c)", "cause.\(id).\(c).how", "truth.\(id).\(c)", "odd.\(id).\(c)"] }
         for p in people { k += ["person.\(id).\(p)", "person.\(id).\(p).role", "fate.\(id).\(p).good", "fate.\(id).\(p).same", "fate.\(id).\(p).bad"] }
         for p in gone.keys { k.append("fate.\(id).\(p).gone") }
@@ -201,6 +204,6 @@ public struct Shop: Sendable {
 }
 
 public enum Catalog {
-    public static let shops: [Shop] = [pizza, laundry, books, gym]
+    public static let shops: [Shop] = [pizza, laundry, books, gym, florist]
     public static func shop(_ id: String) -> Shop { shops.first { $0.id == id }! }
 }

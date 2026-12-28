@@ -67,8 +67,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
 }
 @MainActor func ending() {
     let r = g.report()
-    let key = r.ending == .saved && r.foundWeek == nil ? "savedblind" : r.ending.rawValue
-    print("=== THE END: \(r.ending.rawValue) · cash \(b.money(g.cash)) of \(b.money(g.bankDemand)) ===\n\(b.say("end.\(shop).\(key)"))")
+    print("=== THE END: \(r.ending.rawValue) · cash \(b.money(g.cash)) of \(b.money(g.bankDemand)) ===\n\(b.say(g.endingText))")
     print("\nWHERE THE MONEY WENT: \(b.say("cause.\(shop).\(r.cause)")). \(b.say("cause.\(shop).\(r.cause).how")) The leaks took \(b.money(r.leaked)) while you were here.")
     for l in r.lines { print("  \(l.points)  \(b.say(l.what))") }
     print("  = \(r.score)  grade \(r.grade)")

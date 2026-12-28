@@ -22,6 +22,8 @@ public final class Store {
         var games: [String: GameState] = [:]
         var finished: [Finished] = []
         var learned = false
+        /// The week the open challenge belongs to; it may be finished after midnight on Sunday.
+        var challenge: Int?
 
         init() {}
         /// Results must survive any change to the rules, so each part is read on its own and a game that no longer fits is dropped alone.
@@ -30,6 +32,7 @@ public final class Store {
             rules = (try? c.decode(Int.self, forKey: .rules)) ?? 0
             finished = (try? c.decode([Finished].self, forKey: .finished)) ?? []
             learned = (try? c.decode(Bool.self, forKey: .learned)) ?? !finished.isEmpty
+            challenge = try? c.decode(Int.self, forKey: .challenge)
             games = rules == Store.rules ? (try? c.decode([String: GameState].self, forKey: .games)) ?? [:] : [:]
         }
     }
@@ -52,10 +55,16 @@ public final class Store {
         }
     }
 
-    private func save() {
-        guard let url, let d = try? JSONEncoder().encode(file) else { return }
-        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try? d.write(to: url, options: .atomic)
+    /// The phone refused the last write, usually because it is full. Nothing is lost while the app stays open, and the player is told.
+    private(set) var unsaved = false
+
+    func save() {
+        guard let url else { return }
+        do {
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try JSONEncoder().encode(file).write(to: url, options: .atomic)
+            unsaved = false
+        } catch { unsaved = true }
     }
 
     // MARK: games
@@ -90,7 +99,7 @@ public final class Store {
     }
 
     private func record(_ g: Game) {
-        let r = g.report(), number = open == "challenge" ? challenge.number : nil
+        let r = g.report(), number = open == "challenge" ? file.challenge ?? challenge.number : nil
         file.finished.append(Finished(id: "\(g.state.shop)-\(g.state.seed)-\(file.finished.count)", shop: g.state.shop, difficulty: g.state.difficulty,
                                       cause: g.state.cause, ending: r.ending, score: r.score, grade: r.grade, challenge: number,
                                       found: g.state.found.keys.filter { g.state.closed[$0] != nil }.sorted()))
@@ -115,8 +124,12 @@ public final class Store {
     func startChallenge() {
         let c = challenge
         if unfinished("challenge")?.seed != c.seed { file.games["challenge"] = Game(shop: c.shop, seed: c.seed, difficulty: .normal).state }
+        file.challenge = c.number
         open = "challenge"; save()
     }
+
+    /// The number of the challenge that is on the table, not of the week it happens to be read in.
+    var openChallenge: Int? { open == "challenge" ? file.challenge ?? challenge.number : nil }
 
     // MARK: what is on the shelf
 

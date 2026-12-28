@@ -250,8 +250,8 @@ tr: Posta
 en: Count the books
 tr: Kitapları say
 # books.inventory.body
-en: What came in, what went out, and how. It takes a whole evening. From now on Harriet keeps the count.
-tr: Ne girdi, ne çıktı, nasıl çıktı. Bütün akşamı alıyor. Bundan sonra sayımı Harriet tutacak.
+en: What came in, what went out, and how. It takes a whole evening. From now on the shop keeps the count.
+tr: Ne girdi, ne çıktı, nasıl çıktı. Bütün akşamı alıyor. Bundan sonra sayım düzenli tutulacak.
 # books.inventory.in
 en: Books delivered last week
 tr: Geçen hafta gelen kitap
@@ -379,8 +379,8 @@ tr: Dokuzuncu maddede kira "makul olacaktır" yazıyor. Bir daha, yavaşça okuy
 en: Turn the lamps off one by one
 tr: Lambaları tek tek kapat
 # books.meter.body
-en: Watch the meter while Harriet complains.
-tr: Harriet söylenirken sen sayaca bak.
+en: Watch the meter while somebody complains about the dark.
+tr: Biri karanlıktan yakınırken sen sayaca bak.
 # books.meter.bill
 en: Heating and light, a week
 tr: Haftalık ısıtma ve ışık
@@ -1371,3 +1371,6 @@ tr: Perşembe oradayım! Öğle yemeği? Kataloğu getiririm! Dokuz yüz sayfa!
 # books.janet.returns.again
 en: Call Janet again, with the box count
 tr: Kutu sayısıyla Janet'i yeniden ara
+# end.books.handedOver.gone
+en: It falls short by about a shelf and a half. The bank gives the keys to a couple who want to add wine. They keep the ladder.
+tr: Bir buçuk raf kadar eksik kalıyor. Banka anahtarları şarap da satmak isteyen bir çifte veriyor. Merdiveni tutuyorlar.

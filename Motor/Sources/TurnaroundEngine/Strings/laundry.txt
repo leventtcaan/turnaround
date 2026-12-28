@@ -156,8 +156,8 @@ tr: Dokuz numaralı kurutucu akşamları çoğunlukla boş.
 en: Loads washed by customers
 tr: Müşterilerin yıkadığı makine
 # laundry.line.loads.service
-en: Loads Nadia washed for people
-tr: Nadia'nın müşteri için yıkadığı makine
+en: Loads washed for people
+tr: Müşteri için yıkanan
 # laundry.line.loads.hotel
 en: Loads from the hotel
 tr: Otelden gelen makine
@@ -171,8 +171,8 @@ tr: Sayaçlara göre kutularda olması gereken
 en: What was in the boxes
 tr: Kutulardan çıkan
 # laundry.line.sales.coins
-en: Coins, as brought in by Gus
-tr: Gus'ın getirdiği bozuk para
+en: Coins, as brought in
+tr: Getirilen bozuk para
 # laundry.line.sales.service
 en: Wash and fold, per bag
 tr: Yıka, kurut, katla, torba başına
@@ -280,8 +280,8 @@ tr: Tamir
 en: Read the counters
 tr: Sayaçları oku
 # laundry.counters.body
-en: Every machine counts its own loads, and there is a water meter in the cupboard. From now on Nadia writes them down.
-tr: Her makine kendi yıkamasını sayıyor, dolapta da bir su sayacı var. Bundan sonra Nadia not alacak.
+en: Every machine counts its own loads, and there is a water meter in the cupboard. From now on somebody writes them down.
+tr: Her makine kendi yıkamasını sayıyor, dolapta da bir su sayacı var. Bundan sonra not alınacak.
 # laundry.counters.loads
 en: Loads last week
 tr: Geçen haftaki yıkama
@@ -1116,8 +1116,8 @@ tr: Dükkânın en iyi parası; yeter ki daha çok iş ve katlayacak biri olsun.
 en: Pick up and deliver by van
 tr: Arabayla al, arabayla götür
 # laundry.round.van.after
-en: Nadia drives. She knows everyone's floor and everyone's dog.
-tr: Nadia kullanıyor. Herkesin katını ve köpeğini biliyor.
+en: The driver soon knows everyone's floor and everyone's dog.
+tr: Şoför kısa sürede herkesin katını ve köpeğini öğreniyor.
 # laundry.round.shops
 en: Leave cards in the shops, a dollar off
 tr: Dükkânlara kart bırak, bir dolar indirimli
@@ -1281,3 +1281,6 @@ tr: Tartıyla Priya'ya geri dön
 # laundry.gus.settle.again
 en: Go back to Gus with the two boxes
 tr: İki kutuyla Gus'a geri dön
+# end.laundry.handedOver.gone
+en: It is short by not very much. The bank hands the keys to two sisters who already own a laundry across the river. They ask you what the switch by the back door does, and you tell them you never found out.
+tr: Az bir şey eksik kaldı. Banka anahtarları nehrin karşısında çamaşırhanesi olan iki kız kardeşe veriyor. Arka kapının yanındaki düğmenin ne işe yaradığını soruyorlar, sen de hiç öğrenemediğini söylüyorsun.

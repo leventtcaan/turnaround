@@ -42,6 +42,7 @@ extension Catalog {
             }
         },
         gone: ["harriet": { $0.did("harriet_leaves", "go") }, "janet": { $0.did("janet", "switch") }],
+        withoutThem: ["handedOver"],
         simulate: { w in
             let served = w.crowd(room: nil, noise: w.value("noise"))
             let parcels = w.crowd("parcels", base: "parcels", room: nil, noise: 60, word: 3)

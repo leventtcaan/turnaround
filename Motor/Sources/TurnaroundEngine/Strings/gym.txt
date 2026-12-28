@@ -244,8 +244,8 @@ tr: Makine kirası
 en: Stand at the door with a clipboard
 tr: Elinde listeyle kapıda dur
 # gym.clipboard.body
-en: Count people, payments and machines for a week. From now on Dana keeps the clipboard, and enjoys it.
-tr: Bir hafta insanları, ödemeleri, makineleri say. Bundan sonra listeyi Dana tutacak, hem de zevkle.
+en: Count people, payments and machines for a week. From now on the clipboard hangs by the door.
+tr: Bir hafta insanları, ödemeleri, makineleri say. Bundan sonra liste kapının yanında asılı.
 # gym.clipboard.members
 en: Members who trained
 tr: Çalışmaya gelen üye
@@ -1026,8 +1026,8 @@ tr: Çekilemeyen ödemeler
 en: The system tries once, writes a red line and gives up. It has never told anyone about the red lines.
 tr: Sistem bir kez deniyor, kırmızı bir satır yazıp vazgeçiyor. Kırmızı satırlardan da kimseye bahsetmiyor.
 # gym.payments.call
-en: Dana calls everyone on the list
-tr: Dana listedeki herkesi arasın
+en: The front desk calls everyone on the list
+tr: Ön büro listedeki herkesi arasın
 # gym.payments.call.after.yes
 en: Most are mortified and pay on the phone. A few had not been here since spring and had been feeling guilty about it for free.
 tr: Çoğu mahcup olup telefonda ödüyor. Birkaçı bahardan beri gelmemiş, bedavaya vicdan azabı çekiyormuş.
@@ -1173,8 +1173,8 @@ tr: Cam kapaklı bir dolap
 en: You can see the cold. People stand in front of it, breathing.
 tr: Soğuk dışarıdan görünüyor. İnsanlar önünde durup nefes alıyor.
 # gym.bar.own
-en: Dana mixes them fresh
-tr: Dana taze taze yapsın
+en: The front desk mixes them fresh
+tr: Ön büro taze taze yapsın
 # gym.bar.own.after
 en: There is a peanut one called the Bernice. It holds you up.
 tr: Fıstıklı bir tane var, adı Bernice. İnsanı ayakta tutuyor.

@@ -14,6 +14,8 @@ func randomGame(_ shop: String, seed: UInt64, difficulty: Difficulty, eachWeek: 
         if g.canMove, dice.chance(800), let m = g.legalMoves.isEmpty ? nil : dice.pick(g.legalMoves) {
             play(.move(m.id, dice.pick(g.legalOptions(move: m.id)).id))
         }
+        while let c = g.openCards.first { play(.card(c.id, dice.pick(g.legalOptions(card: c.id)).id)); if g.isOver { break } }
+        if g.isOver { break }
         play(.endWeek)
         eachWeek(g)
     }
@@ -279,16 +281,85 @@ final class EngineTests: XCTestCase {
                 _ = randomGame(shop.id, seed: s, difficulty: .normal) { g in
                     guard !g.isOver else { return }
                     let last = g.state.lastClosedWeek, next = g.nextPayment.week
-                    let usual = g.figure("usual", week: last)!.value - g.state.ledger.sum(["cash/loan"], week: last)
+                    let usual = g.figure("usual", week: last)!.value - g.state.ledger.sum(["cash/loan"], week: last) + (last <= Shop.tailWeeks ? shop.tail : 0)
                     var cash = g.cash, debts = g.state.debts
                     for w in (last + 1)...next {
-                        cash += usual
+                        cash += usual - (w <= Shop.tailWeeks ? shop.tail : 0)
                         for i in debts.indices where debts[i].left > 0 && debts[i].from <= w { cash -= debts[i].amount; debts[i].left -= 1 }
                     }
                     if next == Game.weeks { cash -= debts.reduce(0) { $0 + $1.amount * $1.left } }
                     XCTAssertEqual(g.outlook, cash, "\(shop.id) \(s) week \(last)")
                 }
             }
+        }
+    }
+
+    /// The bank counts at the end of week 12. A bill for something done that week must come before, not in a week 13 that never happens.
+    func testNothingIsPutOffPastTheLastWeek() {
+        for (shop, move, option, card) in [("pizza", "vic", "switch", "notice"), ("pizza", "danny", "fire", "lawyer"), ("florist", "grace", "stop", "claim")] {
+            var seen = 0
+            for s in UInt64(1)...40 {
+                var rich = Game(shop: shop, seed: s, difficulty: .normal).state
+                rich.post("cash/oneoff", usd(40_000), Phrase("line.rent")) // enough to see week 12
+                var g = Game(state: rich)
+                while !g.isOver {
+                    while let c = g.openCards.first { let o = g.legalOptions(card: c.id); g.apply(.card(c.id, (o.first { $0.id != "sell" } ?? o[0]).id)) }
+                    if g.state.week == Game.weeks, g.apply(.move(move, option)) {
+                        XCTAssertTrue(g.openCards.contains { $0.id == card }, "\(shop) \(card)")
+                        XCTAssertFalse(g.apply(.endWeek), "the bill has to be answered first"); seen += 1
+                        break
+                    }
+                    g.apply(.endWeek)
+                }
+            }
+            XCTAssertGreaterThan(seen, 3, shop)
+        }
+        for shop in Catalog.shops { for s in seeds {
+            let g = randomGame(shop.id, seed: s, difficulty: .normal) { _ in }.0
+            XCTAssertTrue(g.state.agenda.allSatisfy { a in a.week <= Game.weeks || g.state.ending != .saved }, "\(shop.id) \(s)")
+        } }
+    }
+
+    /// What Danny is told is what the roll showed.
+    func testDannyHearsTheNumberFromTheRoll() {
+        var g = Game(shop: "pizza", seed: 5, difficulty: .normal, cause: "voids")
+        func answer() { while let c = g.openCards.first { g.apply(.card(c.id, g.legalOptions(card: c.id)[0].id)) } }
+        answer(); XCTAssertTrue(g.apply(.look("tillroll"))); XCTAssertTrue(g.apply(.endWeek)); answer()
+        XCTAssertTrue(g.apply(.move("danny", "talk")))
+        let n = g.state.looks[0].finding.rows[2].value
+        XCTAssertGreaterThan(n, 20); XCTAssertEqual(g.state.history.last!.outcome.args["n"], .n(n))
+    }
+
+    /// The report must not count the same dollar for two leaks: dearer cheese belongs to the cheese man.
+    func testLeaksDoNotOverlap() {
+        for s in UInt64(1)...60 {
+            var g = Game(shop: "pizza", seed: s, difficulty: .normal, cause: "deal")
+            while !g.isOver {
+                while let c = g.openCards.first { let o = g.legalOptions(card: c.id); g.apply(.card(c.id, (o.first { $0.id != "sell" } ?? o[0]).id)) }
+                g.apply(.endWeek)
+            }
+            guard g.state.second == "cheese" else { continue }
+            let l = g.state.ledger, w = g.state.secondWeek
+            guard w <= g.state.lastClosedWeek else { continue }
+            func perBox(_ w: Int) -> Int { l.sum(["truth/deal"], week: w) / max(1, l.sum(["boxes"], week: w)) }
+            XCTAssertEqual(perBox(w), perBox(w - 1), accuracy: usd(1), "seed \(s)")
+        }
+    }
+
+    /// Nobody who has left is on the payroll or in the last letter.
+    func testTheBooksForgetWhoLeft() {
+        for shop in Catalog.shops {
+            var seen = 0
+            for s in UInt64(1)...150 {
+                let g = randomGame(shop.id, seed: s, difficulty: .normal) { _ in }.0
+                let lead = shop.people[0]
+                guard g.isGone(lead), let w = g.state.history.first(where: { $0.scene.hasSuffix("_leaves") })?.week else { continue }
+                seen += 1
+                let name = Phrasebook(language: "en").say("person.\(shop.id).\(lead)").split(separator: " ")[0]
+                for e in g.state.ledger.entries where e.week >= w && e.book == "cash/wages/\(lead)" && e.why.args.isEmpty { XCTAssertEqual(e.why.key, "line.wage.new") }
+                XCTAssertFalse(Phrasebook(language: "en").say(g.endingText).contains(name), "\(shop.id) \(g.endingText)")
+            }
+            XCTAssertGreaterThan(seen, 2, shop.id)
         }
     }
 

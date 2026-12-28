@@ -280,3 +280,9 @@ tr: şartların gerisi sonra belli olacak
 # group.rest
 en: Instalments, paid off at the end
 tr: Sonda kapatılan taksitler
+# line.wage.new
+en: The new hire
+tr: Yerine gelen
+# tag.favour
+en: {a} stays in the till if they say yes
+tr: kabul ederse {a} kasada kalır

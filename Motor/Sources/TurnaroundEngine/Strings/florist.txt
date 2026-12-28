@@ -1,0 +1,1367 @@
+# shop.florist.name
+en: Kaplan Flowers
+tr: Kaplan Çiçekçilik
+# shop.florist.sign
+en: Say it. We'll wrap it.
+tr: Sen söyle, biz saralım.
+# shop.florist.problem
+en: Empty shelves on Friday. Empty account on Monday.
+tr: Cuma raflar boş. Pazartesi kasa boş.
+# shop.florist.intro
+en: A narrow shop between a pharmacy and a church, which covers most occasions. The last owner gave credit to grooms, widowers and anyone who cried.
+tr: Bir eczaneyle bir kilisenin arasında dar bir dükkân; hayattaki çoğu gün için uygun yer. Eski sahibi damatlara, dullara ve ağlayan herkese veresiye yazarmış.
+# shop.florist.ask
+en: You sell everything that lives. What is dying?
+tr: Canlı olan her şeyi satıyorsun. Peki ne ölüyor?
+# shop.florist.tail
+en: Old owner's Sunday market stall, ends after week 3
+tr: Eski sahibin pazar tezgâhı, 3. haftadan sonra bitiyor
+# cause.florist.weddings
+en: The Full Garden
+tr: Bahçe Paketi
+# cause.florist.weddings.how
+en: A brochure from years ago offers "The Full Garden": an arch, sixteen tables, four hundred stems, one small price. Brides kept finding it. Each wedding cost more than it paid. The clue was the cost against the price.
+tr: Yıllar önceki bir broşürde "Bahçe Paketi" var: bir kemer, on altı masa, dört yüz dal, küçücük bir fiyat. Gelinler onu bulmaya devam etti. Her düğün kazandırdığından fazlasını götürdü. İpucu maliyetin fiyata oranıydı.
+# cause.florist.cold
+en: The cold room at night
+tr: Gece ısınan soğuk oda
+# cause.florist.cold.how
+en: The door seal was torn and the motor gave up around midnight. By morning it was cold again and nobody knew. The flowers knew. The clue was the bin: a quarter of what you bought.
+tr: Kapının lastiği yırtılmıştı, motor da gece yarısı pes ediyordu. Sabaha oda yine soğuk oluyor, kimse anlamıyordu. Çiçekler anlıyordu. İpucu çöptü: aldığın çiçeğin dörtte biri.
+# cause.florist.van
+en: The van's other journeys
+tr: Kamyonetin öbür yolculukları
+# cause.florist.van.how
+en: You pay the van by the kilometre. Three nights a week Jonah drove his sister to a hospital two hours away. He had been trying to tell you since the day you came. The clue was kilometres per delivery.
+tr: Kamyonetin parasını kilometreyle ödüyorsun. Jonah haftada üç gece kız kardeşini iki saat ötedeki hastaneye götürüyordu. Geldiğin günden beri söylemeye çalışıyordu. İpucu teslimat başına kilometreydi.
+# truth.florist.weddings
+en: Lost on every Full Garden
+tr: Her Bahçe Paketi'nde verilen zarar
+# missed.florist.weddings
+en: And {a} those weddings would have earned at an honest price.
+tr: Ayrıca o düğünler doğru fiyatla {a} kazandırırdı.
+# truth.florist.cold
+en: Flowers that died in the night
+tr: Gece ölen çiçekler
+# truth.florist.van
+en: Kilometres that were not deliveries
+tr: Teslimat olmayan kilometreler
+# odd.florist.weddings
+en: One bride wanted peonies in December. You paid for a small aeroplane of peonies and still came out ahead.
+tr: Bir gelin aralıkta şakayık istedi. Küçük bir uçak dolusu şakayık parası ödedin, yine de kârlı çıktın.
+# odd.florist.cold
+en: One bucket of tulips kept drooping. Tulips do that. It is their personality.
+tr: Bir kova lale hep boynunu büküyordu. Laleler böyledir, huyları bu.
+# odd.florist.van
+en: Jonah drives Mrs. Kaplan home when it rains. It is six kilometres and worth every one.
+tr: Jonah yağmurda Bayan Kaplan'ı evine bırakıyor. Altı kilometre, her birine değer.
+# end.florist.saved
+en: Claire counts the money between two buckets of lilies and sneezes the whole way through. At the door she turns around. "Who do I buy flowers for if it's for me?" she asks. Same as anyone, you tell her. She takes the yellow ones.
+tr: Claire parayı iki kova zambağın arasında sayıyor, baştan sona hapşırıyor. Kapıda dönüyor. "Kendime çiçek alacaksam ne diyeceğim?" diye soruyor. Herkes ne diyorsa onu, diyorsun. Sarıları alıyor.
+# end.florist.savedblind
+en: You paid. Something in here is still wilting, and all you have done is buy more water.
+tr: Ödedin. Burada bir şey hâlâ soluyor, senin yaptığın yalnızca suyunu tazelemek.
+# end.florist.handedOver
+en: It falls short by a few bouquets. The bank gives the keys to a man who sells silk flowers. They look exactly right. People lean in to smell them and lean back again.
+tr: Birkaç buket eksik kalıyor. Banka anahtarları yapma çiçek satan bir adama veriyor. Tıpkı gerçek gibiler. İnsanlar koklamak için eğiliyor, sonra doğruluyor.
+# end.florist.sold
+en: The pharmacy takes down the wall. On your last evening you give what is left to whoever walks past, and a bus is late because of it.
+tr: Eczane duvarı kaldırıyor. Son akşam kalan çiçekleri önünden geçene dağıtıyorsun, bir otobüs bu yüzden gecikiyor.
+# end.florist.bust
+en: You lock the door with the flowers still inside. For nine days they go on opening.
+tr: Çiçekler içerideyken kapıyı kilitliyorsun. Dokuz gün boyunca açmaya devam ediyorlar.
+# person.florist.mei
+en: Mei Tanaka
+tr: Mei Tanaka
+# person.florist.mei.role
+en: Binds every bouquet, talks to the difficult ones
+tr: Bütün buketleri o bağlıyor, zor olanlarla konuşuyor
+# person.florist.jonah
+en: Jonah Reed
+tr: Jonah Reed
+# person.florist.jonah.role
+en: Drives the van, carries the condolences
+tr: Kamyoneti kullanıyor, taziyeleri taşıyor
+# person.florist.pieter
+en: Pieter de Vos
+tr: Pieter de Vos
+# person.florist.pieter.role
+en: Wholesaler, awake since three
+tr: Toptancı, saat üçten beri ayakta
+# person.florist.grace
+en: Grace Obi
+tr: Grace Obi
+# person.florist.grace.role
+en: Plans weddings, sends you the brides
+tr: Düğün organizatörü, gelinleri sana yolluyor
+# person.florist.kaplan
+en: Ruth Kaplan
+tr: Ruth Kaplan
+# person.florist.kaplan.role
+en: Founded the shop, owns the building, buys one rose a day
+tr: Dükkânı kurmuş, bina onun, her gün bir gül alıyor
+# fate.florist.mei.good
+en: Mei has put a stool by the bench and a radio on the shelf. She hums along to it a little late.
+tr: Mei tezgâhın yanına bir tabure, rafa bir radyo koydu. Şarkılara hafif geç eşlik ediyor.
+# fate.florist.mei.same
+en: Mei cuts forty stems a minute and has never once looked at her hands.
+tr: Mei dakikada kırk dal kesiyor, bir kez bile ellerine bakmıyor.
+# fate.florist.mei.bad
+en: The bouquets are perfect and every one of them leans slightly away from you.
+tr: Buketler kusursuz ve hepsi senden azıcık uzağa eğiliyor.
+# fate.florist.mei.gone
+en: Mei teaches flower arranging at the evening school. There is a waiting list and you are on it.
+tr: Mei akşam okulunda çiçek düzenleme öğretiyor. Bekleme listesi var, sen de listedesin.
+# fate.florist.jonah.good
+en: Jonah's sister came in on Saturday, on her own feet, to see where the van lives.
+tr: Jonah'nın kız kardeşi cumartesi günü kendi ayağıyla geldi, kamyonetin nerede yaşadığını görmek istemiş.
+# fate.florist.jonah.same
+en: Jonah still rings the bell and takes two steps back, so that the flowers are the first thing they see.
+tr: Jonah hâlâ zili çalıp iki adım geri çekiliyor; ilk gördükleri çiçek olsun diye.
+# fate.florist.jonah.bad
+en: Jonah leaves the flowers on the step now. He used to wait for the door.
+tr: Jonah artık çiçekleri eşiğe bırakıyor. Eskiden kapının açılmasını beklerdi.
+# fate.florist.jonah.gone
+en: Jonah drives an ambulance. He says it is the same thing with less wrapping.
+tr: Jonah ambulans kullanıyor. Aynı iş, yalnız ambalajı az, diyor.
+# fate.florist.pieter.good
+en: Pieter keeps back a box for you at three in the morning and writes your name on it, spelled correctly.
+tr: Pieter gece üçte sana bir kutu ayırıyor, üstüne adını yazıyor, doğru yazıyor.
+# fate.florist.pieter.same
+en: Pieter says the tulips are "tired". Pieter is tired. The tulips are fine.
+tr: Pieter laleler "yorgun" diyor. Yorgun olan Pieter. Lalelerin bir şeyi yok.
+# fate.florist.pieter.bad
+en: Pieter gives you the box from underneath.
+tr: Pieter sana alttaki kutuyu veriyor.
+# fate.florist.grace.good
+en: Grace is getting married herself. She has asked for something small and will not say why she is laughing.
+tr: Grace kendisi evleniyor. Küçük bir şey istemiş, neden güldüğünü söylemiyor.
+# fate.florist.grace.same
+en: Grace still says "it's their special day" about every single day of the week.
+tr: Grace haftanın her günü için "bu onların özel günü" demeye devam ediyor.
+# fate.florist.grace.bad
+en: Grace sends the brides to a man with a warehouse. She sends you the ones who change their minds.
+tr: Grace gelinleri deposu olan bir adama yolluyor. Fikrini değiştirenleri de sana.
+# fate.florist.grace.gone
+en: Grace uses silk now. She says nobody cries on them any more.
+tr: Grace artık yapma çiçek kullanıyor. Kimse üstlerine ağlamıyor diyor.
+# fate.florist.kaplan.good
+en: Mrs. Kaplan has started taking two roses. She will not say who the second one is for.
+tr: Bayan Kaplan artık iki gül alıyor. İkincisinin kime olduğunu söylemiyor.
+# fate.florist.kaplan.same
+en: Mrs. Kaplan moves one stem in the window every morning and goes home satisfied.
+tr: Bayan Kaplan her sabah vitrinde bir dalın yerini değiştirip içi rahat eve dönüyor.
+# fate.florist.kaplan.bad
+en: Mrs. Kaplan buys her rose at the supermarket and carries it past your window, slowly.
+tr: Bayan Kaplan gülünü marketten alıp vitrininin önünden ağır ağır geçiyor.
+
+# florist.line.bought
+en: Stems bought from Pieter
+tr: Pieter'den alınan dal
+# florist.line.binned
+en: Stems thrown away
+tr: Çöpe giden dal
+# florist.line.weddings
+en: Weddings
+tr: Düğün
+# florist.line.km
+en: Kilometres on the van
+tr: Kamyonetin yaptığı kilometre
+# florist.line.sales.shop
+en: Bouquets over the counter
+tr: Tezgâhtan satılan buket
+# florist.line.sales.delivery
+en: Bouquets delivered
+tr: Adrese giden buket
+# florist.line.sales.weddings
+en: Weddings
+tr: Düğünler
+# florist.line.stems
+en: Pieter, flowers for the shop
+tr: Pieter, dükkân için çiçek
+# florist.line.stems.weddings
+en: Pieter, flowers for weddings
+tr: Pieter, düğünler için çiçek
+# florist.line.van
+en: Van lease, by the kilometre
+tr: Kamyonet kirası, kilometreyle
+# florist.line.courier
+en: Courier, per delivery
+tr: Kurye, teslimat başına
+# florist.line.wage.mei
+en: Mei
+tr: Mei
+# florist.line.wage.jonah
+en: Jonah
+tr: Jonah
+# florist.line.wage.helper
+en: Shop help
+tr: Dükkân yardımcısı
+# florist.line.wage.weddings
+en: Extra hands for weddings
+tr: Düğünler için ek yardım
+# florist.line.energy
+en: Cold room and twenty-six lamps
+tr: Soğuk oda ve yirmi altı lamba
+# florist.line.bits
+en: Insurance, paper, ribbon
+tr: Sigorta, kâğıt, kurdele
+# figure.florist.deliveries
+en: Deliveries
+tr: Teslimat
+# figure.florist.deliveries.about
+en: Bouquets Jonah took to a door, and why there were that many.
+tr: Jonah'nın kapıya götürdüğü buketler ve nedeni.
+# figure.florist.flowers
+en: Flowers bought
+tr: Alınan çiçek
+# figure.florist.flowers.about
+en: What Pieter billed this week, for the shop and for weddings.
+tr: Pieter'in bu hafta kestiği fatura, dükkân ve düğünler için.
+# figure.florist.weddings
+en: Weddings
+tr: Düğün geliri
+# figure.florist.weddings.about
+en: What the couples paid.
+tr: Çiftlerin ödediği.
+# figure.florist.van
+en: Van
+tr: Kamyonet
+# figure.florist.van.about
+en: Leased at $1.10 for every kilometre it moves, whoever it moves for.
+tr: Kilometresi 1,10 $ ile kiralık; kim için gittiği fark etmiyor.
+# figure.florist.binned
+en: Binned, of every 100 stems
+tr: Her 100 daldan çöpe giden
+# figure.florist.binned.about
+en: Thrown away against bought. Flowers are flowers: ten is normal.
+tr: Atılanın alınana oranı. Çiçek bu, on tanesi normal.
+# figure.florist.kmper
+en: Kilometres per delivery
+tr: Teslimat başına kilometre
+# figure.florist.kmper.about
+en: Everything on the clock divided by the deliveries. Most of your customers live within six.
+tr: Sayaçtaki bütün kilometre bölü teslimat. Müşterilerin çoğu altı kilometre içinde.
+# figure.florist.perwedding
+en: Weddings: cost against price
+tr: Düğünler: maliyetin fiyata oranı
+# figure.florist.perwedding.about
+en: Flowers and extra hands, against what the couple paid. Over 100, you are paying for their wedding.
+tr: Çiçek ve ek yardımın, çiftin ödediğine oranı. 100'ü geçerse düğünün parasını sen veriyorsun.
+# group.flowers
+en: Flowers
+tr: Çiçek
+# group.van
+en: Van
+tr: Kamyonet
+
+# florist.bins
+en: Empty the bins and read the clock
+tr: Çöpü dök, sayaca bak
+# florist.bins.body
+en: What came in, what was thrown out, how far the van went. From now on it is written on the wall by the sink.
+tr: Ne geldi, ne atıldı, kamyonet ne kadar yol yaptı. Bundan sonra lavabonun yanındaki duvara yazılacak.
+# florist.bins.bought
+en: Stems bought last week
+tr: Geçen hafta alınan dal
+# florist.bins.binned
+en: Stems in the bins
+tr: Çöpteki dal
+# florist.bins.km
+en: Kilometres on the van
+tr: Kamyonetin kilometresi
+# florist.bins.deliveries
+en: Deliveries
+tr: Teslimat
+# florist.bins.weddings
+en: Weddings
+tr: Düğün
+# florist.bins.wstems
+en: Stems in one wedding
+tr: Bir düğündeki dal
+# florist.bins.any
+en: You find a love letter in the second bin and put it back.
+tr: İkinci çöpte bir aşk mektubu buluyorsun, yerine geri koyuyorsun.
+# florist.quote
+en: Price one wedding, stem by stem
+tr: Bir düğünü dal dal hesapla
+# florist.quote.body
+en: Take last Saturday's. The paper says what they paid. Nobody has written down what it cost.
+tr: Geçen cumartesininkini al. Ne ödedikleri kâğıtta yazıyor. Kaça mal olduğunu yazan yok.
+# florist.quote.price
+en: The couple paid
+tr: Çiftin ödediği
+# florist.quote.stems
+en: Flowers
+tr: Çiçek
+# florist.quote.hands
+en: Extra hands
+tr: Ek yardım
+# florist.quote.left
+en: Left for you
+tr: Sana kalan
+# florist.quote.bad
+en: There is an arch in it. There are two arches. Somebody drew the second one on by hand and wrote "included".
+tr: İçinde bir kemer var. İki kemer var. İkincisini biri elle çizip yanına "dahil" yazmış.
+# florist.quote.odd
+en: Peonies, in December. It still leaves something.
+tr: Aralıkta şakayık. Yine de bir şey kalıyor.
+# florist.quote.fine
+en: Small tables, sensible flowers, a tip for the driver.
+tr: Küçük masalar, makul çiçekler, şoföre de bahşiş.
+# florist.thermometer
+en: Leave a thermometer in the cold room
+tr: Soğuk odaya termometre bırak
+# florist.thermometer.body
+en: The kind that remembers. Every morning when you open, the room is perfectly cold.
+tr: Hafızası olanlardan. Her sabah açtığında oda buz gibi.
+# florist.thermometer.evening
+en: Degrees when you closed
+tr: Kapanışta derece
+# florist.thermometer.night
+en: Degrees at three in the morning
+tr: Gece üçte derece
+# florist.thermometer.want
+en: Degrees a rose wants
+tr: Bir gülün istediği derece
+# florist.thermometer.bad
+en: By six it was cold again. The roses near the door look like people after a night train.
+tr: Altıda yine soğumuş. Kapının yanındaki güller gece treninden inmiş gibi.
+# florist.thermometer.odd
+en: A little warm by the door, where the tulips are. Nothing died of it.
+tr: Kapının orada, lalelerin olduğu yerde biraz ılık. Bundan ölen olmamış.
+# florist.thermometer.fine
+en: Cold all night. You were the only one who lost sleep.
+tr: Bütün gece soğuk. Uykusu kaçan bir tek sensin.
+# florist.odometer
+en: Read the van's clock morning and night
+tr: Kamyonetin sayacını sabah akşam oku
+# florist.odometer.body
+en: Once when Jonah parks it, once before he drives off. Compare with the delivery list.
+tr: Bir Jonah park edince, bir yola çıkmadan önce. Teslimat listesiyle karşılaştır.
+# florist.odometer.all
+en: Kilometres last week
+tr: Geçen haftanın kilometresi
+# florist.odometer.list
+en: Kilometres the list explains
+tr: Listenin açıkladığı kilometre
+# florist.odometer.night
+en: Driven after closing
+tr: Kapanıştan sonra yapılan
+# florist.odometer.bad
+en: Three nights, about two hundred each time. On the passenger seat there is a blanket and a crossword, half done.
+tr: Üç gece, her seferinde iki yüz kadar. Yan koltukta bir battaniye ve yarım kalmış bir bulmaca var.
+# florist.odometer.odd
+en: Six extra kilometres on the rainy days. On the seat there is one rose petal.
+tr: Yağmurlu günlerde altışar kilometre fazla. Koltukta tek bir gül yaprağı var.
+# florist.odometer.fine
+en: Every kilometre has a name and a street.
+tr: Her kilometrenin bir adı, bir sokağı var.
+# florist.morning
+en: Work the counter for a morning
+tr: Bir sabah tezgâhta dur
+# florist.morning.body
+en: An apron and one rule: do not ask who they are for.
+tr: Bir önlük, bir de kural: kime olduğunu sorma.
+# florist.morning.in
+en: People who came in last week
+tr: Geçen hafta içeri giren
+# florist.morning.buy
+en: People who bought
+tr: Alan
+# florist.morning.sorry
+en: Bouquets that were an apology
+tr: Özür için alınan buket
+# florist.morning.any
+en: The sorry ones never ask the price. They get the good ribbon, and nobody charges for it. It is the custom here.
+tr: Özür dileyecek olan fiyat sormuyor. Onlara iyi kurdeleden takılıyor, parası da alınmıyor. Buranın âdeti bu.
+# florist.papers
+en: Ask to see the lease
+tr: Kira sözleşmesini iste
+# florist.papers.body
+en: Mrs. Kaplan keeps it in a hatbox, with the first dollar the shop earned.
+tr: Bayan Kaplan sözleşmeyi bir şapka kutusunda, dükkânın kazandığı ilk dolarla birlikte saklıyor.
+# florist.papers.rent
+en: Your rent
+tr: Senin kiran
+# florist.papers.street
+en: What the pharmacy next door pays
+tr: Yandaki eczanenin ödediği
+# florist.papers.any
+en: The first dollar is a nice one. You are not allowed to touch it.
+tr: İlk dolar güzelmiş. Dokunman yasak.
+# florist.meter
+en: Follow the electricity
+tr: Elektriğin peşine düş
+# florist.meter.body
+en: Unplug things until somebody shouts.
+tr: Biri bağırana kadar fişleri çek.
+# florist.meter.bill
+en: Weekly bill
+tr: Haftalık fatura
+# florist.meter.lamps
+en: Lamps over the flowers
+tr: Çiçeklerin üstündeki lamba
+# florist.meter.new
+en: Saved each week with cool ones
+tr: Isınmayan lambalarla haftada kazanılan
+# florist.meter.any
+en: It was the radio. The song was nearly over, too.
+tr: Radyoymuş. Şarkı da tam bitiyormuş.
+
+# florist.mixup
+en: Two cards, two doors
+tr: İki kart, iki kapı
+# florist.mixup.body
+en: Jonah swapped them. A widow got "Congratulations on your new life!" and a young couple got "Thinking of you in this dark time".
+tr: Jonah kartları karıştırmış. Dul bir hanıma "Yeni hayatın kutlu olsun!", genç bir çifte "Bu karanlık günde yanınızdayız" gitmiş.
+# florist.mixup.sorry
+en: Two new bouquets, and go yourself
+tr: İki yeni buket yap, kendin götür
+# florist.mixup.sorry.after
+en: The widow laughs until she has to sit down. She has not laughed since spring, she says, and orders for Easter.
+tr: Dul hanım gülmekten oturmak zorunda kalıyor. Bahardan beri gülmemişim diyor, bayrama sipariş veriyor.
+# florist.mixup.quiet
+en: Say nothing and hope
+tr: Bir şey söyleme, belki anlamazlar
+# florist.mixup.quiet.after.good
+en: The widow keeps the card. She has decided to believe it.
+tr: Dul hanım kartı saklıyor. İnanmaya karar vermiş.
+# florist.mixup.quiet.after.bad
+en: The young couple have an uncle at the newspaper.
+tr: Genç çiftin gazetede bir amcası varmış.
+# florist.mixup.jonah
+en: Jonah made the mistake, Jonah can explain
+tr: Hatayı Jonah yaptı, o anlatsın
+# florist.mixup.jonah.after
+en: He goes back to both doors, in the rain, with his cap in his hand.
+tr: Yağmurda, şapkası elinde, iki kapıya da geri gidiyor.
+# florist.hands
+en: Mei's hands
+tr: Mei'nin elleri
+# florist.hands.body
+en: She lays them on the counter between the ribbon and the scissors. "Eleven years of thorns," says Mei. "I would like to be paid for ten of them."
+tr: Ellerini tezgâha, kurdeleyle makasın arasına koyuyor. "On bir yıllık diken," diyor Mei. "On yılının parasını istiyorum."
+# florist.hands.yes
+en: Give her the raise
+tr: Zammı ver
+# florist.hands.yes.after
+en: "Eleven would have been too much," she says, and puts a rose behind her ear for the rest of the day.
+tr: "On biri isteseydim ayıp olurdu," diyor ve gün boyu kulağının arkasında bir gülle dolaşıyor.
+# florist.hands.later
+en: Promise it for next month
+tr: Gelecek ay için söz ver
+# florist.hands.later.after
+en: She ties a white ribbon around the calendar. It is a very good knot.
+tr: Takvime beyaz bir kurdele bağlıyor. Çok sağlam bir düğüm.
+# florist.hands.no
+en: Everyone has thorns right now
+tr: Şu sıra herkesin dikeni var
+# florist.hands.no.after
+en: She puts her gloves back on. She never wears gloves.
+tr: Eldivenlerini takıyor. Mei hiç eldiven takmaz.
+# florist.hands_due
+en: The white ribbon
+tr: Beyaz kurdele
+# florist.hands_due.body
+en: The calendar has reached it. Mei has left the scissors next to it, handle towards you.
+tr: Takvim kurdeleye geldi. Mei makası yanına, sapı sana dönük bırakmış.
+# florist.hands_due.promise
+en: a raise
+tr: zam
+# florist.hands_due.pay
+en: Cut the ribbon, keep your word
+tr: Kurdeleyi kes, sözünü tut
+# florist.hands_due.pay.after
+en: She keeps the two halves. One is on the next bride's bouquet, and only the two of you know.
+tr: İki parçayı da saklıyor. Biri sıradaki gelinin buketinde, bunu yalnız ikiniz biliyorsunuz.
+# florist.hands_due.gloves
+en: A bonus, and the best gloves there are
+tr: İkramiye ve en iyisinden bir eldiven
+# florist.hands_due.gloves.after
+en: She tries them on, thanks you, and cuts the next forty stems without them.
+tr: Deniyor, teşekkür ediyor, sıradaki kırk dalı eldivensiz kesiyor.
+# florist.hands_due.break
+en: Move the ribbon to next month
+tr: Kurdeleyi gelecek aya taşı
+# florist.hands_due.break.after
+en: The knot does not come undone. You have to cut it, and she watches you do it.
+tr: Düğüm çözülmüyor. Kesmek zorunda kalıyorsun, o da seni izliyor.
+# florist.mei_leaves
+en: Mei has sharpened the scissors
+tr: Mei makasları bilemiş
+# florist.mei_leaves.body
+en: All six pairs, laid out in a row, for whoever comes after her. "The evening school asked," she says. "They have chairs."
+tr: Altısını da, yerine gelecek kişi için yan yana dizmiş. "Akşam okulu teklif etti," diyor. "Orada sandalye var."
+# florist.mei_leaves.stay
+en: Buy a chair. Ask her to stay.
+tr: Bir sandalye al. Kalmasını iste.
+# florist.mei_leaves.stay.after
+en: She tests the chair, moves it ten centimetres to the left and picks up the first pair.
+tr: Sandalyeyi deniyor, on santim sola çekiyor, ilk makası eline alıyor.
+# florist.mei_leaves.go
+en: Thank her for the scissors
+tr: Makaslar için teşekkür et
+# florist.mei_leaves.go.after
+en: The new girl's bouquets are round. That is all anyone can say about them.
+tr: Yeni gelen kızın buketleri yuvarlak. Haklarında söylenebilecek tek şey bu.
+# florist.sister
+en: Jonah asks for three days
+tr: Jonah üç gün izin istiyor
+# florist.sister.body
+en: His sister has an operation in the city. He has already found someone to cover, he says, then admits that he has not.
+tr: Kız kardeşi büyük şehirde ameliyat olacak. Yerime birini buldum diyor, sonra bulmadığını itiraf ediyor.
+# florist.sister.days
+en: Take the three days, paid
+tr: Üç gün ücretli izin ver
+# florist.sister.days.after
+en: He sends one photograph: a thumb up, not his, in a hospital sleeve.
+tr: Tek bir fotoğraf yolluyor: havaya kalkmış bir başparmak, onun değil, kolunda hastane bileziği var.
+# florist.sister.swap
+en: Fine, if he makes up the hours
+tr: Olur, saatlerini sonra tamamlasın
+# florist.sister.swap.after
+en: He makes up every one. He falls asleep once, standing, among the ferns.
+tr: Hepsini tamamlıyor. Bir keresinde eğreltilerin arasında ayakta uyuyor.
+# florist.sister.no
+en: Not in wedding season
+tr: Düğün mevsiminde olmaz
+# florist.sister.no.after
+en: "No, sure," says Jonah. He is on time every day that week. He is somewhere else entirely.
+tr: "Yok, tabii," diyor Jonah. O hafta her gün vaktinde geliyor. Aklı bambaşka yerde.
+# florist.frost
+en: Frost in the south
+tr: Güneyde don var
+# florist.frost.body
+en: Pieter calls at four in the morning. "Everything is up two weeks. Roses, everything. I am telling you first because you are nearest to the phone."
+tr: Pieter sabah dörtte arıyor. "İki hafta her şey zamlı. Güller, her şey. Önce seni arıyorum çünkü telefonda ilk sıradasın."
+# florist.frost.pay
+en: Pay the winter price
+tr: Kış fiyatını öde
+# florist.frost.pay.after
+en: The roses are smaller and look as if they know what they cost.
+tr: Güller daha küçük, kaça mal olduklarını biliyor gibi duruyorlar.
+# florist.frost.local
+en: Buy what the farms nearby have
+tr: Yakın çiftliklerde ne varsa onu al
+# florist.frost.local.after.good
+en: Branches, berries, something nobody can name. People ask for "the wild one" for weeks.
+tr: Dallar, yabani meyveler, kimsenin adını bilmediği bir şey. İnsanlar haftalarca "şu yabani olanı" istiyor.
+# florist.frost.local.after.bad
+en: It is mostly cabbage. Beautiful cabbage.
+tr: Çoğu lahana. Çok güzel lahana.
+# florist.frost.dried
+en: Two weeks of dried flowers
+tr: İki hafta kuru çiçek
+# florist.frost.dried.after
+en: Mei turns out to have a whole attic of them. The window looks like a very calm autumn.
+tr: Meğer Mei'nin bir tavan arası dolusu varmış. Vitrin çok sakin bir sonbahara benziyor.
+# florist.funeral
+en: Forty wreaths by nine
+tr: Dokuza kadar kırk çelenk
+# florist.funeral.body
+en: The old bandmaster has died and the whole town wants to send something. Six hundred and twenty dollars, one night, and every ribbon has to be spelled right.
+tr: Yaşlı bando şefi ölmüş, bütün şehir bir şey yollamak istiyor. Altı yüz yirmi dolar, bir gece, her kurdelenin yazısı da doğru olacak.
+# florist.funeral.night
+en: Work through the night
+tr: Bütün gece çalışın
+# florist.funeral.night.after
+en: At nine they stand in two rows, and a tuba case with one lily in it stands at the end.
+tr: Dokuzda iki sıra hâlinde duruyorlar. Sıranın sonunda, içinde tek zambak olan bir tuba kutusu var.
+# florist.funeral.price
+en: Overnight work costs more
+tr: Gece işi daha pahalı
+# florist.funeral.price.after.good
+en: The town hall agrees without a word. He played at everyone's wedding.
+tr: Belediye tek kelime etmeden kabul ediyor. Herkesin düğününde o çalmış.
+# florist.funeral.price.after.bad
+en: They bring garden flowers in jam jars, forty of them. It is the best thing anyone has ever seen.
+tr: Reçel kavanozlarında bahçe çiçeği getiriyorlar, kırk tane. Kimse bundan güzelini görmemiş.
+# florist.funeral.no
+en: It cannot be done in a night
+tr: Bir gecede olmaz
+# florist.funeral.no.after
+en: The church next door is very quiet, and then there is a band.
+tr: Yandaki kilise çok sessiz, sonra bando başlıyor.
+# florist.supermarket
+en: Roses by the checkout
+tr: Kasanın yanında gül
+# florist.supermarket.body
+en: The supermarket has started selling ten roses for the price of three. They are next to the batteries.
+tr: Market on gülü üç gül fiyatına satmaya başladı. Pillerin yanında duruyorlar.
+# florist.supermarket.match
+en: A cheap bunch by the door
+tr: Kapının yanında ucuz bir demet
+# florist.supermarket.match.after
+en: It sells. Mei wraps it with her eyes closed.
+tr: Satılıyor. Mei sararken gözlerini kapatıyor.
+# florist.supermarket.hold
+en: Ours smell of something
+tr: Bizimkiler kokuyor
+# florist.supermarket.hold.after
+en: They do. It takes people a few weeks to remember that they should.
+tr: Kokuyor. İnsanların gülün kokması gerektiğini hatırlaması birkaç hafta sürüyor.
+# florist.supermarket.lesson
+en: Saturday lessons: how to make them last
+tr: Cumartesi dersi: çiçek nasıl yaşatılır
+# florist.supermarket.lesson.after
+en: Half of them bring the supermarket roses. Mei saves them, one by one, with a look.
+tr: Yarısı marketin güllerini getiriyor. Mei hepsini tek tek, bakışlarıyla kurtarıyor.
+# florist.bees
+en: About nine thousand bees
+tr: Dokuz bin kadar arı
+# florist.bees.body
+en: They have chosen the sunflowers in the window. They are calm. The street is not.
+tr: Vitrindeki ayçiçeklerini seçmişler. Onlar sakin. Sokak değil.
+# florist.bees.keeper
+en: Call a beekeeper
+tr: Arıcı çağır
+# florist.bees.keeper.after
+en: She lifts them into a box with her bare hands and brings you a jar in autumn.
+tr: Kadın arıları çıplak elle bir kutuya alıyor, sonbaharda da sana bir kavanoz getiriyor.
+# florist.bees.leave
+en: Leave them, put up a sign
+tr: Kalsınlar, bir yazı as
+# florist.bees.leave.after.good
+en: "Fresh. Ask the bees." People photograph the sign, then the bees, then buy the sunflowers.
+tr: "Tazedir. Arılara sorun." İnsanlar yazının fotoğrafını çekiyor, sonra arıların, sonra ayçiçeği alıyor.
+# florist.bees.leave.after.bad
+en: The sign says they are friendly. One of them has not read it.
+tr: Yazıda zararsızdır diyor. Arılardan biri okumamış.
+# florist.bees.smoke
+en: Smoke them out
+tr: Dumanla kovala
+# florist.bees.smoke.after
+en: They go. The window is very tidy. Mei opens the door for the last one.
+tr: Gidiyorlar. Vitrin tertemiz. Sonuncusuna kapıyı Mei açıyor.
+# florist.compressor
+en: The cold room is singing
+tr: Soğuk oda şarkı söylüyor
+# florist.compressor.body
+en: One note, very high, since Tuesday. The dog from the pharmacy sits outside and joins in.
+tr: Salıdan beri tek bir nota, çok tiz. Eczanenin köpeği kapıda oturup eşlik ediyor.
+# florist.compressor.fix
+en: Call the man
+tr: Ustayı çağır
+# florist.compressor.fix.after
+en: He tightens a belt. The dog waits a while longer, then goes home.
+tr: Bir kayışı sıkıyor. Köpek biraz daha bekliyor, sonra eve gidiyor.
+# florist.compressor.ice
+en: Turn it down, help it with ice
+tr: Kıs, buzla destekle
+# florist.compressor.ice.after
+en: Forty bags a week. The roses look like they are at a party.
+tr: Haftada kırk torba buz. Güller partideymiş gibi duruyor.
+# florist.compressor.hit
+en: Jonah knows where to hit it
+tr: Jonah neresine vuracağını biliyor
+# florist.compressor.hit.after.good
+en: He does. The note stops in the middle.
+tr: Biliyormuş. Nota ortasında kesiliyor.
+# florist.compressor.hit.after.bad
+en: The note goes down by a third. It sounds sad now.
+tr: Nota biraz kalınlaşıyor. Artık hüzünlü çıkıyor.
+# florist.compressor_dies
+en: The song is over
+tr: Şarkı bitti
+# florist.compressor_dies.body
+en: Thursday night, nine hundred stems, no cold at all. The dog is howling on its own.
+tr: Perşembe gecesi, dokuz yüz dal, hiç soğuk yok. Köpek tek başına uluyor.
+# florist.compressor_dies.night
+en: Emergency repair, now
+tr: Acil tamir, hemen
+# florist.compressor_dies.night.after
+en: Running by four. The man asks for a bouquet, for his wife, for waking her.
+tr: Dörtte çalışıyor. Usta bir buket istiyor, uyandırdığı karısı için.
+# florist.compressor_dies.sale
+en: Cheap repair, sell the flowers fast
+tr: Ucuz tamir, çiçekleri çabuk sat
+# florist.compressor_dies.sale.after
+en: For one day the whole street carries flowers and nobody has done anything wrong.
+tr: Bir gün boyunca bütün sokak çiçek taşıyor, kimsenin bir suçu olmadığı hâlde.
+# florist.glasshouse
+en: Pieter has an idea
+tr: Pieter'in bir fikri var
+# florist.glasshouse.body
+en: "Eighteen hundred, today. You become a partner in my glasshouse. You only take some lilies every week. Everyone needs lilies." It is ten past four in the morning.
+tr: "Bugün bin sekiz yüz. Seramın ortağı oluyorsun. Yalnız her hafta biraz zambak alacaksın. Zambak herkese lazım." Saat sabahın dördünü on geçiyor.
+# florist.glasshouse.take
+en: Become a partner
+tr: Ortak ol
+# florist.glasshouse.take.after
+en: He sends a photograph of the glasshouse. It is dark. It might be a car park.
+tr: Seranın fotoğrafını yolluyor. Karanlık. Otopark da olabilir.
+# florist.glasshouse.no
+en: Good night, Pieter
+tr: İyi geceler Pieter
+# florist.glasshouse.no.after
+en: "Good morning," says Pieter, a little hurt.
+tr: "Günaydın," diyor Pieter, biraz kırgın.
+# florist.glasshouse_bill
+en: Some lilies
+tr: Biraz zambak
+# florist.glasshouse_bill.body
+en: "Some" is written on page three: two hundred and ninety-five a week for nine weeks, or 2,200 to stop being a partner.
+tr: "Biraz"ın ne kadar olduğu üçüncü sayfada yazıyor: dokuz hafta boyunca haftada iki yüz doksan beş ya da ortaklıktan çıkmak için 2.200.
+# florist.glasshouse_bill.weekly
+en: Take the lilies
+tr: Zambakları al
+# florist.glasshouse_bill.weekly.after
+en: You had not known that lilies stain. You know now. The whole street knows.
+tr: Zambağın leke yaptığını bilmiyordun. Artık biliyorsun. Bütün sokak biliyor.
+# florist.glasshouse_bill.clear
+en: Pay, and stop being a partner
+tr: Öde, ortaklıktan çık
+# florist.glasshouse_bill.clear.after
+en: Pieter sends one last lily, with a black ribbon.
+tr: Pieter son bir zambak yolluyor, siyah kurdeleli.
+# florist.prom
+en: A boy with four dollars
+tr: Dört doları olan bir çocuk
+# florist.prom.body
+en: He is sixteen and wearing his father's jacket. He wants "whatever this gets". There is a girl waiting outside, looking hard at the pharmacy.
+tr: On altı yaşında, üstünde babasının ceketi var. "Buna ne olursa" istiyor. Dışarıda bir kız bekliyor, gözünü eczaneden ayırmıyor.
+# florist.prom.give
+en: It gets a lot, today
+tr: Bugün buna çok şey oluyor
+# florist.prom.give.after
+en: He counts the four dollars out as if they were forty. She looks away from the pharmacy.
+tr: Dört doları kırk dolarmış gibi sayıyor. Kız gözünü eczaneden alıyor.
+# florist.prom.work
+en: Come and sweep on Saturdays
+tr: Cumartesileri gel, süpür
+# florist.prom.work.after
+en: He sweeps. Half his class walks past to see it, and some of them have mothers.
+tr: Süpürüyor. Sınıfın yarısı görmek için önünden geçiyor, bazılarının anneleri de var.
+# florist.prom.no
+en: Four dollars is one tulip
+tr: Dört dolara bir lale olur
+# florist.prom.no.after
+en: He takes the tulip. Mei goes to the back for a while.
+tr: Laleyi alıyor. Mei bir süre arkaya geçiyor.
+# florist.lobby
+en: The dentist's waiting room
+tr: Diş hekiminin bekleme odası
+# florist.lobby.body
+en: He wants something fresh on the table every week for six weeks and pays by covering part of your insurance. "Nothing with thorns," he says. "They are nervous enough."
+tr: Altı hafta boyunca her hafta masada taze bir şey istiyor, karşılığında sigortanın bir kısmını ödüyor. "Dikenli olmasın," diyor. "Zaten yeterince gerginler."
+# florist.lobby.yes
+en: Something calm, every Monday
+tr: Her pazartesi sakin bir şey
+# florist.lobby.yes.after
+en: A patient falls asleep looking at it. He sends a photograph as thanks.
+tr: Bir hasta bakarken uyuyakalıyor. Hekim teşekkür olarak fotoğrafını yolluyor.
+# florist.lobby.more
+en: For that he covers more
+tr: O zaman daha fazlasını ödesin
+# florist.lobby.more.after.good
+en: He agrees at once. He is used to people being in pain about money.
+tr: Hemen kabul ediyor. Para yüzünden acı çeken insanlara alışık.
+# florist.lobby.more.after.bad
+en: He buys a fish tank.
+tr: Bir akvaryum alıyor.
+# florist.lobby.no
+en: Mondays are for the cold room
+tr: Pazartesiler soğuk odanın günü
+# florist.lobby.no.after
+en: Mei is relieved. She does not like his drill.
+tr: Mei rahatlıyor. Matkabının sesini sevmiyormuş.
+# florist.levy
+en: Fourteen Sundays on the pavement
+tr: Kaldırımda on dört pazar
+# florist.levy.body
+en: The last owner's market stall stood on public ground, and the public would like six hundred and thirty dollars. Claire's yellow note: "I walked past it myself. I bought a cactus."
+tr: Eski sahibin pazar tezgâhı kamuya ait yerde durmuş, kamu da altı yüz otuz dolar istiyor. Claire'in sarı notu: "Önünden ben de geçtim. Kaktüs almıştım."
+# florist.levy.pay
+en: Pay the public
+tr: Kamuya öde
+# florist.levy.pay.after
+en: The public sends a receipt. It is quite a small receipt.
+tr: Kamu bir makbuz yolluyor. Epey küçük bir makbuz.
+# florist.levy.split
+en: Eight weekly payments
+tr: Sekiz haftalık taksit
+# florist.levy.split.after
+en: A little more in the end. You send the first one with a daisy, and they return the daisy.
+tr: Toplamda biraz fazla. İlkini bir papatyayla yolluyorsun, papatyayı geri yolluyorlar.
+# florist.levy.ignore
+en: Press it between two books
+tr: İki kitabın arasında kurut
+# florist.levy.ignore.after.good
+en: It dries well. Nobody ever asks for it.
+tr: Güzel kuruyor. Bir daha soran olmuyor.
+# florist.levy.ignore.after.bad
+en: It dries. It has not stopped growing, though.
+tr: Kuruyor. Ama büyümesi durmuyor.
+# florist.levy_back
+en: It has come up again
+tr: Yine filizlenmiş
+# florist.levy_back.body
+en: Taller, with a fine on it, and a second fine around the first.
+tr: Daha uzun, üstünde bir ceza, onun üstünde ikinci bir ceza var.
+# florist.levy_back.pay
+en: Pay it, root and all
+tr: Köküyle birlikte öde
+# florist.levy_back.pay.after
+en: You check the pavement every Sunday after that. Nothing.
+tr: Ondan sonra her pazar kaldırıma bakıyorsun. Bir şey yok.
+# florist.levy_back.fight
+en: Argue about the pavement
+tr: Kaldırım için tartış
+# florist.levy_back.fight.after.good
+en: It turns out the first metre belongs to Mrs. Kaplan. They take most of it back.
+tr: Meğer ilk metre Bayan Kaplan'ınmış. Çoğunu siliyorlar.
+# florist.levy_back.fight.after.bad
+en: They bring a map. It is an excellent map.
+tr: Harita getiriyorlar. Harika bir harita.
+# florist.lease
+en: Mrs. Kaplan would like to know
+tr: Bayan Kaplan bilmek istiyor
+# florist.lease.body
+en: "I am eighty-one. I want to know who will be here when I am not." Two years, nine hundred now, a hundred and thirty less each week.
+tr: "Seksen bir yaşındayım. Ben olmadığımda burada kim olacak bilmek istiyorum." İki yıl; şimdi dokuz yüz, sonra her hafta yüz otuz eksik.
+# florist.lease.sign
+en: Sign it with her
+tr: Onunla birlikte imzala
+# florist.lease.sign.after
+en: She blows on the ink. "Good," she says. "Now move those tulips."
+tr: Mürekkebe üflüyor. "Güzel," diyor. "Şimdi şu lalelerin yerini değiştir."
+# florist.lease.no
+en: I cannot promise two years
+tr: İki yıl için söz veremem
+# florist.lease.no.after
+en: "Neither can I," says Mrs. Kaplan.
+tr: "Ben de veremem," diyor Bayan Kaplan.
+# florist.sink
+en: The sink from 1961
+tr: 1961'den kalma lavabo
+# florist.sink.body
+en: It has let go of the wall. Mrs. Kaplan chose it herself, on her honeymoon, and would like it treated with respect.
+tr: Duvardan ayrılmış. Bayan Kaplan onu balayında kendisi seçmiş, saygılı davranılmasını istiyor.
+# florist.sink.fix
+en: Restore it, send her the bill
+tr: Onart, faturayı ona yolla
+# florist.sink.fix.after.good
+en: She pays half and comes to turn the tap on herself, twice.
+tr: Yarısını ödüyor, musluğu da kendisi açıyor, iki kez.
+# florist.sink.fix.after.bad
+en: "I gave you the sink," she says. "I did not give you the wall."
+tr: "Ben sana lavaboyu verdim," diyor. "Duvarı vermedim."
+# florist.sink.bucket
+en: Prop it up with a bucket
+tr: Altına kova koy
+# florist.sink.bucket.after
+en: Mei now washes vases at an angle. The vases come out clean at an angle.
+tr: Mei artık vazoları eğik yıkıyor. Vazolar eğik temizleniyor.
+# florist.sink.withhold
+en: No rent until it is on the wall
+tr: Duvara dönene kadar kira yok
+# florist.sink.withhold.after
+en: She does not raise her voice. She stops moving the tulips.
+tr: Sesini yükseltmiyor. Lalelerin yerini değiştirmeyi bırakıyor.
+# florist.evict
+en: The hatbox is on the counter
+tr: Şapka kutusu tezgâhta
+# florist.evict.body
+en: Mrs. Kaplan has brought the lease. She unfolds it, finds a line with her finger and lets you read it for yourself.
+tr: Bayan Kaplan sözleşmeyi getirmiş. Açıyor, parmağıyla bir satır buluyor, okumayı sana bırakıyor.
+# florist.evict.pay
+en: Pay what the line says
+tr: Satırda yazanı öde
+# florist.evict.pay.after
+en: She counts it, folds the lease and buys her rose. She pays for the rose.
+tr: Sayıyor, sözleşmeyi katlıyor, gülünü alıyor. Gülün parasını ödüyor.
+# florist.evict.raise
+en: Offer her a higher rent
+tr: Daha yüksek kira öner
+# florist.evict.raise.after
+en: "I would rather have been asked nicely," she says, and takes it.
+tr: "Güzelce konuşsaydın yeterdi," diyor, ama alıyor.
+# florist.rose
+en: One rose, every day
+tr: Her gün bir gül
+# florist.rose.body
+en: Mrs. Kaplan has bought one rose a day since her husband died. The last owner charged her. She opens her purse and waits to see what you do.
+tr: Bayan Kaplan kocası öldüğünden beri her gün bir gül alıyor. Eski sahibi parasını alırmış. Çantasını açıyor, senin ne yapacağını bekliyor.
+# florist.rose.gift
+en: Close her purse for her
+tr: Çantasını sen kapat
+# florist.rose.gift.after
+en: "He would have liked you," she says. "He liked everybody. But still."
+tr: "Seni severdi," diyor. "Gerçi herkesi severdi. Ama olsun."
+# florist.rose.story
+en: Ask her about him
+tr: Kocasını sor
+# florist.rose.story.after
+en: It takes an hour. Six customers stop to listen, and every one of them buys a rose.
+tr: Bir saat sürüyor. Altı müşteri durup dinliyor, altısı da birer gül alıyor.
+# florist.rose.charge
+en: Three dollars, please
+tr: Üç dolar lütfen
+# florist.rose.charge.after
+en: She has it ready, in the exact coins. She always has.
+tr: Parası hazır, tam. Hep hazırdır.
+# florist.ticket
+en: Parked across an ambulance
+tr: Ambulansın önüne park etmiş
+# florist.ticket.body
+en: "For ninety seconds," says Jonah. "It was a new baby." The ticket is a hundred and eighty dollars. The ambulance was empty and was also buying flowers.
+tr: "Doksan saniye," diyor Jonah. "Yeni doğmuş bir bebekti." Ceza yüz seksen dolar. Ambulans boşmuş, onun şoförü de çiçek alıyormuş.
+# florist.ticket.pay
+en: The shop pays
+tr: Dükkân ödesin
+# florist.ticket.pay.after
+en: He parks so carefully for a month that people come out to look.
+tr: Bir ay öyle dikkatli park ediyor ki insanlar bakmaya çıkıyor.
+# florist.ticket.half
+en: Half and half
+tr: Yarı yarıya
+# florist.ticket.half.after
+en: "Fair," says Jonah. The baby is called Rose, for what it is worth.
+tr: "Adil," diyor Jonah. Bu arada bebeğin adı Gül.
+# florist.ticket.his
+en: He parked it, he pays it
+tr: Park eden öder
+# florist.ticket.his.after
+en: He pays it in coins, over three days, without a word.
+tr: Üç günde, bozuk parayla, tek kelime etmeden ödüyor.
+# florist.orchid
+en: The orchid in the compost
+tr: Çöpteki orkide
+# florist.orchid.body
+en: A customer threw out her aunt's "dead" orchid. It is not dead. It is a kind that people go up mountains for.
+tr: Bir müşteri teyzesinden kalan "ölmüş" orkideyi atmış. Ölmemiş. İnsanların uğruna dağlara çıktığı bir türmüş.
+# florist.orchid.tell
+en: Ring her and tell her
+tr: Ara, söyle
+# florist.orchid.tell.after.good
+en: She asks you to sell it and split the money. Her aunt, she says, would have thrown the money out as well.
+tr: Satıp parayı paylaşmanı istiyor. Teyzem parayı da atardı, diyor.
+# florist.orchid.tell.after.bad
+en: She takes it home and puts it on top of the radiator. You did what you could.
+tr: Eve götürüp kaloriferin üstüne koyuyor. Sen elinden geleni yaptın.
+# florist.orchid.sell
+en: It was in the bin. Sell it.
+tr: Çöpteydi. Sat.
+# florist.orchid.sell.after.good
+en: Three hundred and eighty dollars, from a man who whispers to it in the doorway.
+tr: Üç yüz seksen dolar. Alan adam kapıda orkideye bir şeyler fısıldıyor.
+# florist.orchid.sell.after.bad
+en: It wins a prize. She is at the prize-giving. She knows that pot.
+tr: Orkide ödül kazanıyor. Kadın da törende. Saksıyı tanıyor.
+# florist.claim
+en: Three brides and a lawyer
+tr: Üç gelin ve bir avukat
+# florist.claim.body
+en: You stopped doing weddings with three already booked and no reason given. Grace has forwarded the letters without a comment. That is a comment.
+tr: Üç düğün alınmışken, gerekçe göstermeden düğün işini bıraktın. Grace mektupları yorumsuz yollamış. Bu da bir yorum.
+# florist.claim.pay
+en: Pay them back
+tr: Paralarını geri ver
+# florist.claim.pay.after
+en: One of them sends an invitation anyway. You bring nothing and are thanked for that.
+tr: Biri yine de davetiye yolluyor. Eli boş gidiyorsun, bunun için teşekkür ediyorlar.
+# florist.claim.refuse
+en: Say that every wedding lost money
+tr: Her düğün zarar ettiriyordu de
+# florist.claim.refuse.after.good
+en: They ask for figures. You promise figures. By then all three are married and happy, and it goes away.
+tr: Rakam istiyorlar. Rakam sözü veriyorsun. O arada üçü de evlenip mutlu oluyor, konu kapanıyor.
+# florist.claim.refuse.after.bad
+en: They ask for figures. You never worked one out. Love is patient. Lawyers are not.
+tr: Rakam istiyorlar. Hiç hesaplamamışsın. Aşk sabırlıdır. Avukatlar değil.
+# florist.lastweek
+en: The last flowers of the season
+tr: Mevsimin son çiçekleri
+# florist.lastweek.body
+en: The bank counts on Monday. For twelve weeks you have helped other people say things. Now you have one thing to ask, and one person to ask it.
+tr: Banka pazartesi sayacak. On iki hafta boyunca başkalarının sözünü söylemesine yardım ettin. Şimdi senin isteyeceğin bir şey ve isteyeceğin bir kişi var.
+# florist.lastweek.kaplan
+en: Ask Mrs. Kaplan to wait for the rent
+tr: Bayan Kaplan'dan kirayı beklemesini iste
+# florist.lastweek.kaplan.after.yes
+en: "I waited three years for him to ask," says Mrs. Kaplan. "I can wait until spring."
+tr: "Onun teklif etmesini üç yıl bekledim," diyor Bayan Kaplan. "Baharı da beklerim."
+# florist.lastweek.kaplan.after.no
+en: She buys her rose. She counts the coins out one at a time.
+tr: Gülünü alıyor. Parayı tek tek sayıyor.
+# florist.lastweek.grace
+en: One evening for all the couples, if Grace invites them
+tr: Grace çağırırsa bütün çiftler için bir akşam
+# florist.lastweek.grace.after.yes
+en: They come, years of them, some with children, two with new husbands. Every one of them leaves with an armful.
+tr: Yılların çiftleri geliyor; kimi çocuğuyla, ikisi yeni kocasıyla. Hepsi kucak dolusu çiçekle çıkıyor.
+# florist.lastweek.grace.after.no
+en: Grace sends it to four people. One of them is her mother.
+tr: Grace dört kişiye haber veriyor. Biri annesi.
+# florist.lastweek.mei
+en: Ask Mei to wait for her wages
+tr: Mei'den maaşını beklemesini iste
+# florist.lastweek.mei.after.yes
+en: "Flowers wait in the dark all winter," says Mei. "Then they come up. All right."
+tr: "Çiçekler bütün kış karanlıkta bekler," diyor Mei. "Sonra çıkarlar. Tamam."
+# florist.lastweek.mei.after.no
+en: "No," says Mei, and gives you a rose, so that it is not only a no.
+tr: "Hayır," diyor Mei ve eline bir gül veriyor, yalnız hayır olmasın diye.
+# florist.lastweek.plain
+en: Ask nobody. Fill the window.
+tr: Kimseden bir şey isteme. Vitrini doldur.
+# florist.lastweek.plain.after
+en: You do the window yourself. It is not as good as Mei's. A child stops in front of it for a long time.
+tr: Vitrini kendin yapıyorsun. Mei'ninki kadar iyi olmuyor. Bir çocuk önünde uzun uzun duruyor.
+# florist.buyer
+en: The pharmacist from next door
+tr: Yandaki eczacı
+# florist.buyer.body
+en: She needs a bigger shop. People are not well. Nine thousand dollars, and the bank is paid from it. She has always liked your smell, she says, and turns red.
+tr: Daha büyük bir yere ihtiyacı var. İnsanlar iyi değil. Dokuz bin dolar veriyor, banka da bundan ödenir. Kokunuzu hep sevdim diyor ve kızarıyor.
+# florist.buyer.no
+en: The smell stays
+tr: Koku kalıyor
+# florist.buyer.no.after
+en: "I hoped you'd say that," she says. "I had to ask."
+tr: "Böyle demenizi umuyordum," diyor. "Ama sormam gerekiyordu."
+# florist.buyer.sell
+en: Take down the wall
+tr: Duvarı yıkın
+# florist.buyer.sell.after
+en: You sign. Somebody has put a daisy in the pharmacy's window by the evening.
+tr: İmzalıyorsun. Akşama biri eczanenin vitrinine bir papatya koymuş.
+
+# florist.grace
+en: Weddings and Grace
+tr: Düğünler ve Grace
+# florist.grace.body
+en: Grace brings the couples, you bring the flowers. A wedding is {p}, whatever is in it.
+tr: Çiftleri Grace getiriyor, çiçekleri sen. İçinde ne olursa olsun bir düğün {p}.
+# florist.grace.quote
+en: Show her what one wedding costs
+tr: Bir düğünün kaça mal olduğunu göster
+# florist.grace.quote.after.yes
+en: She reads your paper twice. "The arch is included?" she says. "Who included the arch?" She throws the brochures away herself. The new list has a price next to every single thing.
+tr: Kâğıdını iki kez okuyor. "Kemer dahil mi?" diyor. "Kemeri kim dahil etmiş?" Broşürleri kendi eliyle atıyor. Yeni listede her şeyin yanında bir fiyat var.
+# florist.grace.quote.after.no
+en: "Costs more than what?" asks Grace. You say it feels like a lot of flowers. She says that is the idea.
+tr: "Neye göre pahalı?" diyor Grace. Çok çiçek gibi geliyor diyorsun. Amaç da o zaten diyor.
+# florist.grace.smaller
+en: One arch, eight tables, no exceptions
+tr: Bir kemer, sekiz masa, istisna yok
+# florist.grace.smaller.after.yes
+en: One bride asks for the second arch. You draw a line through it. She looks at the line and says it is quite elegant.
+tr: Bir gelin ikinci kemeri istiyor. Üstünü çiziyorsun. Çizgiye bakıyor, epey zarif diyor.
+# florist.grace.smaller.after.no
+en: They were already small. Now they are smaller, and cheaper, and Grace has stopped using the word "garden". One couple has stopped calling.
+tr: Zaten küçüktüler. Şimdi daha küçük ve daha ucuzlar. Grace "bahçe" kelimesini kullanmayı bıraktı. Bir çift de aramayı bıraktı.
+# florist.grace.stop
+en: No more weddings
+tr: Artık düğün yok
+# florist.grace.stop.after
+en: Saturdays are suddenly long. People come in who had always found you too busy.
+tr: Cumartesiler birden uzuyor. Sizi hep çok meşgul bulanlar artık içeri giriyor.
+# florist.cold
+en: The cold room
+tr: Soğuk oda
+# florist.cold.body
+en: Older than most of your customers, and it takes the cold personally.
+tr: Müşterilerinin çoğundan yaşlı, soğuk konusunda da alıngan.
+# florist.cold.repair
+en: New motor, new seal
+tr: Yeni motor, yeni lastik
+# florist.cold.repair.after
+en: You close the door at night and it says "thup". You open it again just to hear it.
+tr: Gece kapıyı kapatınca "tup" diye bir ses çıkıyor. Sırf duymak için bir daha açıyorsun.
+# florist.cold.seal
+en: Just the door seal
+tr: Yalnız kapının lastiği
+# florist.cold.seal.after.yes
+en: The old one comes off in your hand like a dead eel. The nights are colder. Not perfect, colder.
+tr: Eskisi ölü yılan balığı gibi elinde kalıyor. Geceler artık daha soğuk. Kusursuz değil, daha soğuk.
+# florist.cold.seal.after.no
+en: The old one was fine. The room stood open for two days while you found that out, and four hundred dollars of flowers stood in it.
+tr: Eskisinin bir şeyi yokmuş. Bunu anlayana kadar oda iki gün açık kaldı, içinde de dört yüz dolarlık çiçek vardı.
+# florist.cold.daily
+en: Buy fresh every morning, store less
+tr: Her sabah taze al, az sakla
+# florist.cold.daily.after.yes
+en: Pieter charges more for small boxes. The bins are light. The lids close.
+tr: Pieter küçük kutuya daha fazla alıyor. Çöpler hafif. Kapakları kapanıyor.
+# florist.cold.daily.after.no
+en: Pieter is delighted. You see him every day at five, and it was not the flowers that were tired.
+tr: Pieter memnun. Her sabah beşte onu görüyorsun. Yorgun olan çiçekler değilmiş.
+# florist.jonah
+en: Jonah and the van
+tr: Jonah ve kamyonet
+# florist.jonah.body
+en: The van is leased by the kilometre. Jonah has the keys, day and night, because nobody ever asked for them.
+tr: Kamyonet kilometreyle kiralık. Anahtarlar gece gündüz Jonah'da, çünkü kimse istememiş.
+# florist.jonah.talk
+en: Ask him about the kilometres
+tr: Kilometreleri sor
+# florist.jonah.talk.after.yes
+en: You put the two numbers on the counter. He looks at them for a long time. "My sister," he says. "Three nights a week. There's no train." You find a volunteer driver for two of the nights, and he pays towards the third.
+tr: İki sayıyı tezgâha koyuyorsun. Uzun uzun bakıyor. "Kız kardeşim," diyor. "Haftada üç gece. Tren yok." İki gece için gönüllü bir şoför buluyorsunuz, üçüncünün parasına o da katılıyor.
+# florist.jonah.talk.after.no
+en: "What kilometres?" asks Jonah, too quickly. You have no number to say back.
+tr: "Hangi kilometreler?" diyor Jonah, fazla hızlı. Karşılık verecek bir sayın yok.
+# florist.jonah.keys
+en: The keys stay in the shop at night
+tr: Anahtarlar gece dükkânda kalsın
+# florist.jonah.keys.after
+en: He puts them on the hook. He looks at the hook every evening before he goes to the bus.
+tr: Anahtarları askıya asıyor. Her akşam otobüse gitmeden önce askıya bakıyor.
+# florist.jonah.courier
+en: Give up the van, use a courier
+tr: Kamyoneti bırak, kuryeyle çalış
+# florist.jonah.courier.after
+en: Jonah hands you the keys and a list of which doorbells do not work. The courier does not read it.
+tr: Jonah sana anahtarları ve hangi zillerin çalışmadığının listesini veriyor. Kurye listeyi okumuyor.
+# florist.prices
+en: Prices
+tr: Fiyatlar
+# florist.prices.body
+en: A bouquet is {p}. Nobody has ever left because of a dollar. Somebody has left because of the look they got.
+tr: Bir buket {p}. Bir dolar yüzünden giden olmadı. Bakışlar yüzünden giden oldu.
+# florist.prices.bouquet
+en: A dollar more for a bouquet
+tr: Buket bir dolar artsın
+# florist.prices.bouquet.after
+en: One stem of grass goes into each, so that the dollar is for something.
+tr: Her birine bir dal çimen ekleniyor, o dolar boşuna olmasın diye.
+# florist.prices.delivery
+en: Two dollars more for delivery
+tr: Teslimat iki dolar artsın
+# florist.prices.delivery.after
+en: Guilty people do not notice. In-laws do.
+tr: Suçlular fark etmiyor. Kayınvalideler ediyor.
+# florist.window
+en: The window
+tr: Vitrin
+# florist.window.body
+en: It has had the same wicker swan in it since 1988.
+tr: 1988'den beri içinde aynı hasır kuğu duruyor.
+# florist.window.mei
+en: Give it to Mei for a night
+tr: Bir gece Mei'ye bırak
+# florist.window.mei.after
+en: One branch, one bowl, a lot of nothing. People cross the street to look at the nothing.
+tr: Bir dal, bir kâse, bol bol boşluk. İnsanlar boşluğa bakmak için karşıya geçiyor.
+# florist.window.pots
+en: A shelf of pots and seeds
+tr: Bir raf saksı ve tohum
+# florist.window.pots.after
+en: They sell to people who are done with people and would like to try a fern.
+tr: İnsanlardan bıkıp bir de eğreltiyi denemek isteyenler alıyor.
+# florist.hours
+en: Opening hours
+tr: Çalışma saatleri
+# florist.hours.body
+en: Eight to six. Guilt usually starts at about seven.
+tr: Sekizden altıya. Pişmanlık genelde yedi gibi başlıyor.
+# florist.hours.late
+en: Stay open until nine
+tr: Dokuza kadar aç
+# florist.hours.late.after
+en: Between eight and nine nobody asks for a card. They know what they did.
+tr: Sekizle dokuz arası kimse kart istemiyor. Ne yaptıklarını biliyorlar.
+# florist.hours.monday
+en: Close on Mondays
+tr: Pazartesi kapat
+# florist.hours.monday.after
+en: The flowers get a day without being looked at. On Tuesday they seem rested.
+tr: Çiçekler bir gün kimse bakmadan duruyor. Salı günü dinlenmiş görünüyorlar.
+# florist.weekly
+en: Flowers every week
+tr: Her hafta çiçek
+# florist.weekly.body
+en: Some people only need to be asked once.
+tr: Bazı insanlara bir kez sormak yetiyor.
+# florist.weekly.offices
+en: Offices, every Monday
+tr: Ofislere, her pazartesi
+# florist.weekly.offices.after
+en: The accountants ask for something that does not look at them.
+tr: Muhasebeciler kendilerine bakmayan bir şey istiyor.
+# florist.weekly.fridays
+en: Friday bunches at home, a dollar off
+tr: Cuma demetleri eve, bir dolar indirimli
+# florist.weekly.fridays.after
+en: It turns out every dog on the round likes tulips.
+tr: Meğer yoldaki bütün köpekler lale seviyormuş.
+# florist.wrap
+en: Paper and ribbon
+tr: Kâğıt ve kurdele
+# florist.wrap.body
+en: The last owner used silk ribbon from Lyon. On everything. On the bin bags.
+tr: Eski sahibi Lyon'dan ipek kurdele getirtirmiş. Her şeye. Çöp torbalarına bile.
+# florist.wrap.paper
+en: Brown paper and string
+tr: Kahverengi kâğıt ve ip
+# florist.wrap.paper.after
+en: Half of them call it honest. The other half ask if there has been a death.
+tr: Yarısı samimi buluyor. Öbür yarısı cenaze mi var diye soruyor.
+# florist.wrap.ribbon
+en: Better ribbon, a dollar on the price
+tr: Daha iyi kurdele, fiyata bir dolar
+# florist.wrap.ribbon.after
+en: You see it again weeks later, in children's hair.
+tr: Haftalar sonra kurdeleyi yine görüyorsun, çocukların saçında.
+# florist.lamps
+en: The lamps
+tr: Lambalar
+# florist.lamps.body
+en: They make the roses glow, and then they cook them.
+tr: Gülleri parlatıyorlar, sonra da pişiriyorlar.
+# florist.lamps.led
+en: Put in cool ones
+tr: Isınmayanlardan tak
+# florist.lamps.led.after
+en: The roses look a little surprised, and last a day longer.
+tr: Güller biraz şaşırmış görünüyor, bir gün de fazla yaşıyor.
+# florist.rentask
+en: The rent
+tr: Kira
+# florist.rentask.body
+en: Mrs. Kaplan does not discuss money. She discusses fairness, which costs about the same.
+tr: Bayan Kaplan para konuşmaz. Hak konuşur, o da hemen hemen aynı kapıya çıkar.
+# florist.rentask.ask
+en: Tell her what the pharmacy pays
+tr: Eczanenin ne ödediğini söyle
+# florist.rentask.ask.after
+en: "The pharmacist asked in 1994," she says. "You could have asked in September." Seventy-five a week less.
+tr: "Eczacı 1994'te sormuştu," diyor. "Sen de geldiğin gün sorabilirdin." Haftada yetmiş beş dolar eksik.
+# florist.flyers
+en: Spread the word
+tr: Dükkânı duyur
+# florist.flyers.body
+en: Everyone forgets a birthday. You could forget it for them a little less.
+tr: Herkes bir doğum günü unutur. Sen onlar için biraz daha az unutabilirsin.
+# florist.flyers.cards
+en: Reminder cards, sent to everyone
+tr: Herkese hatırlatma kartı yolla
+# florist.flyers.cards.after
+en: "It is nearly the day," the card says, and nothing else. The phone rings all week.
+tr: Kartta yalnız "O gün yaklaşıyor" yazıyor. Telefon bütün hafta çalıyor.
+# florist.flyers.hospital
+en: A small stand at the hospital
+tr: Hastanede küçük bir stant
+# florist.flyers.hospital.after
+en: The nurses tape one of your cards to the lift, at eye level.
+tr: Hemşireler kartlarından birini asansöre, göz hizasına yapıştırıyor.
+# florist.bench
+en: The old binding bench
+tr: Eski bağlama tezgâhı
+# florist.bench.body
+en: Oak, sixty years old, with a dip where everyone's elbow goes. A restaurant will pay five hundred and fifty for it.
+tr: Meşe, altmış yıllık, herkesin dirseğini koyduğu yer çukurlaşmış. Bir lokanta beş yüz elli veriyor.
+# florist.bench.sell
+en: Sell it to the restaurant
+tr: Lokantaya sat
+# florist.bench.sell.after
+en: They put a bowl of lemons on it. The new bench is straight, and everyone's elbow complains.
+tr: Üstüne bir kâse limon koymuşlar. Yeni tezgâh dümdüz, herkesin dirseği şikâyetçi.
+
+# florist.n.mei.hello
+en: Good morning. Cut the stems at an angle, change the water, and never tell a man that carnations are cheap.
+tr: Günaydın. Sapları çapraz kes, suyu değiştir, bir erkeğe karanfilin ucuz olduğunu asla söyleme.
+# florist.n.jonah.hello
+en: I'm Jonah, I do the van. There was something I wanted to ask you. It can wait. Welcome!
+tr: Ben Jonah, kamyonet bende. Sana bir şey soracaktım. Sonra da olur. Hoş geldin!
+# florist.n.tail
+en: The market stall is no longer yours, and nor is its three hundred a week. The first large payment leaves at the end of this week.
+tr: Pazar tezgâhı artık senin değil, haftalık üç yüz doları da. İlk büyük ödeme bu haftanın sonunda çıkıyor.
+# florist.n.bank.three
+en: The first large payment is due at the end of week 4. I had this printed on a card, but it looked like condolences.
+tr: İlk büyük ödeme 4. haftanın sonunda. Bunu karta bastırmıştım ama taziye gibi durdu.
+# florist.n.bank.nine
+en: Two payments received. The cactus is doing well too, thank you for asking. You did not ask.
+tr: İki ödemeyi de aldık. Kaktüs de iyi, sorduğunuz için teşekkürler. Sormadınız.
+# florist.n.bank.last
+en: Monday at nine. I will take an antihistamine.
+tr: Pazartesi dokuzda. Alerji hapımı alıp geleceğim.
+# florist.n.second
+en: It was getting better. I could hear it, the till was shutting properly. Now something else is wrong.
+tr: Düzeliyordu. Sesinden belliydi, kasa rahat kapanıyordu. Şimdi başka bir terslik var.
+# florist.n.weddings.arch
+en: I bound two arches this week. Two arches is one cathedral. Is somebody counting?
+tr: Bu hafta iki kemer bağladım. İki kemer bir katedral eder. Sayan var mı?
+# florist.n.weddings.love
+en: They ADORE you. Every bride I meet has the brochure already! They fight over it! I've never seen a price list make people cry!
+tr: Size BAYILIYORLAR. Tanıştığım her gelinde broşür zaten var! Kapışıyorlar! Fiyat listesine ağlayanı ilk kez görüyorum!
+# florist.n.cold.monday
+en: I threw away roses that came on Saturday. A rose is not supposed to be old on Monday.
+tr: Cumartesi gelen gülleri attım. Bir gül pazartesiye yaşlanmaz.
+# florist.n.cold.drip
+en: I do not sleep. At three in the morning your back wall is not humming. For sixty years it has hummed.
+tr: Ben uyumam. Gece üçte arka duvarın uğuldamıyor. Altmış yıldır uğuldar.
+# florist.n.van.fuel
+en: The van's tyres are new again. I walk to work, so perhaps I do not understand tyres.
+tr: Kamyonetin lastikleri yine yenilenmiş. Ben işe yürüyerek geliyorum, belki de lastikten anlamıyorum.
+# florist.n.van.street
+en: Your van was not in the street on Tuesday night. Nor on Thursday. I notice an empty space. I am a widow.
+tr: Salı gecesi kamyonetin sokakta yoktu. Perşembe de. Boş yeri fark ederim. Ben dul bir kadınım.
+# florist.n.odd.weddings
+en: Tiny thing! Saturday's bride has discovered peonies. I told her it's December. She said "exactly".
+tr: Minicik bir şey! Cumartesinin gelini şakayığı keşfetti. Aralıktayız dedim. "İşte tam da bu," dedi.
+# florist.n.odd.cold
+en: The tulips by the door keep fainting. I have spoken to them.
+tr: Kapının yanındaki laleler bayılıp duruyor. Onlarla konuştum.
+# florist.n.odd.van
+en: I ran Mrs. Kaplan home, it was pouring. Hope that's all right. She paid me in advice.
+tr: Bayan Kaplan'ı eve bıraktım, bardaktan boşanıyordu. Umarım sorun olmaz. Bana öğütle ödedi.
+# florist.n.after.grace
+en: New list, new rules, and do you know what? They respect you more. One of them called you "strict". She meant it romantically.
+tr: Yeni liste, yeni kurallar, biliyor musun? Sana daha çok saygı duyuyorlar. Biri senin için "sert" dedi. Romantik anlamda.
+# florist.n.after.gracegone
+en: I understand. I do. I'll tell the brides you've gone travelling. It sounds nicer.
+tr: Anlıyorum. Gerçekten. Gelinlere seyahate çıktığını söylerim. Kulağa daha hoş geliyor.
+# florist.n.after.cold
+en: The bins are different this week. I will tell you when I believe it.
+tr: Bu hafta çöpler başka. İnandığım zaman sana söylerim.
+# florist.n.after.jonah
+en: The volunteer's called Walter. He does the crossword with her out loud, all the way there. She says he's terrible at it.
+tr: Gönüllünün adı Walter. Yol boyunca bulmacayı onunla yüksek sesle çözüyormuş. Kardeşim çok kötü çözüyor diyor.
+# florist.n.after.keys
+en: Jonah took the bus to the hospital last night. I thought you would want to know. Or perhaps you would not.
+tr: Jonah dün gece hastaneye otobüsle gitti. Bilmek istersin diye düşündüm. Belki de istemezsin.
+# florist.n.after.courier
+en: I cleaned the van before I handed it back. There was glitter in it from 2016. I left a bit.
+tr: Kamyoneti geri vermeden önce temizledim. İçinde 2016'dan kalma sim vardı. Birazını bıraktım.
+# florist.n.after.bench
+en: I was proposed to at that bench. By the wrong man, first. Then by the right one.
+tr: Bana o tezgâhın başında evlenme teklif edildi. Önce yanlış adam etti. Sonra doğrusu.
+# florist.n.after.prices
+en: Twenty-two dollars. My first bouquet was forty cents, and he still said it was expensive.
+tr: Yirmi iki dolar. İlk buketim kırk sentti, o zaman da pahalı demişti.
+# florist.n.mei.low
+en: The orders are done. I am going home at six.
+tr: Siparişler bitti. Altıda çıkıyorum.
+# florist.n.mei.high
+en: I made you a small one. It is on your desk. Do not put it in a big vase.
+tr: Sana küçük bir tane yaptım. Masanda. Büyük vazoya koyma.
+# florist.n.mei.names
+en: A man asked what says "I am sorry" but not "I was wrong". I gave him ferns.
+tr: Bir adam "üzgünüm" diyen ama "hatalıydım" demeyen bir şey istedi. Eğrelti verdim.
+# florist.n.jonah.dog
+en: Number eleven's dog ate the card again. I read it to her from memory. We both cried a bit.
+tr: On bir numaranın köpeği kartı yine yedi. Kadına ezberden okudum. İkimiz de biraz ağladık.
+# florist.n.jonah.wrong
+en: Delivered a dozen red roses to the husband by mistake. He was thrilled. Not sure what to do now.
+tr: Bir düzine kırmızı gülü yanlışlıkla kocaya teslim ettim. Çok sevindi. Şimdi ne yapsak bilemedim.
+# florist.n.kaplan.advice
+en: You put the lilies at the front. That is brave. I would not have.
+tr: Zambakları öne koymuşsun. Cesurca. Ben olsam koymazdım.
+# florist.n.kaplan.tulips
+en: I moved one tulip. You will see which.
+tr: Bir lalenin yerini değiştirdim. Hangisi olduğunu görürsün.
+# florist.n.pieter.morning
+en: It is a quarter past three. The ranunculus is very good. I had nobody else to tell.
+tr: Saat üçü çeyrek geçiyor. Düğün çiçekleri çok güzel. Söyleyecek başka kimsem yoktu.
+# florist.n.grace.cake
+en: Cake tasting number nine this month. I can't feel my tongue. Everyone is so in love.
+tr: Bu ayın dokuzuncu pasta tadımı. Dilimi hissetmiyorum. Herkes çok âşık.
+# florist.grace.quote.again
+en: Go back to Grace with one wedding on paper
+tr: Bir düğünün hesabıyla Grace'e geri dön
+# florist.jonah.talk.again
+en: Go back to Jonah with the two numbers
+tr: İki sayıyla Jonah'ya geri dön

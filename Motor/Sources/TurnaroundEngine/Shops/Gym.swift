@@ -10,8 +10,8 @@ extension Catalog {
         people: ["dana", "marcus", "sofia", "carl", "bernice"],
         staff: ["dana", "marcus"],
         causes: ["declined", "lease", "trainers"],
-        demand: [.normal: usd(3_500), .expert: usd(3_000)],
-        opening: [.normal: usd(10_450), .expert: usd(10_350)],
+        demand: [.normal: usd(3_500), .expert: usd(3_050)],
+        opening: [.normal: usd(10_450), .expert: usd(10_200)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
         setUp: { s, d in
@@ -198,7 +198,7 @@ extension Catalog {
         ],
         moves: [
             Scene("payments", "dana", kind: .move, when: { !$0.did("payments") }, [
-                Option("call", [.when({ $0.value("failed") > 80 }, [.set("failed", 20), .mod("customers", -6), .trust("dana", -4), .fixes("declined")], [.mod("customers", -24), .rep(-2), .trust("dana", -6)])]),
+                Option("call", [.when({ $0.value("failed") > 80 }, [.set("failed", 20), .mod("customers", -8), .trust("dana", -4), .fixes("declined")], [.mod("customers", -24), .rep(-2), .trust("dana", -6)])]),
                 Option("system", [.cash(-usd(430)), .mod("bits", usd(30)), .when({ $0.value("failed") > 80 }, [.set("failed", 10), .mod("customers", -14), .fixes("declined")], [.set("failed", 10), .mod("customers", -26), .rep(-2)])]),
             ]),
             Scene("sofia", "sofia", kind: .move, when: { !$0.did("sofia", "switch") && !$0.has("leasesettled") }, [
@@ -233,7 +233,7 @@ extension Catalog {
             ]),
             Scene("bar", "dana", kind: .move, [
                 Option("fridge", [.cash(-usd(220)), .mod("shakes", 38)]),
-                Option("own", [.mod("shakes", 70), .mod("wage.dana", usd(50)), .trust("dana", -4)]),
+                Option("own", [.mod("shakes", 70), .mod("wage.evening", usd(50)), .trust("dana", -4)]),
             ]),
             Scene("space", kind: .move, [
                 Option("kids", [.cash(-usd(290)), .mod("customers", 4), .rep(1)]),

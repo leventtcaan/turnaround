@@ -52,9 +52,11 @@ public func play(_ player: Player, shop: String, cause: String, seed: UInt64, di
         // The leak first, then the people at the door, then the shop.
         var moved = false
         if let m = fix(player, g, guide, proven, &dice) { moved = g.apply(m) }
-        while let c = g.openCards.first { _ = g.apply(.card(c.id, answer(player, g, c, &dice))); if g.isOver { break } }
+        func answerAll() { while let c = g.openCards.first { _ = g.apply(.card(c.id, answer(player, g, c, &dice))); if g.isOver { break } } }
+        answerAll()
         if g.isOver { break }
         if !moved, let m = move(player, g, guide, &line, &dice) { g.apply(m) }
+        answerAll() // a move in the last week can bring its bill at once
         precondition(g.apply(.endWeek))
     }
     return Played(game: g, knew: knew)
@@ -268,6 +270,12 @@ public let guides: [String: Guide] = [
         let w = g.state.lastClosedWeek
         func f(_ id: String) -> Int { abs(g.figure(id, week: w)!.value) }
         return rank(["declined": 92 + (100 - f("gym.paid")) * 3, "lease": f("gym.permachine") / 87, "trainers": f("gym.coached") - 2])
+    },
+    "florist": Guide(proof: ["weddings": "quote", "cold": "thermometer", "van": "odometer"],
+                     fixes: ["weddings": ["grace.quote", "grace.smaller", "grace.stop"], "cold": ["cold.repair", "cold.seal", "cold.daily"], "van": ["jonah.talk", "jonah.keys", "jonah.courier"]], first: "bins") { g in
+        let w = g.state.lastClosedWeek
+        func f(_ id: String) -> Int { abs(g.figure(id, week: w)!.value) }
+        return rank(["weddings": 30 + f("florist.perwedding"), "cold": 80 + f("florist.binned") * 2, "van": f("florist.kmper") * 14])
     },
 ]
 

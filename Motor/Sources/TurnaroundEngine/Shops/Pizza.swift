@@ -54,6 +54,7 @@ extension Catalog {
             }
         },
         gone: ["danny": { $0.did("danny", "fire") }, "vic": { $0.did("vic", "switch") }, "rosa": { $0.did("rosa_leaves", "go") }],
+        withoutThem: ["handedOver", "bust"],
         simulate: { w in
             let served = w.crowd(room: max(0, w.value("room")), noise: w.value("noise"))
             let boxes = served * max(0, w.value("boxshare")) / 1000
@@ -68,7 +69,8 @@ extension Catalog {
             let baked = boxes * 3 + app + counter + burnt + slips
             w.count("pizzas/rung", counter - voided, "line.pizzas.counter")
             w.count("pizzas/rung", boxes * 3, "line.pizzas.box", ["n": .n(boxes)])
-            w.count("pizzas/rung", app, "line.pizzas.app")
+            let own = w.s.did("app", "leave")
+            w.count("pizzas/rung", app, own ? "line.pizzas.own" : "line.pizzas.app")
             w.count("dough", baked, "line.dough")
             w.count("voided/paid", voided, "line.voided")
             w.count("voided/other", slips, "line.voided")
@@ -76,7 +78,7 @@ extension Catalog {
 
             w.money("sales/counter", counter - voided, x: w.value("price.menu"), "line.sales.counter")
             w.money("sales/box", boxes, x: w.value("price.box"), "line.sales.box")
-            w.money("sales/app", app, x: w.value("price.app"), "line.sales.app")
+            w.money("sales/app", app, x: w.value("price.app"), own ? "line.sales.own" : "line.sales.app")
             w.money("fees/app", -app * w.value("price.app") * w.value("commission") / 100, "line.fees.app",
                     ["p": .percent(w.value("commission")), "s": .money(app * w.value("price.app"))])
 
@@ -105,7 +107,9 @@ extension Catalog {
             w.truth("cheese", (billed - arrived) * w.value("cheese.price") + arrived * (w.value("cheese.price") - usd(9)))
             w.truth("voids", voided * w.value("price.menu"))
             // Measured against a box that leaves about eight dollars, as it did before it grew.
-            let cost = usd(6) + 3 * w.value("grams") * w.value("cheese.price") / 1000 + w.value("sides")
+            // What the cheese man adds is his leak, not the box's.
+            let kilo = w.s.leaks["cheese"] == nil ? w.value("cheese.price") : usd(9)
+            let cost = usd(6) + 3 * w.value("grams") * kilo / 1000 + w.value("sides")
             w.truth("deal", boxes * max(0, cost - w.value("price.box")) / 100 * 100 + w.value("packing"))
             w.missed("deal", boxes * min(usd(8), max(0, cost + usd(8) - w.value("price.box"))) / 100 * 100)
         },
@@ -269,7 +273,8 @@ extension Catalog {
                 Option("switch", [.cash(-usd(450)), .end("cheese.price"), .end("flour"), .set("short", 0), .set("cheese.price", usd(10)), .mod("room", -60, weeks: 1), .trust("vic", -40), .unless({ $0.everProven("weigh") }, [.later(1, "notice")]),
                                   .fixes("cheese")]),
             ]),
-            Scene("danny", "danny", kind: .move, when: { !$0.did("danny", "fire") && !$0.has("dannysettled") }, [
+            Scene("danny", "danny", kind: .move, when: { !$0.did("danny", "fire") && !$0.has("dannysettled") },
+                  args: { ["n": .n($0.looks.last { $0.id == "tillroll" }?.finding.rows[2].value ?? 0)] }, [
                 Option("talk", [.unless({ $0.did("danny", "talk") }, [.cash(-usd(380))]), .known({ $0.proven("tillroll") },
                                                         [.set("voids", 0), .mod("wage.danny", -usd(70), weeks: 8), .trust("danny", 14), .trust("rosa", 4), .flag("dannysettled"), .fixes("voids")],
                                                         [.set("slips", 6), .trust("danny", -20), .trust("rosa", -6)])], when: { $0.checking != "tillroll" }, again: { $0.proven("tillroll") }),
@@ -325,13 +330,13 @@ extension Catalog {
             Look("tillroll", proves: "voids", when: { $0.stale("tillroll") }) { s in
                 let all = s.ledger.sum(["voided"], week: s.lastClosedWeek), paid = s.ledger.sum(["voided/paid"], week: s.lastClosedWeek), bad = s.value("voids") > 0
                 return .init([.init("pizza.tillroll.all", all, .count), .init("pizza.tillroll.paid", paid, .count),
-                              .init("pizza.tillroll.late", paid * 95 / 100, .count), .init("pizza.tillroll.spring", 8, .count)],
+                              .init("pizza.tillroll.danny", paid * 95 / 100, .count), .init("pizza.tillroll.spring", 8, .count)],
                              remark: s.remark("pizza.tillroll", bad ? "bad" : all > 13 ? "odd" : "fine"), proof: bad)
             },
             Look("costbox", proves: "deal", when: { $0.stale("costbox") && $0.value("boxshare") > 0 }) { s in
                 let price = s.value("price.box"), pies = 3 * (usd(2) + s.value("grams") * s.value("cheese.price") / 1000), sides = s.value("sides")
                 let left = price - pies - sides
-                return .init([.init("pizza.costbox.price", price, .money), .init("pizza.costbox.pizzas", -pies, .money),
+                return .init([.init("pizza.costbox.price", price, .money), .init("pizza.costbox.grams", s.value("grams"), .grams), .init("pizza.costbox.kilo", s.value("cheese.price"), .money), .init("pizza.costbox.pizzas", -pies, .money),
                               .init("pizza.costbox.sides", -sides, .money), .init("pizza.costbox.left", left, .money)],
                              remark: s.remark("pizza.costbox", left < 0 ? "bad" : "fine"), proof: left < 0)
             },

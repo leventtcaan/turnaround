@@ -50,10 +50,11 @@ public struct Game: Sendable {
     }
     /// Cash when the bank next calls, if every week until then goes like the last one.
     public var outlook: Cents {
-        // Instalments are known to the dollar, so they are taken from the plan and not from last week.
+        // Instalments and the old owner's last bill have an end date, so they are taken from the plan and not from last week.
         let last = state.lastClosedWeek, n = nextPayment.week - last
-        let plain = (figure("usual", week: last)?.value ?? 0) - state.ledger.sum(["cash/loan"], week: last)
-        return cash + plain * n - state.debts.reduce(0) { $0 + $1.amount * min($1.left, max(0, nextPayment.week - max($1.from, last + 1) + 1)) } - (nextPayment.week == Game.weeks ? dueAtTheEnd : 0)
+        let plain = (figure("usual", week: last)?.value ?? 0) - state.ledger.sum(["cash/loan"], week: last) + (last <= Shop.tailWeeks ? shop.tail : 0)
+        let tail = shop.tail * max(0, min(nextPayment.week, Shop.tailWeeks) - last)
+        return cash + plain * n - tail - state.debts.reduce(0) { $0 + $1.amount * min($1.left, max(0, nextPayment.week - max($1.from, last + 1) + 1)) } - (nextPayment.week == Game.weeks ? dueAtTheEnd : 0)
     }
     /// Instalments that would still be open when the bank counts. They are due that day.
     public var dueAtTheEnd: Cents { state.debts.reduce(0) { $0 + $1.amount * max(0, $1.left - max(0, Game.weeks - max($1.from, state.lastClosedWeek + 1) + 1)) } }
@@ -120,6 +121,13 @@ public struct Game: Sendable {
         "\(shop.id).\(scene).\(option)" + (state.did(scene, option) && shop.scene(scene)?.options.first { $0.id == option }?.again != nil ? ".again" : "")
     }
 
+    /// The letter at the end. It must not greet somebody who left.
+    public var endingText: String {
+        let r = state.ending ?? .handedOver
+        let e = r == .saved && state.fixedWeek == nil ? "savedblind" : r.rawValue
+        return "end.\(shop.id).\(e)" + (shop.withoutThem.contains(e) && isGone(shop.people[0]) ? ".gone" : "")
+    }
+
     // MARK: playing
 
     /// Applies a choice. Returns false, and changes nothing, if the rules do not allow it.
@@ -166,7 +174,9 @@ public struct Game: Sendable {
             case let .trust(p, a): if !isGone(p) { state.postClamped("trust/\(p)", a, label) }
             case let .flag(f): state.flags.insert(f)
             case let .clear(f): state.flags.remove(f)
-            case let .later(n, card): state.agenda.append(.init(week: state.week + n, card: card))
+            case let .later(n, card):
+                // There is no week 13: what would come after the bank has counted comes before it.
+                if state.week + n > Game.weeks { state.table.append(card); state.seen.insert(card) } else { state.agenda.append(.init(week: state.week + n, card: card)) }
             case let .promise(p, n, card):
                 state.agenda.append(.init(week: state.week + n, card: card))
                 state.promises.append(Promise(person: p, card: card, due: state.week + n, kept: nil))
@@ -275,7 +285,7 @@ public struct Game: Sendable {
         if table.count < want {
             table += fresh.filter { $0.kind == .drawn }.map { ($0.id, order($0.id, "card/")) }.sorted { $0.1 < $1.1 }.map(\.0).prefix(want - table.count)
         }
-        state.table = Array(table.prefix(2))
+        state.table = w == Game.weeks ? table : Array(table.prefix(2))
         state.agenda.removeAll { $0.week <= w && (state.table.contains($0.card) || !table.contains($0.card)) }
         state.seen.formUnion(state.table)
         state.cardsPerWeek[w] = state.table.count
@@ -304,11 +314,17 @@ public struct PriceTag: Sendable, Equatable {
     /// There is a catch, and nobody has said yet what it is.
     public var later = false
     public var sells = false
+    /// A favour: this much stays in the till if the answer is yes.
+    public var favour: Cents = 0
 }
 
 extension Game {
     /// Bills whose size is part of the deal. Everything else (customers, prices, moods) is for the player to judge.
     private static let bills: Set<String> = ["rent", "energy", "bits", "flour", "packing", "gus", "gasfix", "overtime"]
+
+    private static func favour(_ e: [Effect]) -> Cents {
+        e.reduce(0) { s, x in if case let .mod(n, d, 1) = x, d < 0, n.hasPrefix("wage.") || bills.contains(n) { return s - d }; return s }
+    }
 
     public func priceTag(_ effects: [Effect]) -> PriceTag {
         var t = PriceTag()
@@ -326,6 +342,7 @@ extension Game {
             // Consequences that come later stay unsaid; money that leaves on the spot does not.
             case let .unless(q, a) where !q(state): for case let .cash(c, _) in a { t.now += c }
             case .chance, .when: t.uncertain = true
+            case .known(_, let a, _) where Game.favour(a) > 0: t.favour += Game.favour(a)
             case .known(let q, let a, let b): t.uncertain = t.uncertain || priceTag(q(state) ? a : b).uncertain
             case .sell(let p): t.now += p - paymentsLeft.reduce(0) { $0 + $1.amount } - state.debts.reduce(0) { $0 + ($1.left > 0 ? $1.clear ?? $1.amount * $1.left : 0) }; t.sells = true
             default: break

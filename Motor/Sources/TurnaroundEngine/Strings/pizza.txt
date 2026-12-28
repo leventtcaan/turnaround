@@ -275,8 +275,8 @@ tr: Tezgâhta bir kutu aç, içindeki her şeyin fiyatını yaz.
 en: What the customer pays
 tr: Müşterinin ödediği
 # pizza.costbox.pizzas
-en: Three pizzas, ingredients only
-tr: Üç pizza, yalnız malzeme
+en: Three pizzas: $2 of dough each, plus cheese
+tr: Üç pizza: her biri 2 $ hamur, artı peynir
 # pizza.costbox.sides
 en: Everything else in the box
 tr: Kutudaki geri kalan her şey
@@ -1087,8 +1087,8 @@ tr: Danny üç yıldır her gece dükkânı tek başına kapatıyor. Kanıtsız 
 en: Personal codes on the till, and a talk
 tr: Kasaya kişisel kod ve bir konuşma
 # pizza.danny.talk.after.yes
-en: You unroll the paper on the table. Forty cash orders, all after nine, all his shifts. He reads every line. "My brother owed people," he says. He will pay it back, seventy a week.
-tr: Ruloyu masaya açıyorsun. Kırk nakit sipariş, hepsi dokuzdan sonra, hepsi onun vardiyası. Her satırı okuyor. "Kardeşimin borcu vardı," diyor. Haftada yetmiş geri ödeyecek.
+en: You unroll the paper on the table. {n} cash orders in one week, all after nine, all on his shifts. He reads every line. "My brother owed people," he says. He will pay it back, seventy a week.
+tr: Ruloyu masaya açıyorsun. Bir haftada {n} nakit sipariş, hepsi dokuzdan sonra, hepsi onun vardiyasında. Her satırı okuyor. "Kardeşimin borcu vardı," diyor. Haftada yetmiş geri ödeyecek.
 # pizza.danny.talk.after.no
 en: "So what am I supposed to have done?" You have nothing that points to him. Everyone gets a code. Danny stops joking.
 tr: "Yani ben ne yapmışım?" Elinde onu gösteren bir şey yok. Herkese kod veriliyor. Danny şaka yapmayı bırakıyor.
@@ -1126,8 +1126,8 @@ tr: Beş siparişten biri uygulamadan geliyor, uygulama payını önce alıyor.
 en: Ring them about page 14
 tr: 14. sayfa için ara
 # pizza.app.leave
-en: Leave the app, hire your own rider
-tr: Uygulamadan çık, kendi kuryeni tut
+en: Leave the app, hire your own rider, same $17 a pizza
+tr: Uygulamadan çık, kendi kuryeni tut, pizza yine 17 $
 # pizza.app.leave.after
 en: No more commission. Also far fewer people who find you by thumb.
 tr: Komisyon bitti. Seni telefonda gezerken bulanların çoğu da bitti.
@@ -1135,14 +1135,14 @@ tr: Komisyon bitti. Seni telefonda gezerken bulanların çoğu da bitti.
 en: The oven
 tr: Fırın
 # pizza.oven.body
-en: Thirty years old, gas, loud. Rosa talks to it.
-tr: Otuz yaşında, gazlı, gürültülü. Rosa onunla konuşuyor.
+en: Thirty years old, gas, loud. People talk to it.
+tr: Otuz yaşında, gazlı, gürültülü. İnsan onunla konuşuyor.
 # pizza.oven.new
 en: Buy a used but newer one
 tr: İkinci el ama daha yeni bir fırın al
 # pizza.oven.new.after
-en: It is quiet. Rosa stands in front of it for a while and then says a name to it.
-tr: Sessiz çalışıyor. Rosa bir süre önünde duruyor, sonra ona bir isim takıyor.
+en: It is quiet. The kitchen stands in front of it for a while, and then somebody says a name to it.
+tr: Sessiz çalışıyor. Mutfak bir süre önünde duruyor, sonra biri ona bir isim takıyor.
 # pizza.oven.service
 en: Have it serviced
 tr: Bakım yaptır
@@ -1318,9 +1318,9 @@ tr: İkisi gitti, biri kaldı. Sonra kalanı sayacağım.
 # pizza.n.bank.last
 en: I'll be at my desk on Monday from nine.
 tr: Pazartesi dokuzdan itibaren masamdayım.
-# pizza.tillroll.late
-en: And of those, after nine at night
-tr: Onların da akşam dokuzdan sonrakileri
+# pizza.tillroll.danny
+en: Of those: cash, after nine, Danny on the till
+tr: Bunların nakit, dokuzdan sonra ve kasada Danny varken olanı
 # pizza.count
 en: Count the kitchen
 tr: Mutfağı say
@@ -1453,3 +1453,21 @@ tr: Kasa rulosuyla Danny'ye geri dön
 # pizza.vic.confront.again
 en: Go back to Vic with the scale
 tr: Tartıyla Vic'e geri dön
+# end.pizza.handedOver.gone
+en: It was not enough. The bank finds a couple from two streets over who will keep the name and the oven. They ask who made the dough before. You give them the number of a place on Fifth.
+tr: Yetmedi. Banka iki sokak öteden bir çift buluyor; adı ve fırını tutacaklar. Hamuru eskiden kimin yaptığını soruyorlar. Beşinci Cadde'deki bir yerin numarasını veriyorsun.
+# end.pizza.bust.gone
+en: The card machine stops first, then the gas. You switch the oven off yourself and nobody says anything. It takes two days to cool.
+tr: Önce kart cihazı duruyor, sonra gaz. Fırını kendi elinle kapatıyorsun, kimse konuşmuyor. Soğuması iki gün sürüyor.
+# line.pizzas.own
+en: Taken by your own rider
+tr: Kendi kuryenin götürdüğü
+# line.sales.own
+en: Orders by phone, your own rider
+tr: Telefon siparişleri, kendi kuryen
+# pizza.costbox.grams
+en: Cheese on each pizza
+tr: Bir pizzadaki peynir
+# pizza.costbox.kilo
+en: Cheese, per kilo
+tr: Peynirin kilosu

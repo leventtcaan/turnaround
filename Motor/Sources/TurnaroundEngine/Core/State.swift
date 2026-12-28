@@ -131,7 +131,9 @@ public struct Week: Sendable {
     /// A weekly bill kept in a number: one line for the bill, one for each thing that changed it.
     public mutating func bill(_ book: String, _ name: String, _ why: String) {
         guard s.value(name) != 0 else { return }
-        s.post("cash/" + book, -(s.vars[name] ?? 0), Phrase(why))
+        // After the shop's right hand has left, the same line pays somebody new.
+        let lead = shop.people[0], left = book == "wages/" + lead && (shop.gone[lead]?(s) ?? false)
+        s.post("cash/" + book, -(s.vars[name] ?? 0), Phrase(left ? "line.wage.new" : why))
         for m in s.activeMods(name) { s.post("cash/" + book, -m.delta, m.why) }
     }
 
