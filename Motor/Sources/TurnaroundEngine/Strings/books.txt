@@ -557,8 +557,8 @@ tr: Theo kendisi götürüyor. Bir çocuk filmi var mı diye soruyor.
 en: Ask for full price
 tr: Tam fiyat iste
 # books.schoolorder.price.after.good
-en: The school finds the money in the budget for chairs.
-tr: Okul parayı sandalye bütçesinden buluyor.
+en: The school pays. It takes the money out of what was meant for new chairs.
+tr: Okul ödüyor. Parayı yeni sandalyelere ayrılan bütçeden alıyor.
 # books.schoolorder.price.after.bad
 en: They will read the first chapter from a photocopy. It is the chapter they would have read anyway.
 tr: İlk bölümü fotokopiden okuyacaklar. Zaten okuyacakları tek bölüm oydu.
@@ -1013,8 +1013,8 @@ tr: Harriet'ten maaşını beklemesini iste
 en: "I have waited longer for paperbacks," she says.
 tr: "Karton kapağının çıkmasını daha uzun beklediğim kitaplar oldu," diyor.
 # books.lastweek.harriet.after.no
-en: "I would," says Harriet, "if I were a character in something."
-tr: "Beklerdim," diyor Harriet, "bir romanda karakter olsaydım."
+en: "I would wait," says Harriet, "if I were a character in something." She takes her pay.
+tr: "Beklerdim," diyor Harriet, "bir romanda karakter olsaydım." Maaşını alıyor.
 # books.lastweek.plain
 en: Ask nobody. Sell books.
 tr: Kimseden bir şey isteme. Kitap sat.
@@ -1377,3 +1377,6 @@ tr: Bir buçuk raf kadar eksik kalıyor. Banka anahtarları şarap da satmak ist
 # books.backroom.closed
 en: The old boxes are still here, with a note from Theo: "Do not feed". Nothing new has joined them.
 tr: Eski kutular hâlâ burada, üstlerinde Theo'nun notu: "Beslemeyiniz." Yanlarına yenisi gelmemiş.
+# books.papers.below
+en: Your rent is already below the street. This is not a thing to publish.
+tr: Kiran zaten sokaktan ucuz. Bu, yayımlanacak bir bilgi değil.

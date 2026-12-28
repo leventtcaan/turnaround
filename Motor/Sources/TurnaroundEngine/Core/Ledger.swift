@@ -38,11 +38,16 @@ public struct Ledger: Codable, Equatable, Sendable {
 
     public func lines(_ books: [String], except: [String] = [], weeks: ClosedRange<Int>) -> [Entry] {
         entries.filter { e in
-            weeks.contains(e.week) && books.contains { e.book.hasPrefix($0) } && !except.contains { e.book.hasPrefix($0) }
+            weeks.contains(e.week) && books.contains { e.book.hasPrefix($0) } && !except.contains { $0.hasPrefix("/") ? e.book.hasSuffix($0) : e.book.hasPrefix($0) }
         }
     }
 
     public func sum(_ books: [String], except: [String] = [], week: Int) -> Int {
         lines(books, except: except, weeks: week...week).reduce(0) { $0 + $1.amount }
     }
+}
+
+extension Entry {
+    /// Counted in cents, not in pieces.
+    public var isMoney: Bool { book.hasPrefix("cash/") || book.hasPrefix("coins/") }
 }

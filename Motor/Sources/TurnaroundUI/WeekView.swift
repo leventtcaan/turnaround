@@ -284,7 +284,7 @@ struct ChangeSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 SheetTitle(title: words.say("ui.change"), note: words.say("ui.change.about"))
-                ForEach(game.legalMoves, id: \.id) { m in
+                ForEach(game.visibleMoves, id: \.id) { m in
                     VStack(alignment: .leading, spacing: 9) {
                         Button { withAnimation(.easeOut(duration: 0.18)) { open = open == m.id ? nil : m.id } } label: {
                             HStack {

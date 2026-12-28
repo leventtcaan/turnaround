@@ -58,50 +58,50 @@ En iyi körlemesine plan: danny.fire, box.raise, vic.switch: 50.2 %
 
 | Zorluk | Neden | İlk hafta $ | Rastgele | Açgözlü | Temkinli | Nedeni bilen | Dedektif |
 |---|---|---|---|---|---|---|---|
-| normal | pipe | -594 | 1.9 | 0.0 | 26.9 | 88.8 | 71.0 |
-| normal | coins | -626 | 1.1 | 0.0 | 31.9 | 88.4 | 75.0 |
-| normal | hotel | -577 | 2.1 | 0.0 | 38.2 | 88.0 | 80.5 |
-| uzman | pipe | -632 | 1.7 | 0.0 | 26.1 | 87.7 | 69.7 |
-| uzman | coins | -670 | 1.3 | 0.0 | 29.9 | 85.9 | 72.5 |
-| uzman | hotel | -644 | 1.8 | 0.0 | 32.2 | 83.2 | 75.8 |
+| normal | pipe | -594 | 2.0 | 0.0 | 26.9 | 88.8 | 70.9 |
+| normal | coins | -626 | 1.1 | 0.0 | 32.1 | 88.5 | 75.0 |
+| normal | hotel | -577 | 2.1 | 0.0 | 38.4 | 87.8 | 80.5 |
+| uzman | pipe | -632 | 1.8 | 0.0 | 26.1 | 87.7 | 69.5 |
+| uzman | coins | -670 | 1.4 | 0.0 | 30.1 | 85.9 | 72.5 |
+| uzman | hotel | -644 | 1.8 | 0.0 | 32.3 | 83.3 | 75.8 |
 
-Onarım yolu (normal / uzman, %): pipe → floor.dig: 93.6 / 92.4 · pipe → floor.liner: 87.8 / 86.6 · coins → gus.settle: 92.0 / 88.0 · coins → gus.locks: 86.8 / 83.2 · hotel → hotel.weight: 97.8 / 95.4 · hotel → hotel.cap: 92.2 / 88.0 · hotel → hotel.end: 78.0 / 69.8
+Onarım yolu (normal / uzman, %): pipe → floor.dig: 93.8 / 92.4 · pipe → floor.liner: 88.0 / 87.0 · coins → gus.settle: 92.2 / 88.0 · coins → gus.locks: 87.0 / 83.2 · hotel → hotel.weight: 97.8 / 95.6 · hotel → hotel.cap: 92.4 / 88.0 · hotel → hotel.end: 78.0 / 69.6
 
-Oynama tarzı (normal / uzman, %): balanced: 89.0 / 85.9 · cutter: 79.0 / 77.5 · grower: 78.7 / 74.1 · people: 86.9 / 83.7
+Oynama tarzı (normal / uzman, %): balanced: 88.9 / 85.9 · cutter: 79.1 / 77.5 · grower: 78.5 / 74.0 · people: 86.7 / 83.6
 
-En iyi körlemesine plan: floor.liner, gus.locks, hotel.weight: 57.7 %
+En iyi körlemesine plan: floor.liner, gus.locks, hotel.weight: 57.5 %
 
 ### Kitapçı
 
 | Zorluk | Neden | İlk hafta $ | Rastgele | Açgözlü | Temkinli | Nedeni bilen | Dedektif |
 |---|---|---|---|---|---|---|---|
-| normal | order | -865 | 2.2 | 0.0 | 32.5 | 87.8 | 69.5 |
-| normal | postage | -800 | 3.0 | 0.0 | 31.8 | 85.0 | 71.3 |
-| normal | card | -868 | 1.9 | 0.0 | 28.9 | 89.1 | 67.8 |
-| uzman | order | -922 | 2.6 | 0.0 | 33.5 | 87.3 | 68.8 |
-| uzman | postage | -851 | 3.1 | 0.0 | 33.0 | 85.4 | 71.4 |
-| uzman | card | -910 | 2.2 | 0.0 | 30.9 | 90.0 | 68.2 |
+| normal | order | -865 | 2.2 | 0.0 | 32.5 | 87.8 | 69.3 |
+| normal | postage | -800 | 3.0 | 0.0 | 31.8 | 85.0 | 71.2 |
+| normal | card | -868 | 1.9 | 0.0 | 28.9 | 89.2 | 67.8 |
+| uzman | order | -922 | 2.6 | 0.0 | 33.5 | 87.3 | 68.5 |
+| uzman | postage | -851 | 3.1 | 0.0 | 33.0 | 85.4 | 71.2 |
+| uzman | card | -910 | 2.2 | 0.0 | 30.9 | 89.9 | 68.2 |
 
-Onarım yolu (normal / uzman, %): order → janet.returns: 95.8 / 95.4 · order → janet.cancel: 94.8 / 94.0 · order → janet.switch: 69.4 / 68.2 · postage → post.slow: 92.4 / 92.6 · postage → post.charge: 96.2 / 95.8 · postage → post.collect: 64.4 / 63.2 · card → card.new: 89.8 / 90.2 · card → card.stop: 95.4 / 95.2
+Onarım yolu (normal / uzman, %): order → janet.returns: 95.8 / 95.6 · order → janet.cancel: 94.8 / 94.4 · order → janet.switch: 69.4 / 68.2 · postage → post.slow: 92.6 / 92.6 · postage → post.charge: 96.2 / 95.8 · postage → post.collect: 64.4 / 63.2 · card → card.new: 89.4 / 89.8 · card → card.stop: 95.2 / 95.4
 
-Oynama tarzı (normal / uzman, %): balanced: 86.7 / 86.9 · cutter: 72.1 / 72.6 · grower: 80.2 / 80.1 · people: 85.8 / 85.6
+Oynama tarzı (normal / uzman, %): balanced: 86.6 / 86.9 · cutter: 72.1 / 72.9 · grower: 80.2 / 80.2 · people: 85.7 / 85.7
 
-En iyi körlemesine plan: post.charge, card.stop, janet.cancel: 41.5 %
+En iyi körlemesine plan: post.charge, card.stop, janet.cancel: 41.2 %
 
 ### Spor salonu
 
 | Zorluk | Neden | İlk hafta $ | Rastgele | Açgözlü | Temkinli | Nedeni bilen | Dedektif |
 |---|---|---|---|---|---|---|---|
-| normal | declined | -751 | 1.3 | 0.0 | 25.4 | 89.1 | 60.8 |
-| normal | lease | -778 | 0.5 | 0.0 | 38.4 | 84.9 | 61.7 |
-| normal | trainers | -715 | 0.6 | 0.0 | 29.3 | 89.5 | 62.2 |
-| uzman | declined | -750 | 1.4 | 0.0 | 26.8 | 88.9 | 61.0 |
-| uzman | lease | -808 | 0.6 | 0.0 | 34.9 | 82.0 | 57.4 |
+| normal | declined | -751 | 1.3 | 0.0 | 25.4 | 89.0 | 60.8 |
+| normal | lease | -778 | 0.5 | 0.0 | 38.4 | 85.0 | 61.8 |
+| normal | trainers | -715 | 0.6 | 0.0 | 29.3 | 89.5 | 62.4 |
+| uzman | declined | -750 | 1.4 | 0.0 | 26.8 | 89.0 | 61.0 |
+| uzman | lease | -808 | 0.6 | 0.0 | 34.9 | 82.2 | 57.5 |
 | uzman | trainers | -746 | 0.8 | 0.0 | 26.6 | 87.0 | 58.6 |
 
-Onarım yolu (normal / uzman, %): declined → payments.call: 96.4 / 95.4 · declined → payments.system: 80.4 / 79.6 · lease → sofia.return: 98.4 / 97.8 · lease → sofia.switch: 67.0 / 63.0 · trainers → trainers.fee: 96.6 / 95.4 · trainers → trainers.ban: 78.8 / 76.2
+Onarım yolu (normal / uzman, %): declined → payments.call: 96.6 / 95.4 · declined → payments.system: 80.6 / 80.0 · lease → sofia.return: 98.4 / 97.8 · lease → sofia.switch: 67.2 / 63.0 · trainers → trainers.fee: 96.6 / 95.4 · trainers → trainers.ban: 78.8 / 76.2
 
-Oynama tarzı (normal / uzman, %): balanced: 87.9 / 86.1 · cutter: 67.8 / 65.6 · grower: 73.6 / 70.5 · people: 86.8 / 84.8
+Oynama tarzı (normal / uzman, %): balanced: 87.9 / 86.1 · cutter: 67.7 / 65.5 · grower: 73.6 / 70.5 · people: 86.9 / 84.8
 
 En iyi körlemesine plan: payments.call: 24.6 %
 
@@ -109,16 +109,16 @@ En iyi körlemesine plan: payments.call: 24.6 %
 
 | Zorluk | Neden | İlk hafta $ | Rastgele | Açgözlü | Temkinli | Nedeni bilen | Dedektif |
 |---|---|---|---|---|---|---|---|
-| normal | weddings | -763 | 0.3 | 0.0 | 33.8 | 86.2 | 56.1 |
-| normal | cold | -653 | 0.5 | 0.0 | 27.8 | 86.0 | 55.3 |
-| normal | van | -764 | 0.1 | 0.0 | 25.9 | 81.7 | 48.9 |
-| uzman | weddings | -788 | 0.5 | 0.0 | 35.5 | 86.3 | 57.6 |
-| uzman | cold | -674 | 0.8 | 0.0 | 30.1 | 87.5 | 57.4 |
-| uzman | van | -791 | 0.2 | 0.0 | 27.1 | 82.8 | 50.0 |
+| normal | weddings | -763 | 0.3 | 0.0 | 33.6 | 86.2 | 56.0 |
+| normal | cold | -653 | 0.5 | 0.0 | 27.7 | 86.0 | 55.2 |
+| normal | van | -764 | 0.1 | 0.0 | 25.9 | 81.7 | 49.0 |
+| uzman | weddings | -788 | 0.5 | 0.0 | 35.4 | 86.2 | 57.8 |
+| uzman | cold | -674 | 0.8 | 0.0 | 30.1 | 87.5 | 57.3 |
+| uzman | van | -791 | 0.2 | 0.0 | 27.0 | 82.9 | 49.9 |
 
-Onarım yolu (normal / uzman, %): weddings → grace.quote: 99.0 / 98.8 · weddings → grace.smaller: 78.0 / 79.0 · weddings → grace.stop: 84.6 / 86.4 · cold → cold.repair: 97.0 / 96.8 · cold → cold.seal: 77.0 / 80.0 · cold → cold.daily: 91.6 / 92.4 · van → jonah.talk: 94.6 / 95.0 · van → jonah.keys: 77.8 / 79.4 · van → jonah.courier: 76.2 / 78.6
+Onarım yolu (normal / uzman, %): weddings → grace.quote: 99.0 / 98.8 · weddings → grace.smaller: 78.2 / 78.8 · weddings → grace.stop: 84.6 / 86.4 · cold → cold.repair: 97.0 / 96.8 · cold → cold.seal: 77.2 / 80.0 · cold → cold.daily: 91.8 / 92.4 · van → jonah.talk: 94.6 / 95.0 · van → jonah.keys: 77.8 / 79.4 · van → jonah.courier: 76.2 / 78.6
 
-Oynama tarzı (normal / uzman, %): balanced: 85.9 / 86.9 · cutter: 58.9 / 59.5 · grower: 77.0 / 79.5 · people: 89.6 / 89.5
+Oynama tarzı (normal / uzman, %): balanced: 85.9 / 86.9 · cutter: 58.7 / 59.5 · grower: 77.0 / 79.5 · people: 89.6 / 89.5
 
 En iyi körlemesine plan: cold.repair, grace.stop, jonah.talk: 53.3 %
 <!-- /tablo -->

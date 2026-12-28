@@ -20,8 +20,8 @@ tr: Eski sahibin kürek kulübü üyeliği, 3. haftadan sonra bitiyor
 en: The payments that never arrived
 tr: Hiç gelmeyen ödemeler
 # cause.gym.declined.how
-en: Cards expire. When a payment failed, the system wrote one red line and let the person in. More than one member in ten trained for nothing, and most of them did not even know. The clue was members against payments.
-tr: Kartların süresi doluyor. Ödeme çekilemeyince sistem kırmızı bir satır yazıp üyeyi içeri alıyordu. On üyeden birinden fazlası bedava çalışıyordu, çoğunun haberi bile yoktu. İpucu üye sayısıyla ödeme sayısının farkıydı.
+en: Cards expire. When a payment failed, the system wrote one red line and let the person in. About one member in ten trained for nothing, and most of them did not even know. The clue was members against payments.
+tr: Kartların süresi doluyor. Ödeme çekilemeyince sistem kırmızı bir satır yazıp üyeyi içeri alıyordu. Üyelerin yaklaşık onda biri bedava çalışıyordu, çoğunun haberi bile yoktu. İpucu üye sayısıyla ödeme sayısının farkıydı.
 # cause.gym.lease
 en: The machines that are not here
 tr: Burada olmayan makineler
@@ -329,7 +329,7 @@ en: Being coached on the floor
 tr: Salonda çalıştırılan
 # gym.diary.strangers
 en: Trainers who do not work here
-tr: Burada çalışmayan antrenör
+tr: Dışarıdan gelen antrenör
 # gym.diary.bad
 en: One of them hands you his business card. Your address is on it.
 tr: İçlerinden biri sana kartvizitini uzatıyor. Üstünde senin adresin yazıyor.
@@ -702,7 +702,7 @@ en: No REVENGE today
 tr: Bugün İNTİKAM yok
 # gym.powder.no.after
 en: He leaves a sample. The drain gets it.
-tr: Bir numune bırakıyor. Gidere dökülüyor.
+tr: Bir numune bırakıyor. Lavaboya dökülüyor.
 # gym.powder_bill
 en: The bill for REVENGE
 tr: İNTİKAM'ın faturası
@@ -753,7 +753,7 @@ en: A watch is missing from locker nineteen
 tr: On dokuz numaralı dolaptan bir saat kayıp
 # gym.lockers.body
 en: The sign says you are not responsible. The man is reading the sign out loud, slowly, with everyone listening.
-tr: Yazıda sorumluluk kabul edilmez diyor. Adam yazıyı yüksek sesle, ağır ağır okuyor, herkes dinliyor.
+tr: Tabelada "Sorumluluk kabul edilmez" yazıyor. Adam onu yüksek sesle, ağır ağır okuyor, herkes dinliyor.
 # gym.lockers.pay
 en: Pay for the watch
 tr: Saatin parasını öde
@@ -795,7 +795,7 @@ en: Offer him the morning cleaning
 tr: Sabah temizliğini ona öner
 # gym.sauna.job.after
 en: In two weeks he has a room. In three he has opinions about your mop.
-tr: İki haftada bir odası oluyor. Üç haftada paspasın hakkında görüşleri.
+tr: İkinci haftada bir odası var, üçüncüde paspas hakkında görüşleri.
 # gym.sauna.out
 en: He has to go
 tr: Gitmesi lazım
@@ -974,8 +974,8 @@ tr: Carl'dan kirayı beklemesini iste
 en: The answer comes down on a string: "Spring." There is soup with it.
 tr: Cevap ipin ucunda iniyor: "Bahar." Yanında çorba da var.
 # gym.lastweek.carl.after.no
-en: The string comes down empty.
-tr: İp boş iniyor.
+en: The string comes down empty. That is a no.
+tr: İp boş iniyor. Bu bir hayır.
 # gym.lastweek.bernice
 en: An open day, if Bernice brings her people
 tr: Bernice çevresini getirirse açık gün
@@ -1053,8 +1053,8 @@ tr: Makineleri haftalık kiralıyorsun, tanesi seksen beş dolar. Fatura tek sat
 en: Read her the serial numbers
 tr: Ona seri numaralarını oku
 # gym.sofia.return.after.yes
-en: You read from 201 to 208, then you stop. "And?" says Sofia. "That's all of them," you say. The bill is halved by lunch, with an apology in capital letters.
-tr: 201'den 208'e kadar okuyup susuyorsun. "Sonra?" diyor Sofia. "Hepsi bu," diyorsun. Öğlene fatura yarıya iniyor, yanında büyük harflerle bir özür.
+en: You read from 201 to 208, then you stop. "And?" says Sofia. "That's all of them," you say. The bill is halved by lunch, with four hundred dollars back and an apology in capital letters.
+tr: 201'den 208'e kadar okuyup susuyorsun. "Sonra?" diyor Sofia. "Hepsi bu," diyorsun. Öğlene fatura yarıya iniyor, yanında dört yüz dolar iade ve büyük harflerle bir özür.
 # gym.sofia.return.after.no
 en: "Which numbers don't match?" says Sofia. You have none. She adds a service visit to every week, to help.
 tr: "Hangi numaralar tutmuyor?" diyor Sofia. Elinde öyle bir numara yok. Yardımcı olmak için her haftaya bir servis ziyareti ekliyor.
@@ -1347,3 +1347,6 @@ tr: Faturadaki son numara (201'den başlıyor)
 # gym.serials.lasthere
 en: Highest number on the floor
 tr: Salondaki son numara
+# gym.papers.below
+en: Your rent is already below the street. Carl would like to hear that less than you did.
+tr: Kiran zaten sokaktan ucuz. Carl bunu duyunca senin kadar sevinmez.

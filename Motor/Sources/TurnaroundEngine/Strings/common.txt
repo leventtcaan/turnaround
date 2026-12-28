@@ -14,8 +14,8 @@ tr: Yeni patronsun. Şimdilik kredin var.
 en: Carried over from last week
 tr: Geçen haftadan devir
 # line.regulars
-en: The usual crowd
-tr: Her zamanki müşteri
+en: As usual
+tr: Her zamanki sayı
 # line.weather.flat
 en: Ordinary week
 tr: Sıradan bir hafta
@@ -134,8 +134,8 @@ tr: 100 üzerinden. 50'nin üstündeyse her hafta fazladan müşteri gelir, alt�
 en: Customers
 tr: Müşteri
 # figure.customers.about
-en: People who bought something this week, and why there were that many.
-tr: Bu hafta alışveriş eden kişi sayısı ve nedeni.
+en: People you served this week, and why there were that many.
+tr: Bu hafta hizmet verdiğin kişi sayısı ve nedeni.
 # figure.food
 en: Ingredients
 tr: Malzeme
@@ -355,3 +355,36 @@ tr: iş büyürse {a} daha
 # group.owed
 en: Old bills, settled at the sale
 tr: Satışta ödenen eski faturalar
+# tag.fewer
+en: {n} fewer {what} a week, for good
+tr: haftada {n} {what} eksilir, kalıcı
+# tag.fewer.range
+en: {n} to {m} fewer {what} a week, for good
+tr: haftada {n}-{m} {what} eksilir, kalıcı
+# tag.fewer.upto
+en: may cost you up to {m} {what} a week, for good
+tr: haftada {m} {what} kadar eksiltebilir, kalıcı
+# work.deliveries
+en: deliveries
+tr: teslimat
+# work.sessions
+en: coaching sessions
+tr: özel ders
+# work.passes
+en: day passes
+tr: günlük giriş
+# work.parcels
+en: parcels
+tr: kargo
+# work.service
+en: wash-and-fold bags
+tr: yıka-katla torbası
+# work.hotelbags
+en: hotel bags
+tr: otel torbası
+# story.mostly
+en: You closed most of it in week {n}. The rest kept running.
+tr: {n}. haftada çoğunu kapattın. Kalanı akmaya devam etti.
+# score.walked
+en: You walk away with {a}
+tr: Cebinde {a} ile ayrılıyorsun

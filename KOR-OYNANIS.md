@@ -98,3 +98,23 @@ Beşi de bir dükkân daha oynardı. Kaçakları bulanlar da battı, çünkü ba
 - Kontrolün cevabını bekleyen hamle, ekranda sebebiyle yazıyor.
 - "Kredinin tamamı" teklifinin haftalık taksiti ne zaman bitirdiği açık yazıyor.
 - 20'ye yakın cümle düzeltildi.
+
+## 6. tur: beş dükkân, üçü uzman
+| Oyuncu | Dükkân, zorluk | Sonuç | Emin olduğu haftalar | Not |
+|---|---|---|---|---|
+| Ö, öğrenci (tr) | pizzacı, normal | kurtardı, A+, krediyi de kapattı | 3 ve 7 | "Walt, Rosa ve Claire için altı doları öderdim" |
+| Ü, on dakikalık oynayan ebeveyn | kitapçı, normal | kurtardı, A+, kredi için 613 $ eksik | 3 ve 7 | "9. haftadaki teklif en iyi andı" |
+| Ç, bankacı (tr) | spor salonu, uzman | kurtardı, A+ | 2-3 ve 7 | ikinci kaçak fazla kolay |
+| Ş, danışman | çiçekçi, uzman | 8. haftada sattı, C | 1-2 ve 7 | kuryenin asıl bedeli düğmede yoktu |
+| I, yazılımcı (tr) | çamaşırhane, uzman | ödemeye 527 $ eksik kaldı, C | 3 ve 7-8 | otel 60 torbadan 36'ya düştü, düğme uyarmadı |
+
+Uzman zorluk üç farklı sonla bitti. Beşi de bir dükkân daha oynardı. Sıkılma yeri 4-5. haftalar: ilk kaçak kapanmış, ikincisi başlamamış.
+
+**Değişenler**
+- Teslimat, özel ders, kargo, yıka-katla ve otel torbası kayıpları da düğmede yazıyor. Kuryenin kapı başına ne aldığı seçeneğin adında.
+- Kira karşılaştırması geçici indirimi saymıyor; kiran zaten ucuzsa öyle diyor.
+- Yarım kapanan kaçak karnede "çoğunu kapattın, kalanı akmaya devam etti" diye yazılıyor.
+- Dükkânını satanın karnesi, gelmemiş bankadan söz etmiyor.
+- Bozuk para dökümü kuruş değil dolar gösteriyor.
+- "Hayır" diyen kişilerin cevabı artık açıkça hayır.
+- 25'e yakın cümle düzeltildi.

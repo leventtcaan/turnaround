@@ -287,7 +287,7 @@ extension Catalog {
                              remark: s.remark("books.afternoon", "any"), proof: false)
             },
             Look("papers", when: { !$0.looked("papers") && !$0.did("lease", "sign") }) { s in
-                .init([.init("books.papers.rent", s.value("rent"), .money), .init("books.papers.street", usd(1_960), .money)], remark: s.remark("books.papers", "any"), proof: false)
+                .init([.init("books.papers.rent", s.lasting("rent"), .money), .init("books.papers.street", usd(1_960), .money)], remark: s.remark("books.papers", s.lasting("rent") > usd(1_960) ? "any" : "below"), proof: false)
             },
             Look("meter", when: { !$0.looked("meter") && !$0.did("lamps") }) { s in
                 .init([.init("books.meter.bill", -s.ledger.sum(["cash/energy"], week: s.lastClosedWeek), .money), .init("books.meter.lamps", 41, .count), .init("books.meter.new", usd(50), .money)], remark: s.remark("books.meter", "any"), proof: false)

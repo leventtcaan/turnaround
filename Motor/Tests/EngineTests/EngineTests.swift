@@ -127,7 +127,7 @@ final class EngineTests: XCTestCase {
         everyGame { g, _ in
             XCTAssertEqual(g.figure("usual", week: 0)!.value, g.figure("profit", week: 0)!.value)
             for w in 1...max(1, g.state.lastClosedWeek) where w <= g.state.lastClosedWeek {
-                let odd = g.state.ledger.entries.filter { $0.week == w && ["cash/oneoff", "cash/debt", "cash/catering", "cash/sold", "cash/rest"].contains($0.book) }.reduce(0) { $0 + $1.amount }
+                let odd = g.state.ledger.entries.filter { $0.week == w && (["cash/oneoff", "cash/debt", "cash/catering", "cash/sold", "cash/rest"].contains($0.book) || $0.book.hasSuffix("/once")) }.reduce(0) { $0 + $1.amount }
                 XCTAssertEqual(g.figure("usual", week: w)!.value + odd, g.figure("profit", week: w)!.value)
             }
         }
@@ -436,6 +436,30 @@ final class EngineTests: XCTestCase {
             }
         }
         XCTAssertGreaterThan(offered, 20); XCTAssertGreaterThan(met, 3); XCTAssertGreaterThan(missed, 3)
+    }
+
+    /// What the small print says about lost work is the least and the most that can happen, whatever the hidden truth is.
+    func testTheSmallPrintNeverUnderstatesALoss() {
+        for shop in Catalog.shops {
+            for s in UInt64(1)...30 {
+                var g = Game(shop: shop.id, seed: s, difficulty: s % 2 == 0 ? .normal : .expert); var d = Dice(seed: s, week: 0, stream: "test")
+                func lost(_ g: Game) -> Int { -g.state.mods.filter { $0.target == "customers" && $0.until == nil }.reduce(0) { $0 + $1.delta } }
+                func check(_ c: Choice, _ o: Option) {
+                    let t = g.priceTag(o.effects), before = lost(g), cash = g.cash
+                    XCTAssertTrue(g.apply(c)); let now = lost(g) - before
+                    if t.leavingMost > 0 { XCTAssertLessThanOrEqual(now, t.leavingMost, "\(shop.id) \(c)"); XCTAssertGreaterThanOrEqual(now, t.leaving, "\(shop.id) \(c)") } else { XCTAssertLessThan(now, 5, "\(shop.id) \(c)") }
+                    if !t.sells { XCTAssertGreaterThanOrEqual(g.cash - cash, t.now - t.perhaps, "\(shop.id) \(c)") }
+                }
+                while !g.isOver {
+                    while let c = g.openCards.first { let o = d.pick(g.legalOptions(card: c.id)); check(.card(c.id, o.id), o); if g.isOver { break } }
+                    if g.isOver { break }
+                    if let l = g.legalLooks.first(where: { _ in d.chance(500) }) { g.apply(.look(l)) }
+                    if let m = g.legalMoves.first(where: { _ in d.chance(300) }) { let o = d.pick(g.legalOptions(move: m.id)); check(.move(m.id, o.id), o) }
+                    while let c = g.openCards.first { let o = d.pick(g.legalOptions(card: c.id)); check(.card(c.id, o.id), o); if g.isOver { break } }
+                    if !g.isOver { g.apply(.endWeek) }
+                }
+            }
+        }
     }
 
     /// Each cause comes up about as often as the others.

@@ -20,8 +20,8 @@ tr: Kuyruktaki herkes para ödüyor. Peki bu para nereye gidiyor?
 en: The Feast Box
 tr: Ziyafet Kutusu
 # cause.pizza.deal.how
-en: The box cost about as much to fill as it sold for, so the busiest thing you sold paid for nothing. The clue was the sides bill: too big for the number of boxes.
-tr: Kutunun içi neredeyse satış fiyatına mal oluyordu; en çok uğraştıran ürün hiçbir masrafı karşılamıyordu. İpucu yan ürün faturasıydı: kutu sayısına göre fazla kabarıktı.
+en: The box cost more to fill than it sold for, so the busiest thing you sold lost money. The clue was the sides bill: too big for the number of boxes.
+tr: Kutunun içi satış fiyatından pahalıya geliyordu; en çok emek isteyen ürün para kaybettiriyordu. İpucu yan ürün faturasıydı: kutu sayısına göre fazla kabarıktı.
 # cause.pizza.cheese
 en: The cheese deliveries
 tr: Peynir teslimatı
@@ -38,8 +38,8 @@ tr: Dokuzdan sonra nakit siparişler kasaya giriliyor, parası alınıyor, sonra
 en: Lost on every Feast Box, and the packing help
 tr: Her Ziyafet Kutusu'nda verilen zarar ve paketleme yardımı
 # missed.pizza.deal
-en: And {a} the boxes would have earned at the eight dollars they used to leave.
-tr: Ayrıca kutular eskisi gibi sekiz dolar bıraksaydı {a} daha kazanırdın.
+en: And boxes that left the usual eight dollars each would have added {a}.
+tr: Bu, cebinden giden. Kutular eskisi gibi sekiz dolar bıraksaydı üstüne {a} de kazanırdın.
 # truth.pizza.cheese
 en: Cheese that never arrived, and the padded price
 tr: Hiç gelmeyen peynir ve şişmiş fiyat
@@ -907,7 +907,7 @@ en: By Saturday people are asking for "the lamb one".
 tr: Cumartesiye insanlar "şu kuzulu olanı" istiyor.
 # pizza.lamb.menu.after.bad
 en: Three people love it. They come often, but there are three of them.
-tr: Üç kişi bayılıyor. Sık geliyorlar ama üç kişiler.
+tr: Üç kişi tadına bayılıyor. Sık geliyorlar ama üç kişiler.
 # pizza.lamb.promise
 en: Promise it for the next menu
 tr: Bir sonraki menü için söz ver
@@ -1314,7 +1314,7 @@ en: A reminder: at the end of week 4 we take the first large payment. I would ra
 tr: Hatırlatma: 4. haftanın sonunda ilk büyük ödemeyi çekiyoruz. Şaşırmanı istemem.
 # pizza.n.bank.nine
 en: Two down, one to go. After that I count what is left.
-tr: İkisi gitti, biri kaldı. Sonra kalanı sayacağım.
+tr: İki ödeme tamam, biri kaldı. Ondan sonra kasada kalanı sayacağım.
 # pizza.n.bank.last
 en: I'll be at my desk on Monday from nine.
 tr: Pazartesi dokuzdan itibaren masamdayım.
@@ -1418,8 +1418,8 @@ tr: Rosa'dan maaşını gelecek ay almasını iste
 en: She thinks about it for the length of one pizza. "Next month. I am writing it on the calendar."
 tr: Bir pizza pişecek kadar düşünüyor. "Gelecek ay. Takvime yazıyorum."
 # pizza.lastweek.rosa.after.no
-en: "No," says Rosa. It is a complete sentence.
-tr: "Hayır," diyor Rosa. Cümle bu kadar.
+en: "No," says Rosa. She takes her pay, and goes back to the dough.
+tr: "Hayır," diyor Rosa. Maaşını alıp hamurun başına dönüyor.
 # pizza.lastweek.plain
 en: Ask nobody. Work the week.
 tr: Kimseden bir şey isteme, işine bak
@@ -1443,7 +1443,7 @@ en: The extra cancellations were app orders that printed twice. Danny had told y
 tr: Fazladan iptaller, iki kez basılan uygulama siparişleriydi. Danny söylemişti.
 # pizza.n.deal.wings
 en: Wings went up again, and somebody put a second bottle in the Feast Box. It weighs more than my nephew.
-tr: Kanat yine zamlandı, biri de Ziyafet Kutusu'na ikinci şişeyi koymuş. Yeğenimden ağır.
+tr: Kanat yine zamlandı, biri de Ziyafet Kutusu'na ikinci şişeyi koymuş. Kutu artık yeğenimden ağır.
 # pizza.n.full
 en: People turned round at the door again. I have two hands and one oven.
 tr: Kapıdan dönenler oldu yine. İki elim var, bir de fırın.
@@ -1471,3 +1471,6 @@ tr: Bir pizzadaki peynir
 # pizza.costbox.kilo
 en: Cheese, per kilo
 tr: Peynirin kilosu
+# pizza.papers.below
+en: Your rent is already below the street. Leave these where Ines cannot see them.
+tr: Kiran zaten sokaktan ucuz. Bunları Ines'in görmeyeceği bir yere koy.

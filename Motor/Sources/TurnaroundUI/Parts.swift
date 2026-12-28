@@ -94,7 +94,7 @@ struct WhySheet: View {
         }
         .background(Ink.sheet).foregroundStyle(Ink.ink)
     }
-    private func money(_ e: [Entry]) -> Bool { e.first?.book.hasPrefix("cash/") ?? false }
+    private func money(_ e: [Entry]) -> Bool { e.first?.isMoney ?? false }
     private func topUnit(_ f: Figure) -> Measure { money(f.lines) ? .money : f.lines.first?.book.contains("kg") == true ? .kg : .count }
     private func row(_ e: Entry, _ f: Figure, over: Bool = false) -> some View {
         let unit: Measure = f.kind == .sum ? f.unit : money([e]) ? .money : .count

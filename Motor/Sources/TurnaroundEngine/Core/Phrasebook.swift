@@ -34,7 +34,8 @@ public struct Phrasebook: Sendable {
         case let .n(n): return number(n)
         case let .money(c): return money(c)
         case let .percent(p): return format(p, .percent)
-        case let .word(k): return text(k) ?? k
+        case let .word(k): // a title inside a sentence loses its own full stop
+            let t = text(k) ?? k; return t.hasSuffix(".") && !t.hasSuffix("..") ? String(t.dropLast()) : t
         }
     }
 
@@ -97,6 +98,7 @@ extension Phrasebook {
         if t.perhaps != 0 { p.append(say("tag.perhaps", ["a": .money(t.perhaps)])) }
         if t.leavingMost > max(0, t.leaving) { p.append(say(t.leaving > 0 ? "tag.leaving.range" : "tag.leaving.upto", ["n": .n(t.leaving), "m": .n(t.leavingMost)])) }
         else if t.leaving > 0 { p.append(say("tag.leaving", ["n": .n(t.leaving)])) }
+        for f in t.fewer { p.append(say(f.least == f.most ? "tag.fewer" : f.least == 0 ? "tag.fewer.upto" : "tag.fewer.range", ["n": .n(f.least), "m": .n(f.most), "what": .word("work." + f.what)])) }
         if t.later { p.append(say("tag.later")) }
         if t.uncertain { p.append(say("tag.uncertain")) }
         return p.joined(separator: " · ")

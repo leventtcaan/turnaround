@@ -983,8 +983,8 @@ tr: Bayan Kaplan'dan kirayı beklemesini iste
 en: "I waited three years for him to ask," says Mrs. Kaplan. "I can wait until spring."
 tr: "Onun teklif etmesini üç yıl bekledim," diyor Bayan Kaplan. "Baharı da beklerim."
 # florist.lastweek.kaplan.after.no
-en: She buys her rose. She counts the coins out one at a time.
-tr: Gülünü alıyor. Parayı tek tek sayıyor.
+en: "I am sorry, dear, no." She buys her rose and counts the coins out one at a time.
+tr: "Kusura bakma evladım, olmaz." Gülünü alıyor, parayı tek tek sayıyor.
 # florist.lastweek.grace
 en: One evening for all the couples, if Grace invites them
 tr: Grace çağırırsa bütün çiftler için bir akşam
@@ -1110,8 +1110,8 @@ tr: Anahtarlar gece dükkânda kalsın
 en: He puts them on the hook. He looks at the hook every evening before he goes to the bus.
 tr: Anahtarları askıya asıyor. Her akşam otobüse gitmeden önce askıya bakıyor.
 # florist.jonah.courier
-en: Give up the van, use a courier
-tr: Kamyoneti bırak, kuryeyle çalış
+en: Give up the van; a courier takes $11 a door
+tr: Kamyoneti bırak; kurye kapı başına 11 $ alıyor
 # florist.jonah.courier.after
 en: Jonah hands you the keys and a list of which doorbells do not work. The courier does not read it. He is paid by the door, so that line grows and the wages shrink.
 tr: Jonah sana anahtarları ve hangi zillerin çalışmadığının listesini veriyor. Kurye listeyi okumuyor. Kapı başına para alıyor; o kalem büyüyecek, maaşlar küçülecek.
@@ -1374,3 +1374,6 @@ tr: Kamyonet, Jonah'nın kız kardeşi için
 # florist.odometer.settled
 en: Ninety more than the list, once, as you agreed. The crossword is finished.
 tr: Listeden doksan kilometre fazla, konuştuğunuz gibi. Bulmaca bitmiş.
+# florist.papers.below
+en: Your rent is already below the street. Fold the paper and say nothing.
+tr: Kiran zaten sokaktan ucuz. Kâğıdı katla, bir şey söyleme.

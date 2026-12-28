@@ -71,7 +71,7 @@ struct HomeView: View {
         .sheet(isPresented: $buying) { BuyView() }
         .sheet(isPresented: $settings) { SettingsView() }
         .onChange(of: phase) { _, p in if p == .active { store.today = Date() } }
-        .onAppear { store.today = Date() }
+        .task { while !Task.isCancelled { store.today = Date(); try? await Task.sleep(for: .seconds(60)) } } // the challenge changes on Monday, also while you look at it
     }
 
     private var challenge: some View {

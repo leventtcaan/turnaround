@@ -278,7 +278,7 @@ extension Catalog {
                       remark: s.remark("laundry.vents", "any"), proof: false)
             },
             Look("papers", when: { !$0.looked("papers") }) { s in
-                .init([.init("laundry.papers.rent", s.value("rent"), .money), .init("laundry.papers.street", usd(1_720), .money)], remark: s.remark("laundry.papers", "any"), proof: false)
+                .init([.init("laundry.papers.rent", s.lasting("rent"), .money), .init("laundry.papers.street", usd(1_720), .money)], remark: s.remark("laundry.papers", s.lasting("rent") > usd(1_720) ? "any" : "below"), proof: false)
             },
         ],
         notes: [

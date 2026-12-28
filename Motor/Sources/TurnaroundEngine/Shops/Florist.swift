@@ -85,7 +85,7 @@ extension Catalog {
             w.truth("weddings", lost)
             w.missed("weddings", weddings * (usd(630) - 330 * 10 / 9 * w.value("stem") - usd(120)) / 100 * 100)
             let fresh = ((loose + bride) * 10 + 8) / 9
-            w.truth("cold", max(0, all - fresh) * w.value("stem") / 100 * 100)
+            w.truth("cold", max(0, all - fresh) * w.value("stem") / 100 * 100, left: w.s.did("cold", "seal"))
             w.truth("van", courier ? 0 : max(0, w.value("detour")) * w.value("km") / 100 * 100, left: true)
         },
         cards: [
@@ -296,7 +296,7 @@ extension Catalog {
                              remark: s.remark("florist.morning", "any"), proof: false)
             },
             Look("papers", when: { !$0.looked("papers") && !$0.did("lease", "sign") }) { s in
-                .init([.init("florist.papers.rent", s.value("rent"), .money), .init("florist.papers.street", usd(2_300), .money)], remark: s.remark("florist.papers", "any"), proof: false)
+                .init([.init("florist.papers.rent", s.lasting("rent"), .money), .init("florist.papers.street", usd(2_300), .money)], remark: s.remark("florist.papers", s.lasting("rent") > usd(2_300) ? "any" : "below"), proof: false)
             },
             Look("meter", when: { !$0.looked("meter") && !$0.did("lamps") }) { s in
                 .init([.init("florist.meter.bill", -s.ledger.sum(["cash/energy"], week: s.lastClosedWeek), .money), .init("florist.meter.lamps", 26, .count), .init("florist.meter.new", usd(45), .money)], remark: s.remark("florist.meter", "any"), proof: false)

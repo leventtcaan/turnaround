@@ -52,7 +52,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
     else if let c = g.state.checking { print("\nYou are checking: \(b.say("\(shop).\(c)"))") }
     if g.canMove {
         print("\nCHANGE ONE THING THIS WEEK (optional): play FILE move ID OPTION")
-        for m in g.legalMoves {
+        for m in g.visibleMoves {
             print("   \(m.id): \(b.say("\(shop).\(m.id)")). \(b.say("\(shop).\(m.id).body", m.args(g.state)))")
             if g.waitsForCheck(m.id) { print("      (\(b.say("ui.waitcheck")))") }
             for o in g.legalOptions(move: m.id) { print("      - \(o.id): \(b.say(g.label(m.id, o.id)))\(tag(o.effects))") }
@@ -68,15 +68,13 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
 }
 @MainActor func ending() {
     let r = g.report()
-    print("=== THE END: \(r.ending.rawValue) · \(b.money(g.cash)) \(r.ending == .bust ? "in the till" : "left after everything was paid") ===\n\(b.say(g.endingText))")
-    print("\nWHERE THE MONEY WENT: \(b.say("cause.\(shop).\(r.cause)")). \(b.say("cause.\(shop).\(r.cause).how")) The leaks took \(b.money(r.leaked)) while you were here.")
+    print("=== THE END: \(r.ending.rawValue) · \(b.money(g.cash)) \(r.ending == .bust || r.ending == .handedOver ? "in the till" : "left after everything was paid") ===\n\(b.say(g.endingText))")
+    print("\nWHERE THE MONEY WENT: \(b.say("cause.\(shop).\(r.cause)")). \(b.say("cause.\(shop).\(r.cause).how")) \(g.story(r.cause).map { b.say($0) }.joined(separator: " "))")
+    if let c = r.second { print("THE SECOND LEAK: \(b.say("cause.\(shop).\(c)")). \(b.say("cause.\(shop).\(c).how")) \(g.story(c).map { b.say($0) }.joined(separator: " "))") }
+    print("LEAKS TOOK IN ALL: \(b.money(r.leaked))\n\nYOUR REPORT (points)")
     for l in r.lines { print("  \(l.points)  \(b.say(l.what))") }
     print("  = \(r.score)  grade \(r.grade)")
-    print(g.story(r.cause).map { b.say($0) }.joined(separator: " "))
     if let d = g.deedText { print(b.say(d)) }
-    if let c = r.second { print("THE SECOND LEAK: \(b.say("cause.\(shop).\(c)")). \(b.say("cause.\(shop).\(c).how"))") }
-    for (c, a) in r.leaks.sorted(by: { $0.key < $1.key }) { print("  \(b.say("cause.\(shop).\(c)")): \(b.money(a))") }
-    if let c = r.second { print("  " + g.story(c).map { b.say($0) }.joined(separator: " ")) }
     if let o = r.odd { print("NOT A LEAK: \(b.say("odd.\(shop).\(o)"))") }
     print("BEFORE AND AFTER (a normal week)"); for x in g.beforeAndAfter() { print("  \(b.say("group.\(x.book)")): \(b.money(x.before)) -> \(b.money(x.after))") }
     for f in r.fates { print("  \(b.say(f))") }
@@ -91,9 +89,9 @@ case "why":
     let w = a.count > 3 ? Int(a[3])! : g.state.lastClosedWeek
     guard a.count > 2, let f = g.figure(a[2], week: w) else { fail("no such number") }
     print("\(b.say("figure.\(f.id)")), week \(w): \(b.format(f.value, f.unit))\n\(b.say("figure.\(f.id).about"))")
-    let top: Measure = f.kind == .ratio ? (f.lines.first?.book.hasPrefix("cash/") == true ? .money : .count) : f.unit
+    let top: Measure = f.kind == .ratio ? (f.lines.first?.isMoney == true ? .money : .count) : f.unit
     for e in f.lines { print("  " + sum(e, top)) }
-    if f.kind == .ratio { print("  divided by"); for e in f.over { print("  " + sum(e, e.book.hasPrefix("cash/") ? .money : .count)) } }
+    if f.kind == .ratio { print("  divided by"); for e in f.over { print("  " + sum(e, e.isMoney ? .money : .count)) } }
 case "history":
     guard a.count > 2, g.figure(a[2], week: 0) != nil else { fail("no such number") }
     for w in 0...g.state.lastClosedWeek { let f = g.figure(a[2], week: w)!; print("  week \(w): \(b.format(f.value, f.unit))") }

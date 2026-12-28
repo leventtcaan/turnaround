@@ -225,8 +225,8 @@ tr: Nadia'ya bırakılan torbalar ve nedeni.
 en: Hotel Corso
 tr: Hotel Corso
 # figure.laundry.hotel.about
-en: Sixty bags a week, one price per bag. Agreed three years ago.
-tr: Haftada altmış torba, torba başına tek fiyat. Üç yıl önce anlaşılmış.
+en: So many bags a week, one price per bag. Agreed three years ago.
+tr: Haftada gelen torba, torba başına tek fiyat. Üç yıl önce anlaşılmış.
 # figure.laundry.water
 en: Water bill
 tr: Su faturası
@@ -292,8 +292,8 @@ tr: Makine başına su
 en: On the plate of the machines
 tr: Makinelerin etiketinde yazan
 # laundry.counters.due
-en: Coins there should have been
-tr: Olması gereken bozuk para
+en: Coins there should have been, washers and dryers
+tr: Olması gereken bozuk para, yıkama ve kurutma
 # laundry.counters.found
 en: Coins there were
 tr: Çıkan bozuk para
@@ -382,8 +382,8 @@ tr: Geçen hafta yıkayanlar
 en: People who found no free machine
 tr: Boş makine bulamayanlar
 # laundry.saturday.room
-en: The most the machines can take in a week
-tr: Makinelerin bir haftada kaldırabileceği
+en: Customers the machines can take in a week
+tr: Makinelerin haftada yetişebildiği müşteri
 # laundry.saturday.full
 en: No free machine from ten to four. More customers will not help until there are more machines.
 tr: Ondan dörde kadar boş makine yok. Makine artmadan daha çok müşteri işe yaramaz.
@@ -935,8 +935,8 @@ tr: Kira için Teresa'nın duvarına vur
 en: Two knocks back. Most of this week's rent can wait until spring.
 tr: Karşılığında iki tık. Bu haftanın kirasının çoğu bahara kalabilir.
 # laundry.lastweek.teresa.after.no
-en: No knock back.
-tr: Karşılık gelmiyor.
+en: No knock back. That is a no.
+tr: Karşılık gelmiyor. Bu bir hayır.
 # laundry.lastweek.omar
 en: One big wash night, if Omar brings people
 tr: Omar insan getirirse büyük bir yıkama gecesi
@@ -999,8 +999,8 @@ tr: "Neye göre ağır?" diyor Priya. "Arada bir bornoz çıkıyor, doğru. Söz
 en: Send your own bags, one size
 tr: Kendi torbalarını yolla, tek boy
 # laundry.hotel.cap.after.no
-en: Priya sends the blue bags back, folded. "Ours were fine," she says. From now on part of the washing stays at the hotel.
-tr: Priya mavi torbaları katlayıp geri yolluyor. "Bizimkiler iyiydi," diyor. Bundan sonra çamaşırın bir kısmı otelde kalıyor.
+en: Priya sends the blue bags back, folded. "Ours were fine," she says. From now on thirty-odd bags come instead of sixty.
+tr: Priya mavi torbaları katlayıp geri yolluyor. "Bizimkiler iyiydi," diyor. Bundan sonra altmış yerine otuz küsur torba gelecek.
 # laundry.hotel.cap.after.yes
 en: Sixty blue bags, eight kilos each, and a drawstring that will not close on more.
 tr: Altmış mavi torba, sekizer kiloluk; ipi fazlasına kapanmıyor.
@@ -1026,8 +1026,8 @@ tr: Üç gün toz. Karoların altından daha eski karolar çıkıyor, daha da g�
 en: Push a plastic liner through
 tr: İçinden plastik kılıf geçir
 # laundry.floor.liner.after.yes
-en: The man listens to the floor with a stick. "Nearly," he says. The meter still turns at night, slowly: about $130 a week that you have decided to live with.
-tr: Usta bir çubukla zemini dinliyor. "Neredeyse," diyor. Sayaç gece yine dönüyor, ama ağır ağır. Haftada 130 $ kadar akmaya devam edecek; bununla yaşamayı seçtin.
+en: The man listens to the floor with a stick. "Nearly," he says. The meter still turns at night, slowly: about $130 a week that you will have to live with.
+tr: Usta bir çubukla zemini dinliyor. "Neredeyse," diyor. Sayaç gece yine dönüyor, ama ağır ağır. Haftada 130 $ kadar akmaya devam edecek; bununla yaşayacaksın.
 # laundry.floor.liner.after.no
 en: The man listens to the floor with a stick. "Nothing wrong with this one," he says, and hands you the bill.
 tr: Usta bir çubukla zemini dinliyor. "Bunun bir şeyi yok," diyor ve faturayı uzatıyor.
@@ -1069,7 +1069,7 @@ en: Two dollars more for wash and fold
 tr: Yıka-katla iki dolar artsın
 # laundry.prices.fold.after
 en: Some learn to fold. Most have tried before.
-tr: Bazıları katlamayı öğreniyor. Çoğu daha önce denemiş.
+tr: Bazıları kendi katlamayı deniyor. Çoğu daha önce de denemişti.
 # laundry.dryers
 en: The dryers
 tr: Kurutucular
@@ -1235,7 +1235,7 @@ en: The hotel sends bathrobes now. They are heavy and they are very soft.
 tr: Otel artık bornoz da yolluyor. Ağırlar ama çok yumuşaklar.
 # laundry.n.after.gus
 en: Boxes are counted, both of us signed. Feels better, if I'm honest. I wasn't, before.
-tr: Kutular sayıldı, ikimiz de imzaladık. Dürüst olayım, böyle daha iyi. Önceden değildim.
+tr: Kutular sayıldı, ikimiz de imzaladık. Dürüst olayım, böyle daha iyi. Eskiden dürüst değildim.
 # laundry.n.after.gusgone
 en: Gus came by for his radio. He cleaned the filter on four before he left. I don't know what that means.
 tr: Gus radyosunu almaya uğradı. Gitmeden dört numaranın filtresini temizledi. Ne demek bilmiyorum.
@@ -1287,3 +1287,6 @@ tr: Az bir şey eksik kaldı. Banka anahtarları nehrin karşısında çamaşır
 # laundry.night.small
 en: The red wheel turns, slowly. The sleeve holds, but a little still finds its way out.
 tr: Kırmızı çark dönüyor, ama ağır ağır. Kılıf tutuyor, yine de biraz su yolunu buluyor.
+# laundry.papers.below
+en: Your rent is already below the street. Teresa does not need to know.
+tr: Kiran zaten sokaktan ucuz. Teresa'nın bilmesi gerekmez.

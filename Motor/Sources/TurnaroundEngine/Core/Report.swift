@@ -29,7 +29,10 @@ extension Game {
         if took > 0 { p.append(Phrase("story.took", ["a": .money(took)])) }
         let lost = -state.ledger.entries.filter { $0.book == "missed/" + cause && $0.week > 0 }.reduce(0) { $0 + $1.amount }
         if lost > 0, took > 0 { p.append(Phrase("missed.\(shop.id).\(cause)", ["a": .money(lost)])) }
-        if let w = state.closed[cause] { p.append(Phrase(took > 0 ? "story.closed" : "story.early", ["n": .n(w)])) } else { p.append(Phrase("story.open")) }
+        if let w = state.closed[cause] {
+            let left = state.ledger.entries.contains { $0.book == "truth/" + cause && $0.week > w }
+            p.append(Phrase(left ? "story.mostly" : took > 0 ? "story.closed" : "story.early", ["n": .n(w)]))
+        } else { p.append(Phrase("story.open")) }
         return p
     }
 
@@ -45,7 +48,8 @@ extension Game {
         }
         let counted = s.cash + (ending == .saved ? bankDemand : 0) + (s.owned ? s.pledge ?? 0 : 0) // what the bank found before it took its last payment
         let share = max(0, min(1500, counted * 1000 / bankDemand))
-        if ending != .bust || s.week == Game.weeks { l.append(.init(what: Phrase("score.cash", ["a": .money(counted), "b": .money(bankDemand)]), points: share / 5)) }
+        if ending == .sold { l.append(.init(what: Phrase("score.walked", ["a": .money(counted)]), points: share / 5)) }
+        else if ending != .bust || s.week == Game.weeks { l.append(.init(what: Phrase("score.cash", ["a": .money(counted), "b": .money(bankDemand)]), points: share / 5)) }
         if s.pledge != nil, ending == .saved { l.append(.init(what: Phrase(s.owned ? "score.deed" : "score.nodeed", ["a": .money(max(0, (s.pledge ?? 0) - s.cash))]), points: s.owned ? 150 : 0)) }
         if let f = s.fixedWeek { l.append(.init(what: Phrase("score.found", ["n": .n(f)]), points: (13 - f) * 12)) }
         else { l.append(.init(what: Phrase("score.notfound"), points: 0)) }

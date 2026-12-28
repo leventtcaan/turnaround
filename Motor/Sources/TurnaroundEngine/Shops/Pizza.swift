@@ -351,8 +351,8 @@ extension Catalog {
                        .init("pizza.contract.clause", 24, .percent)], remark: s.remark("pizza.contract", "any"), proof: false)
             },
             Look("papers", when: { !$0.looked("papers") && !$0.did("lease", "sign") }) { s in
-                .init([.init("pizza.papers.rent", s.value("rent"), .money), .init("pizza.papers.street", usd(1_330), .money)],
-                      remark: s.remark("pizza.papers", "any"), proof: false)
+                .init([.init("pizza.papers.rent", s.lasting("rent"), .money), .init("pizza.papers.street", usd(1_330), .money)],
+                      remark: s.remark("pizza.papers", s.lasting("rent") > usd(1_330) ? "any" : "below"), proof: false)
             },
             Look("meter", when: { !$0.looked("meter") && !$0.has("newoven") }) { s in
                 .init([.init("pizza.meter.bill", -s.ledger.sum(["cash/energy"], week: s.lastClosedWeek), .money), .init("pizza.meter.oven", usd(310), .money), .init("pizza.meter.new", usd(215), .money)],

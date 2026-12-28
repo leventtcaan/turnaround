@@ -280,7 +280,7 @@ extension Catalog {
                              remark: s.remark("gym.sixoclock", n > s.value("room") - 30 ? "full" : "slack"), proof: false)
             },
             Look("papers", when: { !$0.looked("papers") && !$0.did("lease", "sign") }) { s in
-                .init([.init("gym.papers.rent", s.value("rent"), .money), .init("gym.papers.street", usd(3_090), .money)], remark: s.remark("gym.papers", "any"), proof: false)
+                .init([.init("gym.papers.rent", s.lasting("rent"), .money), .init("gym.papers.street", usd(3_090), .money)], remark: s.remark("gym.papers", s.lasting("rent") > usd(3_090) ? "any" : "below"), proof: false)
             },
             Look("water", when: { !$0.looked("water") && !$0.did("showers") }) { s in
                 .init([.init("gym.water.bill", s.value("energy"), .money), .init("gym.water.minutes", 11, .minutes), .init("gym.water.new", usd(55), .money)], remark: s.remark("gym.water", "any"), proof: false)

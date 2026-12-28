@@ -100,6 +100,8 @@ public struct GameState: Codable, Equatable, Sendable {
     public func activeMods(_ target: String) -> [Mod] {
         mods.filter { $0.target == target && $0.from <= week && ($0.until == nil || week <= $0.until!) }
     }
+    /// The same number without the changes that run out.
+    public func lasting(_ name: String) -> Int { (vars[name] ?? 0) + mods.filter { $0.target == name && $0.until == nil && $0.from <= week }.reduce(0) { $0 + $1.delta } }
     public func value(_ name: String) -> Int {
         var v = vars[name] ?? 0
         for m in mods where m.target == name && m.from <= week && (m.until == nil || week <= m.until!) { v += m.delta }
@@ -145,7 +147,7 @@ public struct Week: Sendable {
         let lead = shop.people[0], left = book == "wages/" + lead && (shop.gone[lead]?(s) ?? false)
         s.post("cash/" + book, -(s.vars[name] ?? 0), Phrase(left ? "line.wage.new" : why))
         // A favour or a delay for one week is not part of an ordinary week.
-        for m in s.activeMods(name) { s.post(m.until == m.from ? "cash/oneoff" : "cash/" + book, -m.delta, m.why) }
+        for m in s.activeMods(name) { s.post("cash/" + book + (m.until == m.from ? "/once" : ""), -m.delta, m.why) }
     }
 
     public mutating func count(_ book: String, _ amount: Int, _ why: String, _ args: [String: Arg] = [:]) {

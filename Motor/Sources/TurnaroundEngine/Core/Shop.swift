@@ -167,8 +167,8 @@ public struct Shop: Sendable {
 
     public func scene(_ id: String) -> Scene? { cards.first { $0.id == id } ?? moves.first { $0.id == id } }
 
-    /// Money that says nothing about an ordinary week.
-    static let notUsual = ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering", "cash/sold", "cash/rest", "cash/owed"]
+    /// Money that says nothing about an ordinary week. "/once" is a favour or a delay inside a normal bill.
+    static let notUsual = ["cash/opening", "cash/oneoff", "cash/debt", "cash/catering", "cash/sold", "cash/rest", "cash/owed", "/once"]
 
     static let common: [FigureDef] = [
         FigureDef("cash", .money, ["cash/"], period: .carried, good: 1),
