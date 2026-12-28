@@ -151,7 +151,7 @@ struct TodayPage: View {
             let bank = -game.state.ledger.sum(["cash/debt"], week: w)
             if bank > 0 { Text(words.say("ui.withbank", ["a": .money(bank)])).font(.prose).foregroundStyle(Ink.ink).fixedSize(horizontal: false, vertical: true) }
             Text(words.say("ui.tapwhy")).font(.small).foregroundStyle(Ink.faint)
-            Text(words.say("ui.outlook", ["a": .money(game.outlook), "n": .n(game.nextPayment.week)])).font(.prose)
+            Text(words.say(game.state.lastClosedWeek < 2 ? "ui.outlook.first" : "ui.outlook", ["a": .money(game.outlook), "n": .n(game.nextPayment.week)])).font(.prose)
                 .foregroundStyle(game.outlook < game.nextPayment.amount + (game.state.pledge ?? 0) ? Ink.red : Ink.ink).fixedSize(horizontal: false, vertical: true)
             let c = game.biggestChanges(week: w)
             if !c.isEmpty {

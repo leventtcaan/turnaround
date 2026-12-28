@@ -442,3 +442,6 @@ tr: her birinde {a} gidiyor
 # stamp.owned
 en: Saved, and yours
 tr: Kurtuldu, artık senin
+# ui.outlook.first
+en: If sales stay like last week, and wages and bills go as agreed, you will have {a} when the bank calls in week {n}, before you pay it.
+tr: Satış geçen haftaki gibi giderse, maaş ve faturalar da konuşulduğu gibi olursa, banka {n}. haftada geldiğinde, ödemeden önce kasada {a} olacak.
