@@ -7,5 +7,5 @@
 - `PrivacyInfo.xcprivacy` boş ve doğru: gerekçe isteyen API (UserDefaults, dosya tarihi, disk alanı, açık kalma süresi) kaynak kodda aranıp bulunmadı.
 - Şifreleme: `ITSAppUsesNonExemptEncryption` = hayır.
 
-## Göndermeden önce şart
-App Store kuralı 5.1.1(i), gizlilik politikası bağlantısını hem App Store Connect'te hem **uygulamanın içinde** istiyor. Oyunun Ayarlar sayfasında bugün yalnız bir cümle var, bağlantı yok. Destek adresi de gerekiyor. Sayfalar yayımlanıp adresleri belli olunca Ayarlar'a iki düğme eklenmeli.
+## Politika bağlantısı
+App Store kuralı 5.1.1(i), gizlilik politikası bağlantısını hem App Store Connect'te hem uygulamanın içinde istiyor. Ayarlar'da "Privacy policy" ve "Support" düğmeleri var; adresler dile göre `Motor/Sources/TurnaroundEngine/Strings/ui.txt` içinde (`ui.link.*.url`). Düğmeler sayfayı Safari'de açar; uygulama kendisi istek yollamaz.

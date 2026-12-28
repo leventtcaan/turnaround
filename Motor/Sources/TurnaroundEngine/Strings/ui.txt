@@ -223,6 +223,18 @@ tr: Dili iPhone Ayarları'ndan değiştir
 # ui.privacy
 en: Your games stay on this phone. Nothing is collected and nothing is sent.
 tr: Oyunların bu telefonda kalır. Hiçbir şey toplanmaz, hiçbir şey gönderilmez.
+# ui.link.privacy
+en: Privacy policy
+tr: Gizlilik politikası
+# ui.link.privacy.url
+en: https://leventtcaan.github.io/busyandbroke/privacy-en.html
+tr: https://leventtcaan.github.io/busyandbroke/privacy-tr.html
+# ui.link.support
+en: Support
+tr: Destek
+# ui.link.support.url
+en: https://leventtcaan.github.io/busyandbroke/support-en.html
+tr: https://leventtcaan.github.io/busyandbroke/support-tr.html
 # ui.fiction
 en: The shops, people and companies in this game are invented.
 tr: Oyundaki dükkânlar, kişiler ve şirketler uydurmadır.

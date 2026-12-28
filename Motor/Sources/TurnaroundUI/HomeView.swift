@@ -57,7 +57,7 @@ struct HomeView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(words.say("ui.title")).font(.system(.largeTitle, design: .rounded).weight(.heavy)).lineLimit(2).minimumScaleFactor(0.55).fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Button { settings = true } label: { Label(words.say("ui.settings"), systemImage: "gearshape").labelStyle(.iconOnly).frame(width: 44, height: 44) }
+                    Button { settings = true } label: { Label(words.say("ui.settings"), systemImage: "gearshape").labelStyle(.iconOnly).frame(width: 44, height: 44) }.accessibilityIdentifier("settings")
                 }
                 Text(words.say("ui.tagline")).font(.prose).foregroundStyle(Ink.faint).padding(.top, -18)
                 challenge
@@ -215,6 +215,7 @@ struct BuyView: View {
 }
 
 struct SettingsView: View {
+    @Environment(\.openURL) private var openURL
     @Environment(Store.self) private var store
     @Environment(\.words) private var words
     var body: some View {
@@ -229,6 +230,9 @@ struct SettingsView: View {
                 Button(words.say("ui.language")) { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } }.buttonStyle(ChunkyButton())
                 #endif
                 Text(words.say("ui.privacy")).font(.prose)
+                ForEach(["privacy", "support"], id: \.self) { l in
+                    Button(words.say("ui.link.\(l)")) { if let u = URL(string: words.say("ui.link.\(l).url")) { openURL(u) } }.buttonStyle(ChunkyButton()).accessibilityIdentifier("link.\(l)")
+                }
                 Text(words.say("ui.fiction")).font(.small).foregroundStyle(Ink.faint)
             }
             .padding(22)

@@ -5,7 +5,7 @@ App Store Connect → sürüm → App Review Information → Notes. İki işaret
 Göndermeden önce gönderilen yapıda denenecekler:
 - [ ] Aşağıdaki adımlar, düğme adlarıyla
 - [ ] Satın alma ve geri yükleme (sandbox hesabı)
-- [ ] Ayarlar'da gizlilik ve destek bağlantısı (bugün yok, `gizlilik.md`)
+- [ ] Ayarlar'da gizlilik ve destek düğmeleri doğru sayfayı açıyor
 - [ ] Oyunun adı seçilen adla aynı
 
 <!-- NOT -->
@@ -31,7 +31,7 @@ The weekly challenge on the yellow card is free and can take place in any of the
 There are no subscriptions, consumables, ads or external payment links.
 
 PRIVACY
-The app collects no data. It has no analytics, no ads and no third-party SDKs. Games are saved on the device. The only network activity is Apple's StoreKit.
+The app collects no data. It has no analytics, no ads and no third-party SDKs. Games are saved on the device. The only network activity is Apple's StoreKit. The privacy policy and the support page open in Safari from Settings.
 
 CONTENT
 Some stories involve debt and an employee taking money from the till. There is no violence, sexual content or gambling. The bookshop has brief references to wine. All people, shops and companies are invented.

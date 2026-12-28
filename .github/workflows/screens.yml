@@ -28,10 +28,10 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os
-          SHOPS, MODES = ["pizza", "laundry", "books", "gym", "florist"], ["en", "tr", "large"]
+          SHOPS, MODES = ["pizza", "laundry", "books", "gym", "florist"], ["en", "tr", "large", "storeen", "storetr"]
           t = os.environ["GITHUB_REF_NAME"].removeprefix("ekran/").split("-")
-          games = [x.split("_") for x in t if "_" in x]  # books_tr: just that one
-          games = games or [[a, b] for a in ([x for x in t if x in SHOPS] or SHOPS[1:]) for b in ([x for x in t if x in MODES] or MODES)]
+          games = [x.split("_") for x in t if "_" in x]  # books_tr: just that one; pizza_storeen: the raw store screens
+          games = games or [[a, b] for a in ([x for x in t if x in SHOPS] or SHOPS[1:]) for b in ([x for x in t if x in MODES] or MODES[:3])]
           assert all(a in SHOPS and b in MODES for a, b in games), games
           out = "games=" + json.dumps({"include": [{"shop": a, "mode": b} for a, b in games]})
           print(out); open(os.environ["GITHUB_OUTPUT"], "a").write(out + "\n")
@@ -104,7 +104,7 @@ jobs:
           for f in *-*/*.png; do
             d="$(dirname "$f")"; b="$(basename "$f" .png)"; mkdir -p "../look/$d" "../raw/$d"
             sips -s format jpeg -s formatOptions 70 --resampleWidth 480 "$f" --out "../look/$d/$b.jpg" > /dev/null
-            case "$d/$b" in *-large/*) ;; *+) mv "$f" "../raw/$d/" ;; esac
+            case "$d/$b" in *-large/*) ;; *+) mv "$f" "../raw/$d/${b%+}.png" ;; esac
           done
           cp *.log ../look/ || true; for d in *-*/; do cp "$d/audit.txt" "../look/$d" || true; done
           du -sh ../look ../raw

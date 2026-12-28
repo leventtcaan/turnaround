@@ -20,6 +20,8 @@ public final class Till {
     /// For the on-screen test: every shop is open and the App Store is never asked. Not in a release build.
     public private(set) var pinned = false
     public static func everythingOpen() -> Till { let t = Till(full: true); t.pinned = true; return t }
+    /// The purchase page as a customer sees it. The simulator has no store account, so the price comes from the test (Turnaround.storekit).
+    public static func closed(price: String) -> Till { let t = Till(); t.pinned = true; t.price = price; return t }
     #endif
 
     /// Call once at launch: hears about purchases made elsewhere, refunds, and approvals that arrive late.
@@ -40,6 +42,9 @@ public final class Till {
     }
 
     public func load() async {
+        #if DEBUG
+        if pinned { return }
+        #endif
         guard product == nil else { return }
         product = try? await Product.products(for: [Till.productID]).first
         price = product?.displayPrice

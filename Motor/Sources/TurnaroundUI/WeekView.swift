@@ -127,13 +127,12 @@ struct TodayPage: View {
             // Whoever is at the counter wants something; the card further down says what.
             Scenery(shop: s.shop, person: game.openCards.first?.person ?? game.shop.staff.first { !game.isGone($0) }, height: s.week == 1 ? 170 : 200).padding(.horizontal, -16)
             if store.learning { Lesson(game: game) }
-            // The very first week opens one thing at a time: the loss, the card, then the people and what to check.
+            // The very first week opens one thing at a time: the card, the loss, then the people and what to check.
             let first = store.learning && s.week == 1, waiting = first && !game.openCards.isEmpty
             ForEach(s.looks.filter { $0.week == w && w > 0 }, id: \.id) { FindingNote(shop: s.shop, result: $0) }
+            if first { cards(s) } // the first thing to do is the first thing to see
             summary(w, short: first)
             let mail = s.messages.filter { $0.week == s.week }
-            // Later the post is on the table before the card; here it arrives after the answer and must not push the answer away.
-            if first { cards(s) }
             if !mail.isEmpty && !waiting {
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(Array(mail.enumerated()), id: \.offset) { _, m in Said(person: m.person, shop: s.shop, text: words.say(m.text)) }

@@ -15,6 +15,9 @@ On haftada batan bir dükkânı kurtarma oyunu: paranın nereye kaçtığını b
 | `magaza` | Ad önerisi (`AD.md`), mağaza metinleri, yaş, gizlilik ve inceleme taslakları; sınama `python3 magaza/test_metin.py` |
 | `Uygulama` | iPhone projesi, StoreKit test dosyası |
 
+## Çizimler
+Sahneler, karakterler ve simge, OpenAI Codex'in görsel üretme aracıyla, proje sahibinin ChatGPT hesabıyla yalnız bu oyun için yazılmış tariflerden üretildi (28 Aralık 2026); dışarıdan hiçbir görsel verilmedi, öteki dükkânlara üslup örneği olarak yalnız aynı araçla üretilen pizzacı çizimleri gösterildi, sonra betikle kesildi ve tek tek bakılarak elendi.
+
 ## Çalıştırma
 `Motor` klasöründe, önce `export DEVELOPER_DIR=/Applications/Xcode-26.app/Contents/Developer`:
 
@@ -34,7 +37,7 @@ Uygulama: `Uygulama/Turnaround.xcodeproj` dosyasını Xcode'da aç, `Turnaround`
 - Yeni görünümle GitHub'da baştan sona oynandı (iPhone 17 Pro Max): spor salonu ve çiçekçi İngilizce, kitapçı Türkçe. Çamaşırhane İngilizce ve Türkçe oynandı ama eski görünümle. Pizzacı eski görünümle, iPhone SE'de oynandı.
 - En büyük yazı boyunda baştan sona oynanış henüz bitmedi; bulunan kusurlar düzeltildi, düzeltme derlenip görülmedi.
 - Gerçek telefonda hiç çalıştırılmadı.
-- `goruntuler/en` ve `goruntuler/tr`: mağaza için seçilen ham ekranlar (1320x2868); çerçeve ve başlık yok.
+- Mağaza için ham ekranlar (1320x2868) depoda durmaz: `ekran/pizza_storeen-pizza_storetr` dalı çeker, `raw-pizza-storeen` ve `raw-pizza-storetr` olarak saklanır.
 - Satın alma ve sesli okuyucu (VoiceOver, kulakla) cihazda denenmedi.
 - Simge bu Mac'te derlenemiyor (iOS bileşeni yok), GitHub'da derlendiği görüldü (28 Aralık 2026).
 - Ad seçildi (28 Aralık 2026) ama App Store Connect'te henüz alınmadı; App Store kaydı ve `dev.leventtcaan.turnaround` kimliği henüz alınmadı.

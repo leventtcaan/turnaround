@@ -264,4 +264,4 @@ Pizzacıyı Claude ekrandan baştan sona oynadı (yeni oyuncu değil, o yüzden 
 - Kapalı "önce kartı cevapla" düğmesi açık düğme gibi görünüyordu.
 - Bekleyen kontroller listeden sessizce kayboluyordu; artık soluk duruyor ve ne zaman açılacağını söylüyor.
 
-Koyu tema ve Türkçe de aynı turda gezildi. `goruntuler/` gerçek uygulamadan alındı; kilitli dört dükkân için kayda motorla oynanmış hazır oyun kondu, satın alma kilidi açılmadı.
+Koyu tema ve Türkçe de aynı turda gezildi. O günkü ekran resimleri gerçek uygulamadan alındı (sonra yeni görünümle değiştirildi); kilitli dört dükkân için kayda motorla oynanmış hazır oyun kondu, satın alma kilidi açılmadı.

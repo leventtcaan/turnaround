@@ -15,6 +15,7 @@ import XCTest
     func testOneShopFromStartToEnd() throws {
         continueAfterFailure = false
         let shop = env["SHOP"] ?? "laundry", mode = env["MODE"] ?? "en"
+        try XCTSkipIf(mode.hasPrefix("store"), "this run takes the store screens")
         large = mode == "large"
         let language = mode == "en" ? "en" : "tr"
         words = Phrasebook(language: language)
@@ -86,6 +87,66 @@ import XCTest
         shot("end", store: true); audit("end"); page("end", most: large ? 14 : 6, until: "street")
         press("redo"); wait("close"); shot("redo"); press("close"); Thread.sleep(forTimeInterval: 0.6)
         press("street"); wait("shop.\(shop)"); shot("street-after", store: true)
+        press("settings"); wait("link.support"); Thread.sleep(forTimeInterval: 0.6); shot("settings")
+        for l in ["privacy", "support"] { reach("link.\(l)"); XCTAssertTrue(app.buttons["link.\(l)"].isHittable) }
+    }
+
+    /// The raw screens for the App Store: the same game in both languages, so the frames match.
+    func testStoreScreens() throws {
+        continueAfterFailure = false
+        let mode = env["MODE"] ?? ""
+        try XCTSkipUnless(mode.hasPrefix("store"), "only for the store screens")
+        let language = mode.hasSuffix("tr") ? "tr" : "en"
+        words = Phrasebook(language: language)
+        folder = URL(fileURLWithPath: env["EKRAN"] ?? NSTemporaryDirectory()).appendingPathComponent("magaza-\(language)")
+        let save = folder.appendingPathComponent("save"); try? FileManager.default.removeItem(at: folder)
+        try FileManager.default.createDirectory(at: save, withIntermediateDirectories: true)
+        let cause = Catalog.shop("pizza").causes[0]
+        let found = (1...400 as ClosedRange<UInt64>).lazy.map { ($0, screenplay(.knower(), shop: "pizza", cause: cause, seed: $0)) }.first { $0.1.end.state.ending == .saved && $0.1.end.state.lastClosedWeek == Game.weeks }
+        let (seed, play) = try XCTUnwrap(found)
+        app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language == "en" ? "en_US" : "tr_TR"]
+        app.launchEnvironment = ["TRY_DIR": save.path, "TRY_SEED": "\(seed)", "TRY_CAUSE": cause]
+        app.launch()
+
+        wait("shop.pizza"); keep("1-sokak")
+        press("shop.pizza"); press("takekeys"); wait("open.next"); Thread.sleep(forTimeInterval: 1.8); keep("3-grafik"); press("open.next")
+        for x in ["b", "a", "c"] { press("slip.\(x)"); press("bill.\(x)") }
+        press("open.done"); wait("endweek"); keep("2-pizza-hafta1")
+        var g = Game(shop: "pizza", seed: seed, difficulty: .normal, cause: cause)
+        for c in play.moves {
+            let w = g.state.week
+            switch c {
+            case let .card(id, o): press("card.\(id).\(o)")
+            case let .look(l): press(w == 1 ? "endweek" : "check"); wait("look.\(l)"); if w == 1 { keep("4-kontrol") }; press("look.\(l)")
+            case let .move(m, o): press("change"); press("move.\(m)"); press("move.\(m).\(o)")
+            case .endWeek:
+                if w == 6 {
+                    app.buttons["page.books"].tap(); press("figure.profit"); wait("close"); Thread.sleep(forTimeInterval: 0.6)
+                    let top = app.buttons["close"].frame.midY, o = app.coordinate(withNormalizedOffset: .zero), x = app.frame.midX // the sheet is pulled up to its full height
+                    o.withOffset(CGVector(dx: x, dy: top)).press(forDuration: 0.05, thenDragTo: o.withOffset(CGVector(dx: x, dy: 90)))
+                    keep("5-defter"); app.buttons["close"].tap(); Thread.sleep(forTimeInterval: 0.6)
+                    app.buttons["page.people"].tap(); keep("6-insanlar"); app.buttons["page.today"].tap()
+                }
+                press("endweek"); wait("receipt.done")
+            }
+            XCTAssertTrue(g.apply(c), "\(c)")
+            if c == .endWeek { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap(); Thread.sleep(forTimeInterval: 0.4); press("receipt.done"); Thread.sleep(forTimeInterval: 0.5) }
+        }
+        // The report card and the grade, below the part that tells the answer.
+        let title = app.staticTexts[words.say("ui.end.card")].firstMatch, bottom = app.frame.height - 40
+        for _ in 0..<30 { let d = title.frame.minY - 90; if abs(d) < 24 { break }; drag(max(-500, min(500, d)), 70, bottom) }
+        XCTAssertLessThan(abs(title.frame.minY - 90), 60); keep("8-son")
+
+        // Another shop, then the purchase page of somebody who has not bought it.
+        app.terminate(); app.launchEnvironment["TRY_CAUSE"] = Catalog.shop("books").causes[0]; app.launch()
+        press("shop.books"); press("takekeys"); wait("open.next"); Thread.sleep(forTimeInterval: 1.8); press("open.next"); wait("endweek"); keep("7-kitapci")
+        app.terminate(); app.launchEnvironment["TRY_PRICE"] = language == "en" ? "$5.99" : "5,99 $"; app.launch()
+        press("shop.books"); wait("close"); keep("inceleme-tam")
+    }
+    private func keep(_ name: String) {
+        Thread.sleep(forTimeInterval: 0.9) // nothing half faded in
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(name)+.png"))
     }
 
     /// The other two pages, and where a number comes from.
