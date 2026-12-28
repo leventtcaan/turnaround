@@ -100,7 +100,7 @@ struct HomeView: View {
             if running != nil || unread, owned { store.open = s.id } else if owned { letter = ShopID(id: s.id) } else { buying = true }
         } label: {
             VStack(alignment: .leading, spacing: 0) {
-                Scenery(shop: s.id, person: s.staff.first, height: 132).saturation(owned ? 1 : 0.25)
+                Scenery(shop: s.id, person: s.staff.first, height: 140).saturation(owned ? 1 : 0.25)
                     .overlay(alignment: .topTrailing) {
                         if !owned { Image(systemName: "lock.fill").font(.headline).foregroundStyle(.white).padding(11).background(Circle().fill(Ink.ink.opacity(0.75))).padding(10).accessibilityHidden(true) }
                         else if let best, !unread { Text(best.grade).font(.round(20)).foregroundStyle(.white).padding(.horizontal, 13).padding(.vertical, 5).background(Capsule().fill(best.ending == .saved ? Ink.go : Ink.red)).overlay(Capsule().strokeBorder(.white, lineWidth: 2.5)).padding(10) }

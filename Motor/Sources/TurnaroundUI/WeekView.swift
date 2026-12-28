@@ -50,9 +50,9 @@ struct WeekView: View {
             }
             Button { why = Asked(id: "cash", week: game.state.week) } label: {
                 HStack(alignment: .center, spacing: 10) {
-                    Text(words.money(game.cash)).font(.figures(25, bold: true)).lineLimit(1).minimumScaleFactor(0.55).layoutPriority(1).foregroundStyle(game.cash < 0 ? Ink.red : Ink.ink)
+                    Text(words.money(game.cash)).font(.figures(25, bold: true)).lineLimit(1).minimumScaleFactor(0.55).foregroundStyle(game.cash < 0 ? Ink.red : Ink.ink)
                         .padding(.leading, 40).padding(.trailing, 14).padding(.vertical, 5)
-                        .background(Capsule().fill(.white)).overlay(alignment: .leading) { Coin().frame(width: 34, height: 34).padding(.leading, 2) }
+                        .background(Capsule().fill(.white)).overlay(alignment: .leading) { Coin().frame(width: 34, height: 34).padding(.leading, 2) }.layoutPriority(1)
                     Spacer(minLength: 4)
                     VStack(alignment: .trailing, spacing: 1) {
                         Text(wants)
@@ -104,7 +104,7 @@ struct WeekView: View {
             Text(open > 0 ? words.say("ui.answerfirst") : lookFirst ? words.say("ui.check.choose") : words.say("ui.endweek", ["n": .n(game.state.week)]))
         }
         // quiet while something can still be checked
-        .buttonStyle(ChunkyButton(loud: open == 0 && (lookFirst || game.legalLooks.isEmpty))).disabled(open > 0).opacity(open > 0 ? 0.72 : 1).accessibilityIdentifier("endweek")
+        .buttonStyle(ChunkyButton(loud: lookFirst || game.legalLooks.isEmpty, color: open > 0 ? Ink.faint : nil)).disabled(open > 0).accessibilityIdentifier("endweek")
         .sheet(isPresented: $checking) { CheckSheet(game: game) }
     }
 }
@@ -258,7 +258,7 @@ struct Said: View {
                 Text(text).font(.prose).fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(Ink.ink).padding(.horizontal, 14).padding(.vertical, 10).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Bubble().fill(Ink.sheet).shadow(color: Ink.ink.opacity(0.13), radius: 0, y: 3))
+            .background { ZStack { Bubble().fill(Ink.ink.opacity(0.16)).offset(y: 3); Bubble().fill(Ink.sheet) } }
         }
         .accessibilityElement(children: .combine)
     }
@@ -271,7 +271,7 @@ struct CheckSheet: View {
     let game: Game
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 12) {
                 SheetTitle(title: words.say("ui.check"), note: words.say("ui.check.about"))
                 ForEach(game.legalLooks, id: \.self) { l in
                     Button { store.play(.look(l)); dismiss() } label: {
@@ -279,8 +279,9 @@ struct CheckSheet: View {
                             Text(words.say("\(game.shop.id).\(l)")).font(.system(.body, design: .rounded).weight(.semibold))
                             Text(words.say("\(game.shop.id).\(l).body")).font(.small).foregroundStyle(Ink.faint)
                         }
-                        .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 52, alignment: .leading).padding(.vertical, 8).contentShape(Rectangle())
-                        .overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.8) }
+                        .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
+                        .padding(.trailing, 34).overlay(alignment: .trailing) { Image(systemName: "magnifyingglass.circle.fill").font(.title2).foregroundStyle(Ink.choice).accessibilityHidden(true) }
+                        .panel(padding: 13).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain).accessibilityIdentifier("look.\(l)")
                 }
@@ -289,13 +290,12 @@ struct CheckSheet: View {
                         Text(words.say("\(game.shop.id).\(r.id)")).font(.system(.body, design: .rounded).weight(.semibold))
                         Text(words.say("ui.check.again", ["n": .n(r.seen), "m": .n(r.again)])).font(.small)
                     }
-                    .foregroundStyle(Ink.faint).frame(maxWidth: .infinity, minHeight: 52, alignment: .leading).padding(.vertical, 8).accessibilityElement(children: .combine)
-                    .overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.8) }
+                    .foregroundStyle(Ink.faint).frame(maxWidth: .infinity, minHeight: 52, alignment: .leading).padding(.horizontal, 13).padding(.vertical, 8).accessibilityElement(children: .combine)
                 }
             }
             .padding(20)
         }
-        .foregroundStyle(Ink.ink).background(Ink.sheet)
+        .foregroundStyle(Ink.ink).background(Look.of(game.shop.id).wall)
     }
 }
 
@@ -325,7 +325,7 @@ struct ChangeSheet: View {
     var body: some View {
         let shop = game.shop.id
         ScrollViewReader { page in ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 12) {
                 SheetTitle(title: words.say("ui.change"), note: words.say("ui.change.about"))
                 ForEach(game.visibleMoves, id: \.id) { m in
                     VStack(alignment: .leading, spacing: 9) {
@@ -347,7 +347,7 @@ struct ChangeSheet: View {
                             Color.clear.frame(height: 6)
                         }
                     }
-                    .overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.8) }.id(m.id)
+                    .panel(padding: 12).id(m.id)
                 }
             }
             .padding(20)
@@ -356,7 +356,7 @@ struct ChangeSheet: View {
             guard let open else { return }
             try? await Task.sleep(for: .milliseconds(200)); withAnimation(.easeOut(duration: 0.2)) { page.scrollTo(open) }
         } }
-        .foregroundStyle(Ink.ink).background(Ink.sheet)
+        .foregroundStyle(Ink.ink).background(Look.of(game.shop.id).wall)
     }
 }
 

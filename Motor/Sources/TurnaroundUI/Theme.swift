@@ -59,12 +59,22 @@ extension View {
     /// A white panel with round corners.
     func panel(padding: CGFloat = 16) -> some View {
         self.padding(padding).frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Ink.sheet).shadow(color: Ink.ink.opacity(0.13), radius: 0, y: 4))
+            .background(Slab(fill: Ink.sheet, edge: Ink.ink.opacity(0.16)))
     }
     /// A yellow one: something found out, or something that is due.
     func clue() -> some View {
         self.padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Ink.note).shadow(color: Color(hex: 0xD9A628), radius: 0, y: 4))
+            .background(Slab(fill: Ink.note, edge: Color(hex: 0xD9A628)))
+    }
+}
+
+/// A sheet with a thicker lower edge.
+struct Slab: View {
+    let fill: Color, edge: Color
+    var radius: CGFloat = 20
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        ZStack { shape.fill(edge).offset(y: 4); shape.fill(fill) }
     }
 }
 
@@ -83,7 +93,7 @@ struct ChunkyButton: ButtonStyle {
 extension View {
     func chunky(_ fill: Color, pressed: Bool = false) -> some View {
         let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
-        return self.background(shape.fill(fill)).background(shape.fill(fill).brightness(-0.16).offset(y: pressed ? 1 : 4))
+        return self.background { ZStack { shape.fill(fill).offset(y: pressed ? 1 : 4); shape.fill(.black.opacity(0.32)).offset(y: pressed ? 1 : 4); shape.fill(fill) } }
             .offset(y: pressed ? 3 : 0).padding(.bottom, 4).contentShape(Rectangle())
     }
 }

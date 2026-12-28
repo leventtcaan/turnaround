@@ -104,7 +104,7 @@ struct SlipMatch: View {
                             }
                             .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading).foregroundStyle(Ink.ink).clue()
                         }
-                        .buttonStyle(.plain).opacity(picked == nil ? 0.75 : 1).accessibilityIdentifier("bill.\(x.id)")
+                        .buttonStyle(.plain).opacity(picked == nil ? 0.9 : 1).accessibilityIdentifier("bill.\(x.id)")
                     }
                 }
                 TextButton(words.say("ui.open.skip"), wide: true, act: done)

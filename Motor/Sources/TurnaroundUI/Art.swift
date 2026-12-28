@@ -27,16 +27,17 @@ struct Scenery: View {
     var height: CGFloat = 200
     var body: some View {
         GeometryReader { g in
-            // The scene is cut to the width of the phone and stands on its lower edge, so the counter is always whole.
-            let wide = max(g.size.width, height * 1.5), tall = wide / 1.5, top = height - tall, edge = tall * Art.counter(shop)
+            // However low the picture is cut, the counter stays near its foot and the visitor's whole head above it.
+            let wide = max(g.size.width, height * 1.5), tall = wide / 1.5, edge = height * 0.76
+            let top = max(height - tall, min(0, edge - tall * Art.counter(shop))), line = top + tall * Art.counter(shop)
             ZStack(alignment: .topLeading) {
-                scene(wide, tall)
+                scene(wide, tall).offset(y: top)
                 if let person, let who = Art.image(Art.person(person, in: shop)) {
-                    who.resizable().scaledToFit().frame(height: tall * 0.62).frame(width: wide).offset(y: edge - tall * 0.56)
-                    scene(wide, tall).mask(alignment: .top) { Rectangle().padding(.top, edge) }
+                    who.resizable().scaledToFit().frame(height: line * 1.12).frame(width: wide).offset(y: line * 0.05)
+                    scene(wide, tall).offset(y: top).mask(alignment: .top) { Rectangle().padding(.top, line) }
                 }
             }
-            .offset(x: (g.size.width - wide) / 2, y: top)
+            .frame(width: wide, height: height, alignment: .topLeading).offset(x: (g.size.width - wide) / 2)
         }
         .frame(height: height).clipped().accessibilityHidden(true)
     }
@@ -52,10 +53,10 @@ struct Face: View {
     var body: some View {
         ZStack(alignment: .top) {
             Circle().fill(Look.of(shop).main.opacity(0.22))
-            if let i = Art.image(Art.person(person, in: shop)) { i.resizable().scaledToFit().frame(width: size * 1.55).offset(y: size * 0.05) }
+            if let i = Art.image(Art.person(person, in: shop)) { i.resizable().scaledToFill().frame(width: size * 1.12, height: size * 1.12, alignment: .top).offset(y: size * 0.07) }
         }
         .frame(width: size, height: size, alignment: .top).clipShape(Circle()).overlay(Circle().strokeBorder(.white, lineWidth: 2.5))
-        .shadow(color: Ink.ink.opacity(0.18), radius: 0, y: 2).accessibilityHidden(true)
+        .background(Circle().fill(Ink.ink.opacity(0.18)).offset(y: 2)).accessibilityHidden(true)
     }
 }
 

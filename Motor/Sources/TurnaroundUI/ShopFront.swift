@@ -89,9 +89,9 @@ private struct PizzaCut: View {
     @Environment(\.dynamicTypeSize) private var type
     let t: Takings
     var body: some View {
-        let layout = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .center, spacing: 18))
+        let layout = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .center, spacing: 14))
         layout {
-            Canvas { c, z in draw(c, z) }.frame(width: 172, height: 172).accessibilityHidden(true)
+            Canvas { c, z in draw(c, z) }.frame(width: 158, height: 158).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 7) {
                 ForEach(Array(t.bills.enumerated()), id: \.element.id) { i, b in
                     HStack(alignment: .top, spacing: 8) {
@@ -307,7 +307,7 @@ private struct Vine: View {
         for (w, p) in pts.enumerated() where w > 0 || week == 0 { flower(c, p, good: game.figure("profit", week: w)!.value >= 0, last: w == week) }
     }
     private func flower(_ c: GraphicsContext, _ p: CGPoint, good: Bool, last: Bool) {
-        let r: CGFloat = last ? 7.5 : 5.2, color = Ink.ink
+        let r: CGFloat = last ? 9 : 6.5, color = Ink.ink
         if good {
             for k in 0..<6 { let a = Double(k) / 6 * 2 * .pi; let q = ring(p.x + cos(a) * r, p.y + sin(a) * r, r * 0.62); c.fill(q, with: .color(Color(hex: 0xF27BAF))); c.pen(q, color, 1.4) }
             c.fill(ring(p.x, p.y, r * 0.5), with: .color(Ink.gold)); c.pen(ring(p.x, p.y, r * 0.5), color, 1)
