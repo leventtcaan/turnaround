@@ -62,6 +62,26 @@ public func play(_ player: Player, shop: String, cause: String, seed: UInt64, di
     return Played(game: g, knew: knew)
 }
 
+/// The same player, move by move, in the order the screen offers things: cards, one check, one change, close the week.
+/// For the on-screen test, which taps each of these and compares the till.
+public func screenplay(_ player: Player, shop: String, cause: String, seed: UInt64) -> (moves: [Choice], end: Game) {
+    var g = Game(shop: shop, seed: seed, difficulty: .normal, cause: cause), log: [Choice] = [], line: [String] = []
+    let guide = guides[shop]!
+    var dice = Dice(seed: seed, week: 0, stream: "player")
+    func say(_ c: Choice) { if g.apply(c) { log.append(c) } }
+    func answers() { while let c = g.openCards.first { say(.card(c.id, answer(player, g, c, &dice))) } }
+    while !g.isOver {
+        answers()
+        if g.isOver { break }
+        var after = g; look(player, &after, guide, &dice)
+        if let l = after.state.checking ?? (g.state.week == 1 ? g.legalLooks.first : nil) { say(.look(l)) } // the first week insists on a check
+        if g.state.week > 1, let m = fix(player, g, guide, provenCause(g, guide), &dice) ?? move(player, g, guide, &line, &dice) { say(m) }
+        answers()
+        if !g.isOver { say(.endWeek) }
+    }
+    return (log, g)
+}
+
 /// A leak the player has on paper and has not acted on since. Uses only the player's own notes.
 private func provenCause(_ g: Game, _ guide: Guide) -> String? {
     guide.proof.keys.sorted().first { c in

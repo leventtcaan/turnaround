@@ -79,8 +79,15 @@ public final class Store {
     func unread(_ slot: String) -> Bool { file.games[slot]?.ending != nil }
     func unfinished(_ slot: String) -> GameState? { file.games[slot].flatMap { $0.ending == nil ? $0 : nil } }
 
+    #if DEBUG
+    /// For the on-screen test: the next game is this one, so that the test knows what will happen.
+    public var dealt: (seed: UInt64, cause: String)?
+    #else
+    private let dealt: (seed: UInt64, cause: String)? = nil
+    #endif
+
     func start(_ shop: String, _ d: Difficulty) {
-        file.games[shop] = Game(shop: shop, seed: UInt64.random(in: 1...UInt64(UInt32.max)), difficulty: d, cause: nextCause(shop)).state
+        file.games[shop] = Game(shop: shop, seed: dealt?.seed ?? UInt64.random(in: 1...UInt64(UInt32.max)), difficulty: d, cause: dealt?.cause ?? nextCause(shop)).state
         open = shop; opening = true; save()
     }
     /// A replay should be a new puzzle: causes you have not seen yet come first.

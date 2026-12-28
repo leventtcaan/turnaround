@@ -77,8 +77,8 @@ tr: {n} kg
 en: {n} g
 tr: {n} g
 # unit.litres
-en: {n} l
-tr: {n} l
+en: {n} L
+tr: {n} L
 # unit.minutes
 en: {n} min
 tr: {n} dk
@@ -362,7 +362,7 @@ tr: haftada {n} {what} eksilir, kalıcı
 en: {n} to {m} fewer {what} a week, for good
 tr: haftada {n}-{m} {what} eksilir, kalıcı
 # tag.fewer.upto
-en: may cost you up to {m} {what} a week, for good
+en: may cost you {what}: up to {m} a week, for good
 tr: haftada {m} {what} kadar eksiltebilir, kalıcı
 # work.deliveries
 en: deliveries

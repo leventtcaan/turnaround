@@ -1,0 +1,42 @@
+name: Gallery
+
+# Draws every screen without a simulator (Motor/Sources/shots). Runs only when asked: push a branch named resim/<name>.
+on:
+  push:
+    branches: ["resim/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gallery-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gallery:
+    name: Draw the screens
+    runs-on: macos-26
+    timeout-minutes: 12
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: Motor
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: swift build --product shots 2>&1 | grep -E "error|warning:|complete"; exit ${PIPESTATUS[0]}
+      - name: Draw
+        run: |
+          O="$RUNNER_TEMP/g"; mkdir "$O"
+          .build/debug/shots "$O/pizza-en" pizza en &
+          for s in laundry books gym florist; do .build/debug/shots "$O/$s-tr" $s tr --only week & done
+          .build/debug/shots "$O/pizza-large" pizza tr --large &
+          wait
+          find "$O" -name '*.png' -exec sips -s format jpeg -s formatOptions 75 --resampleWidth 560 {} --out {}.jpg \; > /dev/null; find "$O" -name '*.png' -delete; du -sh "$O"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gallery
+          path: ${{ runner.temp }}/g
+          retention-days: 2

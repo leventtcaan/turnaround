@@ -16,8 +16,8 @@ def ekle(k, isa, **a):
 app = ekle("kApp", "PBXFileSystemSynchronizedRootGroup", path="App", sourceTree="<group>")
 urun = ekle("uApp", "PBXFileReference", explicitFileType="wrapper.application", includeInIndex="0", path="Turnaround.app", sourceTree="BUILT_PRODUCTS_DIR")
 sk = ekle("sk", "PBXFileReference", lastKnownFileType="text", path="Turnaround.storekit", sourceTree="<group>")
-urunler = ekle("urunler", "PBXGroup", name="Products", children=[urun], sourceTree="<group>")
-ana = ekle("ana", "PBXGroup", children=[app, sk, urunler], sourceTree="<group>")
+urunler = ekle("urunler", "PBXGroup", name="Products", children=[urun, i("uTest")], sourceTree="<group>")
+ana = ekle("ana", "PBXGroup", children=[app, i("kTest"), sk, urunler], sourceTree="<group>")
 paket = ekle("paket", "XCLocalSwiftPackageReference", relativePath="../Motor")
 bag = ekle("bag", "XCSwiftPackageProductDependency", package=paket, productName="TurnaroundUI")
 bagdosya = ekle("bagdosya", "PBXBuildFile", productRef=bag)
@@ -39,9 +39,21 @@ faz = lambda k, isa, f: ekle(k, isa, buildActionMask="2147483647", files=f, runO
 hedef = ekle("hedef", "PBXNativeTarget", name="Turnaround", productName="Turnaround", buildConfigurationList=hedefL, buildRules=[], dependencies=[],
     buildPhases=[faz("S", "PBXSourcesBuildPhase", []), faz("F", "PBXFrameworksBuildPhase", [bagdosya]), faz("Rz", "PBXResourcesBuildPhase", [])],
     fileSystemSynchronizedGroups=[app], packageProductDependencies=[bag], productReference=urun, productType="com.apple.product-type.application")
+# Ekran oynanışı: yalnız `ekran/**` dallarında GitHub'da çalışır (.github/workflows/screens.yml).
+tkl = ekle("kTest", "PBXFileSystemSynchronizedRootGroup", path="EkranTestleri", sourceTree="<group>")
+turun = ekle("uTest", "PBXFileReference", explicitFileType="wrapper.cfbundle", includeInIndex="0", path="EkranTestleri.xctest", sourceTree="BUILT_PRODUCTS_DIR")
+tbag = [ekle("tb" + p, "XCSwiftPackageProductDependency", package=paket, productName=p) for p in ("Players", "TurnaroundEngine")]
+tdosya = [ekle("tf" + b, "PBXBuildFile", productRef=b) for b in tbag]
+vekil = ekle("vekil", "PBXContainerItemProxy", containerPortal=i("kok"), proxyType="1", remoteGlobalIDString=hedef, remoteInfo="Turnaround")
+bagim = ekle("bagim", "PBXTargetDependency", target=hedef, targetProxy=vekil)
+testL = liste("test", {"PRODUCT_NAME": "EkranTestleri", "PRODUCT_BUNDLE_IDENTIFIER": "dev.leventtcaan.turnaround.ekran", "GENERATE_INFOPLIST_FILE": "YES",
+    "TEST_TARGET_NAME": "Turnaround", "CODE_SIGN_STYLE": "Automatic", "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"}, {}, {})
+test = ekle("test", "PBXNativeTarget", name="EkranTestleri", productName="EkranTestleri", buildConfigurationList=testL, buildRules=[], dependencies=[bagim],
+    buildPhases=[faz("tS", "PBXSourcesBuildPhase", []), faz("tF", "PBXFrameworksBuildPhase", tdosya), faz("tR", "PBXResourcesBuildPhase", [])],
+    fileSystemSynchronizedGroups=[tkl], packageProductDependencies=tbag, productReference=turun, productType="com.apple.product-type.bundle.ui-testing")
 kok = ekle("kok", "PBXProject", attributes={"BuildIndependentTargetsInParallel": "1", "LastUpgradeCheck": "2660"}, buildConfigurationList=proje,
     developmentRegion="en", hasScannedForEncodings="0", knownRegions=["en", "tr", "Base"], mainGroup=ana, minimizedProjectReferenceProxies="1",
-    packageReferences=[paket], preferredProjectObjectVersion="77", productRefGroup=urunler, projectDirPath="", projectRoot="", targets=[hedef])
+    packageReferences=[paket], preferredProjectObjectVersion="77", productRefGroup=urunler, projectDirPath="", projectRoot="", targets=[hedef, test])
 d = KOK / "Turnaround.xcodeproj"
 (d / "xcshareddata/xcschemes").mkdir(parents=True, exist_ok=True)
 (d / "project.pbxproj").write_text("// !$*UTF8*$!\n{\n\tarchiveVersion = 1;\n\tclasses = {};\n\tobjectVersion = 77;\n\tobjects = {\n" + "\n".join(o) + f"\n\t}};\n\trootObject = {kok};\n}}\n")
@@ -49,6 +61,7 @@ ref = f'<BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{
 (d / "xcshareddata/xcschemes/Turnaround.xcscheme").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <Scheme LastUpgradeVersion="2660" version="1.7">
   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">{ref}</BuildActionEntry></BuildActionEntries></BuildAction>
+  <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES"><Testables><TestableReference skipped="NO">{ref.replace(hedef, test).replace("Turnaround.app", "EkranTestleri.xctest").replace('BlueprintName="Turnaround"', 'BlueprintName="EkranTestleri"')}</TestableReference></Testables></TestAction>
   <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" allowLocationSimulation="YES">
     <BuildableProductRunnable runnableDebuggingMode="0">{ref}</BuildableProductRunnable>
     <StoreKitConfigurationFileReference identifier="../Turnaround.storekit"/>
