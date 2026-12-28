@@ -6,7 +6,10 @@ public struct Report: Sendable {
     public let grade: String
     public let cause: String
     public let foundWeek: Int?
-    /// What the leak cost, from your first week to the last.
+    /// The oddity that looked like a leak and was not.
+    public let odd: String?
+    /// What each leak cost, from your first week to the last.
+    public let leaks: [String: Cents]
     public let leaked: Cents
     /// Text keys, one per person.
     public let fates: [String]
@@ -42,7 +45,8 @@ extension Game {
         if broken > 0 { l.append(.init(what: Phrase("score.broken", ["n": .n(broken)]), points: broken * -40)) }
         let score = max(0, l.reduce(0) { $0 + $1.points })
         let grade = score >= 1050 ? "A+" : score >= 940 ? "A" : score >= 800 ? "B" : score >= 600 ? "C" : score >= 350 ? "D" : "F"
-        return Report(ending: ending, lines: l, score: score, grade: grade, cause: s.cause, foundWeek: s.fixedWeek,
+        return Report(ending: ending, lines: l, score: score, grade: grade, cause: s.cause, foundWeek: s.fixedWeek, odd: s.second == s.decoy ? nil : s.decoy,
+                      leaks: s.ledger.entries.filter { $0.book.hasPrefix("truth/") && $0.week > 0 }.reduce(into: [:]) { $0[String($1.book.dropFirst(6)), default: 0] -= $1.amount },
                       leaked: -s.ledger.entries.filter { $0.book.hasPrefix("truth/") && $0.week > 0 }.reduce(0) { $0 + $1.amount },
                       fates: shop.people.map { p in
                           let k = shop.gone[p]?(s) == true ? "gone" : trust(p) >= 58 ? "good" : trust(p) >= 40 ? "same" : "bad"

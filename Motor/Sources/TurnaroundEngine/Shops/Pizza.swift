@@ -10,7 +10,7 @@ extension Catalog {
         people: ["rosa", "danny", "vic", "ines", "walt"],
         staff: ["rosa", "danny"],
         causes: ["deal", "cheese", "voids"],
-        demand: [.normal: usd(3_700), .expert: usd(3_300)],
+        demand: [.normal: usd(3_500), .expert: usd(3_000)],
         opening: [.normal: usd(9_800), .expert: usd(10_100)],
         instalment: usd(350), tail: usd(300),
         payments: [4: usd(2_500), 8: usd(3_000)],
@@ -230,11 +230,11 @@ extension Catalog {
                 Option("once", [.cash(-usd(60)), .mod("customers", 14, weeks: 1), .trust("danny", 2)]),
                 Option("no", [.trust("danny", -6)]),
             ]),
-            Scene("lawyer", "danny", kind: .forced, when: { $0.did("danny", "fire") && !$0.proven("tillroll") }, [
+            Scene("lawyer", "danny", kind: .agenda, [
                 Option("settle", [.cash(-usd(900))]),
                 Option("court", [.trust("rosa", -8), .chance(350, [.cash(-usd(300))], [.cash(-usd(1_500)), .rep(-3)])]),
             ]),
-            Scene("notice", "vic", kind: .forced, when: { $0.did("vic", "switch") && !$0.proven("weigh") }, [
+            Scene("notice", "vic", kind: .agenda, [
                 Option("pay", [.cash(-usd(800))]),
                 Option("refuse", [.trust("rosa", -4), .chance(350, [.cash(-usd(250))], [.cash(-usd(1_300))])]),
             ]),
@@ -253,9 +253,9 @@ extension Catalog {
         moves: [
             Scene("box", kind: .move, when: { !$0.did("box", "drop") }, args: { ["p": .money($0.value("price.box"))] }, [
                 Option("raise", [.mod("price.box", usd(7)), .fixes("deal"),
-                                 .when({ $0.value("sides") >= usd(10) }, [.mod("boxshare", -20), .mod("customers", -4), .mod("packing", -usd(110)), .rep(-1)], [.mod("boxshare", -90), .mod("customers", -36), .rep(-4)])]),
+                                 .when({ $0.value("sides") >= usd(10) }, [.mod("boxshare", -20), .mod("customers", -4), .set("packing", usd(40)), .rep(-1)], [.mod("boxshare", -90), .mod("customers", -36), .rep(-4)])]),
                 Option("slim", [.when({ $0.value("sides") >= usd(10) },
-                                      [.mod("sides", -usd(7)), .mod("packing", -usd(110)), .mod("boxshare", -25), .mod("customers", -12), .rep(-2), .fixes("deal")],
+                                      [.mod("sides", -usd(7)), .set("packing", usd(40)), .mod("boxshare", -25), .mod("customers", -12), .rep(-2), .fixes("deal")],
                                       [.mod("sides", -usd(2)), .mod("boxshare", -40), .mod("customers", -20), .rep(-3)])], when: { !$0.did("box", "raise") }),
                 Option("drop", [.cash(-usd(150)), .set("packing", 0), .set("boxshare", -500), .mod("customers", -103), .rep(-3), .trust("walt", -12),
                                 .fixes("deal")]),
@@ -263,15 +263,15 @@ extension Catalog {
             Scene("vic", "vic", kind: .move, when: { !$0.did("vic", "switch") && !$0.has("vicsettled") }, [
                 Option("confront", [.known({ $0.proven("weigh") },
                                           [.cash(usd(700)), .set("short", 0), .set("cheese.price", usd(9)), .trust("vic", -15), .flag("vicsettled"), .fixes("cheese")],
-                                          [.trust("vic", -22), .mod("cheese.price", usd(1), weeks: 4)])]),
-                Option("switch", [.cash(-usd(450)), .set("short", 0), .set("cheese.price", usd(10)), .mod("room", -60, weeks: 1), .trust("vic", -40),
+                                          [.trust("vic", -22), .mod("cheese.price", usd(1), weeks: 4)])], when: { $0.checking != "weigh" }),
+                Option("switch", [.cash(-usd(450)), .set("short", 0), .set("cheese.price", usd(10)), .mod("room", -60, weeks: 1), .trust("vic", -40), .unless({ $0.everProven("weigh") }, [.later(1, "notice")]),
                                   .fixes("cheese")]),
             ]),
             Scene("danny", "danny", kind: .move, when: { !$0.did("danny", "fire") && !$0.has("dannysettled") }, [
                 Option("talk", [.cash(-usd(380)), .known({ $0.proven("tillroll") },
                                                         [.set("voids", 0), .mod("wage.danny", -usd(70), weeks: 8), .trust("danny", 14), .trust("rosa", 4), .flag("dannysettled"), .fixes("voids")],
-                                                        [.set("slips", 6), .trust("danny", -20), .trust("rosa", -6)])]),
-                Option("fire", [.cash(-usd(550)), .set("voids", 0), .set("slips", 6), .mod("room", -110, weeks: 3), .mod("wage.danny", -usd(920), weeks: 2), .trust("danny", -50), .trust("rosa", -6),
+                                                        [.set("slips", 6), .trust("danny", -20), .trust("rosa", -6)])], when: { $0.checking != "tillroll" }),
+                Option("fire", [.cash(-usd(550)), .set("voids", 0), .set("slips", 6), .mod("room", -110, weeks: 3), .mod("wage.danny", -usd(920), weeks: 2), .trust("danny", -50), .trust("rosa", -6), .unless({ $0.everProven("tillroll") }, [.later(1, "lawyer")]),
                                 .fixes("voids")]),
             ]),
             Scene("prices", kind: .move, args: { ["p": .money($0.value("price.menu"))] }, [
@@ -287,7 +287,7 @@ extension Catalog {
                 Option("service", [.cash(-usd(220)), .mod("energy", -usd(40))], when: { !$0.has("newoven") }),
             ]),
             Scene("rentask", "ines", kind: .move, [
-                Option("ask", [.mod("rent", -usd(110)), .trust("ines", -4)], when: { $0.looked("papers") && $0.trust("ines") >= 35 }),
+                Option("ask", [.mod("rent", -usd(110)), .trust("ines", -4)], when: { $0.looked("papers") && !$0.did("lease", "sign") && $0.trust("ines") >= 35 }),
             ]),
             Scene("mondays", kind: .move, [
                 Option("close", [.mod("wage.helpers", -usd(300)), .mod("energy", -usd(40)), .mod("customers", -26), .trust("rosa", 6), .trust("danny", -3)]),
@@ -343,7 +343,7 @@ extension Catalog {
                 .init([.init("pizza.contract.now", s.value("commission"), .percent), .init("pizza.contract.kept", s.value("price.app") * (100 - s.value("commission")) / 100, .money),
                        .init("pizza.contract.clause", 24, .percent)], remark: s.remark("pizza.contract", "any"), proof: false)
             },
-            Look("papers", when: { !$0.looked("papers") && !$0.did("rentask") }) { s in
+            Look("papers", when: { !$0.looked("papers") && !$0.did("lease", "sign") }) { s in
                 .init([.init("pizza.papers.rent", s.value("rent"), .money), .init("pizza.papers.street", usd(1_330), .money)],
                       remark: s.remark("pizza.papers", "any"), proof: false)
             },
@@ -355,7 +355,9 @@ extension Catalog {
         notes: [
             Note("n.rosa.hello", "rosa", weeks: 1...1, urgent: true),
             Note("n.danny.hello", "danny", weeks: 1...2),
-            Note("n.second", "rosa", weeks: 7...9, urgent: true) { s in s.leaks.values.contains { $0 > 0 && $0 < s.week } && s.trust("rosa") >= 35 },
+            Note("n.second", "rosa", weeks: 7...9, urgent: true) { s in s.leaks.contains { $0.key != "deal" && $0.value > 0 && $0.value < s.week } && s.trust("rosa") >= 35 },
+            Note("n.deal.wings", "rosa", weeks: 7...10, urgent: true) { ($0.leaks["deal"] ?? 0) > 0 },
+            Note("n.full", "rosa", weeks: 2...11) { s in s.ledger.sum(["turnedaway"], week: s.lastClosedWeek) > 25 },
             Note("n.tail", "bank", weeks: 4...4, urgent: true),
             Note("n.voids.dough", "rosa", weeks: 2...11, urgent: true) { $0.value("voids") > 0 },
             Note("n.voids.receipt", "walt", weeks: 2...11, urgent: true) { $0.value("voids") > 0 },

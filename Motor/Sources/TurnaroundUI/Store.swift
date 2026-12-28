@@ -13,7 +13,7 @@ public struct Finished: Codable, Equatable, Sendable, Identifiable {
 @Observable @MainActor
 public final class Store {
     /// Raised when a rule change would make an unfinished game play differently.
-    static let rules = 1
+    nonisolated static let rules = 1
 
     struct File: Codable {
         var rules = Store.rules

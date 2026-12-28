@@ -122,16 +122,18 @@ struct WhySheet: View {
 /// Twelve boxes, one ticked each Monday.
 struct Calendar12: View {
     @Environment(\.words) private var words
-    let week: Int
+    let week: Int, due: Set<Int>
     var body: some View {
-        HStack(spacing: 5) {
+        HStack(alignment: .top, spacing: 5) {
             ForEach(1...12, id: \.self) { n in
-                ZStack {
+                VStack(spacing: 1) { ZStack {
                     Rectangle().stroke(n == week ? Ink.red : Ink.ink.opacity(0.45), lineWidth: n == week ? 2 : 1)
                     if n < week { Text("✓").font(.hand(15)).foregroundStyle(Ink.ink) }
                     if n == week { Text("\(n)").font(.typed(12, bold: true)).foregroundStyle(Ink.red) }
                 }
                 .frame(maxWidth: 26).aspectRatio(1, contentMode: .fit)
+                    Text(due.contains(n) ? "$" : " ").font(.typed(12, bold: true)).foregroundStyle(n < week ? Ink.faint : Ink.red)
+                }
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.large)

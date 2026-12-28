@@ -1,0 +1,345 @@
+# ui.title
+en: Turnaround
+tr: Turnaround
+# ui.tagline
+en: Twelve weeks. One shop. Find out where the money goes.
+tr: On iki hafta. Bir dükkân. Para nereye gidiyor, bul.
+# ui.close
+en: Close
+tr: Kapat
+# ui.sum
+en: Total
+tr: Toplam
+# ui.dividedby
+en: divided by
+tr: bölü
+# ui.weekbyweek
+en: Week by week
+tr: Hafta hafta
+# ui.weekof
+en: Week {n} of 12
+tr: 12 haftanın {n}. haftası
+# ui.week
+en: Week {n}
+tr: {n}. hafta
+# ui.street
+en: Back to the street
+tr: Sokağa dön
+# ui.bankwants
+en: Bank takes {a}\nend of week {n}
+tr: Banka {n}. hafta sonunda\n{a} alacak
+# ui.tapwhy
+en: Tap a number to see where it comes from.
+tr: Nereden geldiğini görmek için sayıya dokun.
+# ui.page.today
+en: Today
+tr: Bugün
+# ui.page.books
+en: The books
+tr: Defter
+# ui.page.people
+en: People
+tr: İnsanlar
+# ui.answerfirst
+en: Answer the open card first
+tr: Önce açık karta cevap ver
+# ui.endweek
+en: Close week {n}
+tr: {n}. haftayı kapat
+# ui.oldownerweek
+en: The old owner's last week
+tr: Eski sahibin son haftası
+# ui.lastweek
+en: Week {n}, closed
+tr: {n}. hafta kapandı
+# ui.changes
+en: What moved most since the week before
+tr: Bir önceki haftaya göre en çok değişenler
+# ui.check
+en: Go and check one thing
+tr: Bir şeyi gidip kendin gör
+# ui.check.about
+en: One a week. You get the answer next Monday.
+tr: Haftada bir tane. Cevabı gelecek pazartesi alırsın.
+# ui.check.choose
+en: Choose what to check
+tr: Neye bakacağını seç
+# ui.answermonday
+en: The answer comes on Monday.
+tr: Cevap pazartesi gelecek.
+# ui.nothingtocheck
+en: Nothing left to check this week.
+tr: Bu hafta bakacak bir şey kalmadı.
+# ui.change
+en: Change one thing
+tr: Bir şeyi değiştir
+# ui.change.about
+en: One a week, or none. Not every change is an improvement.
+tr: Haftada bir tane ya da hiç. Her değişiklik iyileştirme değildir.
+# ui.change.choose
+en: See what you can change
+tr: Neleri değiştirebileceğine bak
+# ui.change.notyet
+en: You only got the keys today. Look around first.
+tr: Anahtarı daha bugün aldın. Önce etrafa bak.
+# ui.nothingtochange
+en: Nothing left to change this week.
+tr: Bu hafta değiştirecek bir şey kalmadı.
+# ui.books.money
+en: Money
+tr: Para
+# ui.books.counted
+en: Counted
+tr: Sayılanlar
+# ui.earlier
+en: Earlier week
+tr: Önceki hafta
+# ui.later
+en: Later week
+tr: Sonraki hafta
+# ui.promised
+en: You promised
+tr: Söz verdin
+# ui.promise
+en: {who}: {what}, week {n}
+tr: {who}: {what}, {n}. hafta
+# ui.trust
+en: Trust, out of 100
+tr: Güven, 100 üzerinden
+# mood.leaving
+en: looking for the door
+tr: gözü kapıda
+# mood.cold
+en: keeping a distance
+tr: mesafeli
+# mood.even
+en: waiting to see
+tr: bekleyip görüyor
+# mood.warm
+en: on your side
+tr: senden yana
+# mood.close
+en: would do you a favour
+tr: senin için iyilik yapar
+# ui.net
+en: Left over
+tr: Kalan
+# ui.openshop
+en: Open the shop
+tr: Dükkânı aç
+# ui.toending
+en: Go to the bank
+tr: Bankaya git
+# ui.challenge
+en: Weekly challenge no. {n}
+tr: Haftanın meydan okuması no. {n}
+# ui.challenge.about
+en: {shop}. The same shop, the same luck for everyone. One try.
+tr: {shop}. Herkese aynı dükkân, aynı şans. Tek hak.
+# ui.challenge.done
+en: Your result: {n}, grade {g}. The next one opens on Monday.
+tr: Sonucun: {n}, not {g}. Yenisi pazartesi açılıyor.
+# ui.continue
+en: You are in week {n}
+tr: {n}. haftadasın
+# ui.infull
+en: In the full version
+tr: Tam sürümde
+# ui.causesfound
+en: Causes found: {a} of {b}
+tr: Bulunan neden: {a} / {b}
+# ui.bankletter
+en: From the bank
+tr: Bankadan
+# ui.dueweek
+en: End of week {n}
+tr: {n}. haftanın sonu
+# ui.normal
+en: Normal
+tr: Normal
+# ui.expert
+en: Expert
+tr: Uzman
+# ui.normal.about
+en: When you check something, you also notice things.
+tr: Bir şeye baktığında gözüne çarpanları da söylersin.
+# ui.expert.about
+en: Numbers without comment, and more harmless oddities to mislead you.
+tr: Sayılar yorumsuz gelir, seni yanıltacak zararsız tuhaflıklar artar.
+# ui.takekeys
+en: Take the keys
+tr: Anahtarı al
+# ui.buy.short
+en: Open the whole street
+tr: Bütün sokağı aç
+# ui.buy.once
+en: {p}, once
+tr: {p}, bir kez
+# ui.buy.title
+en: The whole street
+tr: Bütün sokak
+# ui.buy.about
+en: Four more shops, each with its own three causes and its own people. Normal and expert.
+tr: Dört dükkân daha; her birinin üç ayrı nedeni ve kendi insanları var. Normal ve uzman.
+# ui.buy.promise
+en: One payment. No ads, no subscription, no timers.
+tr: Tek ödeme. Reklam yok, abonelik yok, bekleme yok.
+# ui.buy.button
+en: Buy for {p}
+tr: {p} öde ve aç
+# ui.buy.noprice
+en: Try the App Store again
+tr: App Store'u yeniden dene
+# ui.wait
+en: One moment
+tr: Bir saniye
+# ui.restore
+en: Restore purchase
+tr: Satın alımı geri yükle
+# ui.buy.offline
+en: The App Store did not answer. Nothing was charged. Try again when you are online.
+tr: App Store cevap vermedi. Para çekilmedi. Bağlantın varken yeniden dene.
+# ui.buy.failed
+en: That did not go through. Nothing was unlocked. You can try again.
+tr: İşlem tamamlanmadı, bir şey açılmadı. Yeniden deneyebilirsin.
+# ui.buy.pending
+en: Waiting for approval. The shops open by themselves once it comes.
+tr: Onay bekleniyor. Gelince dükkânlar kendiliğinden açılır.
+# ui.buy.nothing
+en: No earlier purchase was found for this Apple Account.
+tr: Bu Apple hesabında eski bir satın alım bulunamadı.
+# ui.owned
+en: You own the full version. Thank you.
+tr: Tam sürüm sende. Teşekkürler.
+# ui.settings
+en: Settings
+tr: Ayarlar
+# ui.settings.about
+en: There is not much to set. The rest is up to you.
+tr: Ayarlanacak pek bir şey yok. Gerisi sana kalmış.
+# ui.language
+en: Change the language in iPhone Settings
+tr: Dili iPhone Ayarları'ndan değiştir
+# ui.privacy
+en: Your games stay on this phone. Nothing is collected and nothing is sent.
+tr: Oyunların bu telefonda kalır. Hiçbir şey toplanmaz, hiçbir şey gönderilmez.
+# ui.fiction
+en: The shops, people and companies in this game are invented.
+tr: Oyundaki dükkânlar, kişiler ve şirketler uydurmadır.
+# stamp.saved
+en: Saved
+tr: Kurtuldu
+# stamp.handedOver
+en: Handed over
+tr: Devredildi
+# stamp.sold
+en: Sold
+tr: Satıldı
+# stamp.bust
+en: Closed down
+tr: Battı
+# ui.end.where
+en: Where the money went
+tr: Para nereye gitti
+# ui.end.first
+en: First leak: {what}
+tr: Birinci kaçak: {what}
+# ui.end.second
+en: Second leak: {what}
+tr: İkinci kaçak: {what}
+# ui.end.closed
+en: You closed it in week {n}.
+tr: {n}. haftada kapattın.
+# ui.end.neverclosed
+en: It was still open at the end.
+tr: Sonunda hâlâ açıktı.
+# ui.end.leaked
+en: Lost to leaks while you were here: {a}
+tr: Sen buradayken kaçaklara giden: {a}
+# ui.end.before
+en: A normal week, then and now
+tr: Normal bir hafta, o gün ve bugün
+# ui.end.then
+en: Then
+tr: O gün
+# ui.end.now
+en: Now
+tr: Bugün
+# ui.end.people
+en: The people
+tr: İnsanlar
+# ui.end.card
+en: Your report
+tr: Karnen
+# ui.score
+en: Score
+tr: Puan
+# ui.grade
+en: Grade {g}
+tr: Not {g}
+# ui.share
+en: Share the result
+tr: Sonucu paylaş
+# ui.again
+en: Play this shop again
+tr: Bu dükkânı yeniden oyna
+# ui.again.about
+en: Next time the money goes somewhere else.
+tr: Bir dahakine para başka yere gidiyor olacak.
+# lesson.card
+en: Somebody is waiting for an answer. The small print under each option is all that is certain.
+tr: Biri cevap bekliyor. Seçeneklerin altındaki küçük yazı, kesin olan tek şey.
+# lesson.check
+en: You are losing money and nobody knows why. Pick one thing to go and see for yourself.
+tr: Para kaybediyorsun, nedenini kimse bilmiyor. Gidip kendin göreceğin bir şey seç.
+# lesson.end
+en: That is enough for one day. Close the week and see what Monday brings.
+tr: Bir gün için bu kadar yeter. Haftayı kapat, bak pazartesi ne getirecek.
+# lesson.change
+en: Your answer is in. If you are not sure yet, check something else before you change anything.
+tr: Cevabın geldi. Emin değilsen bir şeyi değiştirmeden önce başka bir şeye daha bak.
+# lesson.books
+en: The books keep every week. Compare this one with the one you inherited.
+tr: Defterde bütün haftalar duruyor. Bu haftayı devraldığın haftayla karşılaştır.
+# group.sales
+en: Sales
+tr: Satış
+# group.fees
+en: Fees
+tr: Komisyon
+# group.food
+en: Ingredients
+tr: Malzeme
+# group.wages
+en: Wages
+tr: Maaşlar
+# group.rent
+en: Rent
+tr: Kira
+# group.energy
+en: Gas and electricity
+tr: Gaz ve elektrik
+# group.bits
+en: Insurance, cleaning, sundries
+tr: Sigorta, temizlik, ufak tefek
+# group.bank
+en: Loan and old contracts
+tr: Kredi ve eski sözleşmeler
+# group.debt
+en: Bank, large payment
+tr: Banka, büyük ödeme
+# group.catering
+en: Special orders
+tr: Özel siparişler
+# group.oneoff
+en: One-off bills and income
+tr: Tek seferlik gelir gider
+# ui.outlook
+en: If the coming weeks go like this one, you will have {a} when the bank calls in week {n}.
+tr: Önündeki haftalar da böyle geçerse, banka {n}. haftada geldiğinde kasada {a} olacak.
+# ui.end.odd
+en: What only looked like a leak
+tr: Kaçak sanılan ama olmayan
+# ui.end.cost
+en: It took {a} while you were here.
+tr: Sen buradayken {a} götürdü.

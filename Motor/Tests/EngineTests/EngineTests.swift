@@ -114,7 +114,7 @@ final class EngineTests: XCTestCase {
                 case .sum: XCTAssertEqual(f.value, f.lines.reduce(0) { $0 + $1.amount }, f.id)
                 case .ratio:
                     let top = f.lines.reduce(0) { $0 + $1.amount }, bottom = f.over.reduce(0) { $0 + $1.amount }
-                    XCTAssertEqual(f.value, bottom == 0 ? 0 : abs(top) * f.scale / abs(bottom), f.id)
+                    XCTAssertEqual(f.value, bottom == 0 ? 0 : (abs(top) * f.scale * 2 + abs(bottom)) / (2 * abs(bottom)), f.id)
                 }
             } }
         }

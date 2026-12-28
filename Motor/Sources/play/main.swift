@@ -35,7 +35,7 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
 @MainActor func table() {
     let w = g.state.lastClosedWeek
     if g.isOver { return ending() }
-    print("=== \(b.say("shop.\(shop).name")) · week \(g.state.week) of 12 · cash \(b.money(g.cash)) · the bank takes \(b.money(g.nextPayment.amount)) at the end of week \(g.nextPayment.week)" + (g.nextPayment.week < 12 ? ", and \(b.money(g.bankDemand)) at the end of week 12" : "") + " ===")
+    print("=== \(b.say("shop.\(shop).name")) · week \(g.state.week) of 12 · cash \(b.money(g.cash)) · the bank takes \(g.paymentsLeft.map { "\(b.money($0.amount)) at the end of week \($0.week)" }.joined(separator: ", ")) ===\n\(b.say("ui.outlook", ["a": .money(g.outlook), "n": .n(g.nextPayment.week)]))")
     print("\nTHE BOOKS, \(w == 0 ? "last week under the old owner" : "week \(w)")  (play FILE why ID)")
     for f in g.figures(week: w) {
         print("  \(f.id.padding(toLength: 18, withPad: " ", startingAt: 0)) \(b.say("figure.\(f.id)")): \(b.format(f.value, f.unit))" + (f.before.map { "   (week before: \(b.format($0, f.unit)))" } ?? ""))
@@ -73,6 +73,8 @@ let b = Phrasebook(language: save.lang), shop = g.shop.id
     for l in r.lines { print("  \(l.points)  \(b.say(l.what))") }
     print("  = \(r.score)  grade \(r.grade)")
     if let c = r.second { print("THE SECOND LEAK: \(b.say("cause.\(shop).\(c)")). \(b.say("cause.\(shop).\(c).how"))") }
+    for (c, a) in r.leaks.sorted(by: { $0.key < $1.key }) { print("  \(b.say("cause.\(shop).\(c)")) took \(b.money(a))") }
+    if let o = r.odd { print("NOT A LEAK: \(b.say("odd.\(shop).\(o)"))") }
     print("BEFORE AND AFTER (a normal week)"); for x in g.beforeAndAfter() { print("  \(x.book): \(b.money(x.before)) -> \(b.money(x.after))") }
     for f in r.fates { print("  \(b.say(f))") }
 }
@@ -98,7 +100,7 @@ case "person":
     for e in g.state.ledger.lines(["trust/\(a[2])"], weeks: -1...12) { print("  " + sum(e, .points)) }
 case "card", "move":
     guard a.count > 3 else { fail("which option?") }
-    act(a[1] == "card" ? .card(a[2], a[3]) : .move(a[2], a[3])); print(b.say(g.state.history.last!.outcome)); if g.isOver { ending() }
+    act(a[1] == "card" ? .card(a[2], a[3]) : .move(a[2], a[3])); print(b.say(g.state.history.last!.outcome) + (g.state.history.last!.cash != 0 ? "  (\(b.money(g.state.history.last!.cash, signed: true)))" : "")); if g.isOver { ending() }
 case "look": act(.look(a[2])); print("Noted. You will have the answer next Monday.")
 case "end":
     guard g.openCards.isEmpty else { fail("answer the open card first: " + g.openCards.map(\.id).joined(separator: ", ")) }

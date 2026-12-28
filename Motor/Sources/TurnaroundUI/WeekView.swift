@@ -47,24 +47,16 @@ struct WeekView: View {
                 Spacer()
                 Color.clear.frame(width: 44, height: 44)
             }
-            Calendar12(week: game.state.week)
+            Calendar12(week: game.state.week, due: Set(game.shop.payments.keys).union([Game.weeks]))
             Button { why = Asked(id: "cash", week: game.state.lastClosedWeek) } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(words.money(game.cash)).font(.typed(26, bold: true, .title)).foregroundStyle(game.cash < 0 ? Ink.red : Ink.ink)
                     Spacer(minLength: 6)
-                    Text(words.say("ui.bankwants", ["a": .money(game.bankDemand)])).font(.small).foregroundStyle(Ink.faint).multilineTextAlignment(.trailing)
+                    Text(words.say("ui.bankwants", ["a": .money(game.nextPayment.amount), "n": .n(game.nextPayment.week)])).font(.small).foregroundStyle(Ink.faint).multilineTextAlignment(.trailing)
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain).accessibilityHint(words.say("ui.tapwhy"))
-            GeometryReader { g in
-                let share = max(0, min(1, Double(game.cash) / Double(game.bankDemand)))
-                ZStack(alignment: .leading) {
-                    Rectangle().fill(Ink.rule.opacity(0.7))
-                    Rectangle().fill(share >= 1 ? Ink.green : Ink.ink).frame(width: g.size.width * share)
-                }
-            }
-            .frame(height: 6).accessibilityHidden(true)
         }
         .padding(.horizontal, 18).padding(.bottom, 12).background(Ink.paper)
         .overlay(alignment: .bottom) { Rectangle().fill(Ink.ink.opacity(0.5)).frame(height: 1) }
@@ -151,6 +143,8 @@ struct TodayPage: View {
             }
             .buttonStyle(.plain).padding(.leading, -8).accessibilityHint(words.say("ui.tapwhy"))
             Text(words.say("ui.tapwhy")).font(.small).foregroundStyle(Ink.faint)
+            Text(words.say("ui.outlook", ["a": .money(game.outlook), "n": .n(game.nextPayment.week)])).font(.prose)
+                .foregroundStyle(game.outlook < game.nextPayment.amount ? Ink.red : Ink.ink).fixedSize(horizontal: false, vertical: true)
             let c = game.biggestChanges(week: w)
             if !c.isEmpty {
                 VStack(spacing: 0) { ForEach(c, id: \.book) { LedgerRow(label: words.say(group($0.book, shop: game.shop.id)), value: $0.change, unit: .money) } }
@@ -184,7 +178,7 @@ struct TodayPage: View {
             if let d = s.history.last(where: { $0.isMove && $0.week == s.week }) {
                 Handwritten(text: words.say("\(s.shop).\(d.scene).\(d.option)"), size: 20, color: Ink.ink)
                 Text(words.say(d.outcome)).font(.prose)
-            } else if game.legalMoves.isEmpty {
+            } else if game.legalMoves.isEmpty || (store.learning && s.week == 1) {
                 Text(words.say(s.week == 1 ? "ui.change.notyet" : "ui.nothingtochange")).font(.prose).foregroundStyle(Ink.faint)
             } else {
                 Text(words.say("ui.change.about")).font(.prose).foregroundStyle(Ink.faint)
@@ -212,6 +206,7 @@ struct CardView: View {
             if let done {
                 Handwritten(text: words.say("\(base).\(done.option)"), size: 20, color: Ink.ink).background(alignment: .bottom) { Rectangle().fill(Ink.marker).frame(height: 9) }
                 Text(words.say(done.outcome)).font(.prose).fixedSize(horizontal: false, vertical: true)
+                if done.cash != 0 { Text(words.money(done.cash, signed: true)).font(.typed(16, bold: true)).foregroundStyle(done.cash < 0 ? Ink.red : Ink.green) }
             } else {
                 VStack(spacing: 9) {
                     ForEach(Array(game.legalOptions(card: id).enumerated()), id: \.element.id) { i, o in
@@ -391,7 +386,7 @@ struct PeoplePage: View {
             if !due.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
                     Handwritten(text: words.say("ui.promised"), size: 20, color: Ink.ink)
-                    ForEach(due, id: \.card) { Text(words.say("ui.promise", ["who": .word("person.\(s.shop).\($0.person)"), "n": .n($0.due)])).font(.prose) }
+                    ForEach(due, id: \.card) { Text(words.say("ui.promise", ["who": .word("person.\(s.shop).\($0.person)"), "what": .word("\(s.shop).\($0.card).promise"), "n": .n($0.due)])).font(.prose) }
                 }
                 .foregroundStyle(Ink.ink).sticky()
             }

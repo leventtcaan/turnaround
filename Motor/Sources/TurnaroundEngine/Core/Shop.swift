@@ -25,6 +25,8 @@ public indirect enum Effect: Sendable {
     case when(Test, [Effect], [Effect])
     /// Depends on something the player already knows, such as having measured it.
     case known(Test, [Effect], [Effect])
+    /// Something that follows unless the player had this in hand. Silent: the outcome text does not change.
+    case unless(Test, [Effect])
     /// Closes this leak if it is open. The player is not told; the next week's books will show it.
     case fixes(String)
     /// Hands the shop over for this much and ends the game.
@@ -155,7 +157,7 @@ public struct Shop: Sendable {
     public var requiredKeys: [String] {
         var k = ["name", "sign", "problem", "intro", "ask", "tail"].map { "shop.\(id).\($0)" }
         for e in ["saved", "savedblind", "handedOver", "sold", "bust"] { k.append("end.\(id).\(e)") }
-        for c in causes { k += ["cause.\(id).\(c)", "cause.\(id).\(c).how", "truth.\(id).\(c)"] }
+        for c in causes { k += ["cause.\(id).\(c)", "cause.\(id).\(c).how", "truth.\(id).\(c)", "odd.\(id).\(c)"] }
         for p in people { k += ["person.\(id).\(p)", "person.\(id).\(p).role", "fate.\(id).\(p).good", "fate.\(id).\(p).same", "fate.\(id).\(p).bad"] }
         for p in gone.keys { k.append("fate.\(id).\(p).gone") }
         for f in figures + Shop.common { k.append("figure.\(f.id)"); k.append("figure.\(f.id).about") }

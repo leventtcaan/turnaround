@@ -7,9 +7,12 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "TurnaroundEngine", targets: ["TurnaroundEngine"]),
+        .library(name: "TurnaroundUI", targets: ["TurnaroundUI"]),
     ],
     targets: [
         .target(name: "TurnaroundEngine", resources: [.copy("Strings")]),
+        .target(name: "TurnaroundUI", dependencies: ["TurnaroundEngine"]),
+        .executableTarget(name: "shots", dependencies: ["TurnaroundEngine", "TurnaroundUI"]),
         .executableTarget(name: "play", dependencies: ["TurnaroundEngine"]),
         .target(name: "Players", dependencies: ["TurnaroundEngine"]),
         .executableTarget(name: "balance", dependencies: ["TurnaroundEngine", "Players"]),

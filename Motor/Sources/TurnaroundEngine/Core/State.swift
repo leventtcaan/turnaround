@@ -14,6 +14,8 @@ public struct Promise: Codable, Equatable, Sendable {
 
 public struct Decision: Codable, Equatable, Sendable {
     public var week: Int, scene: String, option: String, isMove: Bool, outcome: Phrase
+    /// Money that changed hands on the spot.
+    public var cash: Cents
 }
 
 public struct Message: Codable, Equatable, Sendable {
@@ -68,6 +70,8 @@ public struct GameState: Codable, Equatable, Sendable {
     public func stale(_ id: String) -> Bool { !looks.contains { $0.id == id && $0.week > week - 3 } }
     /// On expert you get the measurement and no comment.
     public func remark(_ look: String, _ kind: String) -> String { difficulty == .expert ? "look.noremark" : "\(look).\(kind)" }
+    /// It showed the leak at least once, whatever it shows today.
+    public func everProven(_ id: String) -> Bool { looks.contains { $0.id == id && $0.finding.proof } }
     public func did(_ scene: String, _ option: String? = nil) -> Bool {
         history.contains { $0.scene == scene && (option == nil || $0.option == option) }
     }
@@ -118,6 +122,7 @@ public struct Week: Sendable {
 
     /// A weekly bill kept in a number: one line for the bill, one for each thing that changed it.
     public mutating func bill(_ book: String, _ name: String, _ why: String) {
+        guard s.value(name) != 0 else { return }
         s.post("cash/" + book, -(s.vars[name] ?? 0), Phrase(why))
         for m in s.activeMods(name) { s.post("cash/" + book, -m.delta, m.why) }
     }

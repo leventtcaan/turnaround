@@ -11,8 +11,8 @@ tr: 1987'den beri
 en: A queue out of the door. An empty till.
 tr: Kapıda kuyruk var, kasada para yok.
 # shop.pizza.intro
-en: The last owner left the keys, a warm oven and a letter from the bank. The place is packed every night and still loses about eight hundred dollars a week. Nobody here can tell you why.
-tr: Eski sahibi anahtarı, sıcak bir fırını ve bankadan gelen bir mektubu bırakıp gitti. Dükkân her akşam dolu ama haftada aşağı yukarı sekiz yüz dolar kaybediyor. Nedenini burada kimse söyleyemiyor.
+en: The last owner left the keys, a warm oven and a letter from the bank. The place is packed every night and still loses hundreds of dollars a week. Nobody here can tell you why.
+tr: Eski sahibi anahtarı, sıcak bir fırını ve bankadan gelen bir mektubu bırakıp gitti. Dükkân her akşam dolu ama her hafta yüzlerce dolar kaybediyor. Nedenini burada kimse söyleyemiyor.
 # shop.pizza.ask
 en: Everyone in the queue is paying. So where does it go?
 tr: Kuyruktaki herkes para ödüyor. Peki bu para nereye gidiyor?
@@ -26,8 +26,8 @@ tr: Kutunun içi neredeyse satış fiyatına mal oluyordu; en çok uğraştıran
 en: The cheese deliveries
 tr: Peynir teslimatı
 # cause.pizza.cheese.how
-en: The invoices listed about a fifth more cheese than the van brought, at two dollars a kilo above everyone else. The clue was the cheese per pizza: no cook is that generous.
-tr: Faturalarda, aracın getirdiğinden aşağı yukarı beşte bir fazla peynir yazıyordu; kilosu da herkesten iki dolar pahalıydı. İpucu pizza başına peynirdi: hiçbir aşçının eli o kadar bol olmaz.
+en: The invoices listed a fifth to a quarter more cheese than the van brought, at two dollars a kilo above everyone else. The clue was the cheese per pizza: no cook is that generous.
+tr: Faturalarda, aracın getirdiğinden beşte bir ile dörtte bir arası fazla peynir yazıyordu; kilosu da herkesten iki dolar pahalıydı. İpucu pizza başına peynirdi: hiçbir aşçının eli o kadar bol olmaz.
 # cause.pizza.voids
 en: The evening till
 tr: Akşam kasası
@@ -156,8 +156,8 @@ tr: Faturadaki peynir
 en: Cheese on the scale
 tr: Tartıdaki peynir
 # line.food.cheese
-en: Mozzarella, per kilo, as invoiced
-tr: Mozzarella, kilosu, faturaya göre
+en: Mozzarella, kilos and price as invoiced
+tr: Mozzarella, faturadaki kilo ve fiyatla
 # line.food.dough
 en: Flour, sauce and toppings
 tr: Un, sos ve malzeme
@@ -197,7 +197,7 @@ en: How much of every dollar sold goes to suppliers. A healthy pizzeria sits aro
 tr: Satılan her doların tedarikçiye giden kısmı. Sağlıklı bir pizzacıda bu %32 civarıdır.
 # figure.pizza.cheese
 en: Cheese paid for per pizza
-tr: Pizza başına parası ödenen peynir
+tr: Pizza başına faturalanan peynir
 # figure.pizza.cheese.about
 en: Cheese on the invoices divided by dough used. Rosa's recipe card says 200 g.
 tr: Faturadaki peynir bölü kullanılan hamur. Rosa'nın tarif kartında 200 g yazıyor.
@@ -279,7 +279,7 @@ en: Everything else in the box
 tr: Kutudaki geri kalan her şey
 # pizza.costbox.left
 en: Left for you, before wages
-tr: Maaşlardan önce sana kalan
+tr: Maaşlar hariç sana kalan
 # pizza.costbox.bad
 en: Wings, garlic bread, two big bottles, tiramisu for four. Somebody keeps adding things, and the wings went up again.
 tr: Kanat, sarımsaklı ekmek, iki büyük şişe, dört kişilik tiramisu. Birileri ekledikçe ekliyor, kanat da yine zamlanmış.
@@ -300,10 +300,10 @@ en: Gave up and left
 tr: Vazgeçip giden
 # pizza.queue.room
 en: The most this kitchen can serve in a week
-tr: Bu mutfağın haftada kaldırabileceği en çok müşteri
+tr: Mutfağın bir haftada yetişebileceği müşteri
 # pizza.queue.box
-en: Leaving with a Feast Box
-tr: Ziyafet Kutusu'yla çıkan
+en: Of those, how many bought a Feast Box
+tr: Bunların içinde Ziyafet Kutusu alanlar
 # pizza.queue.full
 en: You are at the limit. More customers will only make a longer queue until there are more hands.
 tr: Sınırdasın. Daha çok el olmadan daha çok müşteri, yalnız daha uzun kuyruk demek.
@@ -359,8 +359,8 @@ tr: Eski fırının payı
 en: What a newer oven would use
 tr: Daha yeni bir fırının harcayacağı
 # pizza.meter.any
-en: The door does not close properly. You are heating the street.
-tr: Kapağı tam kapanmıyor. Sokağı ısıtıyorsun.
+en: Thirty years old and no insulation left. You are heating the street.
+tr: Otuz yaşında, yalıtımı kalmamış. Sokağı ısıtıyorsun.
 
 # pizza.window
 en: Broken window
@@ -564,8 +564,8 @@ tr: "Ben kendi ustamı çağırırdım," diyor. Cevabı bundan ibaret.
 en: Buckets, and wait for her roofer
 tr: Kova koy, onun ustasını bekle
 # pizza.roof.wait.after
-en: Nine sacks go in the bin before the man comes. Rosa carries them out herself so that you can watch.
-tr: Usta gelene kadar dokuz çuval çöpe gidiyor. Rosa sen gör diye çuvalları kendi taşıyor.
+en: Three sacks go in the bin before the man comes. Rosa carries them out herself so that you can watch.
+tr: Usta gelene kadar üç çuval çöpe gidiyor. Rosa sen gör diye çuvalları kendi taşıyor.
 # pizza.roof.withhold
 en: Hold back this week's rent
 tr: Bu haftanın kirasından kes
@@ -865,7 +865,7 @@ en: Eight weekly payments
 tr: Sekiz haftalık taksit
 # pizza.tax.split.after
 en: It costs a little more and hurts a little less.
-tr: Biraz daha pahalı, biraz daha az acıtıyor.
+tr: Toplamda daha pahalı ama cebi daha az yakıyor.
 # pizza.tax.ignore
 en: Put it in the drawer
 tr: Çekmeceye koy
@@ -966,8 +966,8 @@ tr: "Evet," diyor Danny. "Cumaları."
 en: Danny has a lawyer
 tr: Danny avukat tutmuş
 # pizza.lawyer.body
-en: "On what grounds was my client dismissed?" You read the letter twice. You never actually wrote any grounds down.
-tr: "Müvekkilim hangi gerekçeyle işten çıkarıldı?" Mektubu iki kez okuyorsun. Aslında hiçbir gerekçe yazmamıştın.
+en: "On what grounds was my client dismissed?" You had a feeling. You had nothing on paper.
+tr: "Müvekkilim hangi gerekçeyle işten çıkarıldı?" İçine doğmuştu. Elinde yazılı bir şey yoktu.
 # pizza.lawyer.settle
 en: Settle
 tr: Anlaş
@@ -987,8 +987,8 @@ tr: "Yani içinize öyle doğdu," diyor hâkim ve bir rakam yazıyor.
 en: The notice period
 tr: İhbar süresi
 # pizza.notice.body
-en: Vic's contract asks for sixty days' notice unless a delivery was short. You never put one on the scale, so he is billing the sixty days.
-tr: Vic'in sözleşmesi, eksik teslimat yoksa altmış gün önceden haber istiyor. Hiçbir teslimatı tartmadığın için altmış günü faturalıyor.
+en: Vic's contract asks for sixty days' notice, unless you can show him a short delivery. You had nothing to show him, so he is billing the sixty days.
+tr: Vic'in sözleşmesi, eksik bir teslimat gösteremezsen altmış gün önceden haber istiyor. Gösterecek bir şeyin yoktu, o da altmış günü faturalıyor.
 # pizza.notice.pay
 en: Pay it
 tr: Öde
@@ -1002,11 +1002,11 @@ tr: Reddet
 en: He shouts for a week, then takes a quarter of it in cash.
 tr: Bir hafta bağırıyor, sonra dörtte birini nakit alıp gidiyor.
 # pizza.notice.refuse.after.bad
-en: It turns out the contract is very well written.
-tr: Sözleşme gayet iyi yazılmışmış.
+en: The contract turns out to be very well written. You pay it all, and his lawyer.
+tr: Meğer sözleşme sağlammış. Hepsini ödüyorsun, avukatının parasını da.
 # pizza.buyer
 en: A man in a good coat
-tr: Paltosu pahalı bir adam
+tr: Pahalı paltolu bir adam
 # pizza.buyer.body
 en: He works for a coffee chain that wants the corner. Nine thousand dollars, the bank's letter goes away, and so do you. "It's a clean ending," he says.
 tr: Köşeyi isteyen bir kahve zinciri için çalışıyor. Dokuz bin dolar; bankanın mektubu gider, sen de gidersin. "Temiz bir son," diyor.
@@ -1057,8 +1057,8 @@ tr: Çarşambaya kuyruk kısalıyor. Walt biri mi öldü diye soruyor.
 en: Marchetti Foods
 tr: Marchetti Gıda
 # pizza.vic.body
-en: Vic has supplied this place since before you could drive. The contract can be ended any Friday.
-tr: Sen daha ehliyet almadan Vic buraya mal veriyordu. Sözleşme istediğin cuma feshedilebilir.
+en: Vic has supplied this place since before you could drive. You can walk out over a short delivery; for any other reason he wants notice.
+tr: Sen daha ehliyet almadan Vic buraya mal veriyordu. Eksik teslimat gösterirsen çıkıp gidebilirsin; başka bir nedenle gidersen ihbar süresi ister.
 # pizza.vic.confront
 en: Sit Vic down and go through the invoices
 tr: Vic'i oturt, faturaları birlikte incele
@@ -1078,8 +1078,8 @@ tr: Northfield depozito istiyor, kilosu on dolar, ilk hafta gecikiyor. Ondan son
 en: Danny and the evening till
 tr: Danny ve akşam kasası
 # pizza.danny.body
-en: Danny has closed up alone every night for three years. Whatever you do here, he will take it personally.
-tr: Danny üç yıldır her gece dükkânı tek başına kapatıyor. Ne yaparsan yap üstüne alınacak.
+en: Danny has closed up alone every night for three years. Letting somebody go without proof is expensive, and being asked without proof is not something people forget.
+tr: Danny üç yıldır her gece dükkânı tek başına kapatıyor. Kanıtsız işten çıkarmak pahalıya patlar, kanıtsız sorulmayı da insan kolay unutmaz.
 # pizza.danny.talk
 en: Personal codes on the till, and a talk
 tr: Kasaya kişisel kod ve bir konuşma
@@ -1087,8 +1087,8 @@ tr: Kasaya kişisel kod ve bir konuşma
 en: You unroll the paper on the table. He reads his own code ninety times. "My brother owed people," he says. He will pay it back, seventy a week.
 tr: Ruloyu masaya açıyorsun. Kendi kodunu doksan kez okuyor. "Kardeşimin borcu vardı," diyor. Haftada yetmiş geri ödeyecek.
 # pizza.danny.talk.after.no
-en: "So what am I supposed to have done?" You cannot say. Everyone gets a code. Danny stops joking.
-tr: "Yani ben ne yapmışım?" Söyleyemiyorsun. Herkese kod veriliyor. Danny şaka yapmayı bırakıyor.
+en: "So what am I supposed to have done?" You have nothing that points to him. Everyone gets a code. Danny stops joking.
+tr: "Yani ben ne yapmışım?" Elinde onu gösteren bir şey yok. Herkese kod veriliyor. Danny şaka yapmayı bırakıyor.
 # pizza.danny.fire
 en: Let him go
 tr: İşten çıkar
@@ -1239,7 +1239,7 @@ en: I ordered extra mozzarella and on Sunday I was scraping the tub again. My ha
 tr: Fazladan mozzarella söyledim, pazar günü yine kabın dibini kazıdım. Elimin ayarı on dört yıldır aynı.
 # pizza.n.cheese.prices
 en: Prices are moving everywhere, boss, not just mine. You know how it is. Regards to Rosa.
-tr: Fiyat bir tek bende değil, her yerde oynuyor patron. Bilirsin. Rosa'ya selam.
+tr: Fiyat yalnız bende değil, her yerde oynuyor patron. Bilirsin. Rosa'ya selam.
 # pizza.n.deal.packing
 en: Packed Feast Boxes until half ten. If we get any busier I'll need another person just for the lids.
 tr: On buçuğa kadar Ziyafet Kutusu paketledik. Biraz daha yoğunlaşırsak yalnız kapaklar için bir kişi daha lazım.
@@ -1332,7 +1332,7 @@ en: Pizzas on the till
 tr: Kasaya girilen pizza
 # pizza.count.cheese
 en: Cheese paid for, per pizza
-tr: Pizza başına parası ödenen peynir
+tr: Pizza başına faturalanan peynir
 # pizza.count.card
 en: Rosa's recipe card
 tr: Rosa'nın tarif kartı
@@ -1343,8 +1343,8 @@ tr: Her hafta on on beş pizza yanar ya da düşer. O kadarı normal.
 en: New evening manager
 tr: Yeni akşam sorumlusu
 # fate.pizza.rosa.same
-en: Rosa turns the oven on at ten and the dough at eleven, as she did before you came.
-tr: Rosa fırını onda, hamuru on birde hazırlıyor; sen gelmeden önce de öyleydi.
+en: Rosa lights the oven at ten and starts the dough at eleven, as she did before you came.
+tr: Rosa fırını onda yakıyor, hamura on birde başlıyor; sen gelmeden önce de öyleydi.
 # fate.pizza.rosa.gone
 en: Rosa cooks on Fifth now. On your day off you go there and sit where she cannot see you. She can see you.
 tr: Rosa artık Beşinci Cadde'de. İzin gününde gidip seni göremeyeceği yere oturuyorsun. Görüyor.
@@ -1355,8 +1355,8 @@ tr: Danny hâlâ eve git uyu diyor. Sen de sabahları kasayı hâlâ sayıyorsun
 en: Danny is at the petrol station on Route 9 these days. You buy petrol somewhere else.
 tr: Danny şimdi Route 9'daki benzincide. Sen benzini başka yerden alıyorsun.
 # fate.pizza.vic.same
-en: Vic sends the invoice on Thursdays. You read every line of it now, and he knows.
-tr: Vic faturayı perşembeleri yolluyor. Artık her satırını okuyorsun, o da biliyor.
+en: Vic sends the invoice on Thursdays, and a joke with it. The joke is about you.
+tr: Vic faturayı perşembeleri yolluyor, yanında bir de fıkra. Fıkra seninle ilgili.
 # fate.pizza.vic.gone
 en: Vic's van goes past on Thursdays without slowing down.
 tr: Vic'in kamyoneti perşembeleri yavaşlamadan geçip gidiyor.
@@ -1388,8 +1388,8 @@ tr: O çekmecede başka mektuplar da var. Okumuyorsun.
 en: The last week
 tr: Son hafta
 # pizza.lastweek.body
-en: On Monday the bank counts. You have one evening to pick up the phone, and one call that people will not mind.
-tr: Pazartesi banka sayacak. Telefon açmak için bir akşamın var; insanların hoş göreceği tek bir arama.
+en: On Monday the bank counts. You have one evening to pick up the phone, and whoever you call will remember how you treated them.
+tr: Pazartesi banka sayacak. Telefon açmak için bir akşamın var; kimi ararsan ona nasıl davrandığını hatırlayacak.
 # pizza.lastweek.ines
 en: Ask Ines to wait for the rent
 tr: Ines'ten kirayı beklemesini iste
@@ -1424,8 +1424,23 @@ tr: Kimseden bir şey isteme, işine bak
 en: Seven normal days. You did not know you would miss them.
 tr: Yedi sıradan gün. Özleyeceğini bilmiyordun.
 # pizza.n.second
-en: We had it right for a while. Now it's slipping again, and it isn't the same thing. Look at the books.
-tr: Bir ara toparlamıştık. Yine kaçırıyoruz, bu sefer başka bir şey. Defterlere bak.
+en: Good weeks, and now the drawer is thin again. Not the same thing as last time. I would know.
+tr: İyi gidiyorduk, kasa yine zayıfladı. Geçen seferki şey değil. Öyle olsa anlardım.
 # pizza.n.tail
 en: The old owner's van lease has ended, so that's three hundred a week you keep. Also: your first big payment leaves the account at the end of this week.
 tr: Eski sahibin kamyonet kirası bitti, haftada üç yüz dolar sende kalacak. Bir de ilk büyük ödeme bu haftanın sonunda hesaptan çıkıyor.
+# odd.pizza.deal
+en: The Feast Box had fancier garlic bread than it needed. It still paid its way.
+tr: Ziyafet Kutusu'ndaki sarımsaklı ekmek gereğinden iyiydi. Yine de masrafını çıkarıyordu.
+# odd.pizza.cheese
+en: Rosa really does have a heavy hand with the cheese. It costs you a little and brings people back.
+tr: Rosa'nın eli gerçekten bol. Sana biraz pahalıya geliyor ama müşteriyi geri getiriyor.
+# odd.pizza.voids
+en: The extra cancellations were app orders that printed twice. Danny had told you so.
+tr: Fazladan iptaller, iki kez basılan uygulama siparişleriydi. Danny söylemişti.
+# pizza.n.deal.wings
+en: Wings went up again, and somebody put a second bottle in the Feast Box. It weighs more than my nephew.
+tr: Kanat yine zamlandı, biri de Ziyafet Kutusu'na ikinci şişeyi koymuş. Yeğenimden ağır.
+# pizza.n.full
+en: People turned round at the door again. I have two hands and one oven.
+tr: Kapıdan dönenler oldu yine. İki elim var, bir de fırın.

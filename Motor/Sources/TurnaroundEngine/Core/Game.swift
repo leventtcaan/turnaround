@@ -44,6 +44,14 @@ public struct Game: Sendable {
         let w = shop.payments.keys.filter { $0 > state.lastClosedWeek }.min()
         return w.map { ($0, shop.payments[$0]!) } ?? (Game.weeks, bankDemand)
     }
+    /// Every lump sum still to come.
+    public var paymentsLeft: [(week: Int, amount: Cents)] {
+        (shop.payments.map { ($0.key, $0.value) } + [(Game.weeks, bankDemand)]).filter { $0.0 > state.lastClosedWeek }.sorted { $0.0 < $1.0 }
+    }
+    /// Cash when the bank next calls, if every week until then goes like the last one.
+    public var outlook: Cents {
+        cash + (figure("usual", week: state.lastClosedWeek)?.value ?? 0) * (nextPayment.week - state.lastClosedWeek)
+    }
     public var weeksLeft: Int { max(0, Game.weeks - state.lastClosedWeek) }
 
     public var openCards: [Scene] { isOver ? [] : state.table.filter { !state.answered.contains($0) }.compactMap(shop.scene) }
@@ -80,7 +88,7 @@ public struct Game: Sendable {
             let top = lines.reduce(0) { $0 + $1.amount }
             guard !f.over.isEmpty else { return (top, lines, []) }
             let over = l.lines(f.over, weeks: w...w).filter(\.shown), bottom = over.reduce(0) { $0 + $1.amount }
-            return (bottom == 0 ? 0 : abs(top) * f.scale / abs(bottom), lines, over)
+            return (bottom == 0 ? 0 : (abs(top) * f.scale * 2 + abs(bottom)) / (2 * abs(bottom)), lines, over)
         }
         let now = read(week)
         return Figure(id: f.id, kind: f.over.isEmpty ? .sum : .ratio, unit: f.unit, value: now.0, lines: now.1, over: now.2, scale: f.scale, good: f.good,
@@ -125,9 +133,10 @@ public struct Game: Sendable {
 
     private mutating func decide(_ scene: Scene, _ o: Option) {
         let label = Phrase("ledger.choice", ["what": .word("\(shop.id).\(scene.id)"), "how": .word("\(shop.id).\(scene.id).\(o.id)")])
+        let before = state.cash
         let suffix = perform(o.effects, scene: scene, option: o.id, label: label)
         state.history.append(Decision(week: state.week, scene: scene.id, option: o.id, isMove: scene.kind == .move,
-                                      outcome: Phrase("\(shop.id).\(scene.id).\(o.id).after\(suffix)", scene.args(state))))
+                                      outcome: Phrase("\(shop.id).\(scene.id).\(o.id).after\(suffix)", scene.args(state)), cash: state.cash - before))
     }
 
     private mutating func perform(_ effects: [Effect], scene: Scene, option: String, label: Phrase) -> String {
@@ -159,6 +168,7 @@ public struct Game: Sendable {
             case let .known(t, a, b):
                 let yes = t(state)
                 suffix = (yes ? ".yes" : ".no") + perform(yes ? a : b, scene: scene, option: option, label: label)
+            case let .unless(t, a): if !t(state) { _ = perform(a, scene: scene, option: option, label: label) }
             case let .fixes(c): if state.leaks.removeValue(forKey: c) != nil { state.closed[c] = state.week }
             case let .sell(price): state.soldFor = price; state.ending = .sold
             }

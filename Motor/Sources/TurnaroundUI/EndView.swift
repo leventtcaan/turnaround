@@ -1,0 +1,139 @@
+import Charts
+import SwiftUI
+import TurnaroundEngine
+
+/// How it ended, where the money had been going, and what you were worth to these people.
+struct EndView: View {
+    @Environment(Store.self) private var store
+    @Environment(\.words) private var words
+    let game: Game
+
+    var body: some View {
+        let r = game.report(), shop = game.shop.id
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(words.say("shop.\(shop).name")).font(.system(.title2, design: .serif).weight(.bold))
+                    Stamp(text: words.say("stamp.\(r.ending.rawValue)"), good: r.ending == .saved).frame(maxWidth: .infinity)
+                    Text(words.say("end.\(shop).\(r.ending == .saved && r.foundWeek == nil ? "savedblind" : r.ending.rawValue)")).font(.system(.title3, design: .serif))
+                }
+                section("ui.end.where") {
+                    leak(r, r.cause, found: r.foundWeek, first: true)
+                    if let s = r.second { leak(r, s, found: r.secondFound, first: false) }
+                    chart
+                    Text(words.say("ui.end.leaked", ["a": .money(r.leaked)])).font(.typed(15, bold: true))
+                    if let o = r.odd {
+                        Text(words.say("ui.end.odd")).font(.system(.body, design: .serif).weight(.bold)).padding(.top, 6)
+                        Text(words.say("odd.\(shop).\(o)")).font(.prose)
+                    }
+                }
+                section("ui.end.before") {
+                    HStack { Spacer(); Text(words.say("ui.end.then")).frame(width: 92, alignment: .trailing); Text(words.say("ui.end.now")).frame(width: 92, alignment: .trailing) }
+                        .font(.typed(13, .footnote)).foregroundStyle(Ink.faint)
+                    let rows = game.beforeAndAfter()
+                    ForEach(rows, id: \.book) { x in compare(words.say("group.\(x.book)"), x.before, x.after) }
+                    compare(words.say("ui.net"), rows.reduce(0) { $0 + $1.before }, rows.reduce(0) { $0 + $1.after }, strong: true)
+                }
+                section("ui.end.people") { ForEach(r.fates, id: \.self) { Text(words.say($0)).font(.prose).padding(.bottom, 4) } }
+                section("ui.end.card") {
+                    ForEach(Array(r.lines.enumerated()), id: \.offset) { LedgerRow(label: words.say($1.what), value: $1.points, unit: .points) }
+                    LedgerRow(label: words.say("ui.score"), value: r.score, unit: .points, strong: true)
+                    HStack { Spacer(); Text(r.grade).font(.hand(64, .largeTitle)).foregroundStyle(Ink.red).rotationEffect(.degrees(-5)).padding(14).overlay(PenLoop(seed: 8).stroke(Ink.red, lineWidth: 2)) }
+                        .accessibilityElement(children: .combine).accessibilityLabel(words.say("ui.grade", ["g": .word(r.grade)]))
+                }
+                VStack(spacing: 11) {
+                    share(r)
+                    if store.open != "challenge" {
+                        Button(words.say("ui.again")) { store.leave(); store.start(shop, game.state.difficulty) }.buttonStyle(PenButton(loud: true))
+                        Text(words.say("ui.again.about")).font(.small).foregroundStyle(Ink.faint)
+                    }
+                    Button(words.say("ui.street")) { store.leave() }.buttonStyle(PenButton())
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.vertical, 30)
+        }
+        .foregroundStyle(Ink.ink).background(Desk())
+    }
+
+    private func section(_ key: String, @ViewBuilder _ body: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 9) { Handwritten(text: words.say(key), size: 24); body() }
+    }
+    private func leak(_ r: Report, _ c: String, found: Int?, first: Bool) -> some View {
+        let shop = game.shop.id
+        return VStack(alignment: .leading, spacing: 4) {
+            Text(words.say(first ? "ui.end.first" : "ui.end.second", ["what": .word("cause.\(shop).\(c)")])).font(.system(.body, design: .serif).weight(.bold))
+            Text(words.say("cause.\(shop).\(c).how")).font(.prose)
+            if let a = r.leaks[c], a > 0 { Text(words.say("ui.end.cost", ["a": .money(a)])).font(.typed(14, .footnote)) }
+            Text(found.map { words.say("ui.end.closed", ["n": .n($0)]) } ?? words.say("ui.end.neverclosed")).font(.small).foregroundStyle(found == nil ? Ink.red : Ink.green)
+        }
+        .padding(.bottom, 6)
+    }
+    private var chart: some View {
+        let d = game.state.ledger.entries.filter { $0.book.hasPrefix("truth/") }
+        return Chart(Array(d.enumerated()), id: \.offset) { _, e in
+            BarMark(x: .value("w", e.week), y: .value("a", -e.amount / 100), width: 13).foregroundStyle(e.book == "truth/\(game.state.cause)" ? Ink.red : Ink.ink.opacity(0.75))
+        }
+        .chartXScale(domain: -1...13).chartXAxis { AxisMarks(values: [0, 4, 8, 12]) { AxisValueLabel().font(.typed(11, .caption2)) } }
+        .chartYAxis { AxisMarks(values: .automatic(desiredCount: 3)) { AxisGridLine().foregroundStyle(Ink.rule); AxisValueLabel().font(.typed(11, .caption2)) } }
+        .frame(height: 130).accessibilityLabel(words.say("ui.end.where"))
+    }
+    private func compare(_ label: String, _ a: Cents, _ b: Cents, strong: Bool = false) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(label).font(strong ? .system(.body, design: .serif).weight(.bold) : .prose)
+            Spacer(minLength: 4)
+            Text(words.money(a, signed: true)).font(.typed(14, bold: strong)).frame(width: 92, alignment: .trailing)
+            Text(words.money(b, signed: true)).font(.typed(14, bold: strong)).frame(width: 92, alignment: .trailing).foregroundStyle(b > a ? Ink.green : b < a ? Ink.red : Ink.ink)
+        }
+        .lineLimit(1).minimumScaleFactor(0.7).padding(.vertical, 4).overlay(alignment: .bottom) { Rectangle().fill(Ink.rule).frame(height: 0.7) }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private func share(_ r: Report) -> some View {
+        let card = ShareCard(game: game, report: r, challenge: store.open == "challenge" ? store.challenge.number : nil).environment(\.words, words).environment(\.colorScheme, .light)
+        if let img = render(card) {
+            ShareLink(item: img, preview: SharePreview(words.say("shop.\(game.shop.id).name"), image: img)) { Text(words.say("ui.share")) }.buttonStyle(PenButton())
+        }
+    }
+    @MainActor private func render(_ v: some View) -> Image? {
+        let r = ImageRenderer(content: v); r.scale = 3
+        #if canImport(UIKit)
+        return r.uiImage.map(Image.init(uiImage:))
+        #else
+        return r.nsImage.map(Image.init(nsImage:))
+        #endif
+    }
+}
+
+/// What gets shared. It names the shop and the score, never the cause: the next player should have to find it.
+struct ShareCard: View {
+    @Environment(\.words) private var words
+    let game: Game, report: Report, challenge: Int?
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(words.say("ui.title")).font(.typed(14)).foregroundStyle(Ink.faint)
+            HStack(spacing: 12) {
+                ShopMark(id: game.shop.id).frame(width: 46, height: 46)
+                Text(words.say("shop.\(game.shop.id).name")).font(.system(size: 25, weight: .bold, design: .serif))
+            }
+            Text(words.say("shop.\(game.shop.id).problem")).font(.system(size: 17, design: .serif))
+            if let challenge { Text(words.say("ui.challenge", ["n": .n(challenge)])).font(.hand(20)).foregroundStyle(Ink.red) }
+            bars.frame(height: 92)
+            HStack(alignment: .center) {
+                Stamp(text: words.say("stamp.\(report.ending.rawValue)"), good: report.ending == .saved)
+                Spacer()
+                VStack(spacing: 0) { Text(report.grade).font(.hand(46)).foregroundStyle(Ink.red); Text(words.number(report.score)).font(.typed(15, bold: true)) }
+            }
+        }
+        .dynamicTypeSize(.large).foregroundStyle(Ink.ink).padding(24).frame(width: 340).background(Ink.sheet)
+    }
+    /// Cash, week by week.
+    private var bars: some View {
+        let last = max(1, game.state.lastClosedWeek), v = (0...last).map { game.figure("cash", week: $0)!.value }, top = max(1, v.map(abs).max()!)
+        return HStack(alignment: .bottom, spacing: 5) {
+            ForEach(Array(v.enumerated()), id: \.offset) { _, x in
+                Rectangle().fill(x < 0 ? Ink.red : Ink.ink.opacity(0.8)).frame(height: max(2, 92 * CGFloat(abs(x)) / CGFloat(top)))
+            }
+        }
+        .frame(maxHeight: .infinity, alignment: .bottom)
+    }
+}

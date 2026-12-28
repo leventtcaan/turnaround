@@ -179,6 +179,7 @@ private func caution(_ e: [Effect], _ s: GameState) -> Int {
         case let .chance(_, _, b): return t + caution(b, s) - 10_000
         case let .when(q, a, b), let .known(q, a, b): return t + caution(q(s) ? a : b, s)
         case let .mod(n, d, w): return t + (Catalog.shop(s.shop).worth[n] ?? 0) * d * min(w ?? 6, 6) / 2
+        case let .unless(q, a): return t + (q(s) ? 0 : caution(a, s))
         case .later, .promise: return t - 15_000
         default: return t
         }
@@ -202,6 +203,7 @@ private func worth(_ e: [Effect], _ g: Game, _ style: Player.Style) -> Int {
         case let .chance(p, a, b): return t + (worth(a, g, style) * p + worth(b, g, style) * (1000 - p)) / 1000
         case let .when(q, a, b), let .known(q, a, b): return t + worth(q(g.state) ? a : b, g, style)
         case let .later(_, c), let .promise(_, _, c): return t + (g.shop.scene(c)!.options.map { worth($0.effects, g, style) }.max() ?? 0) * 9 / 10
+        case let .unless(q, a): return t + (q(g.state) ? 0 : worth(a, g, style))
         case .broke: return t - 6_000 * care
         default: return t
         }

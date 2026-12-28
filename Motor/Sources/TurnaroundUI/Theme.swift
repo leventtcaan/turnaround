@@ -9,7 +9,7 @@ enum Ink {
     static let rule = pair(0xD5DEE6, 0x3A3E45)
     static let red = pair(0xB3332B, 0xF0857B)
     static let green = pair(0x2E6A4A, 0x86C9A1)
-    static let note = pair(0xFBEFA9, 0x4A4425)
+    static let note = pair(0xFBEFA9, 0x3B3831)
     static let marker = pair(0xF6E27A, 0x6B6026)
 
     private static func pair(_ light: UInt32, _ dark: UInt32) -> Color {

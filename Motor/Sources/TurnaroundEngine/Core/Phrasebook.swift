@@ -48,7 +48,7 @@ public struct Phrasebook: Sendable {
         let sign = c < 0 ? "−" : signed && c > 0 ? "+" : ""
         var body = number(abs(c) / 100)
         if abs(c) % 100 != 0 { body += (language == "tr" ? "," : ".") + String(format: "%02d", abs(c) % 100) }
-        return language == "tr" ? "\(sign)\(body) $" : "\(sign)$\(body)"
+        return language == "tr" ? "\(sign)\(body)\u{00A0}$" : "\(sign)$\(body)"
     }
 
     public func format(_ v: Int, _ u: Measure) -> String {

@@ -1,0 +1,21 @@
+{
+  "identifier" : "7A1C0F52",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "5.99",
+      "familyShareable" : true,
+      "internalID" : "6700000001",
+      "localizations" : [
+        { "description" : "Four more shops in trouble", "displayName" : "The whole street", "locale" : "en_US" },
+        { "description" : "Zor durumda dört dükkân daha", "displayName" : "Bütün sokak", "locale" : "tr" }
+      ],
+      "productID" : "com.leventceylan.turnaround.full",
+      "referenceName" : "Full version",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}
