@@ -23,7 +23,7 @@ public struct RootView: View {
             }
         }
         .environment(store).environment(store.till).environment(\.words, store.words)
-        .tint(Ink.ink).environment(\.colorScheme, .light)
+        .tint(Ink.ink).environment(\.colorScheme, .light).textCap()
         .task { await store.till.open() }
     }
 }
@@ -69,9 +69,9 @@ struct HomeView: View {
             .padding(.horizontal, 18).padding(.vertical, 18)
         }
         .foregroundStyle(Ink.ink).underTheClock().background(Desk())
-        .sheet(item: $letter) { LetterView(shop: Catalog.shop($0.id)) }
-        .sheet(isPresented: $buying) { BuyView() }
-        .sheet(isPresented: $settings) { SettingsView() }
+        .sheet(item: $letter) { LetterView(shop: Catalog.shop($0.id)).textCap() }
+        .sheet(isPresented: $buying) { BuyView().textCap() }
+        .sheet(isPresented: $settings) { SettingsView().textCap() }
         .onChange(of: phase) { _, p in if p == .active { store.today = Date() } }
         .task { while !Task.isCancelled { store.today = Date(); try? await Task.sleep(for: .seconds(60)) } } // the challenge changes on Monday, also while you look at it
     }

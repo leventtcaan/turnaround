@@ -121,7 +121,7 @@ import XCTest
         if ["endweek", "cash", "close"].contains(id) || id.hasPrefix("page.") { return false }
         let b = app.buttons[id].firstMatch, (top, bottom) = band
         var gain: CGFloat = 1, last: CGFloat = 0 // a list that glides past the mark is brought back in smaller and smaller steps
-        for n in 0..<14 {
+        for n in 0..<30 {
             let f = b.frame, room = bottom - top
             if f.minY >= top && f.maxY <= bottom || f.height > room && f.minY < top + room / 2 && f.maxY > top + room / 2 { return n > 0 }
             let d = f.midY - (top + bottom) / 2

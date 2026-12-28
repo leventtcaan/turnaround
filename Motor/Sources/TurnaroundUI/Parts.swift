@@ -142,9 +142,8 @@ struct FindingNote: View {
         VStack(alignment: .leading, spacing: 6) {
             Lead(text: words.say("\(shop).\(result.id)"), size: 21, color: Ink.ink)
             ForEach(Array(result.finding.rows.enumerated()), id: \.offset) { _, r in
-                HStack(alignment: .firstTextBaseline) {
-                    Text(words.say(r.label)).font(.small).fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 10)
+                Beside(align: .firstTextBaseline) {
+                    Text(words.say(r.label)).font(.small).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
                     Text(words.format(r.value, r.unit)).font(.figures(16, bold: true)).lineLimit(1)
                 }
                 .accessibilityElement(children: .combine)

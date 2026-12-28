@@ -23,7 +23,7 @@ struct OpeningView: View {
     private var arrows: some View {
         VStack(alignment: .leading, spacing: 18) {
             Scenery(shop: game.shop.id, person: game.shop.staff.first, height: 210).padding(.horizontal, -24).padding(.top, -40)
-            Text(words.say("shop.\(game.shop.id).name")).font(.round(26))
+            Text(words.say("shop.\(game.shop.id).name")).font(.round(26)).dynamicTypeSize(...DynamicTypeSize.accessibility1)
             line("ui.open.sales", words.money(game.figure("sales", week: 0)!.value), up: true)
             line("ui.net", words.money(game.figure("profit", week: 0)!.value, signed: true), up: false)
             Lead(text: words.say("ui.open.why"), size: 25)

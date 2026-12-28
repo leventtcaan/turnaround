@@ -63,7 +63,7 @@ struct EndView: View {
             .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 18).padding(.vertical, 30)
         }
         .foregroundStyle(Ink.ink).underTheClock(game.shop.id).background(Desk(shop: game.shop.id))
-        .sheet(isPresented: $redo) { RedoView(game: game) }
+        .sheet(isPresented: $redo) { RedoView(game: game).textCap() }
         .task(id: game.state.seed) { let g = game; way = await Task.detached(priority: .userInitiated) { g.wayOut() }.value }
     }
 

@@ -34,7 +34,7 @@ struct WeekView: View {
             footer
         }
         .background(Desk(shop: game.shop.id))
-        .sheet(item: $why) { WhySheet(game: game, id: $0.id, week: $0.week).presentationDetents([.medium, .large]).environment(\.colorScheme, .light) }
+        .sheet(item: $why) { WhySheet(game: game, id: $0.id, week: $0.week).presentationDetents([.medium, .large]).environment(\.colorScheme, .light).textCap() }
         .overlay { if let turned { WeekTurn(game: game, weeks: turned...max(turned, game.state.lastClosedWeek)) { page = .today; self.turned = nil } } }
         .sensoryFeedback(.impact(weight: .light), trigger: game.state.history.count)
         .preferredColorScheme(turned == nil ? .dark : .light) // only for the clock: white on the coloured bar; nothing in the game follows it
@@ -108,7 +108,7 @@ struct WeekView: View {
         }
         // quiet while something can still be checked
         .buttonStyle(ChunkyButton(loud: lookFirst || game.legalLooks.isEmpty, color: open > 0 ? Ink.faint : nil)).disabled(open > 0).accessibilityIdentifier("endweek")
-        .sheet(isPresented: $checking) { CheckSheet(game: game) }
+        .sheet(isPresented: $checking) { CheckSheet(game: game).textCap() }
     }
 }
 
@@ -143,8 +143,8 @@ struct TodayPage: View {
             if !first || s.checking != nil { checkRow.panel() }
             if !first { changeRow.panel() }
         }
-        .sheet(isPresented: $checking) { CheckSheet(game: game) }
-        .sheet(isPresented: $changing) { ChangeSheet(game: game) }
+        .sheet(isPresented: $checking) { CheckSheet(game: game).textCap() }
+        .sheet(isPresented: $changing) { ChangeSheet(game: game).textCap() }
     }
 
     private func cards(_ s: GameState) -> some View { ForEach(s.table, id: \.self) { CardView(game: game, id: $0) } }
@@ -221,7 +221,7 @@ struct CardView: View {
         let shop = game.shop.id, c = game.shop.scene(id)!, base = "\(shop).\(id)"
         let done = game.state.history.last { $0.scene == id && $0.week == game.state.week && !$0.isMove }
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center, spacing: 12) {
+            Beside {
                 if let p = c.person { Face(person: p, shop: shop, size: 54) }
                 VStack(alignment: .leading, spacing: 1) {
                     Text(words.say(base)).font(.round(20)).fixedSize(horizontal: false, vertical: true)
@@ -254,7 +254,7 @@ struct Said: View {
     @Environment(\.words) private var words
     let person: String, shop: String, text: String
     var body: some View {
-        HStack(alignment: .top, spacing: 14) {
+        Beside(align: .top, spacing: 14) {
             Face(person: person, shop: shop, size: 48)
             VStack(alignment: .leading, spacing: 2) {
                 Text(words.person(person, in: shop)).font(.system(.subheadline, design: .rounded).weight(.heavy)).foregroundStyle(Look.of(shop).main)
@@ -268,6 +268,7 @@ struct Said: View {
 }
 
 struct CheckSheet: View {
+    @Environment(\.dynamicTypeSize) private var type
     @Environment(Store.self) private var store
     @Environment(\.words) private var words
     @Environment(\.dismiss) private var dismiss
@@ -283,7 +284,7 @@ struct CheckSheet: View {
                             Text(words.say("\(game.shop.id).\(l).body")).font(.small).foregroundStyle(Ink.faint)
                         }
                         .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
-                        .padding(.trailing, 34).overlay(alignment: .trailing) { Image(systemName: "magnifyingglass.circle.fill").font(.title2).foregroundStyle(Ink.choice).accessibilityHidden(true) }
+                        .padding(.trailing, type.isAccessibilitySize ? 0 : 34).overlay(alignment: .trailing) { if !type.isAccessibilitySize { Image(systemName: "magnifyingglass.circle.fill").font(.title2).foregroundStyle(Ink.choice).accessibilityHidden(true) } }
                         .panel(padding: 13).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain).accessibilityIdentifier("look.\(l)")
@@ -365,6 +366,7 @@ struct ChangeSheet: View {
 
 /// The first week of the first game teaches by doing: one line at a time, never a wall of text.
 struct Lesson: View {
+    @Environment(\.dynamicTypeSize) private var type
     @Environment(\.words) private var words
     let game: Game
     var body: some View {
@@ -372,7 +374,7 @@ struct Lesson: View {
         let step = s.week == 1 ? (!game.openCards.isEmpty ? "card" : s.checking == nil ? "check" : "end") : s.week == 2 ? (s.movedThisWeek ? nil : "change") : s.week == 3 ? "books" : nil
         if let step {
             HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "hand.point.right.fill").font(.title3).foregroundStyle(Ink.choice).accessibilityHidden(true)
+                if !type.isAccessibilitySize { Image(systemName: "hand.point.right.fill").font(.title3).foregroundStyle(Ink.choice).accessibilityHidden(true) }
                 Text(words.say("lesson.\(step)")).font(.system(.body, design: .rounded).weight(.bold)).foregroundStyle(Ink.ink).fixedSize(horizontal: false, vertical: true)
             }
             .panel(padding: 13)
@@ -456,7 +458,7 @@ struct PeoplePage: View {
             ForEach(game.shop.people, id: \.self) { p in
                 VStack(alignment: .leading, spacing: 6) {
                     Button { withAnimation(.easeOut(duration: 0.18)) { open = open == p ? nil : p } } label: {
-                        HStack(alignment: .center, spacing: 12) {
+                        Beside {
                             Face(person: p, shop: s.shop, size: 58).saturation(game.isGone(p) ? 0 : 1)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(words.person(p, in: s.shop)).font(.round(19)).foregroundStyle(Ink.ink).fixedSize(horizontal: false, vertical: true)
@@ -466,9 +468,8 @@ struct PeoplePage: View {
                                     VStack(alignment: .leading, spacing: 3) { heart(p); mood(p).fixedSize(horizontal: false, vertical: true) }
                                 }
                             }
-                            Spacer(minLength: 0)
                         }
-                        .multilineTextAlignment(.leading).frame(minHeight: 44).contentShape(Rectangle())
+                        .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain).accessibilityIdentifier("person.\(p)")
                     if open == p {

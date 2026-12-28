@@ -53,7 +53,20 @@ struct Desk: View {
     var body: some View { Look.of(shop).wall.ignoresSafeArea().accessibilityHidden(true) }
 }
 
+/// Side by side; one under the other when the text is so large that words would break in the narrow column.
+struct Beside<C: View>: View {
+    @Environment(\.dynamicTypeSize) private var type
+    var align = VerticalAlignment.center, spacing: CGFloat = 12
+    @ViewBuilder let content: C
+    var body: some View {
+        let l = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(alignment: align, spacing: spacing))
+        l { content }
+    }
+}
+
 extension View {
+    /// The two largest sizes are drawn as the third largest: beyond it a Turkish word no longer fits on a line.
+    func textCap() -> some View { dynamicTypeSize(...DynamicTypeSize.accessibility3) }
     /// The page runs under the clock without being read through it.
     func underTheClock(_ shop: String = "") -> some View { overlay(alignment: .top) { Color.clear.frame(height: 0).background(Look.of(shop).wall, ignoresSafeAreaEdges: .top) } }
     /// A white panel with round corners.
