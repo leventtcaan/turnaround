@@ -8,7 +8,7 @@ enum Ink {
     static let sheet = Color.white
     static let rule = Color(hex: 0xE9DFD6)
     static let red = Color(hex: 0xC62828)
-    static let green = Color(hex: 0x1B7F3B)
+    static let green = Color(hex: 0x17723A)
     /// Something found out, or something from the bank.
     static let note = Color(hex: 0xFFE9A8)
     static let gold = Color(hex: 0xFFC53D)
