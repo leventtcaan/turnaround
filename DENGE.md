@@ -25,7 +25,7 @@ Açgözlü ve dedektif için hedef yok, karşılaştırma için gösteriliyor.
 - Temkinli ve nedeni bilen oyuncular, güvene bağlı bir cevabın nasıl çıkacağını bilir; insan bunu bilmez. Dedektif de gizli etkilerin yönünü bilir, yalnız büyüklüğünü şaşırır. Gerçek oyuncunun oranı bu tabloyla kanıtlanmış olmaz.
 - Körlemesine planların oranı, dükkânı iyi yöneten bir oyuncu varsayar. Bu yüzden rastgeleden çok yüksektir.
 - 2.000 tohumda bir oranın ölçüm hatası yaklaşık ±1-2 puandır. Hedef sınırına değen satırlar başka tohumlarla sınırı az farkla geçebilir.
-- Tablodaki 2.000 tohum ayar yaparken de kullanıldı; bu tabloda 30 satırın 30'u hedefte. Ayar bittikten sonra hiç kullanılmamış 2.000 tohumla (5.000.000'dan başlayarak) bir kez ölçüldü: 30 satırın 28'i hedefte. Dışarıda kalan ikisi spor salonu uzman turunda temkinli oyuncu, ikisi de %24,9 (sınır %25; ölçüm hatası ±1,9). Sonra ayar yapılmadı. Başka bir kümede (1.700.000) spor salonunda nedeni bilen oyuncu %90,2-91,3 ile üst sınırı az geçti; o kümeye bakıp kitapçıyı ayarladığım için artık bağımsız sayılmaz. Tekrarı: `.build/release/balance --seeds 2000 --from 5000000`.
+- Tablodaki 2.000 tohum ayar yaparken de kullanıldı; bu tabloda 30 satırın 30'u hedefte. Son kod ve son sayılar, daha önce hiç kullanılmamış 2.000 tohumla (8.000.000'dan başlayarak) bir kez ölçüldü: 30 satırın 27'si hedefte. Dışarıda kalan üçü de spor salonunda temkinli oyuncu: %24,5, %24,6 ve %24,9 (sınır %25, ölçüm hatası ±1,9). Bundan sonra ayar yapılmadı. Yani spor salonu gerçekte alt sınırın tam üstünde duruyor; öbür dört dükkân rahat. Tekrarı: `.build/release/balance --seeds 2000 --from 8000000`.
 
 ### Oyuncularda sonradan değişenler
 Hedefi tutturmak için değil, bağımsız inceleme gerçekçi bulmadığı için:
@@ -42,11 +42,11 @@ En iyi sabit plan üç kaçağı da sırayla onarıp hiçbir şeye bakmayan plan
 
 | Dükkân | Önce | Sonra | Nedeni bilen |
 |---|---|---|---|
-| Pizzacı | 50 | 35 | 80-87 |
+| Pizzacı | 50 | 35 | 79-87 |
 | Çamaşırhane | 57 | 44 | 86-88 |
 | Kitapçı | 41 | 42 | 85-87 |
 | Spor salonu | 21 | 21 | 84-89 |
-| Çiçekçi | 56 | 47 | 84-87 |
+| Çiçekçi | 56 | 48 | 84-88 |
 
 Hâlâ sıfır değil. Bu plan kartları nedeni bilen oyuncu gibi, yani çok iyi oynar; onu düz bir "rastgele"yle karşılaştırmak doğru olmaz. Yine de çamaşırhane, kitapçı ve çiçekçide teşhissiz oyuncunun şansı temkinli oyuncununkinin üst sınırında.
 
@@ -63,18 +63,18 @@ Bütün denge sayıları `Motor/Sources/TurnaroundEngine/Numbers/` altında, dü
 
 | Zorluk | Neden | İlk hafta $ | Rastgele | Açgözlü | Temkinli | Nedeni bilen | Dedektif |
 |---|---|---|---|---|---|---|---|
-| normal | deal | -817 | 1.8 | 0.0 | 39.0 | 86.8 | 68.6 |
-| normal | cheese | -737 | 0.6 | 0.0 | 37.6 | 80.3 | 56.4 |
-| normal | voids | -756 | 0.3 | 0.0 | 38.1 | 79.5 | 60.0 |
-| uzman | deal | -881 | 1.8 | 0.0 | 36.0 | 86.2 | 67.8 |
-| uzman | cheese | -795 | 0.6 | 0.0 | 39.7 | 81.3 | 57.6 |
-| uzman | voids | -839 | 0.4 | 0.0 | 35.2 | 78.8 | 59.4 |
+| normal | deal | -817 | 1.7 | 0.0 | 38.9 | 86.9 | 68.5 |
+| normal | cheese | -737 | 0.6 | 0.0 | 37.7 | 80.1 | 56.1 |
+| normal | voids | -756 | 0.3 | 0.0 | 38.1 | 79.3 | 59.9 |
+| uzman | deal | -881 | 1.7 | 0.0 | 35.6 | 86.2 | 67.8 |
+| uzman | cheese | -795 | 0.6 | 0.0 | 39.4 | 81.2 | 57.5 |
+| uzman | voids | -839 | 0.4 | 0.0 | 35.0 | 78.7 | 59.0 |
 
-Onarım yolu (normal / uzman, %): deal → box.raise: 94.2 / 94.0 · deal → box.slim: 74.4 / 72.0 · deal → box.drop: 91.2 / 91.8 · cheese → vic.confront: 97.0 / 97.6 · cheese → vic.switch: 67.6 / 68.6 · voids → danny.talk: 92.0 / 92.2 · voids → danny.fire: 73.8 / 71.6
+Onarım yolu (normal / uzman, %): deal → box.raise: 93.8 / 94.0 · deal → box.slim: 74.4 / 72.0 · deal → box.drop: 91.2 / 91.8 · cheese → vic.confront: 97.0 / 97.6 · cheese → vic.switch: 67.4 / 68.0 · voids → danny.talk: 92.0 / 92.2 · voids → danny.fire: 73.4 / 71.8
 
-Oynama tarzı (normal / uzman, %): balanced: 82.7 / 83.0 · cutter: 62.9 / 65.2 · grower: 85.5 / 85.4 · people: 92.1 / 92.0
+Oynama tarzı (normal / uzman, %): balanced: 82.3 / 82.9 · cutter: 62.3 / 64.7 · grower: 85.2 / 85.2 · people: 91.9 / 91.8
 
-En iyi körlemesine plan: danny.fire, box.raise, vic.switch: 34.8 %
+En iyi körlemesine plan: danny.fire, box.raise, vic.switch: 34.6 %
 
 ### Çamaşırhane
 
@@ -131,16 +131,16 @@ En iyi körlemesine plan: payments.call: 20.8 %
 
 | Zorluk | Neden | İlk hafta $ | Rastgele | Açgözlü | Temkinli | Nedeni bilen | Dedektif |
 |---|---|---|---|---|---|---|---|
-| normal | weddings | -763 | 0.3 | 0.0 | 38.4 | 86.1 | 59.1 |
-| normal | cold | -653 | 0.8 | 0.0 | 33.9 | 86.6 | 57.8 |
-| normal | van | -764 | 0.1 | 0.0 | 30.8 | 84.2 | 51.6 |
-| uzman | weddings | -788 | 0.4 | 0.0 | 39.0 | 86.5 | 60.4 |
-| uzman | cold | -674 | 0.9 | 0.0 | 35.4 | 88.2 | 58.8 |
-| uzman | van | -791 | 0.2 | 0.0 | 32.9 | 84.0 | 52.5 |
+| normal | weddings | -763 | 0.3 | 0.0 | 39.2 | 86.0 | 60.1 |
+| normal | cold | -653 | 0.8 | 0.0 | 35.0 | 86.8 | 58.6 |
+| normal | van | -764 | 0.2 | 0.0 | 32.3 | 84.5 | 53.0 |
+| uzman | weddings | -788 | 0.4 | 0.0 | 39.8 | 86.7 | 61.0 |
+| uzman | cold | -674 | 0.8 | 0.0 | 36.4 | 88.4 | 59.9 |
+| uzman | van | -791 | 0.2 | 0.0 | 34.2 | 84.2 | 53.6 |
 
-Onarım yolu (normal / uzman, %): weddings → grace.quote: 99.0 / 99.0 · weddings → grace.smaller: 79.8 / 80.6 · weddings → grace.stop: 84.2 / 85.8 · cold → cold.repair: 97.4 / 97.2 · cold → cold.seal: 80.8 / 81.8 · cold → cold.daily: 90.8 / 91.2 · van → jonah.talk: 95.8 / 96.0 · van → jonah.keys: 81.4 / 82.4 · van → jonah.courier: 78.0 / 78.6
+Onarım yolu (normal / uzman, %): weddings → grace.quote: 99.0 / 99.2 · weddings → grace.smaller: 79.2 / 80.0 · weddings → grace.stop: 84.8 / 86.6 · cold → cold.repair: 97.6 / 97.6 · cold → cold.seal: 80.0 / 81.4 · cold → cold.daily: 91.2 / 91.4 · van → jonah.talk: 96.4 / 96.4 · van → jonah.keys: 81.6 / 82.2 · van → jonah.courier: 78.2 / 79.0
 
-Oynama tarzı (normal / uzman, %): balanced: 87.7 / 88.1 · cutter: 62.7 / 63.7 · grower: 80.4 / 81.1 · people: 91.1 / 90.9
+Oynama tarzı (normal / uzman, %): balanced: 87.7 / 88.3 · cutter: 62.0 / 63.3 · grower: 80.5 / 81.4 · people: 90.9 / 91.0
 
-En iyi körlemesine plan: cold.repair, grace.smaller, jonah.talk: 46.7 %
+En iyi körlemesine plan: cold.repair, grace.smaller, jonah.talk: 47.5 %
 <!-- /tablo -->

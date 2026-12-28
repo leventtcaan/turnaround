@@ -199,3 +199,5 @@ Bu dört dükkânın ilk taslağı dükkân başına 12-40 dakika sürdü (yapay
 - Bankanın teklifi, son ödemenin yine isteneceğini açıkça söylüyor.
 - 10-11. haftalara kart kalsın diye on dört kartın son haftası uzatıldı.
 - 20'ye yakın cümle düzeltildi.
+
+**Sonradan bulunan kusur:** bu turda oyuncuların gördüğü `redo` rakamlarına tam güvenilmez. Bağımsız inceleme, denemelerin %20'sinde sonraki kararların bir hafta kaydığını buldu. Düzeltildi; incelemecinin kendi hesabıyla 8.658 denemenin hepsi artık tutuyor. "Beş oyuncu `redo`yu denedi" gözlemi bundan etkilenmez, "ne gördüler de bıraktılar" kısmı etkilenmiş olabilir. Düzeltilmiş hâli yeni bir oyuncuyla denenmedi.
