@@ -29,9 +29,9 @@ jobs:
         run: |
           SHOPS=""; MODES=""
           for t in $(echo "${GITHUB_REF_NAME#ekran/}" | tr -c 'a-z\n' ' '); do
-            case "$t" in pizza|laundry|books|gym|florist) SHOPS="$SHOPS,\"$t\"";; en|tr|large) MODES="$MODES $t";; esac
+            case "$t" in pizza|laundry|books|gym|florist) SHOPS="$SHOPS,\"$t\"";; en|tr|large) MODES="$MODES,\"$t\"";; esac
           done
-          SHOPS="[${SHOPS#,}]"; [ "$SHOPS" != "[]" ] || SHOPS='["laundry","books","gym","florist"]'; MODES="${MODES:-en tr large}"
+          SHOPS="[${SHOPS#,}]"; [ "$SHOPS" != "[]" ] || SHOPS='["laundry","books","gym","florist"]'; MODES="[${MODES#,}]"; [ "$MODES" != "[]" ] || MODES='["en","tr","large"]'
           { echo "shops=$SHOPS"; echo "modes=$MODES"; } | tee -a "$GITHUB_OUTPUT"
 
   build:
@@ -56,20 +56,21 @@ jobs:
           if-no-files-found: error
 
   play:
-    name: ${{ matrix.shop }}
+    name: ${{ matrix.shop }} ${{ matrix.mode }}
     needs: [plan, build]
     permissions:
       contents: read
       actions: read # to fetch the build of this run
     runs-on: macos-26
-    timeout-minutes: 35
+    timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
         shop: ${{ fromJSON(needs.plan.outputs.shops) }}
+        mode: ${{ fromJSON(needs.plan.outputs.modes) }}
     env:
       GH_TOKEN: ${{ github.token }}
-      MODES: ${{ needs.plan.outputs.modes }}
+      MODES: ${{ matrix.mode }}
       SHOP: ${{ matrix.shop }}
     steps:
       - name: Fetch the build
@@ -109,12 +110,12 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: look-${{ matrix.shop }}
+          name: look-${{ matrix.shop }}-${{ matrix.mode }}
           path: ${{ runner.temp }}/look
           retention-days: 3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: raw-${{ matrix.shop }}
+          name: raw-${{ matrix.shop }}-${{ matrix.mode }}
           path: ${{ runner.temp }}/raw
           retention-days: 3

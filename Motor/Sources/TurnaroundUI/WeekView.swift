@@ -460,10 +460,9 @@ struct PeoplePage: View {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(words.person(p, in: s.shop)).font(.round(19)).foregroundStyle(Ink.ink).fixedSize(horizontal: false, vertical: true)
                                 Text(words.say("person.\(s.shop).\(p).role")).font(.small).foregroundStyle(Ink.faint).fixedSize(horizontal: false, vertical: true)
-                                HStack(spacing: 7) {
-                                    Image(systemName: "heart.fill").font(.caption).foregroundStyle(Ink.red).accessibilityHidden(true)
-                                    Meter(share: Double(game.trust(p)) / 100, color: game.trust(p) < 40 ? Ink.red : Ink.green).frame(maxWidth: 110)
-                                    Text(words.say(game.isGone(p) ? "mood.gone" : mood(game.trust(p)))).font(.small).foregroundStyle(game.trust(p) < 40 ? Ink.red : Ink.faint).fixedSize(horizontal: false, vertical: true)
+                                ViewThatFits(in: .horizontal) {
+                                    HStack(spacing: 7) { heart(p); mood(p).lineLimit(1) }
+                                    VStack(alignment: .leading, spacing: 3) { heart(p); mood(p).fixedSize(horizontal: false, vertical: true) }
                                 }
                             }
                             Spacer(minLength: 0)
@@ -484,6 +483,15 @@ struct PeoplePage: View {
                 .panel(padding: 14)
             }
         }
+    }
+    private func heart(_ p: String) -> some View {
+        HStack(spacing: 7) {
+            Image(systemName: "heart.fill").font(.caption).foregroundStyle(Ink.red).accessibilityHidden(true)
+            Meter(share: Double(game.trust(p)) / 100, color: game.trust(p) < 40 ? Ink.red : Ink.green).frame(width: 90)
+        }
+    }
+    private func mood(_ p: String) -> some View {
+        Text(words.say(game.isGone(p) ? "mood.gone" : mood(game.trust(p)))).font(.small).foregroundStyle(game.trust(p) < 40 ? Ink.red : Ink.faint)
     }
     private func mood(_ t: Int) -> String { t < 28 ? "mood.leaving" : t < 40 ? "mood.cold" : t < 60 ? "mood.even" : t < 75 ? "mood.warm" : "mood.close" }
 }

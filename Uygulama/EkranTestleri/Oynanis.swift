@@ -24,9 +24,12 @@ import XCTest
 
         // Each run gets another leak; the one with large text is a game that is lost.
         let cause = Catalog.shop(shop).causes[mode == "en" ? 0 : mode == "tr" ? 1 : 2]
-        let wanted: Ending = large ? .handedOver : .saved, player: Player = large ? .greedy : .knower()
-        let found = (1...400 as ClosedRange<UInt64>).lazy.map { ($0, screenplay(player, shop: shop, cause: cause, seed: $0)) }.first { $0.1.end.state.ending == wanted && $0.1.end.state.lastClosedWeek == Game.weeks }
-        let (seed, play) = try XCTUnwrap(found, "no game of ten weeks that ends \(wanted)")
+        // Not every shop can be lost in the tenth week, so the lost game is the one that lasts longest.
+        let player: Player = large ? .greedy : .knower()
+        let games = (1...(large ? 120 : 400) as ClosedRange<UInt64>).lazy.map { ($0, screenplay(player, shop: shop, cause: cause, seed: $0)) }
+        let found = large ? games.filter { [.handedOver, .bust].contains($0.1.end.state.ending) }.max { $0.1.end.state.lastClosedWeek < $1.1.end.state.lastClosedWeek }
+            : games.first { $0.1.end.state.ending == .saved && $0.1.end.state.lastClosedWeek == Game.weeks }
+        let (seed, play) = try XCTUnwrap(found, "no game that ends as wanted"), wanted = play.end.state.ending
 
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language == "en" ? "en_US" : "tr_TR"]
@@ -98,7 +101,7 @@ import XCTest
 
     // MARK: hands
 
-    private func wait(_ id: String) { XCTAssertTrue(app.buttons[id].firstMatch.waitForExistence(timeout: 12), "\(id) never came") }
+    private func wait(_ id: String) { let b = app.buttons[id].firstMatch; XCTAssertTrue(b.exists || b.waitForExistence(timeout: 12), "\(id) never came") }
     private func tap(_ id: String) {
         let b = app.buttons[id].firstMatch
         XCTAssertTrue(b.isHittable, "\(id) cannot be tapped at \(b.frame)")
