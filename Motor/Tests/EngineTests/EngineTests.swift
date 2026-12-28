@@ -559,8 +559,17 @@ final class EngineTests: XCTestCase {
         XCTAssertGreaterThan(seen, 10)
     }
 
+    /// Nobody can promise something for after the bank has counted.
+    func testPromisesFallDueInTime() {
+        for shop in Catalog.shops { for s in 1...40 as ClosedRange<UInt64> {
+            for p in randomGame(shop.id, seed: s, difficulty: .normal).0.state.promises { XCTAssertLessThanOrEqual(p.due, Game.weeks, "\(shop.id) \(s) \(p.card)") }
+        } }
+    }
+
     /// The log rebuilds the game, and one changed decision changes nothing that came before it.
     func testOneDecisionCanBeChanged() {
+        var swapped = 0, answers = 0
+        defer { XCTAssertGreaterThan(answers, 1000); XCTAssertLessThan(swapped * 100, answers, "\(swapped) of \(answers) answers replaced") }
         for shop in Catalog.shops { for s in seeds.prefix(6) {
             let g = randomGame(shop.id, seed: s, difficulty: .expert).0
             var again = Game(shop: shop.id, seed: s, difficulty: .expert, cause: g.state.cause); for c in g.state.log { XCTAssertTrue(again.apply(c)) }
@@ -571,6 +580,11 @@ final class EngineTests: XCTestCase {
                     let r = g.rerun(t, to: o); XCTAssertNotNil(r, "\(shop.id) \(s) \(t.scene) \(o)")
                     guard let r else { continue }
                     XCTAssertTrue(r.game.isOver && r.game.state.rewritten)
+                    // Whatever you did later is done in the same week, or not at all; a card you had answered gets your answer.
+                    let mine = Dictionary(grouping: g.state.history.filter { !$0.isMove }, by: \.scene), later = r.game.state.history.filter { $0.week > t.week }
+                    for d in later where d.isMove { XCTAssertTrue(g.state.history.contains { $0.isMove && $0.week == d.week && $0.scene == d.scene && $0.option == d.option }) }
+                    for d in later where !d.isMove && d.scene != t.scene { if let m = mine[d.scene], !m.contains(where: { $0.option == d.option }) { swapped += 1 }; answers += 1 }
+                    if r.game.state.ending == .sold { XCTAssertEqual(r.endAfter, r.game.cash); XCTAssertEqual(r.endBefore, g.cash) }
                     XCTAssertEqual(r.game.state.ledger.entries.filter { $0.week < t.week }, g.state.ledger.entries.filter { $0.week < t.week })
                 }
                 XCTAssertNil(g.changed(t, to: t.option))

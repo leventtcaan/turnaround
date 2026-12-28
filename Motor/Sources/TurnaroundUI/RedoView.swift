@@ -66,8 +66,9 @@ struct RedoView: View {
             Text(words.say("ui.redo.was", ["what": .word(name(x.turn, x.turn.option))])).font(.prose)
             Handwritten(text: words.say("ui.redo.instead", ["what": .word(name(x.turn, x.option))]), size: 21)
             pair("ui.redo.week", ["n": .n(r.week)], words.money(r.before), words.money(r.after), better: r.after - r.before)
-            pair("ui.redo.end", [:], words.money(r.endBefore), words.money(r.endAfter), better: r.endAfter - r.endBefore)
+            pair(r.sold ? "ui.redo.end.sold" : "ui.redo.end", [:], words.money(r.endBefore), words.money(r.endAfter), better: r.endAfter - r.endBefore)
             pair("ui.redo.how", [:], stamp(game), stamp(r.game), better: 0)
+            if r.strangers > 0 { Text(words.say(r.strangers == 1 ? "ui.redo.stranger" : "ui.redo.strangers", ["n": .n(r.strangers)])).font(.small) }
             if store.open != "challenge", let g = game.changed(x.turn, to: x.option), !g.isOver {
                 Button(words.say("ui.redo.go")) { dismiss(); store.carryOn(g) }.buttonStyle(PenButton(loud: true)).padding(.top, 4)
                 Text(words.say("ui.redo.go.about")).font(.small)

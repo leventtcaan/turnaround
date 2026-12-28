@@ -445,3 +445,12 @@ tr: Kurtuldu, artık senin
 # ui.outlook.first
 en: If sales stay like last week, and wages and bills go as agreed, you will have {a} when the bank calls in week {n}, before you pay it.
 tr: Satış geçen haftaki gibi giderse, maaş ve faturalar da konuşulduğu gibi olursa, banka {n}. haftada geldiğinde, ödemeden önce kasada {a} olacak.
+# ui.redo.end.sold
+en: Cash when it was over
+tr: Oyun bittiğinde kasa
+# ui.redo.stranger
+en: This way a question came up that you never got. It was given the cheapest answer.
+tr: Bu yolda, senin hiç görmediğin bir soru geldi. Ona en ucuz cevap verildi.
+# ui.redo.strangers
+en: This way {n} questions came up that you never got. They were given the cheapest answers.
+tr: Bu yolda, senin hiç görmediğin {n} soru geldi. Onlara en ucuz cevaplar verildi.

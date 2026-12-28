@@ -1,5 +1,7 @@
 public struct Game: Sendable {
     public internal(set) var state: GameState
+    /// While a finished game is run again: the only weeks that may pass on their own.
+    var quiet: Set<Int>?
     public let shop: Shop
 
     public static let weeks = 12
@@ -294,7 +296,7 @@ public struct Game: Sendable {
     /// No leak, nothing due, nothing to read, and money to spare at the end: such a week needs no decision.
     private var isCalm: Bool {
         let s = state, w = s.week
-        guard w >= rules("deck/calm.from"), w > s.secondWeek, w < Game.weeks, s.leaks.isEmpty, s.pledge == nil, !s.bounced, s.deedPrice != nil,
+        guard quiet?.contains(w) ?? true, w >= rules("deck/calm.from"), w > s.secondWeek, w < Game.weeks, s.leaks.isEmpty, s.pledge == nil, !s.bounced, s.deedPrice != nil,
               s.looks.last?.week != s.lastClosedWeek, !s.agenda.contains(where: { $0.week <= w }), outlook >= nextPayment.amount,
               !shop.cards.contains(where: { ($0.kind == .forced) && !s.seen.contains($0.id) && $0.weeks.contains(w) && stillStands($0) }) else { return false }
         var d = Dice(seed: s.seed, week: w, stream: "calm")
@@ -373,8 +375,8 @@ public struct PriceTag: Sendable, Equatable {
     /// The same for other kinds of work: deliveries, sessions, parcels and so on.
     public struct Fewer: Sendable, Equatable { public let what: String, least: Int, most: Int }
     public var fewer: [Fewer] = []
-    /// Fewer customers for some weeks only, when that is certain.
-    public struct Away: Sendable, Equatable { public let n: Int, weeks: Int }
+    /// Fewer customers, or less of some other work or room, for some weeks only, when that is certain.
+    public struct Away: Sendable, Equatable { public let what: String, n: Int, weeks: Int }
     public var away: [Away] = []
     static let work = ["deliveries", "sessions", "passes", "parcels", "service", "hotelbags", "weddings", "room"]
     /// What it can cost on top of `now`, depending on something the player cannot see from here.
@@ -417,7 +419,8 @@ extension Game {
             // A running saving or extra cost that this puts an end to.
             case let .end(n) where n.hasPrefix("wage.") || Game.bills.contains(n):
                 for m in state.activeMods(n) { t.weekly.append(.init(amount: m.delta, weeks: m.until.map { min($0, Game.weeks) - state.week + 1 })) }
-            case let .mod("customers", d, weeks?) where -d >= rules("print/customers.least"): t.away.append(.init(n: -d, weeks: min(weeks, Game.weeks - state.week + 1)))
+            case let .mod("customers", d, weeks?) where -d >= rules("print/customers.least"): t.away.append(.init(what: "customers", n: -d, weeks: min(weeks, Game.weeks - state.week + 1)))
+            case let .mod(n, d, weeks?) where n != "passes" && PriceTag.work.contains(n) && -d >= rules("print/customers.least"): t.away.append(.init(what: n, n: -d, weeks: min(weeks, Game.weeks - state.week + 1)))
             case let .owe(a, weeks):
                 let left = Game.weeks - state.week + 1
                 t.weekly.append(.init(amount: -a, weeks: min(weeks, left))); t.rest += a * max(0, weeks - left)

@@ -97,7 +97,7 @@ extension Phrasebook {
         if t.rest != 0 { p.append(say("tag.rest", ["a": .money(t.rest)])) }
         if t.favour != 0 { p.append(say("tag.favour", ["a": .money(t.favour)])) }
         if t.perhaps != 0 { p.append(say("tag.perhaps", ["a": .money(t.perhaps)])) }
-        for a in t.away { p.append(say(a.weeks == 1 ? "tag.away.once" : "tag.away", ["n": .n(a.n), "w": .n(a.weeks)])) }
+        for a in t.away { p.append(a.what == "customers" ? say(a.weeks == 1 ? "tag.away.once" : "tag.away", ["n": .n(a.n), "w": .n(a.weeks)]) : say(a.weeks == 1 ? "tag.away.work.once" : "tag.away.work", ["n": .n(a.n), "w": .n(a.weeks), "what": .word("work.\(a.what)")])) }
         if t.leavingMost > max(0, t.leaving) { p.append(say(t.leaving > 0 ? "tag.leaving.range" : "tag.leaving.upto", ["n": .n(t.leaving), "m": .n(t.leavingMost)])) }
         else if t.leaving > 0 { p.append(say("tag.leaving", ["n": .n(t.leaving)])) }
         for f in t.fewer { p.append(say(f.least == f.most ? "tag.fewer" : f.least == 0 ? "tag.fewer.upto" : "tag.fewer.range", ["n": .n(f.least), "m": .n(f.most), "what": .word("work." + f.what)])) }

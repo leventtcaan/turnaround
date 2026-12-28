@@ -398,8 +398,8 @@ tr: İkinci kaçağın çoğunu {n}. haftada kapattın
 en: weddings
 tr: düğün
 # tag.away
-en: about {n} fewer customers for {w} weeks
-tr: {w} hafta boyunca yaklaşık {n} müşteri eksilir
+en: about {n} fewer customers a week for {w} weeks
+tr: {w} hafta boyunca haftada yaklaşık {n} müşteri eksilir
 # tag.away.once
 en: about {n} fewer customers this week
 tr: bu hafta yaklaşık {n} müşteri eksilir
@@ -424,3 +424,9 @@ tr: evet derse haftada {a} gider, kalıcı
 # tag.ifyes.for
 en: a yes costs {a} a week for {n} weeks
 tr: evet derse {n} hafta, haftada {a} gider
+# tag.away.work
+en: {n} fewer {what} a week for {w} weeks
+tr: {w} hafta boyunca haftada {n} {what} eksilir
+# tag.away.work.once
+en: {n} fewer {what} this week
+tr: bu hafta {n} {what} eksilir

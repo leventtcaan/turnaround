@@ -980,8 +980,8 @@ tr: O kutuları hiç istemediğini yaz
 en: They look for the original order. It has been eaten by a mouse. They settle.
 tr: İlk siparişi arıyorlar. Fare yemiş. Anlaşıyorlar.
 # books.claim.refuse.after.bad
-en: "How many boxes?" they ask. You did not count them. They did.
-tr: "Kaç kutu?" diye soruyorlar. Sen saymadın. Onlar saymış.
+en: "How many boxes were too many?" they ask. You have no count that shows it. They have the order form.
+tr: "Kaç kutu fazlaydı?" diye soruyorlar. Bunu gösteren bir sayın yok. Onların elinde sipariş formu var.
 # books.lastweek
 en: The last chapter
 tr: Son bölüm

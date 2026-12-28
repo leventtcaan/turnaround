@@ -11,8 +11,12 @@ public struct Rerun: Sendable {
     public let week: Int
     /// Cash when that week closed, as it was and as it would have been.
     public let before: Cents, after: Cents
-    /// What was in the till on the last day, before the bank took its last payment.
+    /// One of the two ended with a sale. The bank is already paid from the price, so the till is compared as it stood when each game ended.
+    public let sold: Bool
+    /// Otherwise: what was in the till on the last day, before the bank took its last payment.
     public let endBefore: Cents, endAfter: Cents
+    /// Questions you never got in your own game. They were answered in the cheapest way, without borrowing.
+    public let strangers: Int
     /// How the game ends if everything else is played as you played it.
     public let game: Game
 }
@@ -22,6 +26,7 @@ extension Game {
 
     /// Cash at the end of a week, before the bank took its last payment.
     func till(_ week: Int) -> Cents {
+        if state.ending == .sold, week > state.lastClosedWeek { return cash }
         let w = min(week, state.lastClosedWeek)
         return state.ledger.entries.filter { $0.week <= w && $0.book.hasPrefix("cash/") && !($0.why.key == "line.lastpayment" || $0.why.key == "line.deed") }.reduce(0) { $0 + $1.amount }
     }
@@ -52,20 +57,31 @@ extension Game {
         return g
     }
 
-    /// The same game with one decision changed and everything else done as you did it. A question you never got is answered in the cheapest way.
+    /// The same game with one decision changed and everything else done as you did it, each thing in its own week.
+    /// A card that comes in another week gets the answer you gave it. A question you never got is answered in the cheapest way.
     public func rerun(_ t: Turn, to option: String) -> Rerun? {
         guard var g = changed(t, to: option) else { return nil }
-        func answerTheRest() {
-            while let c = g.openCards.first {
-                let o = g.legalOptions(card: c.id).filter { !g.priceTag($0.effects).sells }
-                guard let cheap = o.max(by: { g.priceTag($0.effects).now < g.priceTag($1.effects).now }), g.apply(.card(c.id, cheap.id)) else { return }
+        var plan: [Int: [Choice]] = [:], mine: [String: [String]] = [:], strangers = 0, w = fresh()
+        for (i, c) in state.log.enumerated() {
+            if i > t.id, c != .endWeek { plan[w.state.week, default: []].append(c) }
+            if i != t.id, case let .card(s, o) = c { mine[s, default: []].append(o) }
+            w.apply(c)
+        }
+        // Weeks you played stay played, and weeks that passed on their own may do so again.
+        g.quiet = Set(state.calm).union(isOver && state.lastClosedWeek < Game.weeks ? Set((state.lastClosedWeek + 1)...Game.weeks) : [])
+        while !g.isOver {
+            let week = g.state.week
+            for c in plan[week] ?? [] where !g.isOver { g.apply(c) }
+            while !g.isOver, let c = g.openCards.first {
+                if (mine[c.id] ?? []).contains(where: { g.apply(.card(c.id, $0)) }) { continue }
+                let safe = g.legalOptions(card: c.id).filter { !g.priceTag($0.effects).sells }, free = safe.filter { !g.priceTag($0.effects).later }, o = free.isEmpty ? safe : free
+                if mine[c.id] == nil, c.id != t.scene { strangers += 1 }
+                guard let cheap = o.max(by: { g.priceTag($0.effects).now < g.priceTag($1.effects).now }), g.apply(.card(c.id, cheap.id)) else { return nil }
             }
+            if !g.isOver, !g.apply(.endWeek) { return nil }
         }
-        for c in state.log[(t.id + 1)...] where !g.isOver {
-            if case .endWeek = c { answerTheRest() }
-            g.apply(c)
-        }
-        while !g.isOver { answerTheRest(); g.apply(.endWeek) }
-        return Rerun(week: t.week, before: till(t.week), after: g.till(t.week), endBefore: till(Game.weeks), endAfter: g.till(Game.weeks), game: g)
+        g.quiet = nil
+        let sold = state.ending == .sold || g.state.ending == .sold
+        return Rerun(week: t.week, before: till(t.week), after: g.till(t.week), sold: sold, endBefore: sold ? cash : till(Game.weeks), endAfter: sold ? g.cash : g.till(Game.weeks), strangers: strangers, game: g)
     }
 }

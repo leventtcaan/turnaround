@@ -456,8 +456,8 @@ tr: Önlüğü açıyor. "İki ay önce daha azına kalırdım."
 en: Shake her hand
 tr: Elini sık
 # pizza.rosa_leaves.go.after
-en: The new cook starts in two weeks. Until then the pizzas are not round.
-tr: Yeni aşçı iki hafta sonra başlıyor. O zamana kadar pizzalar yuvarlak değil.
+en: The new cook starts in two weeks and needs two more to learn the oven. Until then the pizzas are not round.
+tr: Yeni aşçı iki hafta sonra başlıyor, fırına alışması da iki hafta sürecek. O zamana kadar pizzalar yuvarlak değil.
 # pizza.advance
 en: Danny needs an advance
 tr: Danny avans istiyor
@@ -1002,8 +1002,8 @@ tr: Makbuzda "bizi tercih ettiğiniz için teşekkürler" yazıyor. Kaşe basmı
 en: Refuse
 tr: Reddet
 # pizza.notice.refuse.after.good
-en: He shouts for a week, then takes a quarter of it in cash.
-tr: Bir hafta bağırıyor, sonra dörtte birini nakit alıp gidiyor.
+en: He shouts for a week, then takes a fifth of it in cash.
+tr: Bir hafta bağırıyor, sonra beşte birini nakit alıp gidiyor.
 # pizza.notice.refuse.after.bad
 en: The contract turns out to be very well written. You pay it all, and his lawyer.
 tr: Meğer sözleşme sağlammış. Hepsini ödüyorsun, avukatının parasını da.

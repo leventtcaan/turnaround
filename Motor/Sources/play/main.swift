@@ -112,7 +112,8 @@ case "redo":
         let r = x.game.report()
         print("\(b.say("ui.redo.was", ["what": .word(title(t, t.option))]))\n\(b.say("ui.redo.instead", ["what": .word(title(t, a[3] == "nothing" ? "" : a[3]))]))")
         print("  \(b.say("ui.redo.week", ["n": .n(x.week)])): \(b.money(x.before)) -> \(b.money(x.after))")
-        print("  \(b.say("ui.redo.end")): \(b.money(x.endBefore)) -> \(b.money(x.endAfter))   \(b.say(g.state.owned ? "stamp.owned" : "stamp.\(g.state.ending!.rawValue)")) -> \(b.say(x.game.state.owned ? "stamp.owned" : "stamp.\(r.ending.rawValue)"))")
+        print("  \(b.say(x.sold ? "ui.redo.end.sold" : "ui.redo.end")): \(b.money(x.endBefore)) -> \(b.money(x.endAfter))   \(b.say(g.state.owned ? "stamp.owned" : "stamp.\(g.state.ending!.rawValue)")) -> \(b.say(x.game.state.owned ? "stamp.owned" : "stamp.\(r.ending.rawValue)"))")
+        if x.strangers > 0 { print("  \(b.say(x.strangers == 1 ? "ui.redo.stranger" : "ui.redo.strangers", ["n": .n(x.strangers)]))") }
         print("  \(b.say("ui.redo.go")) (\(b.say("ui.redo.go.about"))): play FILE redo \(a[2]) \(a[3]) go")
         if a.count > 4, let c = g.changed(t, to: a[3] == "nothing" ? "" : a[3]) { g = c; save.state = c.state; store(save, file); print(""); table() }
     } else {
